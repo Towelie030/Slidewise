@@ -6,18 +6,19 @@
   "S1": {
     "name": "",
     "enabled": true,
-    "post_times": [
-      10,
-      14,
-      18
-    ],
+    "post_times": [],
     "rotation": true,
-    "is_aigc": false,
+    "is_aigc": true,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
     "sprache": "Deutsch",
     "hashtags": [],
     "default_title": "",
-    "default_description": ""
+    "default_description": "",
+    "zeiten_auto": true,
+    "gewinner_zuerst": true,
+    "follow_cta": true,
+    "viral_hashtags": true,
+    "follower_ziel": 10000
   },
   "S2": {
     "name": "",
