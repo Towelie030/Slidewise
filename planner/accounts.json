@@ -1,5 +1,5 @@
 {
-  "_hilfe": "Am einfachsten über die Steuerzentrale (https://DEINNAME.github.io/carousel-drafts/) bearbeiten. post_times = Uhrzeiten (volle Stunden) in der Zeitzone aus _einstellungen, Sommer/Winterzeit wird automatisch beachtet. Empfehlung höchstens 4 pro Tag (TikTok erlaubt max. 5 offene Entwürfe pro 24 h). rotation = nach dem letzten Post von vorne beginnen. Captions ohne .txt werden einmalig in einer Anfrage erstellt (Claude, wenn Secret ANTHROPIC_API_KEY gesetzt, sonst default_title/default_description) und gespeichert. hashtags kommen immer dazu.",
+  "_hilfe": "Am einfachsten über die Steuerzentrale (https://DEINNAME.github.io/slidewise/) bearbeiten. post_times = Uhrzeiten (volle Stunden) in der Zeitzone aus _einstellungen, Sommer/Winterzeit wird automatisch beachtet. Empfehlung höchstens 4 pro Tag (TikTok erlaubt max. 5 offene Entwürfe pro 24 h). rotation = nach dem letzten Post von vorne beginnen. Captions ohne .txt werden einmalig in einer Anfrage erstellt (Claude, wenn Secret ANTHROPIC_API_KEY gesetzt, sonst default_title/default_description) und gespeichert. hashtags kommen immer dazu.",
   "_einstellungen": {
     "zeitzone": "Europe/Berlin"
   },

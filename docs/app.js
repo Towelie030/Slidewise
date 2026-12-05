@@ -1,4 +1,4 @@
-/* Carousel Drafts – Steuerzentrale. Läuft komplett im Browser und spricht direkt mit der GitHub-API.
+/* Slidewise – Steuerzentrale. Läuft komplett im Browser und spricht direkt mit der GitHub-API.
    Der GitHub-Token bleibt nur in diesem Browser (localStorage). */
 "use strict";
 
@@ -193,14 +193,14 @@ function setupView() {
       <ol class="steps">
         <li>Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token erstellen</a>.</li>
         <li>Name: <code>Steuerzentrale</code>, Ablauf: z. B. 1 Jahr.</li>
-        <li>Bei <b>Repository access</b> „Only select repositories“ → <code>${esc(SET.repo || "carousel-drafts")}</code> wählen.</li>
+        <li>Bei <b>Repository access</b> „Only select repositories“ → <code>${esc(SET.repo || "slidewise")}</code> wählen.</li>
         <li>Bei <b>Permissions → Repository permissions</b>: <b>Contents</b> = Read and write, <b>Actions</b> = Read and write.</li>
         <li>Unten <b>Generate token</b> klicken und den Token hier einfügen.</li>
       </ol></div>
     <form class="card form" id="setupForm">
       <div class="row2">
         <div class="field"><label>GitHub-Benutzername</label><input class="input" name="owner" value="${esc(SET.owner)}" required></div>
-        <div class="field"><label>Repo-Name</label><input class="input" name="repo" value="${esc(SET.repo || "carousel-drafts")}" required></div>
+        <div class="field"><label>Repo-Name</label><input class="input" name="repo" value="${esc(SET.repo || "slidewise")}" required></div>
       </div>
       <div class="field"><label>GitHub-Token</label><input class="input" name="token" type="password" placeholder="github_pat_…" required>
         <div class="hint">Wird nur in diesem Browser gespeichert, nirgendwo sonst.</div></div>

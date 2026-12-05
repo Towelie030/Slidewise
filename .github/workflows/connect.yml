@@ -35,8 +35,8 @@ jobs:
         run: python connect.py
       - name: Verschlüsseltes Token speichern
         run: |
-          git config user.name "carousel-drafts"
-          git config user.email "carousel-drafts@users.noreply.github.com"
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
           git add state/
           git commit -m "Planer: ${{ inputs.account }} mit TikTok verbunden [skip ci]"
           git push

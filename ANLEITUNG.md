@@ -1,8 +1,8 @@
-# Carousel Drafts – Anleitung
+# Slidewise – Anleitung
 
 **Was der Planer macht:** Für **bis zu 10 eigene Accounts** (S1 bis S10) nimmt er zu festen Uhrzeiten den nächsten noch nicht geposteten Beitrag und schickt ihn als **Entwurf in die TikTok-Inbox** des jeweiligen Kontos. Du bekommst in der TikTok-App eine Benachrichtigung, tippst drauf, **wählst einen Sound**, prüfst alles und postest selbst. Nichts geht ohne dich online.
 
-**Steuerzentrale:** Unter `https://DEINNAME.github.io/carousel-drafts/` hast du eine Webseite, über die du alles bedienst: Accounts an/aus, Bilder hochladen, Captions ändern, Uhrzeiten einstellen, TikTok verbinden und sofort einen Entwurf senden. Wie du sie einmalig freischaltest, steht in **Teil G**.
+**Steuerzentrale:** Unter `https://DEINNAME.github.io/slidewise/` hast du eine Webseite, über die du alles bedienst: Accounts an/aus, Bilder hochladen, Captions ändern, Uhrzeiten einstellen, TikTok verbinden und sofort einen Entwurf senden. Wie du sie einmalig freischaltest, steht in **Teil G**.
 
 Alle 10 Accounts sind gleich aufgebaut und leer. Du bestimmst pro Account selbst:
 
@@ -31,10 +31,10 @@ Einmalige Einrichtung: ca. 30–45 Minuten. Du brauchst einen PC mit Browser und
 
 1. Erstelle ein kostenloses Konto auf **github.com** (falls noch nicht vorhanden). Merke dir deinen Benutzernamen, im Folgenden `DEINNAME`.
 2. Lade **GitHub Desktop** herunter (desktop.github.com) und melde dich dort an.
-3. Entpacke `carousel-drafts.zip`. In GitHub Desktop: **File → Add local repository →** den Ordner `carousel-drafts` wählen → auf „create a repository“ klicken → **Create repository** → oben **Publish repository**.
+3. Entpacke `slidewise.zip`. In GitHub Desktop: **File → Add local repository →** den Ordner `slidewise` wählen → auf „create a repository“ klicken → **Create repository** → oben **Publish repository**.
    - Wichtig: Haken bei **„Keep this code private“ entfernen** (muss öffentlich sein, damit TikTok die Bilder abholen kann; deine Zugangsdaten bleiben trotzdem geheim).
-4. Auf github.com dein Repo `carousel-drafts` öffnen → **Settings → Pages** → bei „Branch“ **main** und Ordner **/docs** wählen → **Save**.
-5. Nach 1–2 Minuten muss `https://DEINNAME.github.io/carousel-drafts/` eine kleine Seite „Carousel Drafts“ zeigen. Diese Adresse brauchst du gleich mehrmals.
+4. Auf github.com dein Repo `slidewise` öffnen → **Settings → Pages** → bei „Branch“ **main** und Ordner **/docs** wählen → **Save**.
+5. Nach 1–2 Minuten muss `https://DEINNAME.github.io/slidewise/` eine kleine Seite „Slidewise“ zeigen. Diese Adresse brauchst du gleich mehrmals.
 
 (Alternative: Wenn du GitHub mit Claude verbindest, kann ich Teil A für dich erledigen.)
 
@@ -44,26 +44,26 @@ Einmalige Einrichtung: ca. 30–45 Minuten. Du brauchst einen PC mit Browser und
 2. Oben rechts auf dein Profil → **Manage apps → Connect an app**. Als Besitzer darfst du dein persönliches Konto wählen.
 3. **Basic information** ausfüllen:
    - App icon: `app_icon_1024.png` (liegt neben der Zip-Datei)
-   - App name: `Carousel Drafts`
+   - App name: `Slidewise`
    - Category: z. B. „Photo & Video“ oder „Utilities“
    - Description: `Private tool that uploads my own photo carousels as drafts to my TikTok inbox for review.`
-   - Terms of Service URL: `https://DEINNAME.github.io/carousel-drafts/terms.html`
-   - Privacy Policy URL: `https://DEINNAME.github.io/carousel-drafts/privacy.html`
-   - Platforms: **Web** anhaken, Website URL: `https://DEINNAME.github.io/carousel-drafts/`
+   - Terms of Service URL: `https://DEINNAME.github.io/slidewise/terms.html`
+   - Privacy Policy URL: `https://DEINNAME.github.io/slidewise/privacy.html`
+   - Platforms: **Web** anhaken, Website URL: `https://DEINNAME.github.io/slidewise/`
 4. Oben von „Production“ auf **Sandbox** umschalten und eine Sandbox anlegen (Name egal). Alles Weitere machst du in der Sandbox. Damit brauchst du **keine Prüfung durch TikTok**.
 5. **Add products**:
-   - **Login Kit** hinzufügen → bei Redirect URI (Web) eintragen: `https://DEINNAME.github.io/carousel-drafts/callback.html`
+   - **Login Kit** hinzufügen → bei Redirect URI (Web) eintragen: `https://DEINNAME.github.io/slidewise/callback.html`
    - **Content Posting API** hinzufügen. „Direct Post“ musst du **nicht** einschalten.
 6. Bei **Scopes** müssen `user.info.basic` und `video.upload` aktiv sein.
-7. **URL-Adresse bestätigen** (damit TikTok die Bilder abholen darf): Im Bereich der Content Posting API bzw. unter „URL properties“ auf **Verify** → **URL prefix** wählen → `https://DEINNAME.github.io/carousel-drafts/` eintragen (mit `/` am Ende) → **Signaturdatei herunterladen**.
-   - Lege diese Datei in deinen Ordner `carousel-drafts/docs/` (genau dort, nicht in einen Unterordner), dann in GitHub Desktop unten **Commit to main** und oben **Push origin**.
+7. **URL-Adresse bestätigen** (damit TikTok die Bilder abholen darf): Im Bereich der Content Posting API bzw. unter „URL properties“ auf **Verify** → **URL prefix** wählen → `https://DEINNAME.github.io/slidewise/` eintragen (mit `/` am Ende) → **Signaturdatei herunterladen**.
+   - Lege diese Datei in deinen Ordner `slidewise/docs/` (genau dort, nicht in einen Unterordner), dann in GitHub Desktop unten **Commit to main** und oben **Push origin**.
    - 1–2 Minuten warten, dann bei TikTok **Verify** klicken.
 8. In der Sandbox bei **Target users** **jedes** TikTok-Konto hinzufügen, das du nutzen willst. Du brauchst nur **eine** Developer-App für alle Konten.
 9. Kopiere dir **Client Key** und **Client Secret** (stehen oben in der App). Das Secret niemandem zeigen.
 
 ## Teil C: Planer mit deinem Konto verbinden
 
-1. Öffne `https://DEINNAME.github.io/carousel-drafts/callback.html` und klicke **Schlüssel erzeugen**. Den Schlüssel kopieren.
+1. Öffne `https://DEINNAME.github.io/slidewise/callback.html` und klicke **Schlüssel erzeugen**. Den Schlüssel kopieren.
 2. Auf github.com im Repo: **Settings → Secrets and variables → Actions → New repository secret**. Lege drei Secrets an:
    - `TIKTOK_CLIENT_KEY` = Client Key
    - `TIKTOK_CLIENT_SECRET` = Client Secret
@@ -83,7 +83,7 @@ Ab jetzt läuft alles automatisch nach Zeitplan.
 
 ## Teil E: Bilder hinzufügen
 
-Lege die Bilder in deinem Ordner `carousel-drafts` unter `docs/S1/posts/`, `docs/S2/posts/` usw. ab und lade sie hoch (GitHub Desktop: **Commit to main → Push origin**, oder auf github.com im Ordner **Add file → Upload files**).
+Lege die Bilder in deinem Ordner `slidewise` unter `docs/S1/posts/`, `docs/S2/posts/` usw. ab und lade sie hoch (GitHub Desktop: **Commit to main → Push origin**, oder auf github.com im Ordner **Add file → Upload files**).
 
 - **Ein Bild = ein Post:** `001_strand.jpg`, dazu optional `001_strand.txt` (1. Zeile = Titel, darunter Beschreibung mit Hashtags). Ohne .txt schreibt der Planer die Caption einmalig selbst (siehe Teil F).
 - **Mehrere Bilder = ein Karussell:** Unterordner, z. B. `002_kurzgeschichte/` mit `1.jpg`, `2.jpg`, `3.jpg` und optional `text.txt`.
@@ -109,8 +109,8 @@ In der App bleibt nur: Entwurf öffnen, Sound wählen, Posten drücken. Den Soun
 
 ## Teil G: Steuerzentrale freischalten
 
-1. Öffne `https://DEINNAME.github.io/carousel-drafts/`.
-2. Die Seite zeigt dir, wie du einen **GitHub-Token** erstellst (Link ist dabei): Repository nur `carousel-drafts`, Rechte **Contents** und **Actions** jeweils „Read and write“.
+1. Öffne `https://DEINNAME.github.io/slidewise/`.
+2. Die Seite zeigt dir, wie du einen **GitHub-Token** erstellst (Link ist dabei): Repository nur `slidewise`, Rechte **Contents** und **Actions** jeweils „Read and write“.
 3. Token einfügen, optional den **TikTok Client Key** dazu, **Verbinden**.
 
 Der Token bleibt nur in deinem Browser. Auf einem anderen Gerät (z. B. Handy) machst du Schritt 1–3 dort einmal.

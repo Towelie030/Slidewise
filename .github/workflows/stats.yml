@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: carousel-drafts
+  group: slidewise
   cancel-in-progress: false
 
 jobs:
@@ -35,7 +35,7 @@ jobs:
         run: python stats.py
       - name: Speichern
         run: |
-          git config user.name "carousel-drafts"
-          git config user.email "carousel-drafts@users.noreply.github.com"
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
           git add -A state/
           git diff --cached --quiet || (git commit -m "Planer: Statistiken [skip ci]" && git push)
