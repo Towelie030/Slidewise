@@ -19,6 +19,10 @@ on:
         description: "Optional: nur Posts, deren Name dieses Wort enthält (z. B. popit)"
         required: false
         default: ""
+      anzahl:
+        description: "Rapid Fire: so viele Entwürfe am Stück (1-5, nur zusammen mit Account)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -51,6 +55,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           THEME: ${{ inputs.theme }}
           ACCOUNT: ${{ inputs.account }}
+          ANZAHL: ${{ inputs.anzahl }}
         run: python post.py
       - name: Statistiken abrufen
         if: always()
@@ -66,5 +71,5 @@ jobs:
         run: |
           git config user.name "slidewise"
           git config user.email "slidewise@users.noreply.github.com"
-          git add -A state/ docs/
+          git add -A state/ docs/ planner/accounts.json
           git diff --cached --quiet || (git commit -m "Planer: Fortschritt [skip ci]" && git push)

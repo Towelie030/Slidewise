@@ -211,10 +211,40 @@ function setupView() {
 }
 
 const idBadge = (a, big) => `<div class="badge-id" style="background:${COLORS[ACCOUNTS.indexOf(a)]}${big ? ";width:48px;height:48px;font-size:16px" : ""}">${a}</div>`;
+const profileOf = a => ST.stats[a]?.profile || {};
+/* Profilbild von TikTok, mit kleinem S1-Abzeichen; ohne Bild das farbige Abzeichen */
+function avatar(a, big) {
+  const url = profileOf(a).avatar_url;
+  if (!url) return idBadge(a, big);
+  return `<div class="avatar${big ? " big" : ""}" style="--c:${COLORS[ACCOUNTS.indexOf(a)]}"><img src="${esc(url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><span class="fb">${a}</span><i>${a}</i></div>`;
+}
+/* Anzeigename: eigener Name, sonst TikTok-Name; bei eigenem Namen TikTok-Name klein in Klammern dahinter */
+function tiktokName(a) { const p = profileOf(a); return p.display_name || (p.username ? "@" + p.username : ""); }
+function nameHtml(a) {
+  const own = (ST.cfg[a]?.name || "").trim(), tt = tiktokName(a);
+  if (own && tt && own !== tt) return `${esc(own)} <span class="ttn">(${esc(tt)})</span>`;
+  return esc(own || tt || "Account " + a);
+}
+function nameText(a) { return (ST.cfg[a]?.name || "").trim() || tiktokName(a) || "Account " + a; }
+/* Tagesaufrufe aus dem Verlauf (TikTok liefert nur Gesamtzahlen pro Post) */
+function dailyViews(a) {
+  const h = (ST.stats[a]?.history || []).filter(x => x.views != null).sort((x, y) => x.date.localeCompare(y.date));
+  const out = [];
+  for (let i = 1; i < h.length; i++) out.push({date: h[i].date, v: Math.max(0, h[i].views - h[i - 1].views)});
+  return out;
+}
+function todayViews(a) {
+  const d = dailyViews(a), today = tzNow().date, last = d[d.length - 1];
+  const best = Math.max(0, ...d.slice(-14).map(x => x.v));
+  return {today: last && last.date === today ? last.v : (d.length ? 0 : null), best};
+}
+const sentLast24h = a => (ST.posted[a] || []).filter(p => p.status !== "FAILED" && Date.now() - new Date(p.at).getTime() < 864e5).length;
 
 function dashView() {
-  const active = ACCOUNTS.filter(a => ST.cfg[a]?.enabled), inactive = ACCOUNTS.filter(a => ST.cfg[a] && !ST.cfg[a].enabled);
   const states = Object.fromEntries(ACCOUNTS.filter(a => ST.cfg[a]).map(a => [a, accState(a)]));
+  const active = ACCOUNTS.filter(a => ST.cfg[a]?.enabled);
+  const paused = ACCOUNTS.filter(a => ST.cfg[a] && !ST.cfg[a].enabled && states[a].connected);
+  const inactive = ACCOUNTS.filter(a => ST.cfg[a] && !ST.cfg[a].enabled && !states[a].connected);
   const today = active.reduce((n, a) => n + states[a].today, 0);
   const stock = active.reduce((n, a) => n + states[a].ready.length, 0);
   const nxt = active.map(a => [a, states[a]]).filter(([, s]) => s.nextH != null).sort((x, y) => x[1].nextH - y[1].nextH)[0];
@@ -230,29 +260,45 @@ function dashView() {
     <div class="stat"><div class="k">${icon("layers")}Posts im Speicher</div><div class="v">${stock}</div><div class="s">über alle aktiven Accounts</div></div>
     <div class="stat"><div class="k">${icon("users")}Aktive Accounts</div><div class="v">${active.length}<span style="font-size:15px;color:var(--muted);font-weight:600"> / 10</span></div><div class="s">${active.filter(a => !states[a].connected).length ? `${active.filter(a => !states[a].connected).length} noch nicht verbunden` : "alle verbunden"}</div></div>
   </div>
-  <div class="section-h"><h2>Accounts</h2><span class="count">${active.length} aktiv</span></div>
-  <div class="grid">${active.map(a => accCard(a, states[a])).join("") || `<div class="panel empty">Noch kein aktiver Account.</div>`}</div>
+  <div class="section-h"><h2>Aktive Accounts</h2><span class="count">${active.length}</span></div>
+  <div class="grid">${active.map(a => accCard(a, states[a])).join("") || `<div class="panel empty">Noch kein aktiver Account.${paused.length ? " Aktiviere unten einen verbundenen Account." : ""}</div>`}</div>
+  ${paused.length ? `<div class="section-h"><h2>Verbunden, pausiert</h2><span class="count">${paused.length}</span></div>
+    <div class="grid">${paused.map(a => pausedCard(a, states[a])).join("")}</div>` : ""}
   ${inactive.length ? `<div class="section-h"><h2>Freie Plätze</h2><span class="count">${inactive.length}</span></div>
-    <div class="slots">${inactive.map(a => `<div class="slot" data-a="open" data-acc="${a}">${idBadge(a)}${esc(ST.cfg[a].name || a)}<span style="color:var(--muted);font-weight:500">${icon("plus").replace("<svg", '<svg style="width:15px;height:15px;vertical-align:-3px"')}</span></div>`).join("")}</div>` : ""}
+    <div class="slots">${inactive.map(a => `<div class="slot" data-a="open" data-acc="${a}">${idBadge(a)}${esc(nameText(a) === "Account " + a ? a : nameText(a))}<span style="color:var(--muted);font-weight:500">${icon("plus").replace("<svg", '<svg style="width:15px;height:15px;vertical-align:-3px"')}</span></div>`).join("")}</div>` : ""}
   <div class="section-h"><h2>Aktivität</h2><span class="spacer"></span><a class="btn sm ghost" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/actions" target="_blank" rel="noopener">Alle auf GitHub ${icon("ext")}</a></div>
   <div class="panel">${ST.runs.length ? ST.runs.map(runRow).join("") : `<div class="empty">Noch keine Läufe.</div>`}</div>`;
 }
 function greeting() { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"; }
 
 function accCard(a, s) {
-  const pct = s.ready.length ? Math.round(100 * s.doneCount / s.ready.length) : 0;
-  const nowH = tzNow().hour;
+  const tv = todayViews(a), vpct = tv.today ? Math.max(3, Math.round(100 * tv.today / Math.max(tv.best, tv.today, 1))) : 0;
+  const vhint = !s.connected ? "nach dem Verbinden" : tv.today == null ? "Tageswert ab morgen" : tv.best ? `Bester Tag: ${fmt(tv.best)}` : "noch keine Aufrufe";
+  const free = Math.max(0, 5 - sentLast24h(a));
   const status = !s.connected ? `<span class="pill warn"><i></i>Nicht verbunden</span>`
     : !s.ready.length ? `<span class="pill mute"><i></i>Keine Posts</span>` : `<span class="pill ok"><i></i>Aktiv</span>`;
   const last = s.last ? `${s.last.status === "FAILED" ? "Fehler · " : ""}${relTime(s.last.at)}` : "noch keiner";
   return `<div class="acc">
-    <div class="acc-h">${idBadge(a)}<div class="t"><b>${esc(s.c.name || "Account " + a)}</b><span>${s.ready.length} Posts · Runde ${s.runde}</span></div>${status}</div>
-    <div class="prog"><div class="row"><span>Fortschritt dieser Runde</span><b>${s.doneCount} / ${s.ready.length}</b></div><div class="bar"><div style="width:${pct}%"></div></div></div>
+    <div class="acc-h">${avatar(a)}<div class="t"><b>${nameHtml(a)}</b><span>${s.doneCount} / ${s.ready.length} Posts · Runde ${s.runde}</span></div>${status}</div>
+    <div class="prog"><div class="row"><span>${icon("play")}Aufrufe heute</span><b>${tv.today == null ? "–" : fmt(tv.today)}</b></div><div class="bar vbar"><div style="width:${vpct}%"></div></div><small class="phint">${esc(vhint)}</small></div>
     ${goalMini(a)}
     <div class="times">${s.hours.map(h => `<span class="time${s.nextH === h || (s.nextH === h + 24) ? " next" : ""}">${String(h).padStart(2, "0")}:00</span>`).join("") || `<span class="time">keine Uhrzeit</span>`}</div>
     <div class="meta"><div><small>Als Nächstes</small><span title="${esc(s.next?.id || "")}">${esc(s.next ? s.next.id.replace(/\.[^.]+$/, "") : "–")}</span></div><div><small>Letzter Entwurf</small><span>${esc(last)}</span></div></div>
     <div class="acc-f">
-      ${s.connected ? `<button class="btn sm" data-a="send" data-acc="${a}" ${s.ready.length ? "" : "disabled"}>${icon("send")}Jetzt senden</button>` : `<button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button>`}
+      ${s.connected ? `<button class="btn sm" data-a="send" data-acc="${a}" ${s.ready.length && free ? "" : "disabled"}>${icon("send")}Jetzt senden</button>
+        <button class="btn sm" data-a="rapid" data-acc="${a}" ${s.ready.length && free ? "" : "disabled"} title="Mehrere Entwürfe am Stück">${icon("spark")}Rapid Fire</button>` : `<button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button>`}
+      <button class="btn sm icon" data-a="open" data-acc="${a}" data-tab="posts" title="Posts">${icon("img")}</button>
+      <button class="btn sm icon" data-a="open" data-acc="${a}" data-tab="settings" title="Einstellungen">${icon("gear")}</button>
+    </div></div>`;
+}
+function pausedCard(a, s) {
+  const pr = profileOf(a);
+  const who = pr.username ? "@" + pr.username : "Mit TikTok verbunden";
+  return `<div class="acc paused">
+    <div class="acc-h">${avatar(a)}<div class="t"><b>${nameHtml(a)}</b><span>${esc(who)} · ${s.ready.length} Posts</span></div><span class="pill mute"><i></i>Pausiert</span></div>
+    <div class="meta"><div><small>Status</small><span>Verbunden, sendet aber nichts</span></div><div><small>Uhrzeiten</small><span>${s.hours.map(h => String(h).padStart(2, "0") + ":00").join(", ") || "keine"}</span></div></div>
+    <div class="acc-f">
+      <button class="btn sm accent" data-a="activate" data-acc="${a}">${icon("check")}Aktivieren</button>
       <button class="btn sm" data-a="open" data-acc="${a}" data-tab="posts">${icon("img")}Posts</button>
       <button class="btn sm icon" data-a="open" data-acc="${a}" data-tab="settings" title="Einstellungen">${icon("gear")}</button>
     </div></div>`;
@@ -273,7 +319,7 @@ function closeDrawer() { ST.open = null; $("#drawer").classList.remove("on"); $(
 function renderDrawer() {
   const a = ST.open, s = accState(a);
   $("#drawer").innerHTML = `
-    <div class="drawer-h">${idBadge(a, true)}<div class="t" style="flex:1;min-width:0"><b>${esc(s.c.name || "Account " + a)}</b><span>${s.connected ? "Mit TikTok verbunden" : "Noch nicht mit TikTok verbunden"} · ${s.ready.length} Posts</span></div>
+    <div class="drawer-h">${avatar(a, true)}<div class="t" style="flex:1;min-width:0"><b>${nameHtml(a)}</b><span>${s.connected ? "Mit TikTok verbunden" : "Noch nicht mit TikTok verbunden"} · ${s.ready.length} Posts</span></div>
       <button class="btn icon ghost" data-a="close" title="Schließen">${icon("x")}</button></div>
     <div class="tabs"><button class="tab ${ST.tab === "posts" ? "on" : ""}" data-a="tab" data-tab="posts">Posts</button><button class="tab ${ST.tab === "settings" ? "on" : ""}" data-a="tab" data-tab="settings">Einstellungen</button></div>
     <div class="drawer-b">${ST.tab === "posts" ? postsTab(a, s) : settingsTab(a, s)}</div>`;
@@ -327,10 +373,14 @@ function settingsTab(a, s) {
     <div class="field"><label>Uhrzeiten <span id="hcount" style="font-weight:500;color:var(--muted)"></span></label>
       <div class="hours" id="hours">${Array.from({length: 24}, (_, h) => `<button type="button" class="hour ${hours.has(h) ? "on" : ""}" data-a="hour" data-h="${h}">${String(h).padStart(2, "0")}</button>`).join("")}</div>
       <div class="hint">Deutsche Zeit, Sommer- und Winterzeit werden automatisch beachtet. Empfehlung: höchstens 4 pro Tag.</div></div>
+    <div class="card togg"><div><b>Beste Uhrzeit automatisch</b><span>${bestHint(a)} Sobald du oben selbst Uhrzeiten anklickst, schaltet sich das aus.</span></div><label class="switch"><input type="checkbox" name="zeiten_auto" id="zAuto" ${c.zeiten_auto !== false ? "checked" : ""}><span></span></label></div>
+    <div class="card togg"><div><b>Gewinner zuerst</b><span>Ab Runde 2 kommen die Posts mit den meisten Aufrufen zuerst dran.</span></div><label class="switch"><input type="checkbox" name="gewinner_zuerst" ${c.gewinner_zuerst !== false ? "checked" : ""}><span></span></label></div>
     <div class="field"><label>Follower-Ziel</label><input class="input" name="follower_ziel" type="number" min="100" step="100" value="${esc(c.follower_ziel || 10000)}"><div class="hint">Wird in Analytics als Ziel mit Meilensteinen angezeigt.</div></div>
     <div class="card togg"><div><b>Rotation</b><span>Wenn alle Posts durch sind, wieder von vorne anfangen.</span></div><label class="switch"><input type="checkbox" name="rotation" ${c.rotation !== false ? "checked" : ""}><span></span></label></div>
     <div class="card togg"><div><b>Als KI-Inhalt kennzeichnen</b><span>Für Bilder, die mit KI erstellt wurden.</span></div><label class="switch"><input type="checkbox" name="is_aigc" ${c.is_aigc ? "checked" : ""}><span></span></label></div>
     <div class="section-h" style="margin:8px 0 -4px"><h2>Captions</h2></div>
+    <div class="card togg"><div><b>Zum Folgen aufrufen</b><span>Hängt an jede Caption einen kurzen Folgen-Aufruf an, falls keiner drinsteht.</span></div><label class="switch"><input type="checkbox" name="follow_cta" ${c.follow_cta !== false ? "checked" : ""}><span></span></label></div>
+    <div class="card togg"><div><b>Virale Hashtags</b><span>Ergänzt #fyp #foryou #viral #trending zu den Themen-Hashtags.</span></div><label class="switch"><input type="checkbox" name="viral_hashtags" ${c.viral_hashtags !== false ? "checked" : ""}><span></span></label></div>
     <div class="field"><label>Stil</label><textarea class="textarea" name="stil" style="min-height:70px">${esc(c.stil || "")}</textarea><div class="hint">So soll die automatische Caption klingen, z. B. „spannend, endet mit einer Frage an die Zuschauer“.</div></div>
     <div class="row2">
       <div class="field"><label>Sprache</label><select class="select" name="sprache">${["Deutsch", "Englisch", "Spanisch", "Französisch", "Italienisch", "Türkisch", "Polnisch", "Niederländisch"].map(l => `<option ${l === (c.sprache || "Deutsch") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
@@ -342,6 +392,10 @@ function settingsTab(a, s) {
   </form>`;
 }
 const chip = t => `<span class="chip" data-tag="${esc(t)}">#${esc(t)}<button type="button" data-a="untag">×</button></span>`;
+function bestHint(a) {
+  const bh = ST.stats[a]?.best_hours;
+  return bh && bh.length ? `Laut Analytics laufen deine Posts am besten um ${bh.map(h => String(h).padStart(2, "0") + ":00").join(", ")}.` : "Braucht mindestens 8 veröffentlichte Posts mit Daten, bis dahin gelten deine Uhrzeiten.";
+}
 function updateHourCount() { const n = document.querySelectorAll("#hours .hour.on").length; const el = $("#hcount"); if (el) el.innerHTML = `· ${n} pro Tag${n > 4 ? ' <span style="color:var(--warn)">(mehr als 4 kann die Reichweite drücken)</span>' : ""}`; }
 
 /* ---------- Modal: Post bearbeiten ---------- */
@@ -359,6 +413,14 @@ async function openEdit(id) {
       <div class="mf"><button class="btn danger" data-a="del" data-id="${esc(p.id)}">${icon("trash")}Post löschen</button>
         <div style="display:flex;gap:8px"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-a="savecap" data-id="${esc(p.id)}">${icon("check")}Speichern</button></div></div>
     </div></div>`;
+  $("#modal").classList.add("on");
+}
+function rapidModal(acc) {
+  const free = Math.max(0, 5 - sentLast24h(acc));
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Rapid Fire · ${esc(nameText(acc))}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb"><p style="margin:0 0 6px">Wie viele Entwürfe sollen jetzt direkt hintereinander in deine TikTok-Inbox?</p>
+    <p class="hint" style="margin:0 0 14px">TikTok erlaubt höchstens 5 Entwürfe in 24 Stunden. Frei: <b>${free} von 5</b>. Geplante Posts zählen mit, danach pausiert der Zeitplan bis wieder Platz ist.</p>
+    <div class="rapid">${[1, 2, 3, 4, 5].map(n => `<button class="btn ${n === Math.min(free, 5) ? "accent" : ""}" data-a="rapidgo" data-acc="${acc}" data-n="${n}" ${n > free ? "disabled" : ""}>${n}</button>`).join("")}</div></div></div>`;
   $("#modal").classList.add("on");
 }
 const closeModal = () => $("#modal").classList.remove("on");
@@ -406,13 +468,16 @@ document.addEventListener("click", async e => {
   if (a === "open") return openDrawer(acc, el.dataset.tab);
   if (a === "close") return closeDrawer();
   if (a === "tab") { ST.tab = el.dataset.tab; return renderDrawer(); }
-  if (a === "hour") { el.classList.toggle("on"); return updateHourCount(); }
+  if (a === "hour") { el.classList.toggle("on"); const z = $("#zAuto"); if (z) z.checked = false; return updateHourCount(); }
   if (a === "untag") return el.closest(".chip").remove();
   if (a === "mode") { DR.mode = el.dataset.m; $("#queue").innerHTML = queueView(); return; }
   if (a === "qclear") { DR.queue = []; $("#queue").classList.remove("on"); $("#queue").innerHTML = ""; return; }
   if (a === "upload") return busy(el, () => doUpload(el));
   if (a === "edit") return openEdit(el.dataset.id);
   if (a === "mclose") return closeModal();
+  if (a === "rapid") return rapidModal(acc);
+  if (a === "rapidgo") { const n = +el.dataset.n; return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: "", anzahl: String(n)}); closeModal(); toast(`${acc}: ${n} ${n === 1 ? "Entwurf wird" : "Entwürfe werden"} gesendet. Dauert etwa ${n * 1}–${n * 2} Minuten.`); setTimeout(() => load(true), 5000); }); }
+  if (a === "activate") return busy(el, async () => { ST.cfg[acc].enabled = true; try { await saveCfg(`${acc} aktiviert`); } catch (e) { ST.cfg[acc].enabled = false; throw e; } toast(`${acc} ist jetzt aktiv.`); render(); });
   if (a === "send") return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: ""}); toast(`${acc}: Entwurf wird gesendet. In 1–2 Minuten in der TikTok-Inbox.`); setTimeout(() => load(true), 4000); });
   if (a === "connect") return startConnect(acc);
   if (a === "savecap") return busy(el, async () => {
@@ -451,6 +516,7 @@ document.addEventListener("submit", async e => {
   if (e.target.id === "setForm") {
     const a = ST.open, f = new FormData(e.target), c = {...ST.cfg[a]};
     c.name = f.get("name").trim(); c.enabled = f.has("enabled"); c.rotation = f.has("rotation"); c.is_aigc = f.has("is_aigc");
+    c.zeiten_auto = f.has("zeiten_auto"); c.gewinner_zuerst = f.has("gewinner_zuerst"); c.follow_cta = f.has("follow_cta"); c.viral_hashtags = f.has("viral_hashtags");
     c.post_times = [...document.querySelectorAll("#hours .hour.on")].map(b => +b.dataset.h); delete c.post_times_utc;
     c.stil = f.get("stil").trim(); c.sprache = f.get("sprache");
     c.hashtags = [...document.querySelectorAll("#chips .chip")].map(x => x.dataset.tag);
@@ -571,7 +637,7 @@ function analyticsView() {
   const upd = withData.map(a => ST.stats[a].updated).sort().pop();
   const head = `<div class="hero"><div><h1>Analytics</h1><p>${upd ? `Stand: ${relTime(upd)} · aktualisiert sich alle paar Stunden automatisch` : "Statistiken deiner verbundenen Accounts"}</p></div><div class="spacer"></div>
     <button class="btn" data-a="statsnow">${icon("refresh")}Jetzt aktualisieren</button></div>
-    <div class="seg ana-seg"><button class="${ST.anaAcc === "all" ? "on" : ""}" data-a="ana" data-acc="all">Alle Accounts</button>${accs.map(a => `<button class="${ST.anaAcc === a ? "on" : ""}" data-a="ana" data-acc="${a}">${a}${ST.cfg[a]?.name ? " · " + esc(ST.cfg[a].name) : ""}</button>`).join("")}</div>`;
+    <div class="seg ana-seg"><button class="${ST.anaAcc === "all" ? "on" : ""}" data-a="ana" data-acc="all">Alle Accounts</button>${accs.map(a => `<button class="${ST.anaAcc === a ? "on" : ""}" data-a="ana" data-acc="${a}">${a} · ${esc(nameText(a))}</button>`).join("")}</div>`;
   const problems = sel.map(a => {
     const st = ST.stats[a];
     if (!ST.paths.has(`state/${a}/token.enc`)) return `<div class="note">${idBadge(a)}<div><b>${a} ist noch nicht mit TikTok verbunden.</b><span>Ohne Verbindung keine Statistiken.</span></div><button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button></div>`;
@@ -603,7 +669,7 @@ function analyticsView() {
     const f = followersOf(a), goal = goalOf(a), pct = Math.min(100, 100 * f / goal), g = growth(ST.stats[a].history, 7);
     const nextM = milestones(goal).find(m => m > f);
     return `<div class="goal">
-      <div class="goal-h">${idBadge(a)}<div class="t"><b>${esc(ST.cfg[a]?.name || ST.stats[a].profile.display_name || a)}</b><span>${ST.stats[a].profile.username ? "@" + esc(ST.stats[a].profile.username) : a}</span></div>
+      <div class="goal-h">${avatar(a)}<div class="t"><b>${nameHtml(a)}</b><span>${ST.stats[a].profile.username ? "@" + esc(ST.stats[a].profile.username) : a}</span></div>
         <div class="goal-n"><b>${fmt(f)}</b><span>von ${fmt(goal)} · ${pct < 10 ? pct.toFixed(1) : Math.round(pct)} %</span></div></div>
       ${goalBar(a, ST.anaAcc !== "all")}
       <div class="goal-f"><span>${g ? `<b class="${g.delta >= 0 ? "up" : "down"}">${g.delta >= 0 ? "+" : ""}${fmt(g.delta)}</b> in ${Math.round(g.days)} Tagen` : "Wachstum ab dem 2. Tag"}</span>
@@ -626,6 +692,7 @@ function analyticsView() {
     <div class="panel chart-p"><div class="chart-h"><b>Aufrufe der letzten Posts</b><span>${bars.length} Posts</span></div>
       ${bars.length ? `<div class="chart" data-chart="bar" data-series='${esc(JSON.stringify(bars))}'></div>` : `<div class="empty">Noch keine veröffentlichten Posts gefunden.</div>`}</div>
   </div>
+  ${themesPanel(withData)}
   <div class="section-h"><h2>Top-Posts</h2><span class="count">nach Aufrufen</span></div>
   <div class="panel">${top.length ? `<div class="toprow head"><span></span><span>Post</span><span>Aufrufe</span><span>Likes</span><span>Kommentare</span><span>Shares</span><span>Rate</span></div>` + top.map(v => {
     const r = v.view_count ? 100 * ((v.like_count || 0) + (v.comment_count || 0) + (v.share_count || 0)) / v.view_count : 0;
@@ -633,6 +700,22 @@ function analyticsView() {
       <span class="ttl"><b>${esc(v.title || v.video_description || "Ohne Titel")}</b><small>${ST.anaAcc === "all" ? v.acc + " · " : ""}${v.create_time ? new Date(v.create_time * 1000).toLocaleDateString("de-DE") : ""}</small></span>
       <span>${fmt(v.view_count)}</span><span>${fmt(v.like_count)}</span><span>${fmt(v.comment_count)}</span><span>${fmt(v.share_count)}</span><span>${r.toFixed(1).replace(".", ",")} %</span></a>`;
   }).join("") : `<div class="empty">Noch keine Posts.</div>`}</div>`;
+}
+
+/* Top-Hook-Analyse: welches Thema holt im Schnitt die meisten Aufrufe */
+function themesPanel(accs) {
+  const rows = accs.flatMap(a => (ST.stats[a].themes || []).map(r => ({...r, acc: a})));
+  const hours = accs.map(a => [a, ST.stats[a].best_hours]).filter(([, h]) => h && h.length);
+  const head = `<div class="section-h"><h2>Top-Themen</h2><span class="count">Ø Aufrufe pro Post</span></div>`;
+  if (!rows.length) return head + `<div class="panel empty">Erscheint, sobald veröffentlichte Posts aus Slidewise Aufrufe haben. Das Thema kommt aus dem Ordnernamen, z. B. „001_luftpolsterfolie_01“ = luftpolsterfolie.</div>`;
+  rows.sort((x, y) => y.avg_views - x.avg_views);
+  const max = Math.max(1, ...rows.map(r => r.avg_views));
+  return head + `<div class="panel themes">${rows.slice(0, 12).map((r, i) => `<div class="th-row">
+      <span class="th-rank">${i === 0 ? "🏆" : i + 1}</span>
+      <span class="th-name"><b>${esc(r.theme)}</b><small>${accs.length > 1 ? esc(nameText(r.acc)) + " · " : ""}${r.posts} ${r.posts === 1 ? "Post" : "Posts"} · ${String(r.er).replace(".", ",")} % Rate</small></span>
+      <span class="th-bar"><span style="width:${Math.max(3, Math.round(100 * r.avg_views / max))}%"></span></span>
+      <span class="th-v">${fmt(r.avg_views)}</span></div>`).join("")}</div>
+    ${hours.length ? `<div class="note" style="margin-top:12px"><span class="nicon">${icon("clock")}</span><div><b>Beste Uhrzeiten</b><span>${hours.map(([a, h]) => `${esc(nameText(a))}: ${h.map(x => String(x).padStart(2, "0") + ":00").join(", ")}${ST.cfg[a]?.zeiten_auto === false ? " (nicht automatisch übernommen)" : ""}`).join(" · ")}</span></div></div>` : ""}`;
 }
 
 /* einfache SVG-Diagramme mit Hover */

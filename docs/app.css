@@ -318,3 +318,30 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
   .nav button{padding:6px 10px}
 }
 @media (max-width:560px){.brand{font-size:0;gap:0}.top .wrap{gap:8px}}
+.acc.paused{opacity:.92}.acc.paused .badge-id{filter:saturate(.55)}
+/* Paket 2: Profilbild, Name, Tagesaufrufe, Rapid Fire, Top-Themen */
+.avatar{position:relative;width:42px;height:42px;flex:none}
+.avatar.big{width:48px;height:48px}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
+.avatar .fb{display:none}
+.avatar i{position:absolute;right:-5px;bottom:-4px;font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:1px 4px;line-height:1.3;box-shadow:0 0 0 2px var(--card)}
+.avatar.noimg img,.avatar.noimg i{display:none}
+.avatar.noimg .fb{display:grid;place-items:center;width:100%;height:100%;border-radius:13px;background:var(--c);color:#fff;font-weight:750;font-size:15px}
+.ttn{font-weight:500;font-size:.82em;color:var(--muted)}
+.prog .row span{display:inline-flex;align-items:center;gap:6px}
+.prog .row svg{width:14px;height:14px}
+.bar.vbar > div{background:linear-gradient(90deg,#22d3ee,var(--accent))}
+.phint{font-size:11.5px;color:var(--muted)}
+.rapid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rapid .btn{justify-content:center;font-size:17px;font-weight:750;padding:12px 0}
+.themes{display:flex;flex-direction:column;gap:2px;padding:8px}
+.th-row{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,2fr) 70px;align-items:center;gap:12px;padding:9px 10px;border-radius:12px}
+.th-row:hover{background:var(--chip)}
+.th-rank{font-weight:750;color:var(--muted);text-align:center}
+.th-name b{display:block;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-name small{color:var(--muted);font-size:12px}
+.th-bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.th-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--pink))}
+.th-v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.th-row{grid-template-columns:28px 1fr 60px}.th-bar{display:none}}
+.nicon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}.nicon svg{width:20px;height:20px}

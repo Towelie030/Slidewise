@@ -51,8 +51,11 @@ def _claude_batch(names, cfg):
         f"Diese Hashtags kommen sowieso dazu, wiederhole sie nicht: {fixed or 'keine'}\n\n"
         "Ziel: möglichst viel Engagement (Kommentare, Speichern, Teilen), ohne Clickbait, das der Post nicht hält, "
         "ohne erfundene Fakten. Die Captions müssen nicht alle einzigartig sein, aber abwechslungsreich.\n"
-        "Pro Post: title = kurzer Hook (max. 80 Zeichen, ohne Hashtags); caption = 1–2 kurze Sätze mit Emoji, "
-        "gern mit Frage an die Zuschauer; hashtags = 4–6 passende Hashtags ohne #, gemischt groß und Nische.\n"
+        "Pro Post: title = kurzer Hook (max. 80 Zeichen, ohne Hashtags); caption = 1–2 kurze Sätze mit Emoji "
+        "mit einer Frage an die Zuschauer, und IMMER am Ende ein kurzer, abwechslungsreicher Aufruf zum Folgen "
+        "(z. B. 'Folg mir für Teil 2'); hashtags = 3–4 Hashtags ohne #: die reichweitenstärksten, die zum Thema "
+        "passen (große Themen-Tags wie satisfying, asmr, oddlysatisfying statt winziger Nischen-Tags). "
+        "Allgemeine virale Tags wie fyp, foryou, viral, trending fügt das Programm selbst hinzu, nicht wiederholen.\n"
         "Gib genau so viele Einträge zurück wie Posts, in derselben Reihenfolge.\n\n"
         "Posts (Dateinamen verraten oft das Thema):\n" + "\n".join(f"{i+1}. {n}" for i, n in enumerate(names))
     )

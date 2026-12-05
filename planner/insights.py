@@ -1,0 +1,107 @@
+"""Auswertungen aus den TikTok-Statistiken: welcher Post war welches Video, Themen, beste Uhrzeiten.
+
+TikTok verrät bei Entwürfen nicht, welches Video daraus wurde. Deshalb ordnen wir über den Text zu:
+Titel bzw. Anfang der Beschreibung, die wir gesendet haben, gegen Titel/Beschreibung der Videos.
+"""
+import re
+from datetime import datetime, timezone
+
+VIRAL_TAGS = ["fyp", "foryou", "viral", "trending"]
+CTA = {
+    "deutsch": ["👉 Folge für mehr!", "Folg mir für Teil 2 👀", "➕ Folgen, damit du nichts verpasst!",
+                "Mehr davon? Dann folge mir 🔔"],
+    "englisch": ["👉 Follow for more!", "Follow for part 2 👀", "➕ Follow so you don't miss the next one!",
+                 "Want more? Follow me 🔔"],
+}
+FOLLOW_RE = re.compile(r"folg|follow", re.I)
+
+
+def theme_of(post_id: str) -> str:
+    """'001_luftpolsterfolie_01' -> 'luftpolsterfolie', '017-strand.jpg' -> 'strand'."""
+    name = re.sub(r"\.[a-z0-9]+$", "", post_id, flags=re.I)
+    name = re.sub(r"^\d+[\s_\-.]*", "", name)
+    name = re.sub(r"[\s_\-.]*\d+$", "", name)
+    name = re.sub(r"[_\-.]+", " ", name).strip().lower()
+    return name or "sonstiges"
+
+
+def _norm(s: str) -> str:
+    s = re.sub(r"#\S+", " ", s or "")
+    return re.sub(r"[^0-9a-zäöüß]+", "", s.lower())
+
+
+def match_videos(sets, videos):
+    """{post_id: [video, ...]} – Zuordnung über Titel oder Beschreibungsanfang."""
+    out = {}
+    keys = []
+    for s in sets:
+        t, d = _norm(s.get("title", "")), _norm(s.get("description", ""))[:40]
+        keys.append((s["id"], t if len(t) >= 6 else "", d if len(d) >= 12 else ""))
+    for v in videos:
+        vt = _norm(v.get("title", ""))
+        vd = _norm(v.get("video_description", "")) or vt
+        for pid, t, d in keys:
+            if (t and (vt.startswith(t) or vd.startswith(t))) or (d and (d in vd or d in vt)):
+                out.setdefault(pid, []).append(v)
+                break
+    return out
+
+
+def post_scores(matches):
+    """Bester Aufrufwert pro Post (falls er schon mehrmals gepostet wurde)."""
+    return {pid: max(v.get("view_count", 0) for v in vs) for pid, vs in matches.items() if vs}
+
+
+def theme_table(matches):
+    agg = {}
+    for pid, vs in matches.items():
+        th = theme_of(pid)
+        a = agg.setdefault(th, {"theme": th, "posts": 0, "views": 0, "likes": 0, "comments": 0, "shares": 0})
+        for v in vs:
+            a["posts"] += 1
+            for k, f in (("views", "view_count"), ("likes", "like_count"), ("comments", "comment_count"), ("shares", "share_count")):
+                a[k] += v.get(f, 0)
+    rows = []
+    for a in agg.values():
+        n = max(a["posts"], 1)
+        rows.append({**a, "avg_views": round(a["views"] / n), "avg_likes": round(a["likes"] / n),
+                     "er": round(100 * (a["likes"] + a["comments"] + a["shares"]) / a["views"], 2) if a["views"] else 0})
+    return sorted(rows, key=lambda r: r["avg_views"], reverse=True)
+
+
+def best_hours(videos, tz, count, min_videos=8, earliest=7, latest=23, gap=3):
+    """Uhrzeiten mit den meisten Aufrufen (geglättet über ±1 Stunde). None, wenn zu wenig Daten."""
+    pts = [(datetime.fromtimestamp(v["create_time"], timezone.utc).astimezone(tz).hour, v.get("view_count", 0))
+           for v in videos if v.get("create_time")]
+    if len(pts) < min_videos or count < 1:
+        return None
+    score = {}
+    for h in range(earliest, latest + 1):
+        near = [vw for hh, vw in pts if min(abs(hh - h), 24 - abs(hh - h)) <= 1]
+        if near:
+            score[h] = sum(near) / len(near)
+    chosen = []
+    for h, _ in sorted(score.items(), key=lambda x: x[1], reverse=True):
+        if all(abs(h - c) >= gap for c in chosen):
+            chosen.append(h)
+        if len(chosen) == count:
+            break
+    return sorted(chosen) if len(chosen) == count else None
+
+
+def finalize_caption(post_id, desc, cfg):
+    """Folgen-Aufruf und virale Hashtags sicherstellen (gilt auch für schon gespeicherte Captions)."""
+    desc = (desc or "").strip()
+    body = re.sub(r"(?:\s*#\S+)+\s*$", "", desc).strip()
+    tags = re.findall(r"#(\S+)", desc[len(body):])
+    if cfg.get("follow_cta", True) and not FOLLOW_RE.search(body):
+        lang = "englisch" if cfg.get("sprache", "Deutsch").lower().startswith(("eng", "en")) else "deutsch"
+        options = CTA[lang]
+        body = (body + "\n" if body else "") + options[sum(map(ord, post_id)) % len(options)]
+    if cfg.get("viral_hashtags", True):
+        tags += VIRAL_TAGS
+    seen, out = set(), []
+    for t in tags:
+        if t.lower() not in seen:
+            seen.add(t.lower()); out.append(t)
+    return (body + ("\n\n" + " ".join("#" + t for t in out) if out else "")).strip()

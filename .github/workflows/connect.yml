@@ -33,6 +33,16 @@ jobs:
           AUTH_CODE: ${{ inputs.code }}
           ACCOUNT: ${{ inputs.account }}
         run: python connect.py
+      - name: Profil und Statistik holen
+        continue-on-error: true
+        working-directory: planner
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          ACCOUNT: ${{ inputs.account }}
+          FORCE: "1"
+        run: python stats.py
       - name: Verschlüsseltes Token speichern
         run: |
           git config user.name "slidewise"

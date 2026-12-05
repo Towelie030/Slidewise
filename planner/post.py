@@ -2,20 +2,47 @@
 
 Ohne ACCOUNT: prüft alle aktiven Accounts und postet dort, wo laut Zeitplan heute noch ein Post fällig ist
 (robust gegen verspätete GitHub-Läufe: fällig = Anzahl vergangener Uhrzeiten heute > Anzahl Posts heute).
-Mit ACCOUNT=name: postet sofort ein Set für diesen Account.
+Mit ACCOUNT=name: postet sofort ein Set für diesen Account (mit ANZAHL=n gleich mehrere, "Rapid Fire").
+TikTok erlaubt höchstens 5 offene Entwürfe in 24 Stunden, deshalb wird die Anzahl darauf begrenzt.
+Ab Runde 2 kommen die Posts mit den meisten Aufrufen zuerst ("Gewinner zuerst").
 """
 import hashlib, json, os, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import requests
 from folder_sets import build_sets
 from zoneinfo import ZoneInfo
 from platform_api import timezone_name
-from platform_api import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url
+from platform_api import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url, state_dir
+from insights import finalize_caption, match_videos, post_scores
 
 TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
 FORCE_ACCOUNT = os.environ.get("ACCOUNT", "").strip()
 ONLY_THEME = os.environ.get("THEME", "").strip()   # optional: nur Posts, deren Name das enthält
+try:
+    COUNT = max(1, min(5, int(os.environ.get("ANZAHL", "1") or 1)))
+except ValueError:
+    COUNT = 1
+DAILY_LIMIT = 5   # TikTok: max. 5 offene Entwürfe pro 24 h
+
+
+def sent_last_24h(posted, now):
+    return sum(1 for p in posted if is_ok(p) and now - datetime.fromisoformat(p["at"]) < timedelta(hours=24))
+
+
+def winners_first(account, sets):
+    """Sortiert nach den Aufrufen der letzten Veröffentlichung; Posts ohne Daten behalten ihren Platz dahinter."""
+    f = state_dir(account) / "stats.json"
+    if not f.exists():
+        return sets
+    try:
+        videos = json.loads(f.read_text(encoding="utf-8")).get("videos", [])
+    except ValueError:
+        return sets
+    scores = post_scores(match_videos(sets, videos))
+    if not scores:
+        return sets
+    return sorted(sets, key=lambda s: (s["id"] not in scores, -scores.get(s["id"], 0)))
 
 
 def is_ok(p):
@@ -77,7 +104,10 @@ def post_one(account, cfg, accounts):
         runde += 1
         todo = wanted
         print(f"[{account}] Alle {len(wanted)} Posts sind durch – Runde {runde} beginnt von vorne.")
-    s = todo[0]
+    if runde >= 2 and cfg.get("gewinner_zuerst", True):
+        todo = winners_first(account, todo)
+    s = dict(todo[0])
+    s["description"] = finalize_caption(s["id"], s["description"], cfg)
     other = foreign_hashes(account, accounts)
     for rel in s["images"]:
         if img_hash(rel) in other:
@@ -115,6 +145,7 @@ def post_one(account, cfg, accounts):
     if status == "FAILED":
         raise RuntimeError(f"TikTok hat {s['id']} abgelehnt: {reason}. Wird beim nächsten Lauf erneut versucht.")
     print(f"[{account}] Entwurf gesendet ({status}). In der TikTok-App die Inbox öffnen, Sound wählen, posten.")
+    return True
 
 
 accounts = load_accounts()
@@ -124,13 +155,26 @@ if FORCE_ACCOUNT:
         raise SystemExit(f"Unbekannter Account '{FORCE_ACCOUNT}'. Vorhanden: {', '.join(accounts)}")
     targets = [FORCE_ACCOUNT]
 else:
-    targets = [a for a, c in accounts.items() if c.get("enabled", True) and due(c, load_posted(a), now)]
+    targets = [a for a, c in accounts.items() if c.get("enabled", True) and due(c, load_posted(a), now)
+               and sent_last_24h(load_posted(a), now) < DAILY_LIMIT]
     print("Fällig:", ", ".join(targets) or "keiner")
 
 errors = []
 for a in targets:
     try:
-        post_one(a, accounts[a], accounts)
+        n = COUNT if FORCE_ACCOUNT else 1
+        free = DAILY_LIMIT - sent_last_24h(load_posted(a), now)
+        if free <= 0:
+            print(f"[{a}] TikTok-Limit erreicht: schon {DAILY_LIMIT} Entwürfe in den letzten 24 Stunden. Später erneut versuchen.")
+            continue
+        if n > free:
+            print(f"[{a}] Nur noch {free} von {n} möglich (TikTok erlaubt {DAILY_LIMIT} Entwürfe pro 24 Stunden).")
+            n = free
+        for i in range(n):
+            if n > 1:
+                print(f"[{a}] Rapid Fire {i + 1}/{n}")
+            if not post_one(a, accounts[a], accounts) or DRY:
+                break
     except Exception as e:                   # ein Account-Fehler stoppt die anderen nicht
         print(f"[{a}] FEHLER: {e}")
         errors.append(a)
