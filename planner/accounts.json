@@ -37,7 +37,7 @@
   },
   "S3": {
     "name": "",
-    "enabled": false,
+    "enabled": true,
     "post_times": [
       10,
       14,
