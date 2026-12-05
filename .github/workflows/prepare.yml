@@ -1,0 +1,35 @@
+name: Neue Bilder vorbereiten
+
+on:
+  push:
+    paths:
+      - "docs/*/posts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-bot
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - name: Bilder in JPG umwandeln und verkleinern
+        working-directory: bot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python prepare.py
+      - name: Speichern
+        run: |
+          git config user.name "tiktok-bot"
+          git config user.email "tiktok-bot@users.noreply.github.com"
+          git add -A docs/
+          git diff --cached --quiet || (git commit -m "Bot: Bilder vorbereitet" && git push)

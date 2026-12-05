@@ -1,0 +1,128 @@
+"""Lädt pro Account das nächste noch nicht gepostete Karussell als Entwurf in die TikTok-Inbox.
+
+Ohne ACCOUNT: prüft alle aktiven Accounts und postet dort, wo laut Zeitplan heute noch ein Post fällig ist
+(robust gegen verspätete GitHub-Läufe: fällig = Anzahl vergangener Uhrzeiten heute > Anzahl Posts heute).
+Mit ACCOUNT=name: postet sofort ein Set für diesen Account.
+"""
+import hashlib, json, os, sys, time
+from datetime import datetime, timezone
+import requests
+from folder_sets import build_sets
+from tiktok import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url
+
+DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
+FORCE_ACCOUNT = os.environ.get("ACCOUNT", "").strip()
+ONLY_THEME = os.environ.get("THEME", "").strip()   # optional: nur Posts, deren Name das enthält
+
+
+def is_ok(p):
+    return p.get("status") != "FAILED"
+
+
+def due(cfg, posted, now):
+    today = now.date().isoformat()
+    slots = sum(1 for h in cfg.get("post_times_utc", []) if int(h) <= now.hour)
+    done_today = sum(1 for p in posted if is_ok(p) and p["at"].startswith(today))
+    return slots > done_today
+
+
+def load_sets(account, cfg):
+    return build_sets(account, ROOT / "docs", cfg)
+
+
+def img_hash(rel):
+    return hashlib.sha256((ROOT / "docs" / rel).read_bytes()).hexdigest()
+
+
+def foreign_hashes(account, accounts):
+    """Bild-Fingerabdrücke aller ANDEREN Accounts. Jeder Account soll eigenen Inhalt haben:
+    TikTok wertet gleiche Inhalte auf mehreren Konten als Spam."""
+    out = {}
+    names = list(accounts)
+    for a, c in accounts.items():
+        # Bei doppelten Bildern darf der Account mit der kleineren Nummer posten, der andere wird gestoppt.
+        if a == account or names.index(a) > names.index(account):
+            continue
+        for st in load_sets(a, c):
+            for rel in st["images"]:
+                if (ROOT / "docs" / rel).exists():
+                    out[img_hash(rel)] = a
+    return out
+
+
+def post_one(account, cfg, accounts):
+    sets = load_sets(account, cfg)
+    posted = load_posted(account)
+    wanted = [s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()]
+    if not wanted:
+        print(f"[{account}] Keine Posts im Ordner docs/{account}/posts/.")
+        return
+    runde = max([p.get("runde", 1) for p in posted if is_ok(p)] or [1])
+    done = {p["id"] for p in posted if is_ok(p) and p.get("runde", 1) == runde}
+    todo = [s for s in wanted if s["id"] not in done]
+    if not todo:
+        if not cfg.get("rotation", True):
+            print(f"[{account}] Alle Posts sind durch, Rotation ist aus. Bitte neue Inhalte hinzufügen.")
+            return
+        runde += 1
+        todo = wanted
+        print(f"[{account}] Alle {len(wanted)} Posts sind durch – Runde {runde} beginnt von vorne.")
+    s = todo[0]
+    other = foreign_hashes(account, accounts)
+    for rel in s["images"]:
+        if img_hash(rel) in other:
+            raise RuntimeError(f"{rel} ist auch bei Account {other[img_hash(rel)]} hinterlegt. "
+                               "Jeder Account braucht eigenen Inhalt (doppelte Inhalte wertet TikTok als Spam). Bild entfernen.")
+    urls = [site_url() + p for p in s["images"]]
+    print(f"[{account}] Runde {runde}, nächster Post: {s['id']}, in dieser Runde danach noch {len(todo) - 1}")
+    print(f"[{account}] Titel: {s['title']}\n[{account}] Text: {s['description']}")
+    for u in urls:
+        r = requests.head(u, allow_redirects=False, timeout=30)
+        if r.status_code != 200:
+            raise RuntimeError(f"Bild nicht erreichbar ({r.status_code}): {u} – ist GitHub Pages aktiv?")
+    if DRY:
+        print(f"[{account}] Probelauf ok, nichts hochgeladen.")
+        return
+    token = fresh_access_token(account)
+    data = api("/post/publish/content/init/", token, {
+        "media_type": "PHOTO",
+        "post_mode": "MEDIA_UPLOAD",          # landet als Entwurf in der TikTok-Inbox
+        "is_aigc": bool(s.get("is_aigc", cfg.get("is_aigc", False))),
+        "post_info": {"title": s["title"][:90], "description": s["description"][:4000]},
+        "source_info": {"source": "PULL_FROM_URL", "photo_images": urls, "photo_cover_index": 0},
+    })
+    pid = data["publish_id"]
+    status, reason = "PROCESSING", ""
+    for _ in range(20):
+        time.sleep(10)
+        st = api("/post/publish/status/fetch/", token, {"publish_id": pid})
+        status, reason = st.get("status", "?"), st.get("fail_reason", "")
+        if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
+            break
+    posted.append({"id": s["id"], "runde": runde, "publish_id": pid, "status": status, "fail_reason": reason,
+                   "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    save_posted(account, posted)
+    if status == "FAILED":
+        raise RuntimeError(f"TikTok hat {s['id']} abgelehnt: {reason}. Wird beim nächsten Lauf erneut versucht.")
+    print(f"[{account}] Entwurf gesendet ({status}). In der TikTok-App die Inbox öffnen, Sound wählen, posten.")
+
+
+accounts = load_accounts()
+now = datetime.now(timezone.utc)
+if FORCE_ACCOUNT:
+    if FORCE_ACCOUNT not in accounts:
+        raise SystemExit(f"Unbekannter Account '{FORCE_ACCOUNT}'. Vorhanden: {', '.join(accounts)}")
+    targets = [FORCE_ACCOUNT]
+else:
+    targets = [a for a, c in accounts.items() if c.get("enabled", True) and due(c, load_posted(a), now)]
+    print("Fällig:", ", ".join(targets) or "keiner")
+
+errors = []
+for a in targets:
+    try:
+        post_one(a, accounts[a], accounts)
+    except Exception as e:                   # ein Account-Fehler stoppt die anderen nicht
+        print(f"[{a}] FEHLER: {e}")
+        errors.append(a)
+if errors:
+    raise SystemExit(f"Fehler bei: {', '.join(errors)}")

@@ -1,0 +1,163 @@
+{
+  "_hilfe": "Pro Account alles frei einstellbar. name = welches TikTok-Konto das ist (nur zur Erinnerung). enabled = true/false (an/aus). post_times_utc = Uhrzeiten als volle Stunden in UTC (Winter: deutsche Zeit minus 1, Sommer minus 2); mehr Uhrzeiten = mehr Posts pro Tag, Empfehlung höchstens 4 (TikTok erlaubt max. 5 offene Entwürfe pro 24 h). is_aigc = als KI-Inhalt kennzeichnen. Captions: Hat ein Post keine eigene .txt-Datei, schreibt der Bot sie selbst: mit Claude nach stil/sprache (wenn das Secret ANTHROPIC_API_KEY gesetzt ist), sonst aus default_title/default_description. hashtags kommen immer dazu. Captions werden nur EINMAL für alle neuen Posts in einer Anfrage erstellt und als .txt gespeichert. rotation = true: wenn alle Posts durch sind, fängt der Account von vorne an, bis du ihn mit enabled=false stoppst.",
+  "S1": {
+    "name": "",
+    "enabled": true,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S2": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S3": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S4": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S5": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S6": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S7": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S8": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S9": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  },
+  "S10": {
+    "name": "",
+    "enabled": false,
+    "post_times_utc": [
+      9,
+      13,
+      17
+    ],
+    "rotation": true,
+    "is_aigc": false,
+    "stil": "locker, neugierig machend, regt zum Kommentieren an",
+    "sprache": "Deutsch",
+    "hashtags": [],
+    "default_title": "",
+    "default_description": ""
+  }
+}

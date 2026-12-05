@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbinden – Carousel Drafts</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Bot mit TikTok verbinden</h1>
+<div id="result"></div>
+<div id="setup">
+  <h2>1. Geheimen Schlüssel erzeugen</h2>
+  <p>Diesen Schlüssel als GitHub-Secret <code>TOKEN_KEY</code> speichern. Er verschlüsselt deine TikTok-Zugangsdaten im Repo.</p>
+  <button onclick="genKey()">Schlüssel erzeugen</button><div class="box" id="key" hidden></div>
+  <h2>2. Mit TikTok verbinden</h2>
+  <p>Client Key aus deiner TikTok-Developer-App einfügen (das ist <b>nicht</b> das Client Secret):</p>
+  <input id="ck" placeholder="Client Key, z. B. sbaw1234abcd…">
+  <p><b>Mehrere Accounts?</b> Melde dich bei TikTok mit genau dem Konto an, das du verbinden willst. Für jedes Konto einmal durchführen.</p>
+  <button onclick="go()">Mit TikTok verbinden</button>
+  <p style="font-size:.9rem;color:#555">Weiterleitungs-URL, die in der TikTok-App unter Login Kit eingetragen sein muss:<br><span class="box" id="redir" style="display:inline-block"></span></p>
+</div>
+<script>
+const redirect = location.origin + location.pathname;
+document.getElementById('redir').textContent = redirect;
+function genKey(){
+  const b = crypto.getRandomValues(new Uint8Array(32));
+  const k = btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_');
+  const el = document.getElementById('key'); el.textContent = k; el.hidden = false;
+}
+function go(){
+  const ck = document.getElementById('ck').value.trim();
+  if(!ck){alert('Bitte Client Key einfügen');return;}
+  const state = Math.random().toString(36).slice(2);
+  sessionStorage.setItem('tt_state', state);
+  const p = new URLSearchParams({client_key:ck, response_type:'code', scope:'user.info.basic,video.upload', redirect_uri:redirect, state, disable_auto_auth:'1'});
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p.toString();
+}
+const q = new URLSearchParams(location.search), r = document.getElementById('result');
+if(q.get('code')){
+  const okState = q.get('state') === sessionStorage.getItem('tt_state');
+  document.getElementById('setup').hidden = true;
+  r.innerHTML = okState
+    ? '<p class="ok"><b>TikTok hat zugestimmt.</b> Kopiere diesen Code und füge ihn sofort im GitHub-Workflow „TikTok verbinden“ ein:</p><div class="box" id="code"></div><button onclick="navigator.clipboard.writeText(document.getElementById(\'code\').textContent);this.textContent=\'Kopiert ✓\'">Code kopieren</button>'
+    : '<p class="err">Sicherheitsprüfung fehlgeschlagen (state passt nicht). Bitte über diese Seite neu verbinden.</p>';
+  if(okState) document.getElementById('code').textContent = q.get('code');
+} else if(q.get('error')){
+  r.innerHTML = '<p class="err">TikTok meldet: ' + (q.get('error_description')||q.get('error')).replace(/</g,'&lt;') + '</p>';
+}
+</script>
+</body></html>

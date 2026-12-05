@@ -1,0 +1,42 @@
+name: TikTok verbinden
+
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Welcher Account? (S1 bis S10)"
+        required: true
+        default: "S1"
+      code:
+        description: "Code von der Verbinden-Seite einfügen"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r bot/requirements.txt
+      - name: Code gegen Token tauschen
+        working-directory: bot
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          AUTH_CODE: ${{ inputs.code }}
+          ACCOUNT: ${{ inputs.account }}
+        run: python connect.py
+      - name: Verschlüsseltes Token speichern
+        run: |
+          git config user.name "tiktok-bot"
+          git config user.email "tiktok-bot@users.noreply.github.com"
+          git add state/
+          git commit -m "Bot: ${{ inputs.account }} mit TikTok verbunden [skip ci]"
+          git push

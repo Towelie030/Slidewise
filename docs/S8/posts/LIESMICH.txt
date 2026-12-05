@@ -1,0 +1,12 @@
+Hier kommen die Bilder für diesen Account rein. Der Bot nimmt sie in alphabetischer Reihenfolge.
+
+Ein Bild = ein Post:
+  001_strand.jpg            (Bild)
+  001_strand.txt            (optional: 1. Zeile = Titel, Rest = Beschreibung mit Hashtags)
+
+Mehrere Bilder = ein Karussell: einen Unterordner anlegen
+  002_kurzgeschichte/1.jpg, 2.jpg, 3.jpg ...   (bis 35 Bilder, Reihenfolge nach Dateiname)
+  002_kurzgeschichte/text.txt                  (optional, wie oben)
+
+JPG, PNG, WEBP und iPhone-HEIC gehen. Zu große Bilder werden automatisch verkleinert.
+Tipp: Dateinamen mit Nummern beginnen (001_, 002_ ...), dann bestimmst du die Reihenfolge.

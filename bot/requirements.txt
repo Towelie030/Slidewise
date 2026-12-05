@@ -1,0 +1,5 @@
+requests>=2.31
+cryptography>=42
+pillow>=10
+pillow-heif>=0.16
+anthropic>=1.0
