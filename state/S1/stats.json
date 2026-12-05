@@ -1,0 +1,24 @@
+{
+ "updated": "2026-12-05T23:01:30+00:00",
+ "error": null,
+ "profile": {
+  "following_count": 0,
+  "likes_count": 0,
+  "open_id": "-000Qm3ijgDd6kkqHmG0GRYhVlibt3RQetAD",
+  "username": "popculture.daily001",
+  "video_count": 0,
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/f2dd30ca55d0eb9c64f35a06a2dff8e6~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=77308e0c&x-expires=1796684400&x-signature=DmHHY7njK1fM8QNUUynK3zhY7Fc%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "display_name": "Pop Culture Daily",
+  "follower_count": 0
+ },
+ "history": [
+  {
+   "date": "2026-12-05",
+   "followers": 0,
+   "likes": 0,
+   "videos": 0,
+   "following": 0
+  }
+ ],
+ "videos": []
+}
