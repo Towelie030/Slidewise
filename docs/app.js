@@ -36,6 +36,7 @@ let SET = loadSettings();
 /* ---------- GitHub API ---------- */
 async function gh(path, opt = {}) {
   const r = await fetch("https://api.github.com" + path, {
+    cache: "no-store",            // sonst liefert der Browser bis zu 60 s alte Stände → "not a fast forward"
     ...opt,
     headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + SET.token,
               "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? {"Content-Type": "application/json"} : {})},
