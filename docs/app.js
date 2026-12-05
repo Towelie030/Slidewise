@@ -54,8 +54,11 @@ const rawUrl = (path, v) => `https://raw.githubusercontent.com/${SET.owner}/${SE
 
 /* Mehrere Dateien in EINEM Commit schreiben/löschen. files: [{path, b64}] oder [{path, del:true}] */
 async function commit(files, message) {
-  const blobs = await Promise.all(files.map(async f => f.del ? {path: f.path, mode: "100644", type: "blob", sha: null}
-    : {path: f.path, mode: "100644", type: "blob", sha: (await gh(R() + "/git/blobs", {method: "POST", body: JSON.stringify({content: f.b64, encoding: "base64"})})).sha}));
+  // höchstens 4 Uploads gleichzeitig, sonst bremst GitHub große Batches aus
+  const blobs = new Array(files.length); let next = 0;
+  await Promise.all([0, 1, 2, 3].map(async () => { while (next < files.length) { const k = next++, f = files[k];
+    blobs[k] = f.del ? {path: f.path, mode: "100644", type: "blob", sha: null}
+      : {path: f.path, mode: "100644", type: "blob", sha: (await gh(R() + "/git/blobs", {method: "POST", body: JSON.stringify({content: f.b64, encoding: "base64"})})).sha}; } }));
   for (let attempt = 0; attempt < 3; attempt++) {
     const ref = await gh(`${R()}/git/ref/heads/${ST.branch}`);
     const base = await gh(`${R()}/git/commits/${ref.object.sha}`);
@@ -147,6 +150,8 @@ async function load(quiet) {
     ]);
     ST.tree = tree.tree; ST.paths = new Set(tree.tree.map(t => t.path)); ST.shas = Object.fromEntries(tree.tree.map(t => [t.path, t.sha]));
     ST.cfg = JSON.parse(b64ToText(cfg.content)); ST.runs = runs.workflow_runs || [];
+    ST.presets = {};
+    if (ST.paths.has("planner/presets.json")) { try { ST.presets = JSON.parse(b64ToText((await gh(`${R()}/contents/planner/presets.json?ref=${ST.branch}`)).content)); } catch { ST.presets = {}; } }
     await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${a}/stats.json`)).map(async a => {
       try { ST.stats[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${a}/stats.json?ref=${ST.branch}`)).content)); } catch { delete ST.stats[a]; }
     }));
@@ -314,7 +319,8 @@ function runRow(r) {
 }
 
 /* ---------- Drawer ---------- */
-const DR = {queue: [], mode: "single", confirmDel: false};
+const DR = {queue: [], mode: "single", confirmDel: false, batch: null};
+const newBatch = () => ({slides: 2, theme: "", pairing: "name", preset: "", marks: {}, posts: [], rest: [], sel: null, save: true});
 function openDrawer(acc, tab) { ST.open = acc; ST.tab = tab || (ST.cfg[acc].enabled ? "posts" : "settings"); DR.queue = []; renderDrawer(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); }
 function closeDrawer() { ST.open = null; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
 function renderDrawer() {
@@ -337,12 +343,129 @@ function postsTab(a, s) {
 function queueView() {
   if (!DR.queue.length) return "";
   return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b style="flex:1">${DR.queue.length} ${DR.queue.length === 1 ? "Bild" : "Bilder"} bereit</b>
-      ${DR.queue.length > 1 ? `<div class="seg"><button class="${DR.mode === "single" ? "on" : ""}" data-a="mode" data-m="single">Jedes Bild ein Post</button><button class="${DR.mode === "carousel" ? "on" : ""}" data-a="mode" data-m="carousel">Ein Karussell</button></div>` : ""}</div>
-    <div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')">${DR.mode === "carousel" ? i + 1 : ""}</div>`).join("")}</div>
+      ${DR.queue.length > 1 ? `<div class="seg"><button class="${DR.mode === "single" ? "on" : ""}" data-a="mode" data-m="single">Jedes Bild ein Post</button><button class="${DR.mode === "carousel" ? "on" : ""}" data-a="mode" data-m="carousel">Ein Karussell</button><button class="${DR.mode === "batch" ? "on" : ""}" data-a="mode" data-m="batch">Batch</button></div>` : ""}</div>
+    ${DR.mode === "batch" && DR.queue.length > 1 ? batchView() : `<div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')">${DR.mode === "carousel" ? i + 1 : ""}</div>`).join("")}</div>`}
     <div class="field" style="margin-top:12px"><label>Eigene Caption <span style="font-weight:400;color:var(--muted)">(optional, sonst schreibt der Planer sie)</span></label>
       <input class="input" id="qTitle" placeholder="Titel / Hook"><textarea class="textarea" id="qDesc" style="margin-top:8px;min-height:70px" placeholder="Beschreibung mit #hashtags"></textarea>
-      ${DR.mode === "single" && DR.queue.length > 1 ? `<div class="hint">Gilt für alle ${DR.queue.length} Posts. Leer lassen für automatische, abwechslungsreiche Captions.</div>` : ""}</div>
+      ${DR.mode !== "carousel" && DR.queue.length > 1 ? `<div class="hint">Gilt für alle ${DR.queue.length} Posts. Leer lassen für automatische, abwechslungsreiche Captions.</div>` : ""}</div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" data-a="qclear">Abbrechen</button><button class="btn accent" data-a="upload">${icon("upload")}Hochladen</button></div>`;
+}
+/* ---------- Batch: viele Bilder → viele Karussells ---------- */
+/* Zwei Fingerabdrücke pro Bild:
+   lay = Aufbau (wo sind Kanten/Text/Kästen), unabhängig von der Farbe → erkennt, welche Slide es ist
+   col = Farben (12×12) → erkennt, welche Slides zusammengehören (gleiches Motiv/Hintergrund) */
+function featureOf(url) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => { try {
+      const c = document.createElement("canvas"), x = c.getContext("2d", {willReadFrequently: true});
+      const px = (W, H) => { c.width = W; c.height = H; x.drawImage(img, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
+      const z = v => { const m = v.reduce((s, a) => s + a, 0) / v.length, sd = Math.sqrt(v.reduce((s, a) => s + (a - m) ** 2, 0) / v.length) || 1; return v.map(a => Math.round(100 * (a - m) / sd) / 100); };
+      const gray = (d, n) => { const g = new Float32Array(n); for (let i = 0; i < n; i++) g[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]; return g; };
+      let d = px(12, 12); const col = []; for (let i = 0; i < d.length; i += 4) col.push(d[i], d[i + 1], d[i + 2]);
+      const CW = 6, CH = 8;
+      // 1) Kanten (Text, Kästen, Ränder) in 6×8 Feldern
+      let W = 72, H = 128; d = px(W, H); let g = gray(d, W * H); const edge = new Array(CW * CH).fill(0);
+      for (let y = 1; y < H - 1; y++) for (let xx = 1; xx < W - 1; xx++) { const gx = g[y * W + xx + 1] - g[y * W + xx - 1], gy = g[(y + 1) * W + xx] - g[(y - 1) * W + xx];
+        edge[Math.floor(y * CH / H) * CW + Math.floor(xx * CW / W)] += Math.sqrt(gx * gx + gy * gy); }
+      // 2) Unruhe (Streuung der Helligkeit) pro Feld
+      W = 36; H = 64; d = px(W, H); g = gray(d, W * H); const sum = new Array(CW * CH).fill(0), sq = new Array(CW * CH).fill(0), cnt = new Array(CW * CH).fill(0);
+      for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { const k = Math.floor(y * CH / H) * CW + Math.floor(xx * CW / W), v = g[y * W + xx]; sum[k] += v; sq[k] += v * v; cnt[k]++; }
+      const vari = sum.map((s, k) => Math.sqrt(Math.max(0, sq[k] / cnt[k] - (s / cnt[k]) ** 2)));
+      // 3) Farbigkeit pro Feld (weiße/schwarze Kästen sind farblos)
+      d = px(CW, CH); const sat = []; for (let i = 0; i < d.length; i += 4) sat.push(Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]));
+      res({col, lay: [...z(edge), ...z(vari), ...z(sat)]});
+    } catch { res(null); } };
+    img.onerror = () => res(null); img.src = url;
+  });
+}
+const dist = (a, b) => { if (!a || !b || a.length !== b.length) return Infinity; let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; } return s; };
+/* Muster pro Slide-Position: markierte Bilder, sonst die der Vorlage */
+function batchProtos() {
+  const B = DR.batch, P = {};
+  for (let k = 1; k <= B.slides; k++) {
+    const marked = DR.queue.filter((q, i) => B.marks[i] === k).map(q => q.feat?.lay).filter(Boolean);
+    P[k] = marked.length ? marked : (ST.presets[B.preset]?.beispiele?.[k] || []);
+  }
+  return P;
+}
+function batchSort() {
+  const B = DR.batch, P = batchProtos(), fname = q => q.file.webkitRelativePath || q.file.name, byName = (x, y) => fname(DR.queue[x]).localeCompare(fname(DR.queue[y]), "de", {numeric: true});
+  const groups = {}; for (let k = 1; k <= B.slides; k++) groups[k] = [];
+  const ready = Object.values(P).every(p => p.length);
+  const idx = DR.queue.map((_, i) => i).sort(byName);
+  if (ready) {
+    // Start: Mittelwert der Beispiele; dann 8 Runden verfeinern. Jede Slide-Position bekommt gleich viele Bilder.
+    const K = B.slides, mean = vs => vs[0].map((_, j) => vs.reduce((s, v) => s + v[j], 0) / vs.length);
+    let cent = {}; for (let k = 1; k <= K; k++) cent[k] = mean(P[k]);
+    const cap = Math.ceil(idx.length / K);
+    for (let it = 0; it < 8; it++) {
+      for (let k = 1; k <= K; k++) groups[k] = [];
+      idx.forEach(i => { if (B.marks[i]) groups[B.marks[i]].push(i); });
+      const pairs = [];
+      idx.forEach(i => { if (B.marks[i]) return; for (let k = 1; k <= K; k++) pairs.push([dist(DR.queue[i].feat?.lay, cent[k]), i, k]); });
+      pairs.sort((x, y) => x[0] - y[0]);
+      const done = new Set();
+      for (const [, i, k] of pairs) if (!done.has(i) && groups[k].length < cap) { groups[k].push(i); done.add(i); }
+      idx.forEach(i => { if (!B.marks[i] && !done.has(i)) groups[1].push(i); });   // ohne Fingerabdruck (z. B. HEIC)
+      for (let k = 1; k <= K; k++) { const vs = groups[k].map(i => DR.queue[i].feat?.lay).filter(Boolean); if (vs.length) cent[k] = mean(vs); }
+    }
+    for (let k = 1; k <= K; k++) groups[k].sort(byName);
+  } else {   // noch keine Beispiele: einfach der Reihe nach (1, 2, 1, 2, …)
+    idx.forEach((i, n) => groups[(n % B.slides) + 1].push(i));
+  }
+  const n = Math.min(...Object.values(groups).map(g => g.length));
+  const posts = groups[1].slice(0, n).map(i => [i]), used = new Set(posts.map(p => p[0]));
+  for (let k = 2; k <= B.slides; k++) {
+    let cand = groups[k].slice();
+    if (B.pairing === "motiv" && ready) {   // zusammengehörige Slides: jeweils das ähnlichste Bild dazu
+      const pairs = [];
+      posts.forEach((p, pi) => cand.forEach(c => pairs.push([dist(DR.queue[p[0]].feat?.col, DR.queue[c].feat?.col), pi, c])));
+      pairs.sort((x, y) => x[0] - y[0]);
+      const taken = new Set();
+      for (const [, pi, c] of pairs) { if (posts[pi].length === k - 1 && !taken.has(c)) { posts[pi].push(c); taken.add(c); } }
+      cand = cand.filter(c => !taken.has(c));
+    } else {
+      posts.forEach(p => { if (cand.length) p.push(cand.shift()); });
+    }
+  }
+  B.posts = posts.filter(p => p.length === B.slides);
+  B.posts.flat().forEach(i => used.add(i));
+  B.rest = DR.queue.map((_, i) => i).filter(i => !used.has(i));
+  B.ready = ready;
+}
+function batchView() {
+  const B = DR.batch, names = Object.keys(ST.presets || {});
+  if (!B.frozen) batchSort();
+  const missing = []; for (let k = 1; k <= B.slides; k++) if (!batchProtos()[k].length) missing.push(k);
+  const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}</div>`;
+  return `<div class="batch">
+    <div class="bgrid">
+      <div class="field"><label>Vorlage</label><select class="input" id="bPreset"><option value="">Neue Vorlage</option>${names.map(n => `<option ${n === B.preset ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
+      <div class="field"><label>Slides pro Post</label><select class="input" id="bSlides">${[2, 3, 4, 5, 6].map(n => `<option ${n === B.slides ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="field"><label>Thema</label><input class="input" id="bTheme" value="${esc(B.theme)}" placeholder="z. B. luftpolsterfolie"></div>
+      <div class="field"><label>Zusammenstellen</label><select class="input" id="bPair"><option value="name" ${B.pairing === "name" ? "selected" : ""}>Nach Dateinamen</option><option value="motiv" ${B.pairing === "motiv" ? "selected" : ""}>Nach Farben (Test)</option></select></div>
+    </div>
+    <div class="hint" style="margin:2px 0 10px">${missing.length
+      ? `${icon("spark")} Klicke ein Bild an und markiere es als Beispiel für <b>Slide ${missing[0]}</b>${missing.length > 1 ? ` (danach Slide ${missing.slice(1).join(", ")})` : ""}. Ein Beispiel pro Slide reicht, der Rest wird automatisch sortiert.`
+      : `${icon("check")} Sortiert: <b>${B.posts.length} Posts</b> mit je ${B.slides} Slides${B.rest.length ? `, <b>${B.rest.length}</b> ${B.rest.length === 1 ? "Bild passt" : "Bilder passen"} nicht auf (unten)` : ""}. Zum Tauschen zwei Bilder nacheinander anklicken.`}</div>
+    ${B.sel != null ? `<div class="bmark">Ausgewähltes Bild ist ${[...Array(B.slides)].map((_, k) => `<button class="btn sm ${B.marks[B.sel] === k + 1 ? "accent" : ""}" data-a="bmark" data-k="${k + 1}">Slide ${k + 1}</button>`).join("")}<button class="btn sm ghost" data-a="bmark" data-k="0">kein Beispiel</button></div>` : ""}
+    <div class="bposts">${B.posts.map((p, n) => `<div class="bpost"><span>${n + 1}</span>${p.map(th).join("")}</div>`).join("")}</div>
+    ${B.rest.length ? `<div class="toolbar" style="margin-top:12px"><h3>Übrig</h3><span class="muted">werden nicht hochgeladen</span></div><div class="bposts"><div class="bpost rest">${B.rest.map(th).join("")}</div></div>` : ""}
+    <label class="bsave"><input type="checkbox" id="bSave" ${B.save ? "checked" : ""}> Als Vorlage speichern, für andere Accounts im Dropdown: <b>${esc(presetName())}</b></label>
+  </div>`;
+}
+const presetName = () => { const B = DR.batch; return B.preset || `${B.theme || "Batch"} · ${B.slides} Slides`; };
+function batchClick(i) {
+  const B = DR.batch;
+  if (B.sel == null) { B.sel = i; }
+  else if (B.sel === i) { B.sel = null; }
+  else {   // zwei Bilder angeklickt → Plätze tauschen, danach bleibt die Aufteilung so
+    const lists = [...B.posts, B.rest], find = x => { for (const l of lists) { const j = l.indexOf(x); if (j >= 0) return [l, j]; } };
+    const [la, ja] = find(B.sel), [lb, jb] = find(i); la[ja] = i; lb[jb] = B.sel;
+    B.frozen = true; B.sel = null;
+  }
+  $("#queue").innerHTML = queueView();
 }
 function postTile(p, i, s) {
   const isNext = s.next && s.next.id === p.id, sent = s.done.has(p.id);
@@ -439,6 +562,28 @@ async function doUpload(btn) {
   const capText = (title || desc) ? `${title}\n${desc}\n` : null;
   let n = nextPrefix(a); const files = [];
   const ext = f => (f.name.match(/\.[^.]+$/)?.[0] || ".jpg").toLowerCase();
+  if (DR.mode === "batch" && DR.queue.length > 1) {
+    const B = DR.batch; if (!B.frozen) batchSort(); const pname = presetName();
+    if (!B.posts.length) throw new Error("Noch keine vollständigen Posts. Markiere ein Beispiel pro Slide.");
+    const theme = slug(B.theme || "batch").toLowerCase();
+    B.posts.forEach((p, k) => {
+      const dir = `docs/${a}/posts/${String(n++).padStart(3, "0")}_${theme}_${String(k + 1).padStart(2, "0")}`;
+      p.forEach((i, j) => files.push({path: `${dir}/${j + 1}${ext(DR.queue[i].file)}`, file: DR.queue[i].file}));
+      if (capText) files.push({path: `${dir}/text.txt`, b64: textToB64(capText)});
+    });
+    for (const f of files) if (f.file) { f.b64 = await readFile(f.file); delete f.file; }
+    if (B.save) {   // Vorlage mit den Beispielbildern (verkleinert) speichern
+      const P = batchProtos(), beispiele = {};
+      for (let k = 1; k <= B.slides; k++) beispiele[k] = P[k].slice(0, 4);
+      ST.presets = {...ST.presets, [pname]: {slides: B.slides, thema: B.theme, zuordnung: B.pairing, beispiele, aktualisiert: new Date().toISOString().slice(0, 10)}};
+      files.push({path: "planner/presets.json", b64: textToB64(JSON.stringify(ST.presets) + "\n")});
+    }
+    await commit(files, `Steuerzentrale: Batch ${B.posts.length} Posts für ${a}`);
+    DR.queue.forEach(q => URL.revokeObjectURL(q.url)); DR.queue = []; DR.batch = null;
+    toast(`${B.posts.length} Posts hochgeladen${B.save ? `, Vorlage „${pname}“ gespeichert` : ""}. In 1–3 Minuten bereit.`);
+    await load(true); setTimeout(() => load(true), 90000);
+    return;
+  }
   if (DR.mode === "carousel" && DR.queue.length > 1) {
     const dir = `docs/${a}/posts/${String(n).padStart(3, "0")}_karussell`;
     for (let i = 0; i < DR.queue.length; i++) files.push({path: `${dir}/${String(i + 1).padStart(2, "0")}${ext(DR.queue[i].file)}`, b64: await readFile(DR.queue[i].file)});
@@ -457,6 +602,7 @@ async function doUpload(btn) {
   setTimeout(() => load(true), 90000);
 }
 
+document.addEventListener("input", e => { if (e.target.id === "bTheme" && DR.batch) { DR.batch.theme = e.target.value; const l = document.querySelector(".bsave b"); if (l) l.textContent = presetName(); } });
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]"); if (!el) return;
   const a = el.dataset.a, acc = el.dataset.acc;
@@ -471,8 +617,10 @@ document.addEventListener("click", async e => {
   if (a === "tab") { ST.tab = el.dataset.tab; return renderDrawer(); }
   if (a === "hour") { el.classList.toggle("on"); const z = $("#zAuto"); if (z) z.checked = false; return updateHourCount(); }
   if (a === "untag") return el.closest(".chip").remove();
-  if (a === "mode") { DR.mode = el.dataset.m; $("#queue").innerHTML = queueView(); return; }
-  if (a === "qclear") { DR.queue = []; $("#queue").classList.remove("on"); $("#queue").innerHTML = ""; return; }
+  if (a === "mode") { DR.mode = el.dataset.m; DR.touched = true; if (DR.mode === "batch" && !DR.batch) DR.batch = newBatch(); $("#queue").innerHTML = queueView(); return; }
+  if (a === "bsel") return batchClick(+el.dataset.i);
+  if (a === "bmark") { const B = DR.batch, k = +el.dataset.k; if (k) B.marks[B.sel] = k; else delete B.marks[B.sel]; B.sel = null; B.frozen = false; $("#queue").innerHTML = queueView(); return; }
+  if (a === "qclear") { DR.queue = []; DR.batch = null; DR.touched = false; $("#queue").classList.remove("on"); $("#queue").innerHTML = ""; return; }
   if (a === "upload") return busy(el, () => doUpload(el));
   if (a === "edit") return openEdit(el.dataset.id);
   if (a === "mclose") return closeModal();
@@ -540,11 +688,25 @@ document.addEventListener("keydown", e => {
   }
 });
 document.addEventListener("change", e => {
+  const B = DR.batch;
+  if (B && ["bPreset", "bSlides", "bPair", "bSave"].includes(e.target.id)) {
+    if (e.target.id === "bPreset") { B.preset = e.target.value; const pr = ST.presets[B.preset]; if (pr) { B.slides = pr.slides; B.theme = pr.thema || ""; B.pairing = pr.zuordnung || "name"; } }
+    if (e.target.id === "bSlides") { B.slides = +e.target.value; Object.keys(B.marks).forEach(i => { if (B.marks[i] > B.slides) delete B.marks[i]; }); }
+    if (e.target.id === "bPair") B.pairing = e.target.value;
+    if (e.target.id === "bSave") { B.save = e.target.checked; return; }
+    B.frozen = false; B.sel = null;
+    $("#queue").innerHTML = queueView(); return;
+  }
   if (e.target.id === "files") addFiles(e.target.files);
 });
 function addFiles(list) {
-  for (const f of list) if (/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)) DR.queue.push({file: f, url: URL.createObjectURL(f)});
-  DR.mode = DR.queue.length > 1 ? DR.mode : "single";
+  const added = [];
+  for (const f of list) if (/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)) { const q = {file: f, url: URL.createObjectURL(f), feat: null}; DR.queue.push(q); added.push(q); }
+  DR.queue.sort((x, y) => (x.file.webkitRelativePath || x.file.name).localeCompare(y.file.webkitRelativePath || y.file.name, "de", {numeric: true}));
+  if (DR.batch) { DR.batch.marks = {}; DR.batch.frozen = false; DR.batch.sel = null; }
+  DR.mode = DR.queue.length > 1 ? (DR.queue.length >= 6 && DR.mode === "single" && !DR.touched ? "batch" : DR.mode) : "single";
+  if (DR.mode === "batch" && !DR.batch) DR.batch = newBatch();
+  Promise.all(added.map(async q => { q.feat = await featureOf(q.url); })).then(() => { if (DR.mode === "batch" && DR.queue.length) $("#queue").innerHTML = queueView(); });
   const q = $("#queue"); q.innerHTML = queueView(); q.classList.toggle("on", DR.queue.length > 0);
 }
 ["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest?.("#drop"); if (d) { e.preventDefault(); d.classList.add("hover"); } }));
