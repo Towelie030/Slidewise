@@ -1,5 +1,5 @@
 """Bereitet neue Bilder vor und schreibt fehlende Captions (läuft nach jedem Hochladen und vor jedem Post)."""
-from tiktok import ROOT, load_accounts
+from platform_api import ROOT, load_accounts
 from folder_sets import fill_captions, prepare
 
 for a, c in load_accounts().items():

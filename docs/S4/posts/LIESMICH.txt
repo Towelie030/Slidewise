@@ -1,4 +1,4 @@
-Hier kommen die Bilder für diesen Account rein. Der Bot nimmt sie in alphabetischer Reihenfolge.
+Hier kommen die Bilder für diesen Account rein. Der Planer nimmt sie in alphabetischer Reihenfolge.
 
 Ein Bild = ein Post:
   001_strand.jpg            (Bild)

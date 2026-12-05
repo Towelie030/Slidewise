@@ -2,8 +2,8 @@ name: TikTok Entwurf hochladen
 
 on:
   schedule:
-    # Läuft stündlich und prüft, welcher Account laut bot/accounts.json gerade dran ist.
-    # Die Uhrzeiten pro Account stellst du in bot/accounts.json ein, nicht hier.
+    # Läuft stündlich und prüft, welcher Account laut planner/accounts.json gerade dran ist.
+    # Die Uhrzeiten pro Account stellst du in planner/accounts.json ein, nicht hier.
     - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tiktok-bot
+  group: carousel-drafts
   cancel-in-progress: false
 
 jobs:
@@ -35,14 +35,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r bot/requirements.txt
+      - run: pip install -r planner/requirements.txt
       - name: Neue Bilder vorbereiten
-        working-directory: bot
+        working-directory: planner
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python prepare.py
       - name: Fällige Accounts posten
-        working-directory: bot
+        working-directory: planner
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
@@ -52,10 +52,19 @@ jobs:
           THEME: ${{ inputs.theme }}
           ACCOUNT: ${{ inputs.account }}
         run: python post.py
+      - name: Statistiken abrufen
+        if: always()
+        continue-on-error: true
+        working-directory: planner
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+        run: python stats.py
       - name: Fortschritt speichern
         if: always()
         run: |
-          git config user.name "tiktok-bot"
-          git config user.email "tiktok-bot@users.noreply.github.com"
+          git config user.name "carousel-drafts"
+          git config user.email "carousel-drafts@users.noreply.github.com"
           git add -A state/ docs/
-          git diff --cached --quiet || (git commit -m "Bot: Fortschritt [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "Planer: Fortschritt [skip ci]" && git push)

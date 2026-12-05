@@ -1,10 +1,10 @@
 """Schreibt Captions + Hashtags für alle Posts ohne eigene Text-Datei – in EINER Anfrage.
 
 Mit Secret ANTHROPIC_API_KEY: Claude schreibt in einem Rutsch für alle neuen Posts eines Accounts
-je einen Hook, eine Caption und Hashtags (passend zu Post-Namen, Stil und Sprache aus bot/accounts.json).
-Ohne Key: Vorlage aus bot/accounts.json (default_title, default_description, hashtags).
+je einen Hook, eine Caption und Hashtags (passend zu Post-Namen, Stil und Sprache aus planner/accounts.json).
+Ohne Key: Vorlage aus planner/accounts.json (default_title, default_description, hashtags).
 
-Das Ergebnis wird als .txt neben die Bilder gespeichert. Danach liest der Bot nur noch aus diesem
+Das Ergebnis wird als .txt neben die Bilder gespeichert. Danach liest der Planer nur noch aus diesem
 Speicher – es entstehen keine weiteren Kosten, auch nicht in späteren Rotationsrunden.
 """
 import json, os

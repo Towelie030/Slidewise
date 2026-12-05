@@ -8,8 +8,11 @@ import hashlib, json, os, sys, time
 from datetime import datetime, timezone
 import requests
 from folder_sets import build_sets
-from tiktok import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url
+from zoneinfo import ZoneInfo
+from platform_api import timezone_name
+from platform_api import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url
 
+TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
 FORCE_ACCOUNT = os.environ.get("ACCOUNT", "").strip()
 ONLY_THEME = os.environ.get("THEME", "").strip()   # optional: nur Posts, deren Name das enthält
@@ -20,9 +23,16 @@ def is_ok(p):
 
 
 def due(cfg, posted, now):
-    today = now.date().isoformat()
-    slots = sum(1 for h in cfg.get("post_times_utc", []) if int(h) <= now.hour)
-    done_today = sum(1 for p in posted if is_ok(p) and p["at"].startswith(today))
+    """Fällig, wenn heute (deutsche Zeit) mehr Uhrzeiten vorbei sind als schon Posts gesendet wurden."""
+    if "post_times" in cfg:                       # Uhrzeiten in lokaler Zeit (Standard)
+        local = now.astimezone(TZ)
+        hours = cfg["post_times"]
+    else:                                         # ältere Konfiguration in UTC
+        local = now.astimezone(timezone.utc)
+        hours = cfg.get("post_times_utc", [])
+    slots = sum(1 for h in hours if int(h) <= local.hour)
+    done_today = sum(1 for p in posted if is_ok(p) and
+                     datetime.fromisoformat(p["at"]).astimezone(local.tzinfo).date() == local.date())
     return slots > done_today
 
 

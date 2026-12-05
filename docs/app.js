@@ -1,0 +1,675 @@
+/* Carousel Drafts – Steuerzentrale. Läuft komplett im Browser und spricht direkt mit der GitHub-API.
+   Der GitHub-Token bleibt nur in diesem Browser (localStorage). */
+"use strict";
+
+const ACCOUNTS = Array.from({length: 10}, (_, i) => "S" + (i + 1));
+const COLORS = ["#5b47ff","#ff5d8f","#12a39a","#f08c2e","#3d7bf0","#9b51e0","#e2445c","#2bb673","#c2861a","#4b5563"];
+const READY = /\.(jpe?g|webp)$/i, PENDING = /\.(png|heic|heif)$/i;
+const SCOPE = "user.info.basic,user.info.profile,user.info.stats,video.upload,video.list";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const I = {
+  logo:'<path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M19 7v10"/><path d="M22 9v6"/>',
+  play:'<path d="M7 5v14l11-7z"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>', upload:'<path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/>',
+  link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>', ext:'<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>', users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8"/><path d="M22 21a7 7 0 0 0-4-6.3"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>', loader:'<path d="M21 12a9 9 0 1 1-9-9"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', trash:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>', inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5 5h14l3 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>'
+};
+const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+/* ---------- Einstellungen (lokal) ---------- */
+function guessRepo() {
+  const h = location.hostname, seg = location.pathname.split("/").filter(Boolean)[0];
+  if (h.endsWith(".github.io")) return {owner: h.replace(".github.io", ""), repo: seg || ""};
+  return {owner: "", repo: ""};
+}
+const LS = "cd.settings";
+function loadSettings() { try { return {...guessRepo(), ...JSON.parse(localStorage.getItem(LS) || "{}")}; } catch { return guessRepo(); } }
+function saveSettings(s) { localStorage.setItem(LS, JSON.stringify(s)); }
+let SET = loadSettings();
+
+/* ---------- GitHub API ---------- */
+async function gh(path, opt = {}) {
+  const r = await fetch("https://api.github.com" + path, {
+    ...opt,
+    headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + SET.token,
+              "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? {"Content-Type": "application/json"} : {})},
+  });
+  if (r.status === 204) return null;
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || ("GitHub-Fehler " + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+const R = () => `/repos/${SET.owner}/${SET.repo}`;
+const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
+function bytesToB64(bytes) { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+const textToB64 = t => bytesToB64(new TextEncoder().encode(t));
+const rawUrl = (path, v) => `https://raw.githubusercontent.com/${SET.owner}/${SET.repo}/${ST.branch}/${path.split("/").map(encodeURIComponent).join("/")}${v ? "?v=" + v : ""}`;
+
+/* Mehrere Dateien in EINEM Commit schreiben/löschen. files: [{path, b64}] oder [{path, del:true}] */
+async function commit(files, message) {
+  const blobs = await Promise.all(files.map(async f => f.del ? {path: f.path, mode: "100644", type: "blob", sha: null}
+    : {path: f.path, mode: "100644", type: "blob", sha: (await gh(R() + "/git/blobs", {method: "POST", body: JSON.stringify({content: f.b64, encoding: "base64"})})).sha}));
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await gh(`${R()}/git/ref/heads/${ST.branch}`);
+    const base = await gh(`${R()}/git/commits/${ref.object.sha}`);
+    const tree = await gh(R() + "/git/trees", {method: "POST", body: JSON.stringify({base_tree: base.tree.sha, tree: blobs})});
+    const c = await gh(R() + "/git/commits", {method: "POST", body: JSON.stringify({message, tree: tree.sha, parents: [ref.object.sha]})});
+    try { await gh(`${R()}/git/refs/heads/${ST.branch}`, {method: "PATCH", body: JSON.stringify({sha: c.sha})}); return c.sha; }
+    catch (e) { if (e.status !== 422 || attempt === 2) throw e; }   // der Planer hat gleichzeitig gespeichert → neu versuchen
+  }
+}
+const dispatch = (wf, inputs) => gh(`${R()}/actions/workflows/${wf}/dispatches`, {method: "POST", body: JSON.stringify({ref: ST.branch, inputs})});
+
+/* ---------- Zustand ---------- */
+const ST = {view: "dash", anaAcc: "all", stats: {}, branch: "main", cfg: null, tree: [], paths: new Set(), shas: {}, posted: {}, runs: [], open: null, tab: "posts", loading: true};
+const tz = () => (ST.cfg?._einstellungen?.zeitzone) || "Europe/Berlin";
+
+function tzNow(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone: tz(), year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23"}).formatToParts(d).map(x => [x.type, x.value]));
+  return {date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour};
+}
+function localHours(c) {
+  if (Array.isArray(c.post_times)) return [...c.post_times].map(Number).sort((a, b) => a - b);
+  const now = new Date();                       // ältere Konfiguration (UTC) für die Anzeige umrechnen
+  return (c.post_times_utc || []).map(h => tzNow(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h))).hour).sort((a, b) => a - b);
+}
+function relTime(iso) {
+  const s = (new Date(iso) - Date.now()) / 1000, rtf = new Intl.RelativeTimeFormat("de", {numeric: "auto"});
+  const a = Math.abs(s);
+  if (a < 60) return "gerade eben";
+  if (a < 3600) return rtf.format(Math.round(s / 60), "minute");
+  if (a < 86400) return rtf.format(Math.round(s / 3600), "hour");
+  return rtf.format(Math.round(s / 86400), "day");
+}
+
+function postsFor(acc) {
+  const pre = `docs/${acc}/posts/`, top = new Map();
+  for (const t of ST.tree) {
+    if (!t.path.startsWith(pre)) continue;
+    const rel = t.path.slice(pre.length), parts = rel.split("/");
+    if (parts[0].startsWith(".")) continue;
+    if (parts.length === 1) { if (t.type === "tree") top.set(parts[0], {dir: true, files: []}); else if (!top.has(parts[0])) top.set(parts[0], {dir: false}); }
+    else if (parts.length === 2 && t.type === "blob") { if (!top.has(parts[0])) top.set(parts[0], {dir: true, files: []}); top.get(parts[0]).files.push(parts[1]); }
+  }
+  const out = [];
+  for (const name of [...top.keys()].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), "en"))) {
+    const e = top.get(name);
+    if (e.dir) {
+      const files = e.files.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), "en"));
+      const ready = files.filter(f => READY.test(f)).map(f => pre + name + "/" + f);
+      const pend = files.filter(f => PENDING.test(f));
+      if (!ready.length && !pend.length) continue;
+      out.push({id: name, dir: true, images: ready, pending: pend.length > 0, txt: pre + name + "/text.txt", all: files.map(f => pre + name + "/" + f)});
+    } else if (READY.test(name) || PENDING.test(name)) {
+      const base = name.replace(/\.[^.]+$/, "");
+      out.push({id: name, dir: false, images: READY.test(name) ? [pre + name] : [], pending: PENDING.test(name), txt: pre + base + ".txt", all: [pre + name, pre + base + ".txt"]});
+    }
+  }
+  return out;
+}
+function accState(acc) {
+  const c = ST.cfg[acc] || {}, posts = postsFor(acc), ready = posts.filter(p => p.images.length);
+  const posted = (ST.posted[acc] || []).filter(p => p.status !== "FAILED");
+  const runde = Math.max(1, ...posted.map(p => p.runde || 1));
+  const done = new Set(posted.filter(p => (p.runde || 1) === runde).map(p => p.id));
+  let todo = ready.filter(p => !done.has(p.id)), nextRound = false;
+  if (!todo.length && ready.length && c.rotation !== false) { todo = ready; nextRound = true; }
+  const now = tzNow(), hours = localHours(c);
+  const today = posted.filter(p => tzNow(new Date(p.at)).date === now.date).length;
+  const passed = hours.filter(h => h <= now.hour).length;
+  let nextH = null, nextLabel = "–";
+  if (c.enabled && ready.length) {
+    if (passed > today) { nextLabel = "in Kürze"; nextH = now.hour; }
+    else { const h = hours.find(h => h > now.hour); if (h != null) { nextH = h; nextLabel = `heute ${String(h).padStart(2, "0")}:00`; } else if (hours.length) { nextH = hours[0] + 24; nextLabel = `morgen ${String(hours[0]).padStart(2, "0")}:00`; } }
+  }
+  const last = (ST.posted[acc] || []).slice(-1)[0];
+  return {c, posts, ready, runde: nextRound ? runde + 1 : runde, doneCount: nextRound ? 0 : done.size, next: todo[0], nextH, nextLabel, today, hours,
+          connected: ST.paths.has(`state/${acc}/token.enc`), last, done: nextRound ? new Set() : done};
+}
+
+/* ---------- Laden ---------- */
+async function load(quiet) {
+  if (!quiet) { ST.loading = true; render(); }
+  try {
+    const repo = await gh(R());
+    ST.branch = repo.default_branch;
+    const [tree, cfg, runs] = await Promise.all([
+      gh(`${R()}/git/trees/${ST.branch}?recursive=1`),
+      gh(`${R()}/contents/planner/accounts.json?ref=${ST.branch}`),
+      gh(`${R()}/actions/runs?per_page=8`).catch(() => ({workflow_runs: []})),
+    ]);
+    ST.tree = tree.tree; ST.paths = new Set(tree.tree.map(t => t.path)); ST.shas = Object.fromEntries(tree.tree.map(t => [t.path, t.sha]));
+    ST.cfg = JSON.parse(b64ToText(cfg.content)); ST.runs = runs.workflow_runs || [];
+    await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${a}/stats.json`)).map(async a => {
+      try { ST.stats[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${a}/stats.json?ref=${ST.branch}`)).content)); } catch { delete ST.stats[a]; }
+    }));
+    await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${a}/posted.json`)).map(async a => {
+      try { ST.posted[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${a}/posted.json?ref=${ST.branch}`)).content)); } catch { ST.posted[a] = []; }
+    }));
+    ST.loading = false; ST.error = null;
+  } catch (e) {
+    ST.loading = false; ST.error = e.status === 401 ? "Der GitHub-Token ist ungültig oder abgelaufen." : e.status === 404 ? "Repo nicht gefunden oder der Token hat keinen Zugriff darauf." : e.message;
+  }
+  render();
+}
+async function saveCfg(msg) {
+  await commit([{path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")}], msg);
+}
+
+/* ---------- Oberfläche ---------- */
+function toast(msg, err) {
+  const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.innerHTML = icon(err ? "x" : "check") + esc(msg);
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 4200);
+}
+async function busy(btn, fn) {
+  const html = btn?.innerHTML; if (btn) { btn.disabled = true; btn.innerHTML = icon("loader", "spin") + "<span>Moment …</span>"; }
+  try { return await fn(); } catch (e) { toast(e.message || String(e), true); } finally { if (btn) { btn.disabled = false; btn.innerHTML = html; } }
+}
+
+function render() {
+  const app = $("#app");
+  if (!SET.token || !SET.owner || !SET.repo) { app.innerHTML = setupView(); return; }
+  $("#repo").textContent = `${SET.owner}/${SET.repo}`;
+  if (ST.loading && !ST.cfg) { app.innerHTML = `<div class="hero"><div><h1>Lade …</h1></div></div><div class="grid">${"<div class='skel'></div>".repeat(3)}</div>`; return; }
+  if (ST.error) { app.innerHTML = `<div class="setup"><h1>Verbindung fehlgeschlagen</h1><p class="lead">${esc(ST.error)}</p><div><button class="btn primary" data-a="settings">${icon("gear")}Einstellungen öffnen</button> <button class="btn" data-a="reload">${icon("refresh")}Nochmal</button></div></div>`; return; }
+  document.querySelectorAll("[data-a=view]").forEach(b => b.classList.toggle("on", b.dataset.v === ST.view));
+  app.innerHTML = ST.view === "analytics" ? analyticsView() : dashView();
+  if (ST.view === "analytics") bindCharts();
+  if (ST.open) renderDrawer();
+}
+
+function setupView() {
+  return `<div class="setup">
+    <div class="mark" style="width:46px;height:46px;border-radius:14px">${icon("logo")}</div>
+    <h1>Willkommen in deiner Steuerzentrale</h1>
+    <p class="lead">Einmal verbinden, dann steuerst du alle Accounts von hier: Bilder hochladen, Captions ändern, Zeiten einstellen und Posts sofort senden.</p>
+    <div class="card"><h4>GitHub-Zugang erstellen (einmalig, 2 Minuten)</h4>
+      <ol class="steps">
+        <li>Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token erstellen</a>.</li>
+        <li>Name: <code>Steuerzentrale</code>, Ablauf: z. B. 1 Jahr.</li>
+        <li>Bei <b>Repository access</b> „Only select repositories“ → <code>${esc(SET.repo || "carousel-drafts")}</code> wählen.</li>
+        <li>Bei <b>Permissions → Repository permissions</b>: <b>Contents</b> = Read and write, <b>Actions</b> = Read and write.</li>
+        <li>Unten <b>Generate token</b> klicken und den Token hier einfügen.</li>
+      </ol></div>
+    <form class="card form" id="setupForm">
+      <div class="row2">
+        <div class="field"><label>GitHub-Benutzername</label><input class="input" name="owner" value="${esc(SET.owner)}" required></div>
+        <div class="field"><label>Repo-Name</label><input class="input" name="repo" value="${esc(SET.repo || "carousel-drafts")}" required></div>
+      </div>
+      <div class="field"><label>GitHub-Token</label><input class="input" name="token" type="password" placeholder="github_pat_…" required>
+        <div class="hint">Wird nur in diesem Browser gespeichert, nirgendwo sonst.</div></div>
+      <div class="field"><label>TikTok Client Key <span style="font-weight:400;color:var(--muted)">(optional, zum Verbinden der Accounts)</span></label><input class="input" name="clientKey" value="${esc(SET.clientKey || "")}" placeholder="aus deiner TikTok-Developer-App">
+      </div>
+      <div><button class="btn accent" type="submit">${icon("check")}Verbinden</button></div>
+    </form></div>`;
+}
+
+const idBadge = (a, big) => `<div class="badge-id" style="background:${COLORS[ACCOUNTS.indexOf(a)]}${big ? ";width:48px;height:48px;font-size:16px" : ""}">${a}</div>`;
+
+function dashView() {
+  const active = ACCOUNTS.filter(a => ST.cfg[a]?.enabled), inactive = ACCOUNTS.filter(a => ST.cfg[a] && !ST.cfg[a].enabled);
+  const states = Object.fromEntries(ACCOUNTS.filter(a => ST.cfg[a]).map(a => [a, accState(a)]));
+  const today = active.reduce((n, a) => n + states[a].today, 0);
+  const stock = active.reduce((n, a) => n + states[a].ready.length, 0);
+  const nxt = active.map(a => [a, states[a]]).filter(([, s]) => s.nextH != null).sort((x, y) => x[1].nextH - y[1].nextH)[0];
+  const running = ST.runs.some(r => r.status !== "completed");
+  return `
+  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Account läuft" : "Accounts laufen"}. Entwürfe landen in der TikTok-Inbox, du wählst nur noch den Sound und postest.` : "Noch kein Account aktiv. Schalte unten einen ein."}</p></div>
+    <div class="spacer"></div>
+    ${running ? `<span class="pill acc-c">${icon("loader", "spin")} Planer arbeitet gerade</span>` : ""}
+    <button class="btn" data-a="reload">${icon("refresh")}Aktualisieren</button></div>
+  <div class="stats">
+    <div class="stat feature"><div class="k">${icon("clock")}Nächster Entwurf</div><div class="v">${nxt ? esc(nxt[1].nextLabel) : "–"}</div><div class="s">${nxt ? `${nxt[0]}${nxt[1].c.name ? " · " + esc(nxt[1].c.name) : ""}` : "nichts geplant"}</div></div>
+    <div class="stat"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">Entwürfe an TikTok</div></div>
+    <div class="stat"><div class="k">${icon("layers")}Posts im Speicher</div><div class="v">${stock}</div><div class="s">über alle aktiven Accounts</div></div>
+    <div class="stat"><div class="k">${icon("users")}Aktive Accounts</div><div class="v">${active.length}<span style="font-size:15px;color:var(--muted);font-weight:600"> / 10</span></div><div class="s">${active.filter(a => !states[a].connected).length ? `${active.filter(a => !states[a].connected).length} noch nicht verbunden` : "alle verbunden"}</div></div>
+  </div>
+  <div class="section-h"><h2>Accounts</h2><span class="count">${active.length} aktiv</span></div>
+  <div class="grid">${active.map(a => accCard(a, states[a])).join("") || `<div class="panel empty">Noch kein aktiver Account.</div>`}</div>
+  ${inactive.length ? `<div class="section-h"><h2>Freie Plätze</h2><span class="count">${inactive.length}</span></div>
+    <div class="slots">${inactive.map(a => `<div class="slot" data-a="open" data-acc="${a}">${idBadge(a)}${esc(ST.cfg[a].name || a)}<span style="color:var(--muted);font-weight:500">${icon("plus").replace("<svg", '<svg style="width:15px;height:15px;vertical-align:-3px"')}</span></div>`).join("")}</div>` : ""}
+  <div class="section-h"><h2>Aktivität</h2><span class="spacer"></span><a class="btn sm ghost" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/actions" target="_blank" rel="noopener">Alle auf GitHub ${icon("ext")}</a></div>
+  <div class="panel">${ST.runs.length ? ST.runs.map(runRow).join("") : `<div class="empty">Noch keine Läufe.</div>`}</div>`;
+}
+function greeting() { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"; }
+
+function accCard(a, s) {
+  const pct = s.ready.length ? Math.round(100 * s.doneCount / s.ready.length) : 0;
+  const nowH = tzNow().hour;
+  const status = !s.connected ? `<span class="pill warn"><i></i>Nicht verbunden</span>`
+    : !s.ready.length ? `<span class="pill mute"><i></i>Keine Posts</span>` : `<span class="pill ok"><i></i>Aktiv</span>`;
+  const last = s.last ? `${s.last.status === "FAILED" ? "Fehler · " : ""}${relTime(s.last.at)}` : "noch keiner";
+  return `<div class="acc">
+    <div class="acc-h">${idBadge(a)}<div class="t"><b>${esc(s.c.name || "Account " + a)}</b><span>${s.ready.length} Posts · Runde ${s.runde}</span></div>${status}</div>
+    <div class="prog"><div class="row"><span>Fortschritt dieser Runde</span><b>${s.doneCount} / ${s.ready.length}</b></div><div class="bar"><div style="width:${pct}%"></div></div></div>
+    ${goalMini(a)}
+    <div class="times">${s.hours.map(h => `<span class="time${s.nextH === h || (s.nextH === h + 24) ? " next" : ""}">${String(h).padStart(2, "0")}:00</span>`).join("") || `<span class="time">keine Uhrzeit</span>`}</div>
+    <div class="meta"><div><small>Als Nächstes</small><span title="${esc(s.next?.id || "")}">${esc(s.next ? s.next.id.replace(/\.[^.]+$/, "") : "–")}</span></div><div><small>Letzter Entwurf</small><span>${esc(last)}</span></div></div>
+    <div class="acc-f">
+      ${s.connected ? `<button class="btn sm" data-a="send" data-acc="${a}" ${s.ready.length ? "" : "disabled"}>${icon("send")}Jetzt senden</button>` : `<button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button>`}
+      <button class="btn sm" data-a="open" data-acc="${a}" data-tab="posts">${icon("img")}Posts</button>
+      <button class="btn sm icon" data-a="open" data-acc="${a}" data-tab="settings" title="Einstellungen">${icon("gear")}</button>
+    </div></div>`;
+}
+function runRow(r) {
+  const busyR = r.status !== "completed", ok = r.conclusion === "success";
+  const cls = busyR ? "busy" : ok ? "ok" : r.conclusion === "skipped" || r.conclusion === "cancelled" ? "mute" : "err";
+  const ic = busyR ? icon("loader", "spin") : ok ? icon("check") : icon("x");
+  const ev = {schedule: "automatisch", workflow_dispatch: "manuell gestartet", push: "nach Upload"}[r.event] || r.event;
+  return `<a class="run" href="${esc(r.html_url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="ico ${cls}">${ic}</div>
+    <div class="n"><b>${esc(r.name)}</b><span>${esc(ev)}${!busyR && !ok ? " · fehlgeschlagen, klicken für Details" : ""}</span></div><time>${relTime(r.created_at)}</time></a>`;
+}
+
+/* ---------- Drawer ---------- */
+const DR = {queue: [], mode: "single", confirmDel: false};
+function openDrawer(acc, tab) { ST.open = acc; ST.tab = tab || (ST.cfg[acc].enabled ? "posts" : "settings"); DR.queue = []; renderDrawer(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); }
+function closeDrawer() { ST.open = null; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+function renderDrawer() {
+  const a = ST.open, s = accState(a);
+  $("#drawer").innerHTML = `
+    <div class="drawer-h">${idBadge(a, true)}<div class="t" style="flex:1;min-width:0"><b>${esc(s.c.name || "Account " + a)}</b><span>${s.connected ? "Mit TikTok verbunden" : "Noch nicht mit TikTok verbunden"} · ${s.ready.length} Posts</span></div>
+      <button class="btn icon ghost" data-a="close" title="Schließen">${icon("x")}</button></div>
+    <div class="tabs"><button class="tab ${ST.tab === "posts" ? "on" : ""}" data-a="tab" data-tab="posts">Posts</button><button class="tab ${ST.tab === "settings" ? "on" : ""}" data-a="tab" data-tab="settings">Einstellungen</button></div>
+    <div class="drawer-b">${ST.tab === "posts" ? postsTab(a, s) : settingsTab(a, s)}</div>`;
+  if (ST.tab === "posts") loadCaptions(a, s);
+}
+function postsTab(a, s) {
+  return `
+    <label class="drop" id="drop"><input type="file" id="files" accept="image/*,.heic,.heif" multiple hidden>
+      ${icon("upload")}<b>Bilder hierher ziehen oder klicken</b><span>JPG, PNG, WEBP oder iPhone-Fotos. Werden automatisch fürs Hochformat vorbereitet.</span></label>
+    <div class="queue ${DR.queue.length ? "on" : ""}" id="queue">${queueView()}</div>
+    <div class="toolbar"><h3>Reihenfolge</h3><span class="muted">${s.ready.length ? `Runde ${s.runde} · ${s.doneCount} von ${s.ready.length} gesendet` : "Noch keine Posts"}</span></div>
+    <div class="posts">${s.posts.map((p, i) => postTile(p, i, s)).join("") || `<div class="empty" style="grid-column:1/-1">Lade oben die ersten Bilder hoch.</div>`}</div>`;
+}
+function queueView() {
+  if (!DR.queue.length) return "";
+  return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b style="flex:1">${DR.queue.length} ${DR.queue.length === 1 ? "Bild" : "Bilder"} bereit</b>
+      ${DR.queue.length > 1 ? `<div class="seg"><button class="${DR.mode === "single" ? "on" : ""}" data-a="mode" data-m="single">Jedes Bild ein Post</button><button class="${DR.mode === "carousel" ? "on" : ""}" data-a="mode" data-m="carousel">Ein Karussell</button></div>` : ""}</div>
+    <div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')">${DR.mode === "carousel" ? i + 1 : ""}</div>`).join("")}</div>
+    <div class="field" style="margin-top:12px"><label>Eigene Caption <span style="font-weight:400;color:var(--muted)">(optional, sonst schreibt der Planer sie)</span></label>
+      <input class="input" id="qTitle" placeholder="Titel / Hook"><textarea class="textarea" id="qDesc" style="margin-top:8px;min-height:70px" placeholder="Beschreibung mit #hashtags"></textarea>
+      ${DR.mode === "single" && DR.queue.length > 1 ? `<div class="hint">Gilt für alle ${DR.queue.length} Posts. Leer lassen für automatische, abwechslungsreiche Captions.</div>` : ""}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" data-a="qclear">Abbrechen</button><button class="btn accent" data-a="upload">${icon("upload")}Hochladen</button></div>`;
+}
+function postTile(p, i, s) {
+  const isNext = s.next && s.next.id === p.id, sent = s.done.has(p.id);
+  const st = p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
+  const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
+  return `<div class="post" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${st ? `<div class="st">${st}</div>` : ""}
+    ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div></div>
+    <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
+}
+const capCache = {};
+async function loadCaptions(a, s) {
+  for (const p of s.posts) {
+    if (!ST.paths.has(p.txt)) continue;
+    const key = p.txt + ST.shas[p.txt];
+    const set = t => { const el = document.querySelector(`[data-cap="${CSS.escape(p.txt)}"]`); if (el) el.textContent = t || "(leer)"; };
+    if (capCache[key] != null) { set(capCache[key]); continue; }
+    fetch(rawUrl(p.txt, ST.shas[p.txt])).then(r => r.ok ? r.text() : "").then(t => { const ls = t.replace(/^\ufeff/, "").trim().split("\n").map(x => x.trim()).filter(Boolean); capCache[key] = ls[0] || ls[1] || ""; set(capCache[key]); }).catch(() => {});
+  }
+}
+
+function settingsTab(a, s) {
+  const c = s.c, hours = new Set(s.hours);
+  return `<form class="form" id="setForm">
+    <div class="card togg"><div><b>Account aktiv</b><span>Wenn aus, sendet der Planer für diesen Account nichts.</span></div><label class="switch"><input type="checkbox" name="enabled" ${c.enabled ? "checked" : ""}><span></span></label></div>
+    <div class="card">
+      <div class="togg"><div><b>TikTok-Verbindung</b><span>${s.connected ? "Verbunden. Neu verbinden, falls du das Konto wechseln willst." : "Melde dich einmal mit dem TikTok-Konto für diesen Account an."}</span></div>
+      <button type="button" class="btn sm ${s.connected ? "" : "accent"}" data-a="connect" data-acc="${a}">${icon("link")}${s.connected ? "Neu verbinden" : "Verbinden"}</button></div></div>
+    <div class="field"><label>Name</label><input class="input" name="name" value="${esc(c.name || "")}" placeholder="z. B. Satisfying, Kurzgeschichten, Hauptaccount"><div class="hint">Nur für dich, damit du die Accounts auseinanderhältst.</div></div>
+    <div class="field"><label>Uhrzeiten <span id="hcount" style="font-weight:500;color:var(--muted)"></span></label>
+      <div class="hours" id="hours">${Array.from({length: 24}, (_, h) => `<button type="button" class="hour ${hours.has(h) ? "on" : ""}" data-a="hour" data-h="${h}">${String(h).padStart(2, "0")}</button>`).join("")}</div>
+      <div class="hint">Deutsche Zeit, Sommer- und Winterzeit werden automatisch beachtet. Empfehlung: höchstens 4 pro Tag.</div></div>
+    <div class="field"><label>Follower-Ziel</label><input class="input" name="follower_ziel" type="number" min="100" step="100" value="${esc(c.follower_ziel || 10000)}"><div class="hint">Wird in Analytics als Ziel mit Meilensteinen angezeigt.</div></div>
+    <div class="card togg"><div><b>Rotation</b><span>Wenn alle Posts durch sind, wieder von vorne anfangen.</span></div><label class="switch"><input type="checkbox" name="rotation" ${c.rotation !== false ? "checked" : ""}><span></span></label></div>
+    <div class="card togg"><div><b>Als KI-Inhalt kennzeichnen</b><span>Für Bilder, die mit KI erstellt wurden.</span></div><label class="switch"><input type="checkbox" name="is_aigc" ${c.is_aigc ? "checked" : ""}><span></span></label></div>
+    <div class="section-h" style="margin:8px 0 -4px"><h2>Captions</h2></div>
+    <div class="field"><label>Stil</label><textarea class="textarea" name="stil" style="min-height:70px">${esc(c.stil || "")}</textarea><div class="hint">So soll die automatische Caption klingen, z. B. „spannend, endet mit einer Frage an die Zuschauer“.</div></div>
+    <div class="row2">
+      <div class="field"><label>Sprache</label><select class="select" name="sprache">${["Deutsch", "Englisch", "Spanisch", "Französisch", "Italienisch", "Türkisch", "Polnisch", "Niederländisch"].map(l => `<option ${l === (c.sprache || "Deutsch") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label>Feste Hashtags</label><div class="chips" id="chips">${(c.hashtags || []).map(t => chip(t)).join("")}<input id="chipIn" placeholder="tippen + Enter"></div></div>
+    </div>
+    <div class="field"><label>Ersatz-Text <span style="font-weight:400;color:var(--muted)">(nur wenn keine automatische Caption möglich ist)</span></label>
+      <input class="input" name="default_title" value="${esc(c.default_title || "")}" placeholder="Titel"><textarea class="textarea" name="default_description" style="margin-top:8px;min-height:60px" placeholder="Beschreibung">${esc(c.default_description || "")}</textarea></div>
+    <div class="savebar"><button type="submit" class="btn accent">${icon("check")}Speichern</button></div>
+  </form>`;
+}
+const chip = t => `<span class="chip" data-tag="${esc(t)}">#${esc(t)}<button type="button" data-a="untag">×</button></span>`;
+function updateHourCount() { const n = document.querySelectorAll("#hours .hour.on").length; const el = $("#hcount"); if (el) el.innerHTML = `· ${n} pro Tag${n > 4 ? ' <span style="color:var(--warn)">(mehr als 4 kann die Reichweite drücken)</span>' : ""}`; }
+
+/* ---------- Modal: Post bearbeiten ---------- */
+async function openEdit(id) {
+  const a = ST.open, p = postsFor(a).find(x => x.id === id); if (!p) return;
+  DR.confirmDel = false;
+  let title = "", desc = "", sha = null;
+  if (ST.paths.has(p.txt)) { try { const f = await gh(`${R()}/contents/${p.txt.split("/").map(encodeURIComponent).join("/")}?ref=${ST.branch}`); sha = f.sha; const lines = b64ToText(f.content).replace(/^﻿/, "").replace(/\s+$/, "").split("\n"); title = lines[0] || ""; desc = lines.slice(1).join("\n").trim(); } catch {} }
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(p.id.replace(/\.[^.]+$/, ""))}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb">
+      <div class="strip">${p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>
+      <div class="field"><label>Titel / Hook</label><input class="input" id="eTitle" value="${esc(title)}" maxlength="90" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}"></div>
+      <div class="field"><label>Beschreibung mit Hashtags</label><textarea class="textarea" id="eDesc" style="min-height:120px" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}">${esc(desc)}</textarea>
+        <div class="hint">${ST.paths.has(p.txt) ? "Beide Felder leeren und speichern, damit der Planer die Caption neu schreibt." : "Noch keine Caption. Der Planer schreibt sie automatisch, oder du trägst hier selbst eine ein."}</div></div>
+      <div class="mf"><button class="btn danger" data-a="del" data-id="${esc(p.id)}">${icon("trash")}Post löschen</button>
+        <div style="display:flex;gap:8px"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-a="savecap" data-id="${esc(p.id)}">${icon("check")}Speichern</button></div></div>
+    </div></div>`;
+  $("#modal").classList.add("on");
+}
+const closeModal = () => $("#modal").classList.remove("on");
+
+/* ---------- Aktionen ---------- */
+function nextPrefix(a) {
+  const nums = postsFor(a).map(p => parseInt(p.id, 10)).filter(n => !isNaN(n));
+  return (nums.length ? Math.max(...nums) : 0) + 1;
+}
+const slug = n => n.replace(/\.[^.]+$/, "").normalize("NFKD").replace(/[^\w-]+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "bild";
+function readFile(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(bytesToB64(new Uint8Array(r.result))); r.onerror = rej; r.readAsArrayBuffer(f); }); }
+
+async function doUpload(btn) {
+  const a = ST.open, title = $("#qTitle").value.trim(), desc = $("#qDesc").value.trim();
+  const capText = (title || desc) ? `${title}\n${desc}\n` : null;
+  let n = nextPrefix(a); const files = [];
+  const ext = f => (f.name.match(/\.[^.]+$/)?.[0] || ".jpg").toLowerCase();
+  if (DR.mode === "carousel" && DR.queue.length > 1) {
+    const dir = `docs/${a}/posts/${String(n).padStart(3, "0")}_karussell`;
+    for (let i = 0; i < DR.queue.length; i++) files.push({path: `${dir}/${String(i + 1).padStart(2, "0")}${ext(DR.queue[i].file)}`, b64: await readFile(DR.queue[i].file)});
+    if (capText) files.push({path: `${dir}/text.txt`, b64: textToB64(capText)});
+  } else {
+    for (const q of DR.queue) {
+      const base = `docs/${a}/posts/${String(n++).padStart(3, "0")}_${slug(q.file.name)}`;
+      files.push({path: base + ext(q.file), b64: await readFile(q.file)});
+      if (capText) files.push({path: base + ".txt", b64: textToB64(capText)});
+    }
+  }
+  await commit(files, `Steuerzentrale: ${DR.queue.length} Bild(er) für ${a}`);
+  DR.queue.forEach(q => URL.revokeObjectURL(q.url)); DR.queue = [];
+  toast("Hochgeladen. Bilder und Captions werden in 1–3 Minuten vorbereitet.");
+  await load(true);
+  setTimeout(() => load(true), 90000);
+}
+
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-a]"); if (!el) return;
+  const a = el.dataset.a, acc = el.dataset.acc;
+  if (a === "reload") return load();
+  if (a === "view") { ST.view = el.dataset.v; return render(); }
+  if (a === "ana") { ST.anaAcc = el.dataset.acc; return render(); }
+  if (a === "theme") return toggleTheme();
+  if (a === "statsnow") return busy(el, async () => { await dispatch("stats.yml", {account: ""}); toast("Statistiken werden abgerufen. In ca. 1 Minute aktualisieren."); setTimeout(() => load(true), 60000); });
+  if (a === "settings") return openSettings();
+  if (a === "open") return openDrawer(acc, el.dataset.tab);
+  if (a === "close") return closeDrawer();
+  if (a === "tab") { ST.tab = el.dataset.tab; return renderDrawer(); }
+  if (a === "hour") { el.classList.toggle("on"); return updateHourCount(); }
+  if (a === "untag") return el.closest(".chip").remove();
+  if (a === "mode") { DR.mode = el.dataset.m; $("#queue").innerHTML = queueView(); return; }
+  if (a === "qclear") { DR.queue = []; $("#queue").classList.remove("on"); $("#queue").innerHTML = ""; return; }
+  if (a === "upload") return busy(el, () => doUpload(el));
+  if (a === "edit") return openEdit(el.dataset.id);
+  if (a === "mclose") return closeModal();
+  if (a === "send") return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: ""}); toast(`${acc}: Entwurf wird gesendet. In 1–2 Minuten in der TikTok-Inbox.`); setTimeout(() => load(true), 4000); });
+  if (a === "connect") return startConnect(acc);
+  if (a === "savecap") return busy(el, async () => {
+    const p = postsFor(ST.open).find(x => x.id === el.dataset.id), t = $("#eTitle").value.trim(), d = $("#eDesc").value.trim();
+    if (!t && !d) { if (ST.paths.has(p.txt)) await commit([{path: p.txt, del: true}], `Steuerzentrale: Caption ${p.id} neu erstellen`); }
+    else await commit([{path: p.txt, b64: textToB64(`${t}\n${d}\n`)}], `Steuerzentrale: Caption ${p.id}`);
+    closeModal(); toast("Gespeichert."); await load(true);
+  });
+  if (a === "del") {
+    if (!DR.confirmDel) { DR.confirmDel = true; el.classList.add("sure"); el.innerHTML = icon("trash") + "Wirklich löschen?"; return; }
+    return busy(el, async () => {
+      const p = postsFor(ST.open).find(x => x.id === el.dataset.id);
+      await commit(p.all.filter(x => ST.paths.has(x)).map(path => ({path, del: true})), `Steuerzentrale: ${p.id} gelöscht`);
+      closeModal(); toast("Post gelöscht."); await load(true);
+    });
+  }
+  if (a === "sigup") return busy(el, async () => {
+    const f = $("#sigFile").files[0]; if (!f) throw new Error("Bitte zuerst die Signaturdatei auswählen.");
+    const name = f.name.replace(/[^\w.\-]/g, "");
+    await commit([{path: "docs/" + name, b64: await readFile(f)}], "Steuerzentrale: TikTok-Signaturdatei");
+    const url = new URL(name, location.href.split("?")[0].replace(/[^/]*$/, "")).href;
+    $("#sigHint").innerHTML = `Hochgeladen ✓ In 1–2 Minuten erreichbar unter <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>. Dann bei TikTok auf „Verify“ klicken.`;
+    toast("Signaturdatei hochgeladen."); load(true);
+  });
+  if (a === "logout") { localStorage.removeItem(LS); SET = guessRepo(); closeModal(); ST.cfg = null; render(); }
+});
+
+/* Account-Einstellungen speichern */
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (e.target.id === "setupForm" || e.target.id === "settingsForm") {
+    const f = new FormData(e.target);
+    SET = {...SET, owner: f.get("owner").trim(), repo: f.get("repo").trim(), clientKey: (f.get("clientKey") || "").trim(), token: (f.get("token") || "").trim() || SET.token};
+    saveSettings(SET); closeModal(); ST.cfg = null; return load();
+  }
+  if (e.target.id === "setForm") {
+    const a = ST.open, f = new FormData(e.target), c = {...ST.cfg[a]};
+    c.name = f.get("name").trim(); c.enabled = f.has("enabled"); c.rotation = f.has("rotation"); c.is_aigc = f.has("is_aigc");
+    c.post_times = [...document.querySelectorAll("#hours .hour.on")].map(b => +b.dataset.h); delete c.post_times_utc;
+    c.stil = f.get("stil").trim(); c.sprache = f.get("sprache");
+    c.hashtags = [...document.querySelectorAll("#chips .chip")].map(x => x.dataset.tag);
+    const pend = $("#chipIn").value.trim(); if (pend) c.hashtags.push(...pend.split(/[\s,]+/).map(t => t.replace(/^#/, "")).filter(Boolean));
+    c.follower_ziel = Math.max(100, parseInt(f.get("follower_ziel"), 10) || 10000);
+    c.default_title = f.get("default_title").trim(); c.default_description = f.get("default_description").trim();
+    const btn = e.target.querySelector("[type=submit]");
+    return busy(btn, async () => {
+      const prev = ST.cfg[a]; ST.cfg[a] = c;
+      try { await saveCfg(`Steuerzentrale: Einstellungen ${a}`); } catch (err) { ST.cfg[a] = prev; throw err; }
+      toast(`${a} gespeichert.`); await load(true);
+    });
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if ($("#modal").classList.contains("on")) closeModal(); else if (ST.open) closeDrawer(); }
+  if (e.target.id === "chipIn" && (e.key === "Enter" || e.key === "," || e.key === " ")) {
+    e.preventDefault(); const v = e.target.value.trim().replace(/^#/, "").replace(/,$/, "");
+    if (v) { e.target.insertAdjacentHTML("beforebegin", chip(v)); e.target.value = ""; }
+  }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "files") addFiles(e.target.files);
+});
+function addFiles(list) {
+  for (const f of list) if (/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)) DR.queue.push({file: f, url: URL.createObjectURL(f)});
+  DR.mode = DR.queue.length > 1 ? DR.mode : "single";
+  const q = $("#queue"); q.innerHTML = queueView(); q.classList.toggle("on", DR.queue.length > 0);
+}
+["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest?.("#drop"); if (d) { e.preventDefault(); d.classList.add("hover"); } }));
+["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest?.("#drop"); if (d) { e.preventDefault(); d.classList.remove("hover"); if (ev === "drop") addFiles(e.dataTransfer.files); } }));
+
+/* ---------- Einstellungen (Header) ---------- */
+function openSettings() {
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Einstellungen</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <form class="mb form" id="settingsForm">
+      <div class="row2"><div class="field"><label>GitHub-Benutzername</label><input class="input" name="owner" value="${esc(SET.owner)}" required></div>
+        <div class="field"><label>Repo-Name</label><input class="input" name="repo" value="${esc(SET.repo)}" required></div></div>
+      <div class="field"><label>GitHub-Token</label><input class="input" name="token" type="password" placeholder="${SET.token ? "gespeichert, leer lassen zum Behalten" : "github_pat_…"}"></div>
+      <div class="field"><label>TikTok Client Key</label><input class="input" name="clientKey" value="${esc(SET.clientKey || "")}"><div class="hint">Aus deiner TikTok-Developer-App. Wird zum Verbinden der Accounts gebraucht.</div></div>
+      <div class="card"><h4>TikTok-Signaturdatei</h4><p>Für die URL-Verifizierung in der TikTok-Developer-App: die heruntergeladene Datei hier auswählen. Sie wird direkt auf deine Seite gelegt.</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><input type="file" id="sigFile" accept=".txt,text/plain"><button type="button" class="btn sm accent" data-a="sigup">${icon("upload")}Hochladen</button></div>
+        <div class="hint" id="sigHint">${(ST.tree || []).filter(t => /^docs\/tiktok[^/]*\.txt$/i.test(t.path)).map(t => "Vorhanden: " + esc(t.path.slice(5))).join(" · ")}</div></div>
+      <div class="mf"><button type="button" class="btn danger" data-a="logout">Abmelden</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div>
+    </form></div>`;
+  $("#modal").classList.add("on");
+}
+
+/* ---------- TikTok verbinden ---------- */
+function startConnect(acc) {
+  if (!SET.clientKey) { toast("Bitte zuerst in den Einstellungen (Zahnrad oben) den TikTok Client Key eintragen.", true); return openSettings(); }
+  const state = acc + "." + Math.random().toString(36).slice(2);
+  sessionStorage.setItem("tt_state", state); sessionStorage.setItem("tt_account", acc);
+  const redirect = new URL("callback.html", location.href).href.split("?")[0];
+  const p = new URLSearchParams({client_key: SET.clientKey, response_type: "code", scope: SCOPE, redirect_uri: redirect, state, disable_auto_auth: "1"});
+  location.href = "https://www.tiktok.com/v2/auth/authorize/?" + p;
+}
+
+/* ---------- Start ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  render();
+  if (SET.token && SET.owner && SET.repo) load();
+  setInterval(() => { if (document.visibilityState === "visible" && SET.token && ST.cfg && !$("#modal").classList.contains("on") && !DR.queue.length && !(ST.open && ST.tab === "settings")) load(true); }, 60000);
+});
+window.__CD = {ST, postsFor, accState, tzNow};   // für Tests
+document.addEventListener("mousedown", e => { if (e.target.id === "modal") closeModal(); });
+
+/* ---------- Theme ---------- */
+function toggleTheme() {
+  const light = document.documentElement.dataset.theme !== "light";
+  if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+  localStorage.setItem("cd.theme", light ? "light" : "dark");
+}
+
+/* ---------- Analytics ---------- */
+const nf = new Intl.NumberFormat("de-DE"), nfc = new Intl.NumberFormat("de-DE", {notation: "compact", maximumFractionDigits: 1});
+const fmt = n => n == null ? "–" : Math.abs(n) >= 100000 ? nfc.format(n) : nf.format(n);
+const goalOf = a => (ST.cfg[a] && ST.cfg[a].follower_ziel) || 10000;
+const followersOf = a => ST.stats[a]?.profile?.follower_count ?? (ST.stats[a]?.history || []).slice(-1)[0]?.followers;
+
+function growth(hist, days = 7) {
+  if (!hist || hist.length < 2) return null;
+  const last = hist[hist.length - 1], lastD = new Date(last.date);
+  const base = [...hist].reverse().find(h => (lastD - new Date(h.date)) / 864e5 >= days) || hist[0];
+  const d = (lastD - new Date(base.date)) / 864e5;
+  if (d <= 0) return null;
+  return {delta: last.followers - base.followers, days: d, perDay: (last.followers - base.followers) / d};
+}
+function eta(a) {
+  const f = followersOf(a), goal = goalOf(a), g = growth(ST.stats[a]?.history, 14);
+  if (f == null) return "";
+  if (f >= goal) return "Ziel erreicht 🎉";
+  if (!g || g.perDay <= 0) return "Tempo wird ab ein paar Tagen Daten berechnet";
+  const days = Math.ceil((goal - f) / g.perDay);
+  const when = new Date(Date.now() + days * 864e5).toLocaleDateString("de-DE", {month: "long", year: "numeric"});
+  const span = days < 14 ? `${days} Tagen` : days < 90 ? `${Math.round(days / 7)} Wochen` : `${Math.round(days / 30)} Monaten`;
+  return `Bei aktuellem Tempo in ca. ${span} (${when})`;
+}
+function milestones(goal) { return [...new Set([1000, 2500, 5000, 7500].filter(m => m < goal).concat(goal))]; }
+
+function goalBar(a, big) {
+  const f = followersOf(a) || 0, goal = goalOf(a), pct = Math.min(100, 100 * f / goal);
+  const ms = milestones(goal);
+  return `<div class="goalbar${big ? " big" : ""}"><div class="fill" style="width:${pct}%"></div>
+    ${ms.map(m => `<span class="tick ${f >= m ? "hit" : ""}" style="left:${100 * m / goal}%"><i></i><b>${m >= 1000 ? m / 1000 + "k" : m}</b></span>`).join("")}</div>`;
+}
+function goalMini(a) {
+  const st = ST.stats[a]; if (!st || followersOf(a) == null) return "";
+  const f = followersOf(a), goal = goalOf(a);
+  return `<div class="prog"><div class="row"><span>Follower-Ziel</span><b>${fmt(f)} / ${fmt(goal)}</b></div><div class="bar gbar"><div style="width:${Math.min(100, 100 * f / goal)}%"></div></div></div>`;
+}
+
+function analyticsView() {
+  const accs = ACCOUNTS.filter(a => ST.cfg[a]?.enabled || ST.stats[a]);
+  if (ST.anaAcc !== "all" && !accs.includes(ST.anaAcc)) ST.anaAcc = "all";
+  const sel = ST.anaAcc === "all" ? accs : [ST.anaAcc];
+  const withData = sel.filter(a => ST.stats[a]?.profile && Object.keys(ST.stats[a].profile).length);
+  const upd = withData.map(a => ST.stats[a].updated).sort().pop();
+  const head = `<div class="hero"><div><h1>Analytics</h1><p>${upd ? `Stand: ${relTime(upd)} · aktualisiert sich alle paar Stunden automatisch` : "Statistiken deiner verbundenen Accounts"}</p></div><div class="spacer"></div>
+    <button class="btn" data-a="statsnow">${icon("refresh")}Jetzt aktualisieren</button></div>
+    <div class="seg ana-seg"><button class="${ST.anaAcc === "all" ? "on" : ""}" data-a="ana" data-acc="all">Alle Accounts</button>${accs.map(a => `<button class="${ST.anaAcc === a ? "on" : ""}" data-a="ana" data-acc="${a}">${a}${ST.cfg[a]?.name ? " · " + esc(ST.cfg[a].name) : ""}</button>`).join("")}</div>`;
+  const problems = sel.map(a => {
+    const st = ST.stats[a];
+    if (!ST.paths.has(`state/${a}/token.enc`)) return `<div class="note">${idBadge(a)}<div><b>${a} ist noch nicht mit TikTok verbunden.</b><span>Ohne Verbindung keine Statistiken.</span></div><button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button></div>`;
+    if (st?.error === "scope") return `<div class="note">${idBadge(a)}<div><b>${a}: Analytics-Rechte fehlen.</b><span>In deiner TikTok-Developer-App unter <b>Scopes</b> „user.info.stats“, „user.info.profile“ und „video.list“ hinzufügen, dann neu verbinden.</span></div><button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Neu verbinden</button></div>`;
+    if (!st) return `<div class="note">${idBadge(a)}<div><b>${a}: Noch keine Daten.</b><span>Kommen mit dem nächsten Lauf des Planers, oder klick oben auf „Jetzt aktualisieren“.</span></div></div>`;
+    return "";
+  }).join("");
+  if (!withData.length) return head + `<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">${problems || '<div class="panel empty">Noch kein Account aktiv.</div>'}</div>`;
+
+  // Kennzahlen
+  const followers = withData.reduce((n, a) => n + (followersOf(a) || 0), 0);
+  const likes = withData.reduce((n, a) => n + (ST.stats[a].profile.likes_count || 0), 0);
+  const vids = withData.flatMap(a => (ST.stats[a].videos || []).map(v => ({...v, acc: a})));
+  const views = vids.reduce((n, v) => n + (v.view_count || 0), 0);
+  const inter = vids.reduce((n, v) => n + (v.like_count || 0) + (v.comment_count || 0) + (v.share_count || 0), 0);
+  const er = views ? (100 * inter / views) : null;
+  const delta = withData.reduce((n, a) => { const g = growth(ST.stats[a].history, 7); return g ? n + g.delta : n; }, 0);
+  const hasDelta = withData.some(a => growth(ST.stats[a].history, 7));
+
+  // Verlauf (Summe pro Tag)
+  const byDate = {};
+  withData.forEach(a => (ST.stats[a].history || []).forEach(h => { byDate[h.date] = (byDate[h.date] || 0) + h.followers; }));
+  const series = Object.entries(byDate).sort().map(([date, v]) => ({label: new Date(date).toLocaleDateString("de-DE", {day: "numeric", month: "short"}), v}));
+  const recent = [...vids].sort((x, y) => (y.create_time || 0) - (x.create_time || 0));
+  const bars = recent.slice(0, 20).reverse().map(v => ({label: v.create_time ? new Date(v.create_time * 1000).toLocaleDateString("de-DE", {day: "numeric", month: "short"}) : "", v: v.view_count || 0, title: v.title || v.video_description || ""}));
+  const top = [...vids].sort((x, y) => (y.view_count || 0) - (x.view_count || 0)).slice(0, 8);
+
+  const goals = withData.map(a => {
+    const f = followersOf(a), goal = goalOf(a), pct = Math.min(100, 100 * f / goal), g = growth(ST.stats[a].history, 7);
+    const nextM = milestones(goal).find(m => m > f);
+    return `<div class="goal">
+      <div class="goal-h">${idBadge(a)}<div class="t"><b>${esc(ST.cfg[a]?.name || ST.stats[a].profile.display_name || a)}</b><span>${ST.stats[a].profile.username ? "@" + esc(ST.stats[a].profile.username) : a}</span></div>
+        <div class="goal-n"><b>${fmt(f)}</b><span>von ${fmt(goal)} · ${pct < 10 ? pct.toFixed(1) : Math.round(pct)} %</span></div></div>
+      ${goalBar(a, ST.anaAcc !== "all")}
+      <div class="goal-f"><span>${g ? `<b class="${g.delta >= 0 ? "up" : "down"}">${g.delta >= 0 ? "+" : ""}${fmt(g.delta)}</b> in ${Math.round(g.days)} Tagen` : "Wachstum ab dem 2. Tag"}</span>
+        <span>${nextM && f < goal ? `Nächster Meilenstein: <b>${fmt(nextM)}</b> (noch ${fmt(nextM - f)})` : ""}</span></div>
+      <div class="goal-eta">${icon("clock")}${esc(eta(a))}</div></div>`;
+  }).join("");
+
+  return head + (problems ? `<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">${problems}</div>` : "") + `
+  <div class="section-h"><h2>Ziel: ${ST.anaAcc === "all" ? "10.000 Follower pro Account" : fmt(goalOf(ST.anaAcc)) + " Follower"}</h2></div>
+  <div class="goals ${ST.anaAcc === "all" ? "" : "single"}">${goals}</div>
+  <div class="stats" style="margin-top:16px">
+    <div class="stat"><div class="k">${icon("users")}Follower</div><div class="v">${fmt(followers)}</div><div class="s">${hasDelta ? `<span class="${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${fmt(delta)}</span> in 7 Tagen` : "Veränderung ab dem 2. Tag"}</div></div>
+    <div class="stat"><div class="k">${icon("spark")}Likes gesamt</div><div class="v">${fmt(likes)}</div><div class="s">auf allen Posts</div></div>
+    <div class="stat"><div class="k">${icon("play")}Aufrufe</div><div class="v">${fmt(views)}</div><div class="s">letzte ${vids.length} Posts</div></div>
+    <div class="stat"><div class="k">${icon("send")}Engagement-Rate</div><div class="v">${er == null ? "–" : er.toFixed(1).replace(".", ",") + " %"}</div><div class="s">Likes + Kommentare + Shares pro Aufruf</div></div>
+  </div>
+  <div class="charts">
+    <div class="panel chart-p"><div class="chart-h"><b>Follower-Verlauf</b><span>${ST.anaAcc === "all" ? "alle Accounts zusammen" : ST.anaAcc}</span></div>
+      ${series.length >= 2 ? `<div class="chart" data-chart="line" data-series='${esc(JSON.stringify(series))}'></div>` : `<div class="empty">Der Verlauf erscheint ab dem zweiten Tag mit Daten.</div>`}</div>
+    <div class="panel chart-p"><div class="chart-h"><b>Aufrufe der letzten Posts</b><span>${bars.length} Posts</span></div>
+      ${bars.length ? `<div class="chart" data-chart="bar" data-series='${esc(JSON.stringify(bars))}'></div>` : `<div class="empty">Noch keine veröffentlichten Posts gefunden.</div>`}</div>
+  </div>
+  <div class="section-h"><h2>Top-Posts</h2><span class="count">nach Aufrufen</span></div>
+  <div class="panel">${top.length ? `<div class="toprow head"><span></span><span>Post</span><span>Aufrufe</span><span>Likes</span><span>Kommentare</span><span>Shares</span><span>Rate</span></div>` + top.map(v => {
+    const r = v.view_count ? 100 * ((v.like_count || 0) + (v.comment_count || 0) + (v.share_count || 0)) / v.view_count : 0;
+    return `<a class="toprow" href="${esc(v.share_url || "#")}" target="_blank" rel="noopener"><span class="cover" style="${v.cover_image_url ? `background-image:url('${esc(v.cover_image_url)}')` : ""}"></span>
+      <span class="ttl"><b>${esc(v.title || v.video_description || "Ohne Titel")}</b><small>${ST.anaAcc === "all" ? v.acc + " · " : ""}${v.create_time ? new Date(v.create_time * 1000).toLocaleDateString("de-DE") : ""}</small></span>
+      <span>${fmt(v.view_count)}</span><span>${fmt(v.like_count)}</span><span>${fmt(v.comment_count)}</span><span>${fmt(v.share_count)}</span><span>${r.toFixed(1).replace(".", ",")} %</span></a>`;
+  }).join("") : `<div class="empty">Noch keine Posts.</div>`}</div>`;
+}
+
+/* einfache SVG-Diagramme mit Hover */
+function bindCharts() {
+  document.querySelectorAll("[data-chart]").forEach(el => {
+    const data = JSON.parse(el.dataset.series), type = el.dataset.chart;
+    const W = el.clientWidth || 520, H = 220, P = {l: 44, r: 12, t: 14, b: 26};
+    const max = Math.max(1, ...data.map(d => d.v)), min = type === "line" ? Math.min(...data.map(d => d.v)) : 0;
+    const lo = type === "line" ? Math.max(0, min - (max - min) * 0.15) : 0, hi = max + (max - lo) * 0.08 || 1;
+    const y = v => P.t + (H - P.t - P.b) * (1 - (v - lo) / (hi - lo));
+    const iw = W - P.l - P.r, step = iw / Math.max(1, type === "line" ? data.length - 1 : data.length);
+    const x = i => type === "line" ? P.l + i * step : P.l + i * step + step / 2;
+    const ticks = [0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3);
+    let g = ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${P.l - 8}" y="${y(t) + 4}" text-anchor="end" class="ax">${fmt(Math.round(t))}</text>`).join("");
+    const every = Math.ceil(data.length / 6);
+    g += data.map((d, i) => i % every === 0 || i === data.length - 1 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" class="ax">${esc(d.label)}</text>` : "").join("");
+    if (type === "line") {
+      const pts = data.map((d, i) => `${x(i)},${y(d.v)}`).join(" ");
+      g += `<polygon points="${P.l},${y(lo)} ${pts} ${x(data.length - 1)},${y(lo)}" class="area"/><polyline points="${pts}" class="line"/>`;
+      g += `<circle cx="${x(data.length - 1)}" cy="${y(data[data.length - 1].v)}" r="4.5" class="dot"/>`;
+    } else {
+      const bw = Math.max(3, Math.min(28, step - 4));
+      g += data.map((d, i) => { const top = y(d.v), h = Math.max(1, y(0) - top); return `<path class="barr" d="M${x(i) - bw / 2},${y(0)} v${-(h - Math.min(4, h))} q0,-${Math.min(4, h)} ${Math.min(4, bw / 2)},-${Math.min(4, h)} h${bw - 2 * Math.min(4, bw / 2)} q${Math.min(4, bw / 2)},0 ${Math.min(4, bw / 2)},${Math.min(4, h)} v${h - Math.min(4, h)} z"/>`; }).join("");
+    }
+    g += `<line class="cross" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="display:none"/>`;
+    g += data.map((d, i) => `<rect class="hit" data-i="${i}" x="${x(i) - step / 2}" y="${P.t}" width="${step}" height="${H - P.t - P.b}"/>`).join("");
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img">${g}</svg><div class="tip" hidden></div>`;
+    const tip = el.querySelector(".tip"), cross = el.querySelector(".cross");
+    el.querySelectorAll(".hit").forEach(r => {
+      r.addEventListener("mouseenter", () => {
+        const i = +r.dataset.i, d = data[i];
+        tip.hidden = false; tip.innerHTML = `<b>${fmt(d.v)}</b> ${type === "line" ? "Follower" : "Aufrufe"}<span>${esc(d.label)}${d.title ? " · " + esc(d.title.slice(0, 40)) : ""}</span>`;
+        tip.style.left = Math.min(W - 170, Math.max(0, x(i) - 80)) + "px"; tip.style.top = Math.max(0, y(d.v) - 58) + "px";
+        cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.style.display = "";
+      });
+      r.addEventListener("mouseleave", () => { tip.hidden = true; cross.style.display = "none"; });
+    });
+  });
+}
+window.addEventListener("resize", () => { if (ST.view === "analytics") bindCharts(); });

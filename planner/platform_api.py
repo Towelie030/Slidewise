@@ -29,9 +29,16 @@ def _fernet():
     return Fernet(env("TOKEN_KEY").encode())
 
 
+def _config() -> dict:
+    return json.loads((ROOT / "planner" / "accounts.json").read_text(encoding="utf-8"))
+
+
 def load_accounts() -> dict:
-    cfg = json.loads((ROOT / "bot" / "accounts.json").read_text(encoding="utf-8"))
-    return {k: v for k, v in cfg.items() if not k.startswith("_")}
+    return {k: v for k, v in _config().items() if not k.startswith("_")}
+
+
+def timezone_name() -> str:
+    return _config().get("_einstellungen", {}).get("zeitzone", "Europe/Berlin")
 
 
 def state_dir(account: str) -> Path:

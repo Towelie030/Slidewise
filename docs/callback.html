@@ -1,44 +1,73 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verbinden – Carousel Drafts</title><link rel="stylesheet" href="style.css"></head><body>
-<h1>Bot mit TikTok verbinden</h1>
-<div id="result"></div>
-<div id="setup">
-  <h2>1. Geheimen Schlüssel erzeugen</h2>
-  <p>Diesen Schlüssel als GitHub-Secret <code>TOKEN_KEY</code> speichern. Er verschlüsselt deine TikTok-Zugangsdaten im Repo.</p>
-  <button onclick="genKey()">Schlüssel erzeugen</button><div class="box" id="key" hidden></div>
-  <h2>2. Mit TikTok verbinden</h2>
-  <p>Client Key aus deiner TikTok-Developer-App einfügen (das ist <b>nicht</b> das Client Secret):</p>
-  <input id="ck" placeholder="Client Key, z. B. sbaw1234abcd…">
-  <p><b>Mehrere Accounts?</b> Melde dich bei TikTok mit genau dem Konto an, das du verbinden willst. Für jedes Konto einmal durchführen.</p>
-  <button onclick="go()">Mit TikTok verbinden</button>
-  <p style="font-size:.9rem;color:#555">Weiterleitungs-URL, die in der TikTok-App unter Login Kit eingetragen sein muss:<br><span class="box" id="redir" style="display:inline-block"></span></p>
-</div>
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<script>if(localStorage.getItem('cd.theme')==='light')document.documentElement.dataset.theme='light'</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbinden – Carousel Drafts</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<main class="setup" id="main">
+  <div class="mark" style="width:46px;height:46px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>
+  <h1 id="h">TikTok verbinden</h1>
+  <p class="lead" id="lead">Diese Seite empfängt die Freigabe von TikTok.</p>
+  <div id="box"></div>
+
+  <details class="card" id="manual" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Manuell einrichten (ohne Steuerzentrale)</summary>
+    <div class="form" style="margin-top:14px">
+      <div class="field"><label>1. Geheimen Schlüssel erzeugen</label>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:13.5px">Als GitHub-Secret <code>TOKEN_KEY</code> speichern. Er verschlüsselt deine TikTok-Zugangsdaten im Repo.</p>
+        <button class="btn sm" onclick="genKey()">Schlüssel erzeugen</button><div class="card" id="key" hidden style="margin-top:8px;word-break:break-all;font-family:ui-monospace,monospace"></div></div>
+      <div class="field"><label>2. Mit TikTok verbinden</label>
+        <input class="input" id="ck" placeholder="Client Key aus deiner TikTok-Developer-App">
+        <input class="input" id="acc" placeholder="Account, z. B. S1" style="margin-top:8px" value="S1">
+        <div style="margin-top:8px"><button class="btn accent" onclick="go()">Mit TikTok verbinden</button></div>
+        <div class="hint">Melde dich bei TikTok mit genau dem Konto an, das zu diesem Account gehört.</div></div>
+      <div class="field"><label>Weiterleitungs-URL für die TikTok-App (Login Kit)</label><code id="redir" style="word-break:break-all"></code></div>
+    </div></details>
+  <p style="margin-top:6px"><a href="./">← Zur Steuerzentrale</a></p>
+</main>
 <script>
 const redirect = location.origin + location.pathname;
 document.getElementById('redir').textContent = redirect;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function genKey(){
   const b = crypto.getRandomValues(new Uint8Array(32));
   const k = btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_');
   const el = document.getElementById('key'); el.textContent = k; el.hidden = false;
 }
 function go(){
-  const ck = document.getElementById('ck').value.trim();
-  if(!ck){alert('Bitte Client Key einfügen');return;}
-  const state = Math.random().toString(36).slice(2);
-  sessionStorage.setItem('tt_state', state);
-  const p = new URLSearchParams({client_key:ck, response_type:'code', scope:'user.info.basic,video.upload', redirect_uri:redirect, state, disable_auto_auth:'1'});
+  const ck = document.getElementById('ck').value.trim(), acc = document.getElementById('acc').value.trim().toUpperCase() || 'S1';
+  if(!ck){ document.getElementById('ck').focus(); return; }
+  const state = acc + '.' + Math.random().toString(36).slice(2);
+  sessionStorage.setItem('tt_state', state); sessionStorage.setItem('tt_account', acc);
+  const p = new URLSearchParams({client_key:ck, response_type:'code', scope:'user.info.basic,user.info.profile,user.info.stats,video.upload,video.list', redirect_uri:redirect, state, disable_auto_auth:'1'});
   location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p.toString();
 }
-const q = new URLSearchParams(location.search), r = document.getElementById('result');
-if(q.get('code')){
-  const okState = q.get('state') === sessionStorage.getItem('tt_state');
-  document.getElementById('setup').hidden = true;
-  r.innerHTML = okState
-    ? '<p class="ok"><b>TikTok hat zugestimmt.</b> Kopiere diesen Code und füge ihn sofort im GitHub-Workflow „TikTok verbinden“ ein:</p><div class="box" id="code"></div><button onclick="navigator.clipboard.writeText(document.getElementById(\'code\').textContent);this.textContent=\'Kopiert ✓\'">Code kopieren</button>'
-    : '<p class="err">Sicherheitsprüfung fehlgeschlagen (state passt nicht). Bitte über diese Seite neu verbinden.</p>';
-  if(okState) document.getElementById('code').textContent = q.get('code');
-} else if(q.get('error')){
-  r.innerHTML = '<p class="err">TikTok meldet: ' + (q.get('error_description')||q.get('error')).replace(/</g,'&lt;') + '</p>';
+const box = document.getElementById('box'), q = new URLSearchParams(location.search);
+const set = (h, lead, html) => { document.getElementById('h').textContent = h; document.getElementById('lead').innerHTML = lead; box.innerHTML = html || ''; };
+function showCode(code, acc){
+  set('Fast geschafft', `Kopiere den Code und füge ihn sofort auf GitHub im Workflow „TikTok verbinden“ ein (Account: <b>${esc(acc || 'S1')}</b>).`,
+    `<div class="card" style="word-break:break-all;font-family:ui-monospace,monospace" id="code">${esc(code)}</div>
+     <div><button class="btn accent" onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);this.textContent='Kopiert ✓'">Code kopieren</button></div>`);
 }
+(async () => {
+  if (q.get('error')) { set('Nicht verbunden', 'TikTok meldet: ' + esc(q.get('error_description') || q.get('error')) + '<br><br>Tipp: Prüfe in deiner TikTok-Developer-App unter <b>Scopes</b>, dass user.info.basic, user.info.profile, user.info.stats, video.upload und video.list aktiv sind.'); return; }
+  const code = q.get('code'); if (!code) return;
+  document.getElementById('manual').open = false;
+  if (q.get('state') !== sessionStorage.getItem('tt_state')) { set('Sicherheitsprüfung fehlgeschlagen', 'Bitte den Vorgang neu über die Steuerzentrale starten.'); return; }
+  const acc = sessionStorage.getItem('tt_account') || (q.get('state') || '').split('.')[0];
+  let S = {}; try { S = JSON.parse(localStorage.getItem('cd.settings') || '{}'); } catch {}
+  history.replaceState(null, '', location.pathname);       // Code nicht in der Adresszeile lassen
+  if (!S.token || !S.owner || !S.repo) { showCode(code, acc); return; }
+  set('Verbinde ' + acc + ' …', 'Einen Moment, ich gebe die Freigabe an deinen Planer weiter.');
+  try {
+    const r = await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}`, {headers: {Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github+json'}});
+    const repo = await r.json(); if (!r.ok) throw new Error(repo.message);
+    const d = await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/actions/workflows/connect.yml/dispatches`, {method: 'POST',
+      headers: {Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'},
+      body: JSON.stringify({ref: repo.default_branch, inputs: {account: acc, code}})});
+    if (!d.ok) throw new Error((await d.json().catch(() => ({}))).message || ('Fehler ' + d.status));
+    sessionStorage.removeItem('tt_state');
+    set(acc + ' wird verbunden ✓', 'Der Planer speichert die Verbindung jetzt. In etwa 30 Sekunden steht der Account in der Steuerzentrale auf „Aktiv“.',
+      `<div><a class="btn accent" href="./">Zur Steuerzentrale</a></div>`);
+  } catch (e) { showCode(code, acc); box.insertAdjacentHTML('afterbegin', `<p class="lead" style="color:var(--err)">Automatisch ging es nicht (${esc(e.message)}). Mach es so:</p>`); }
+})();
 </script>
 </body></html>

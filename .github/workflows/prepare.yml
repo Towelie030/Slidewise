@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tiktok-bot
+  group: carousel-drafts
   cancel-in-progress: false
 
 jobs:
@@ -21,15 +21,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r bot/requirements.txt
+      - run: pip install -r planner/requirements.txt
       - name: Bilder in JPG umwandeln und verkleinern
-        working-directory: bot
+        working-directory: planner
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python prepare.py
       - name: Speichern
         run: |
-          git config user.name "tiktok-bot"
-          git config user.email "tiktok-bot@users.noreply.github.com"
+          git config user.name "carousel-drafts"
+          git config user.email "carousel-drafts@users.noreply.github.com"
           git add -A docs/
-          git diff --cached --quiet || (git commit -m "Bot: Bilder vorbereitet" && git push)
+          git diff --cached --quiet || (git commit -m "Planer: Bilder vorbereitet" && git push)

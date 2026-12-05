@@ -1,12 +1,15 @@
 {
-  "_hilfe": "Pro Account alles frei einstellbar. name = welches TikTok-Konto das ist (nur zur Erinnerung). enabled = true/false (an/aus). post_times_utc = Uhrzeiten als volle Stunden in UTC (Winter: deutsche Zeit minus 1, Sommer minus 2); mehr Uhrzeiten = mehr Posts pro Tag, Empfehlung höchstens 4 (TikTok erlaubt max. 5 offene Entwürfe pro 24 h). is_aigc = als KI-Inhalt kennzeichnen. Captions: Hat ein Post keine eigene .txt-Datei, schreibt der Bot sie selbst: mit Claude nach stil/sprache (wenn das Secret ANTHROPIC_API_KEY gesetzt ist), sonst aus default_title/default_description. hashtags kommen immer dazu. Captions werden nur EINMAL für alle neuen Posts in einer Anfrage erstellt und als .txt gespeichert. rotation = true: wenn alle Posts durch sind, fängt der Account von vorne an, bis du ihn mit enabled=false stoppst.",
+  "_hilfe": "Am einfachsten über die Steuerzentrale (https://DEINNAME.github.io/carousel-drafts/) bearbeiten. post_times = Uhrzeiten (volle Stunden) in der Zeitzone aus _einstellungen, Sommer/Winterzeit wird automatisch beachtet. Empfehlung höchstens 4 pro Tag (TikTok erlaubt max. 5 offene Entwürfe pro 24 h). rotation = nach dem letzten Post von vorne beginnen. Captions ohne .txt werden einmalig in einer Anfrage erstellt (Claude, wenn Secret ANTHROPIC_API_KEY gesetzt, sonst default_title/default_description) und gespeichert. hashtags kommen immer dazu.",
+  "_einstellungen": {
+    "zeitzone": "Europe/Berlin"
+  },
   "S1": {
     "name": "",
     "enabled": true,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -19,10 +22,10 @@
   "S2": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -35,10 +38,10 @@
   "S3": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -51,10 +54,10 @@
   "S4": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -67,10 +70,10 @@
   "S5": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -83,10 +86,10 @@
   "S6": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -99,10 +102,10 @@
   "S7": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -115,10 +118,10 @@
   "S8": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -131,10 +134,10 @@
   "S9": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
@@ -147,10 +150,10 @@
   "S10": {
     "name": "",
     "enabled": false,
-    "post_times_utc": [
-      9,
-      13,
-      17
+    "post_times": [
+      10,
+      14,
+      18
     ],
     "rotation": true,
     "is_aigc": false,
