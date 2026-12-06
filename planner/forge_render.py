@@ -1,6 +1,6 @@
 """Autoforge RENDER: macht aus einer approved Idea ein fertiges 1080x1920-Video (Content-Modus).
 
-Ablauf pro Idea: Voiceover (Kokoro) -> Bilder (kostenlos, mit Ersatz-Hintergrund) -> Animation (Remotion)
+Ablauf pro Idea: Voiceover (Kokoro) -> Bilder (kostenlos, mit Ersatz-Hintergrund) -> Animation (HyperFrames)
 -> Release-Datei "videos" -> Post-Ordner im TikTok-Account (docs/S<n>/posts/<id>/), den Slidewise zu den Zeiten
 des Accounts als Entwurf in die TikTok-Inbox legt. Status danach: "done".
 Fortschritt steht in item.render {stage, pct, at, error} und wird zwischendurch committed (Anzeige in der Steuerzentrale).
@@ -18,10 +18,12 @@ from pathlib import Path
 
 import requests
 
+import forge_hf
+
 REPO = Path(__file__).resolve().parent.parent
 FORGE = REPO / "forge"
-RM = Path(__file__).resolve().parent / "remotion"
-JOB = RM / "public" / "job"
+HFD = Path(__file__).resolve().parent / "hyperframes"
+JOB = HFD / "job"
 MAX_PER_RUN = int(os.environ.get("RENDER_MAX", "2"))
 FPS = 30
 OFFLINE = os.environ.get("RENDER_OFFLINE") == "1"      # Test: keine Bilder aus dem Netz
@@ -83,13 +85,13 @@ def fetch_image(visual, style, dest, seed):
     return False
 
 
-def timing(scenes, total_frames):
-    """Szenen teilen sich die Sprechdauer nach Textlänge (Voiceover ist ein Stück)."""
-    w = [max(8, len(s.get("text", ""))) + 18 for s in scenes]
-    tot = sum(w); out, t = [], 0
+def timing(scenes, total):
+    """Szenen teilen sich die Gesamtdauer: nach Gewicht aus dem Script (weight 1-5), sonst nach Textlänge."""
+    w = [float(s.get("weight") or 0) * 10 or (max(8, len(s.get("text", ""))) + 18) for s in scenes]
+    tot = sum(w); out, t = [], 0.0
     for i, x in enumerate(w):
-        n = total_frames - t if i == len(w) - 1 else round(total_frames * x / tot)
-        out.append((t, n)); t += n
+        n = total - t if i == len(w) - 1 else round(total * x / tot, 3)
+        out.append((round(t, 3), n)); t += n
     return out
 
 
@@ -109,40 +111,34 @@ def render_one(item, proj):
     else:
         from forge_tts import synth
         dur, words = synth(vo, JOB / "voice.wav")
-    frames = int((dur + 0.8) * FPS)
-    tm = timing(scenes, frames)
+    total = round(dur + 0.8, 3)
+    tm = timing(scenes, total)
 
     progress(iid, "images", 30)
     style = proj.get("style") or proj.get("niche") or ""
     sc = []
     for i, s in enumerate(scenes):
-        img = f"job/s{i}.jpg"
-        ok = fetch_image(s.get("visual", ""), style, RM / "public" / img, sum(map(ord, iid)) % 1000 + i)
-        sc.append({"text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "frames": tm[i][1]})
+        img = f"s{i}.jpg"
+        ok = fetch_image(s.get("visual", ""), style, JOB / img, sum(map(ord, iid)) % 1000 + i)
+        sc.append({"text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "dur": tm[i][1],
+                   "motion": s.get("motion"), "fx": s.get("fx"), "trans": s.get("trans")})
         progress(iid, "images", 30 + int(20 * (i + 1) / len(scenes)))
 
     wm = proj.get("watermark") or {}
     logo = ""
     if wm.get("file") and (REPO / wm["file"]).exists():
-        logo = "job/logo.png"; shutil.copy(REPO / wm["file"], RM / "public" / logo)
+        logo = "logo.png"; shutil.copy(REPO / wm["file"], JOB / logo)
     claim = (wm.get("claim_text") or "") if wm.get("claim", True) else ""
-    props = {"fps": FPS, "frames": frames, "color": proj.get("color") or "#3d7bf0", "title": item.get("title", ""),
-             "voice": "job/voice.wav", "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words}
-    pj = RM / "out" / "props.json"; pj.parent.mkdir(exist_ok=True); pj.write_text(json.dumps(props), encoding="utf-8")
+    shutil.copy(forge_hf.gsap_file(), JOB / "gsap.min.js")
+    props = {"color": proj.get("color") or "#3d7bf0", "duration": total, "voice": "voice.wav",
+             "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words}
+    forge_hf.build(props, JOB)
+    for f in ("hyperframes.json", "meta.json"): shutil.copy(HFD / f, JOB / f)
 
     progress(iid, "video", 55)
-    out = RM / "out" / f"{iid}.mp4"
-    cmd = ["npx", "remotion", "render", "src/index.ts", "Main", str(out), f"--props={pj}", "--log=warn", "--concurrency=2"]
-    if os.environ.get("REMOTION_CHROME"): cmd += [f"--browser-executable={os.environ['REMOTION_CHROME']}", "--chrome-mode=headless-shell"]
-    p = subprocess.Popen(cmd, cwd=RM, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    last, tail = 0, []
-    for line in p.stdout:
-        tail = (tail + [line.strip()])[-6:]
-        m = re.search(r"Rendered (\d+)/(\d+)", line)
-        if m:
-            pct = 55 + int(35 * int(m.group(1)) / int(m.group(2)))
-            if pct >= last + 10: last = pct; progress(iid, "video", pct)
-    if p.wait() != 0 or not out.exists(): raise RuntimeError("Remotion: " + " | ".join(tail)[-250:])
+    out = HFD / "out" / f"{iid}.mp4"
+    out.parent.mkdir(exist_ok=True)
+    forge_hf.render(JOB, out)
     return out
 
 

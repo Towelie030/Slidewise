@@ -1,6 +1,6 @@
 name: Autoforge RENDER
 
-# Rendert approved Ideas zu fertigen Videos (Content-Modus): Kokoro-Voiceover, Bilder, Remotion-Animation.
+# Rendert approved Ideas zu fertigen Videos (Content-Modus): Kokoro-Voiceover, Bilder, HyperFrames-Animation.
 # Läuft nach jedem Approve (Änderung an forge/queue.json) und alle 30 Minuten als Sicherheitsnetz.
 on:
   push:
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.chk.outputs.n != '0'
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Werkzeuge installieren
         if: steps.chk.outputs.n != '0'
         run: |
@@ -58,7 +58,7 @@ jobs:
           pip install -q requests soundfile numpy
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4"
-          cd planner/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+          cd planner/hyperframes && npm ci --no-audit --no-fund && npx --no-install hyperframes browser ensure
       - name: Git-Identität
         run: |
           git config user.name "slidewise"

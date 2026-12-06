@@ -278,7 +278,8 @@ function fPlayModal(id) {
   const q = fItem(id); if (!q) return; const p = fProj(q.project);
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(q.title || "Video")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
-      <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p></div></div>`;
+      <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p>
+      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
   $("#modal").classList.add("on");
 }
 
@@ -333,6 +334,18 @@ document.addEventListener("click", e => {
   if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
   if (f === "addscene") { const box = $("#fScenes"); box.insertAdjacentHTML("beforeend", fSceneRow({}, box.children.length, false)); box.lastElementChild.querySelector("input").focus(); return; }
   if (f === "delscene") { const box = $("#fScenes"); if (box.children.length > 1) el.closest(".fscene").remove(); [...box.children].forEach((r, i) => r.querySelector(".fscene-n").textContent = i + 1); return; }
+  if (f === "vdel") {   // fertiges Video löschen: Datei im Release, ggf. Post-Ordner im Account und der Eintrag
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + "Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Video löschen"; }, 3000); return; }
+    return busy(el, async () => {
+      const q = fItem(id); if (!q) return;
+      try { const rel = await gh(`${R()}/releases/tags/videos`), a = (rel.assets || []).find(x => x.name === `forge_${id}.mp4`); if (a) await gh(`${R()}/releases/assets/${a.id}`, {method: "DELETE"}); }
+      catch (err) { if (err.status !== 404) throw err; }
+      let files = [];
+      if (/^S\d+$/.test(q.handoff || "")) { try { files = (await gh(`${R()}/contents/docs/${q.handoff}/posts/${id}?ref=${ST.branch}`)).map(x => ({path: x.path, del: true})); } catch (err) { if (err.status !== 404) throw err; } }
+      FG.deleted.add(id); delete FG.chat[id]; FG.queue = FG.queue.filter(x => x.id !== id);
+      await forgeSave(["queue"], `Video gelöscht: ${q.title}`, files); toast("Video gelöscht."); closeModal(); render();
+    });
+  }
   if (f === "qdel" || f === "pdel") {
     if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + "Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Löschen"; }, 3000); return; }
     return busy(el, async () => {

@@ -20,8 +20,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent / "forge"
-MODEL = "claude-opus-5-5"
-PRICE_IN, PRICE_OUT = 4.0 / 1e6, 20.0 / 1e6     # $ pro Token (Claude Opus 5.5)
+MODEL = "claude-haiku-5-5"      # günstig: Scripts brauchen kein großes Modell
+PRICE_IN, PRICE_OUT = 1.0 / 1e6, 5.0 / 1e6      # $ pro Token (Claude Haiku 5.5, grob)
 MAX_PER_RUN = 10
 SLOT_WINDOW = timedelta(minutes=45)   # ein Slot feuert nur kurz nach seiner Zeit, nie nachträglich
 
@@ -54,8 +54,13 @@ SCHEMA = {
         "title": {"type": "string"},
         "hook": {"type": "string"},
         "scenes": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["visual", "text"],
-            "properties": {"visual": {"type": "string"}, "text": {"type": "string"}}}},
+            "type": "object", "additionalProperties": False, "required": ["visual", "text", "motion", "fx", "trans", "weight"],
+            "properties": {
+                "visual": {"type": "string"}, "text": {"type": "string"},
+                "motion": {"type": "string", "enum": ["push_in", "pull_out", "pan_left", "pan_right", "drift_up", "drift_down"]},
+                "fx": {"type": "string", "enum": ["pop", "slide", "stamp", "rise", "split"]},
+                "trans": {"type": "string", "enum": ["fade", "flash", "wipe", "zoom"]},
+                "weight": {"type": "integer"}}}},
         "voiceover": {"type": "string"},
     },
 }
@@ -65,8 +70,16 @@ Rules:
 - Everything in the script (title, hook, on-screen text, voiceover) is in ENGLISH.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
-- 5 to 8 scenes. Each scene: "visual" = what is shown (concrete, animatable with motion graphics / simple AI images),
+- 5 to 8 scenes. Plan the whole video first: hook, build-up with one new idea per scene, payoff, closing question.
+  Each scene has:
+  "visual" = a detailed image prompt (60-100 words): subject, setting, composition for a vertical frame, lighting, colours,
+    camera angle, art style. Keep ONE consistent art style and colour palette across all scenes. No text or letters in the image.
   "text" = short on-screen text (max ~6 words, may be empty).
+  "motion" = camera move on the image: push_in (reveal/focus), pull_out (context), pan_left/pan_right (comparison),
+    drift_up/drift_down (calm). Vary it, never the same twice in a row.
+  "fx" = text effect: pop (energy), slide (steps), stamp (key fact or number), rise (calm explanation), split (contrast).
+  "trans" = transition into the scene: fade (smooth), flash (surprise), wipe (next step), zoom (big reveal).
+  "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
 - Voiceover: natural spoken English, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
 - End with a question to the viewer and a short call to follow.
 - No invented facts or numbers. If the topic needs current facts you cannot know, keep it general or ask.
@@ -104,13 +117,11 @@ def build_prompt(project, item, chat, titles=()):
 def ask_claude(project, item, chat, titles=()):
     import anthropic
     client = anthropic.Anthropic()
-    resp = client.beta.messages.create(
+    resp = client.messages.create(
         model=MODEL,
         max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
         system=RULES,
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
         messages=[{"role": "user", "content": build_prompt(project, item, chat, titles)}],
     )
     cost = resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
@@ -233,7 +244,8 @@ def main():
         item.update({
             "title": data["title"].strip() or item.get("title") or "Untitled",
             "hook": data["hook"].strip(),
-            "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip()} for s in data["scenes"]],
+            "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "motion": s["motion"], "fx": s["fx"],
+                        "trans": s["trans"], "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "status": "review", "auto": True, "updated": now(),
         })
