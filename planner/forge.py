@@ -54,13 +54,14 @@ SCHEMA = {
         "title": {"type": "string"},
         "hook": {"type": "string"},
         "scenes": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["visual", "text", "motion", "fx", "trans", "weight"],
+            "type": "object", "additionalProperties": False, "required": ["visual", "text", "motion", "fx", "trans", "weight", "physics"],
             "properties": {
                 "visual": {"type": "string"}, "text": {"type": "string"},
                 "motion": {"type": "string", "enum": ["push_in", "pull_out", "pan_left", "pan_right", "drift_up", "drift_down"]},
                 "fx": {"type": "string", "enum": ["pop", "slide", "stamp", "rise", "split"]},
                 "trans": {"type": "string", "enum": ["fade", "flash", "wipe", "zoom"]},
-                "weight": {"type": "integer"}}}},
+                "weight": {"type": "integer"},
+                "physics": {"type": "string", "enum": ["none", "pile", "bounce", "rain"]}}}},
         "voiceover": {"type": "string"},
         "style": {"type": "string"},
     },
@@ -84,6 +85,8 @@ Rules:
     drift_up/drift_down (calm). Vary it, never the same twice in a row.
   "fx" = text effect: pop (energy), slide (steps), stamp (key fact or number), rise (calm explanation), split (contrast).
   "trans" = transition into the scene: fade (smooth), flash (surprise), wipe (next step), zoom (big reveal).
+  "physics" = optional cartoon physics overlay (falling, bouncing objects): none (default, most scenes), pile (things stack up,
+    amounts, collecting), bounce (energy, joy, surprise), rain (flood, abundance, chaos). Use in at most 2 scenes per video.
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
 - Voiceover: natural spoken English, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
 - End with a question to the viewer and a short call to follow.
@@ -259,7 +262,7 @@ def main():
             "title": data["title"].strip() or item.get("title") or "Untitled",
             "hook": data["hook"].strip(),
             "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "motion": s["motion"], "fx": s["fx"],
-                        "trans": s["trans"], "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
+                        "trans": s["trans"], "physics": s.get("physics", "none"), "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "status": "review", "auto": True, "updated": now(),
         })

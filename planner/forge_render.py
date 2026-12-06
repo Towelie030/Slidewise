@@ -125,7 +125,7 @@ def render_one(item, proj):
         img = f"s{i}.jpg"
         ok = fetch_image(s.get("visual", ""), style, JOB / img, sum(map(ord, iid)) % 1000 + i)
         sc.append({"text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "dur": tm[i][1],
-                   "motion": s.get("motion"), "fx": s.get("fx"), "trans": s.get("trans")})
+                   "motion": s.get("motion"), "fx": s.get("fx"), "trans": s.get("trans"), "physics": s.get("physics")})
         progress(iid, "images", 30 + int(20 * (i + 1) / len(scenes)))
 
     wm = proj.get("watermark") or {}
@@ -134,6 +134,7 @@ def render_one(item, proj):
         logo = "logo.png"; shutil.copy(REPO / wm["file"], JOB / logo)
     claim = (wm.get("claim_text") or "") if wm.get("claim", True) else ""
     shutil.copy(forge_hf.gsap_file(), JOB / "gsap.min.js")
+    shutil.copy(forge_hf.matter_file(), JOB / "matter.min.js")
     props = {"color": proj.get("color") or "#3d7bf0", "duration": total, "voice": "voice.wav",
              "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words}
     forge_hf.build(props, JOB)

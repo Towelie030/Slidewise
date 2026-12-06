@@ -17,6 +17,32 @@ HF = Path(__file__).resolve().parent / "hyperframes"
 MOTIONS = ["push_in", "pull_out", "pan_left", "pan_right", "drift_up", "drift_down"]
 FX = ["pop", "slide", "stamp", "rise", "split"]
 TRANS = ["fade", "flash", "wipe", "zoom"]
+PHYSICS = {   # matter.js: (Anzahl, Größe min/max, Rückprall)
+    "pile": (18, 70, 120, 0.25), "bounce": (8, 100, 150, 0.85), "rain": (34, 45, 80, 0.35)}
+PAL = ["#ff5d73", "#ffb347", "#ffe14a", "#5fd38d", "#4db8ff", "#a78bfa", "#ff8ad8"]
+
+
+def _physics(sid, kind, st, d, seed):
+    """Cartoon-Objekte fallen und stapeln sich (matter.js). Die Simulation läuft einmal beim Laden mit festem Zeitschritt
+    und eigenem Zufall (immer gleiches Ergebnis), jede Position wird als GSAP-Keyframe gesetzt, damit das Rendern
+    beliebig springen kann. Gibt (html, js) zurück."""
+    n, lo, hi, rest = PHYSICS[kind]
+    frames = int(d * 30) + 1
+    html_ = f'<div id="{sid}p" class="abs phys"></div>'
+    js = f"""(function(){{
+ var M=Matter,seed={seed},rnd=function(){{seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+ var eng=M.Engine.create();eng.gravity.y=1.1;var FL=1230,W2={W};
+ M.World.add(eng.world,[M.Bodies.rectangle(W2/2,FL+60,W2*3,120,{{isStatic:true}}),M.Bodies.rectangle(-60,900,120,4000,{{isStatic:true}}),M.Bodies.rectangle(W2+60,900,120,4000,{{isStatic:true}})]);
+ var pal={json.dumps(PAL)},root=document.getElementById("{sid}p"),bs=[];
+ for(var i=0;i<{n};i++){{var sz={lo}+rnd()*({hi}-{lo}),x=120+rnd()*(W2-240),y=-120-i*{900 if kind == "rain" else 260}/{n}*{(n / 6) if kind != "rain" else 1}-rnd()*80,c=pal[Math.floor(rnd()*pal.length)],circ=rnd()<.55,
+  b=circ?M.Bodies.circle(x,y,sz/2,{{restitution:{rest},friction:.3}}):M.Bodies.rectangle(x,y,sz,sz*(.7+rnd()*.5),{{restitution:{rest},friction:.3,chamfer:{{radius:sz*.22}}}});
+  M.Body.setAngle(b,rnd()*6.28);M.World.add(eng.world,b);
+  var e=document.createElement("div");e.className="pb";e.style.cssText="width:"+sz+"px;height:"+(circ?sz:sz*.9)+"px;background:"+c+";border-radius:"+(circ?"50%":"22%");
+  e.innerHTML='<i></i><u></u><u></u>';root.appendChild(e);gsap.set(e,{{xPercent:-50,yPercent:-50,x:x,y:y}});bs.push({{b:b,e:e,k:[]}});}}
+ for(var f=0;f<{frames};f++){{M.Engine.update(eng,1000/30);bs.forEach(function(o){{o.k.push({{x:o.b.position.x,y:o.b.position.y,rotation:o.b.angle*57.2958,duration:1/30,ease:"none"}})}})}}
+ bs.forEach(function(o){{tl.to(o.e,{{keyframes:o.k}},{st:.3f})}});
+}})();"""
+    return html_, js
 
 
 def _hsl(hexcol, dh=0, s=1.0, l=1.0):
@@ -70,12 +96,15 @@ def build(props, dest):
         img = f'<img id="{sid}i" class="abs" src="{_e(s["image"])}" alt="">' if s.get("image") else \
             f'<div id="{sid}i" class="abs shapes"><i></i><i></i><i></i></div>'
         text = s.get("text", "").strip()
+        ph = s.get("physics") if s.get("physics") in PHYSICS else ""
+        phh, phj = _physics(sid, ph, st, d, 1000 + i * 77) if ph else ("", "")
         words = "".join(f'<span class="w">{_e(w)}</span> ' for w in text.split())
         parts.append(
             f'<div id="{sid}" class="clip abs scene" data-start="{st:.3f}" data-duration="{d:.3f}" data-track-index="{i + 1}">'
-            f'{img}<div class="abs shade"></div>'
+            f'{img}<div class="abs shade"></div>{phh}'
             f'<div id="{sid}w" class="abs wipe"></div>'
             f'<div id="{sid}t" class="stext {fx}">{words}</div></div>')
+        if phj: js.append(phj)
         # Kamerabewegung: langsame Fahrt über die ganze Szene
         z0, z1, x0, x1, y0, y1 = {
             "push_in": (1.05, 1.22, 0, 0, 0, 0), "pull_out": (1.25, 1.06, 0, 0, 0, 0),
@@ -138,6 +167,7 @@ def build(props, dest):
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width={W}, height={H}">
 <script src="gsap.min.js"></script>
+<script src="matter.min.js"></script>
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
@@ -155,6 +185,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
 .stext{{position:absolute;left:70px;right:70px;top:300px;text-align:center;font:900 100px/1.04 Inter,'Helvetica Neue',Arial,sans-serif;
  color:#fff;text-transform:uppercase;letter-spacing:-2px;text-shadow:0 8px 34px rgba(0,0,0,.6)}}
 .stext .w{{display:inline-block}}
+.phys{{pointer-events:none}}
+.pb{{position:absolute;left:0;top:0;border:7px solid #1d1530;box-shadow:0 10px 0 rgba(0,0,0,.28)}}
+.pb i{{position:absolute;left:18%;top:14%;width:26%;height:16%;border-radius:50%;background:rgba(255,255,255,.55)}}
+.pb u{{position:absolute;top:44%;width:11%;height:15%;border-radius:50%;background:#1d1530}}
+.pb u:nth-of-type(1){{left:30%}}.pb u:nth-of-type(2){{right:30%}}
 .subs{{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:center;align-content:flex-end;padding:0 60px 400px;
  font:800 78px/1.15 Inter,Arial,sans-serif;text-shadow:0 4px 24px rgba(0,0,0,.85)}}
 .sw{{display:inline-block;margin:0 6px;color:#fff;-webkit-text-stroke:3px rgba(0,0,0,.35);paint-order:stroke fill}}
@@ -190,3 +225,9 @@ def render(job, out, log=print):
     if p.returncode != 0 or not Path(out).exists():
         tail = " | ".join((p.stdout + p.stderr).strip().splitlines()[-6:])
         raise RuntimeError("HyperFrames: " + tail[-250:])
+
+
+def matter_file():
+    p = HF / "node_modules" / "matter-js" / "build" / "matter.min.js"
+    if not p.exists(): raise RuntimeError("matter-js fehlt: npm ci in planner/hyperframes")
+    return p
