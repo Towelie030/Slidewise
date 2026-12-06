@@ -12,8 +12,8 @@ import requests
 from folder_sets import build_sets
 from zoneinfo import ZoneInfo
 from platform_api import timezone_name
-from platform_api import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url, state_dir
-from insights import active_group, finalize_caption, match_videos, order_sets, post_scores
+from platform_api import _config, ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url, state_dir
+from insights import LIB, theme_of, active_group, finalize_caption, lib_share, match_videos, order_sets, post_scores
 
 TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
@@ -92,10 +92,19 @@ def load_groups():
         return {}
 
 
+def library_sets(account, cfg, accounts, groups):
+    lib_cfg = {**cfg, **_config().get(LIB, {})}
+    lib = [s for s in build_sets(LIB, ROOT / "docs", lib_cfg)
+           if not _config().get(LIB, {}).get("batches", {}).get(theme_of(s["id"]), {}).get("pausiert")]
+    elsewhere = {p["id"] for a in accounts if a != account for p in load_posted(a) if is_ok(p)}
+    return lib_share(lib, account, cfg, accounts, groups, elsewhere)
+
+
 def post_one(account, cfg, accounts):
-    sets = load_sets(account, cfg)
-    posted = load_posted(account)
     groups = load_groups()
+    sets = load_sets(account, cfg) + library_sets(account, cfg, accounts, groups)
+    posted = load_posted(account)
+    cfg = {**cfg, "batches": {**_config().get(LIB, {}).get("batches", {}), **cfg.get("batches", {})}}
     wanted = order_sets([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg, groups=groups)
     if not wanted:
         print(f"[{account}] Keine aktiven Posts (Ordner docs/{account}/posts/ leer, alle Batches pausiert/ausgeblendet "

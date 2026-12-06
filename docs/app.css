@@ -452,3 +452,15 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
 .pdet summary .muted{font-weight:400;font-size:12.5px;margin-left:6px}
 .pdet .plist{margin-top:10px}
 .cup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+/* Bibliothek */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.acard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.acard>div{flex:1;min-width:0}
+.acard b{display:block;font-size:14px}
+.acard span{font-size:12.5px;color:var(--muted)}
+.acard i{font-style:normal;font-weight:700;color:var(--accent)}
+.gcard.dragging{opacity:.5}
+.gcard .gh .bgrip{margin-right:4px}
+.othumbs{display:flex;gap:3px}
+.othumbs i{width:22px;height:38px;border-radius:5px;background:var(--chip) center/cover}
+.libtag{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;background:rgba(12,11,18,.78);color:#b9adff;border-radius:7px;padding:2px 7px}

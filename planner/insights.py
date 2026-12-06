@@ -111,6 +111,31 @@ def active_group(cfg, groups):
     return g if g and not g.get("ausgeblendet") else None
 
 
+LIB = "_library"   # Batch-Bibliothek: docs/_library/posts/
+
+
+def lib_share(lib_sets, account, cfg, accounts, groups, posted_elsewhere=()):
+    """Posts aus der Bibliothek, die dieser Account bekommt: Batches seiner Gruppe, aufgeteilt auf alle
+    aktiven Accounts mit derselben Gruppe (zufällig, aber gleichmäßig). Kein Post geht an zwei Accounts."""
+    grp = active_group(cfg, groups)
+    if not grp:
+        return []
+    members = [a for a, c in accounts.items() if c.get("gruppe") == cfg.get("gruppe") and (c.get("enabled", True) or a == account)]
+    if account not in members:
+        return []
+    want = set(grp.get("batches", []))
+    by_theme = {}
+    for s in lib_sets:
+        k = theme_of(s["id"])
+        if k in want:
+            by_theme.setdefault(k, []).append(s)
+    out = []
+    for k, lst in by_theme.items():
+        lst = sorted(lst, key=lambda s: fnv(f"{k}|{s['id']}"))
+        out += [s for i, s in enumerate(lst) if members[i % len(members)] == account and s["id"] not in posted_elsewhere]
+    return out
+
+
 def order_sets(sets, cfg, scores=None, groups=None, seed=""):
     """Batches (= Thema aus dem Ordnernamen) anwenden: pausierte und ausgeblendete weglassen, Reihenfolge.
     Hat der Account eine Gruppe, kommen nur deren Batches dran, zufällig gemischt (seed = Account + Runde).

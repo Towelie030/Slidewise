@@ -3,6 +3,7 @@
 "use strict";
 
 const ACCOUNTS = Array.from({length: 10}, (_, i) => "S" + (i + 1));
+const LIB = "_library";   // Batch-Bibliothek: docs/_library/posts/
 const COLORS = ["#5b47ff","#ff5d8f","#12a39a","#f08c2e","#3d7bf0","#9b51e0","#e2445c","#2bb673","#c2861a","#4b5563"];
 const READY = /\.(jpe?g|webp)$/i, PENDING = /\.(png|heic|heif)$/i;
 const SCOPE = "user.info.basic,user.info.profile,user.info.stats,video.upload,video.list";
@@ -136,6 +137,17 @@ function hiddenThemes() {
   return new Set([...hid].filter(k => !vis.has(k)));
 }
 function activeGroup(c) { const g = (ST.groups || {})[c.gruppe || ""]; return g && !g.ausgeblendet ? g : null; }
+function libFor(acc) {   // Bibliotheks-Posts, die dieser Account über seine Gruppe bekommt
+  const c = ST.cfg[acc] || {}, grp = activeGroup(c); if (!grp) return [];
+  const members = ACCOUNTS.filter(a => ST.cfg[a] && ST.cfg[a].gruppe === c.gruppe && (ST.cfg[a].enabled !== false || a === acc));
+  if (!members.includes(acc)) return [];
+  const want = new Set(grp.batches || []), lp = ST.cfg[LIB]?.batches || {}, by = new Map();
+  const elsewhere = new Set(ACCOUNTS.filter(a => a !== acc).flatMap(a => (ST.posted[a] || []).filter(p => p.status !== "FAILED").map(p => p.id)));
+  for (const p of postsFor(LIB)) { const k = themeOf(p.id); if (!want.has(k) || lp[k]?.pausiert) continue; if (!by.has(k)) by.set(k, []); by.get(k).push(p); }
+  const out = [];
+  by.forEach((l, k) => l.map(p => [fnv(`${k}|${p.id}`), p]).sort((x, y) => x[0] - y[0]).forEach(([, p], i) => { if (members[i % members.length] === acc && !elsewhere.has(p.id)) out.push({...p, lib: true}); }));
+  return out;
+}
 function orderPosts(c, list, scores, seed) {
   const conf = c.batches || {}, groups = new Map(), hidden = hiddenThemes(), grp = activeGroup(c), allowed = grp ? new Set(grp.batches || []) : null;
   for (const p of list) { const k = themeOf(p.id); if (conf[k]?.pausiert || hidden.has(k) || (allowed && !allowed.has(k))) continue; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
@@ -156,7 +168,8 @@ function batchesOf(acc, withHidden) {   // alle Batches eines Accounts (ohne aus
   return [...wish, ...[...map.keys()].filter(k => !wish.includes(k))].map(k => ({key: k, posts: map.get(k), conf: (c.batches || {})[k] || {}}));
 }
 function accState(acc) {
-  const c = ST.cfg[acc] || {}, all = postsFor(acc);
+  const c0 = ST.cfg[acc] || {}, all = acc === LIB ? postsFor(acc) : [...postsFor(acc), ...libFor(acc)];
+  const c = acc === LIB ? c0 : {...c0, batches: {...(ST.cfg[LIB]?.batches || {}), ...(c0.batches || {})}};
   const posted = (ST.posted[acc] || []).filter(p => p.status !== "FAILED");
   const runde = Math.max(1, ...posted.map(p => p.runde || 1)), sd = `${acc}-${runde}`;
   const ready = orderPosts(c, all.filter(p => p.images.length), null, sd), ordered = orderPosts(c, all, null, sd);
@@ -192,7 +205,7 @@ async function load(quiet) {
     ]);
     ST.tree = tree.tree; ST.paths = new Set(tree.tree.map(t => t.path)); ST.shas = Object.fromEntries(tree.tree.map(t => [t.path, t.sha]));
     ST.cfg = JSON.parse(b64ToText(cfg.content)); ST.runs = runs.workflow_runs || [];
-    ST.presets = {}; ST.groups = {};
+    ST.cfg[LIB] = ST.cfg[LIB] || {}; ST.presets = {}; ST.groups = {};
     if (ST.paths.has("planner/groups.json")) { try { ST.groups = JSON.parse(b64ToText((await gh(`${R()}/contents/planner/groups.json?ref=${ST.branch}`)).content)); } catch { ST.groups = {}; } }
     if (ST.paths.has("planner/presets.json")) { try { ST.presets = JSON.parse(b64ToText((await gh(`${R()}/contents/planner/presets.json?ref=${ST.branch}`)).content)); } catch { ST.presets = {}; } }
     await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${a}/stats.json`)).map(async a => {
@@ -366,7 +379,7 @@ function runRow(r) {
 
 /* ---------- Drawer ---------- */
 const DR = {queue: [], mode: "single", confirmDel: false, batch: null};
-const newBatch = () => ({slides: 2, theme: "", pairing: "name", preset: "", marks: {}, posts: [], rest: [], sel: null, save: true});
+const newBatch = () => ({slides: 2, theme: "", pairing: "name", preset: "", marks: {}, posts: [], rest: [], sel: null, save: false});
 function openDrawer(acc, tab) { const cu = $("#cUp"); if (cu) cu.innerHTML = `<div class="hint">Upload ist gerade im Account-Fenster offen.</div>`; ST.open = acc; ST.tab = tab || (ST.cfg[acc].enabled ? "posts" : "settings"); DR.queue = []; renderDrawer(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); }
 function closeDrawer() { ST.open = null; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); if (ST.view === "content") { DR.queue = []; DR.batch = null; render(); } }
 function renderDrawer() {
@@ -379,7 +392,7 @@ function renderDrawer() {
   if (ST.tab === "posts") loadCaptions(a, s);
 }
 function uploadBox() {
-  const names = Object.keys(ST.presets || {});
+  const names = [];
   return `${names.length ? `<div class="prebar"><label for="prePreset">Batch-Vorlage für die nächsten Bilder</label><select class="input" id="prePreset"><option value="">Keine, selbst entscheiden</option>${names.map(n => `<option ${n === DR.prePreset ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>` : ""}
     <label class="drop" id="drop"><input type="file" id="files" accept="image/*,.heic,.heif" multiple hidden>
       ${icon("upload")}<b>Bilder hierher ziehen oder klicken</b><span>JPG, PNG, WEBP oder iPhone-Fotos. Werden automatisch fürs Hochformat vorbereitet.</span></label>
@@ -492,7 +505,6 @@ function batchView() {
   const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`;
   return `<div class="batch">
     <div class="bgrid">
-      <div class="field"><label>Vorlage</label><select class="input" id="bPreset"><option value="">Neue Vorlage</option>${names.map(n => `<option ${n === B.preset ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
       <div class="field"><label>Slides pro Post</label><select class="input" id="bSlides">${[2, 3, 4, 5, 6].map(n => `<option ${n === B.slides ? "selected" : ""}>${n}</option>`).join("")}</select></div>
       <div class="field"><label>Thema</label><input class="input" id="bTheme" value="${esc(B.theme)}" placeholder="z. B. luftpolsterfolie"></div>
       <div class="field"><label>Zusammenstellen</label><select class="input" id="bPair"><option value="name" ${B.pairing === "name" ? "selected" : ""}>Nach Dateinamen</option><option value="motiv" ${B.pairing === "motiv" ? "selected" : ""}>Nach Farben (Test)</option></select></div>
@@ -503,7 +515,6 @@ function batchView() {
     ${B.sel != null ? `<div class="bmark">Ausgewähltes Bild ist ${[...Array(B.slides)].map((_, k) => `<button class="btn sm ${B.marks[B.sel] === k + 1 ? "accent" : ""}" data-a="bmark" data-k="${k + 1}">Slide ${k + 1}</button>`).join("")}<button class="btn sm ghost" data-a="bmark" data-k="0">kein Beispiel</button></div>` : ""}
     <div class="bposts">${B.posts.map((p, n) => `<div class="bpost"><span>${n + 1}</span>${p.map(th).join("")}</div>`).join("")}</div>
     ${B.rest.length ? `<div class="toolbar" style="margin-top:12px"><h3>Übrig</h3><span class="muted">werden nicht hochgeladen</span></div><div class="bposts"><div class="bpost rest">${B.rest.map(th).join("")}</div></div>` : ""}
-    <label class="bsave"><input type="checkbox" id="bSave" ${B.save ? "checked" : ""}> Als Vorlage speichern, für andere Accounts im Dropdown: <b>${esc(presetName())}</b></label>
   </div>`;
 }
 const presetName = () => { const B = DR.batch; return B.preset || `${B.theme || "Batch"} · ${B.slides} Slides`; };
@@ -520,16 +531,16 @@ function batchClick(i) {
 }
 /* ---------- Content-Seite: Gruppen + Batches ---------- */
 const groupsOf = k => Object.entries(ST.groups || {}).filter(([, g]) => !g.ausgeblendet && (g.batches || []).includes(k)).map(([n]) => n);
-function allThemes() {   // Batch -> {Account: Anzahl Posts}, über alle Accounts
+function allThemes() {   // Batch -> {Bibliothek: Anzahl Posts}
   const m = new Map();
-  ACCOUNTS.forEach(a => batchesOf(a, true).forEach(b => { if (!m.has(b.key)) m.set(b.key, {}); m.get(b.key)[a] = b.posts.length; }));
+  batchesOf(LIB, true).forEach(b => m.set(b.key, {Bibliothek: b.posts.length}));
   return m;
 }
 function groupCard(n, g, th) {
   const posts = (g.batches || []).reduce((t, k) => t + Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0), 0);
   const accs = ACCOUNTS.filter(a => ST.cfg[a]?.enabled || ST.paths.has(`state/${a}/token.enc`) || ST.cfg[a]?.gruppe === n);
-  return `<div class="gcard" data-gdrop="${esc(n)}">
-    <div class="gh"><div><b>${esc(n)}</b><span>${(g.batches || []).length} Batches · ${posts} Posts</span></div><span class="spacer"></span>
+  return `<div class="gcard" data-gdrop="${esc(n)}" data-gdrag="${esc(n)}" draggable="true">
+    <div class="gh"><span class="bgrip" title="Gruppe auf einen Account ziehen">⋮⋮</span><div><b>${esc(n)}</b><span>${(g.batches || []).length} Batches · ${posts} Posts</span></div><span class="spacer"></span>
       <button class="btn sm icon ghost" data-a="gedit" data-n="${esc(n)}" title="Bearbeiten">✎</button>
       <button class="btn sm icon ghost" data-a="ghide" data-n="${esc(n)}" title="Ausblenden">${icon("eye-off")}</button>
       <button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (Batches bleiben, zweimal klicken)">${icon("trash")}</button></div>
@@ -538,23 +549,28 @@ function groupCard(n, g, th) {
   </div>`;
 }
 function contentView() {
-  const accs = ACCOUNTS.filter(a => postsFor(a).length || ST.cfg[a]?.enabled);
-  if (!accs.includes(ST.cAcc)) { ST.cAcc = accs[0] || ACCOUNTS[0]; BM.open = null; }
+  ST.cAcc = LIB;
   const th = allThemes(), gs = Object.entries(ST.groups || {}), vis = gs.filter(([, g]) => !g.ausgeblendet), hid = gs.filter(([, g]) => g.ausgeblendet);
-  const s = accState(ST.cAcc);
-  return `<div class="hero"><div><h1>Content</h1><p>Alle Batches und Gruppen an einem Ort. Ein Account mit Gruppe postet deren Batches zufällig gemischt.</p></div><div class="spacer"></div>
+  const s = accState(LIB), accs = ACCOUNTS.filter(a => ST.cfg[a] && (ST.cfg[a].enabled || ST.paths.has(`state/${a}/token.enc`) || ST.cfg[a].gruppe));
+  const old = ACCOUNTS.map(a => [a, batchesOf(a, true)]).filter(([, l]) => l.length);
+  return `<div class="hero"><div><h1>Content</h1><p>Batches liegen in der Bibliothek. Pack sie in Gruppen und zieh eine Gruppe auf einen Account: Die Posts werden zufällig auf alle Accounts der Gruppe aufgeteilt, jeder Post geht nur an einen Account.</p></div><div class="spacer"></div>
       <button class="btn accent" data-a="gedit">${icon("plus")}Neue Gruppe</button></div>
     <div class="section-h"><h2>Gruppen</h2><span class="count">${vis.length}</span></div>
-    ${vis.length ? `<div class="ggrid">${vis.map(([n, g]) => groupCard(n, g, th)).join("")}</div>` : `<div class="panel empty">Noch keine Gruppen. Leg eine an, pack Batches hinein und wähle die Accounts, die daraus posten sollen.</div>`}
+    ${vis.length ? `<div class="ggrid">${vis.map(([n, g]) => groupCard(n, g, th)).join("")}</div>` : `<div class="panel empty">Noch keine Gruppen. Leg eine an und zieh Batches aus der Bibliothek hinein.</div>`}
     ${hid.length ? `<details class="ghid"><summary>Ausgeblendet (${hid.length})</summary>${hid.map(([n, g]) => `<div class="prow"><b>${esc(n)}</b><span>${(g.batches || []).length} Batches · nicht sichtbar und werden nicht gepostet</span><span class="spacer"></span>
         <button class="btn sm" data-a="ghide" data-n="${esc(n)}">${icon("eye")}Einblenden</button><button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (zweimal klicken)">${icon("trash")}</button></div>`).join("")}</details>` : ""}
-    <div class="section-h"><h2>Batches</h2><span class="count">${batchesOf(ST.cAcc).length}</span><span class="spacer"></span></div>
-    <div class="hint" style="margin:-4px 0 10px">Tipp: Batches mit ⋮⋮ auf eine Gruppe ziehen, um sie hinzuzufügen, oder auf einen Account oben, um sie dorthin zu verschieben.</div>
-    <div class="seg ana-seg">${accs.map(a => `<button class="${ST.cAcc === a ? "on" : ""}" data-a="cacc" data-acc="${a}" data-adrop="${a}">${a} · ${esc(nameText(a))}</button>`).join("") || `<span class="muted" style="padding:6px">Noch keine Posts hochgeladen.</span>`}</div>
-    ${s.c.gruppe && activeGroup(s.c) ? `<div class="hint" style="margin-top:10px">${ST.cAcc} postet aus der Gruppe <b>${esc(s.c.gruppe)}</b>. Batches außerhalb der Gruppe sind für diesen Account gerade still.</div>` : ""}
-    <div class="cwide">${batchesTab(ST.cAcc, s)}</div>
-    <div class="section-h"><h2>Neue Bilder hochladen</h2><span class="count">für ${ST.cAcc} · ${esc(nameText(ST.cAcc))}</span></div>
-    <div class="cup" id="cUp">${ST.open ? `<div class="hint">Upload ist gerade im Account-Fenster offen.</div>` : uploadBox()}</div>`;
+    <div class="section-h"><h2>Accounts</h2><span class="count">${accs.length}</span><span class="muted" style="font-size:13px">Gruppe mit ⋮⋮ auf einen Account ziehen</span></div>
+    <div class="agrid">${accs.map(a => { const c = ST.cfg[a], g = activeGroup(c), n = libFor(a).length;
+      return `<div class="acard" data-adrop="${a}">${idBadge(a)}<div><b>${esc(nameText(a))}</b><span>${g ? `Gruppe <i>${esc(c.gruppe)}</i> · ${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "keine Gruppe"}${c.enabled ? "" : " · pausiert"}</span></div>
+        ${g ? `<button class="btn sm icon ghost" data-a="gacc" data-n="${esc(c.gruppe)}" data-acc="${a}" title="Gruppe entfernen">${icon("x")}</button>` : ""}</div>`; }).join("") || `<div class="panel empty">Noch kein Account aktiv.</div>`}</div>
+    <div class="section-h"><h2>Batches</h2><span class="count">${batchesOf(LIB).length}</span><span class="muted" style="font-size:13px">Bibliothek · mit ⋮⋮ in eine Gruppe ziehen</span></div>
+    <div class="cwide">${batchesOf(LIB, true).length ? batchesTab(LIB, s) : `<div class="panel empty">Noch keine Batches in der Bibliothek. Lade unten welche hoch${old.length ? " oder hol deine bisherigen Batches aus den Accounts (ganz unten)" : ""}.</div>`}</div>
+    <div class="section-h"><h2>Neue Batches hochladen</h2><span class="count">in die Bibliothek</span></div>
+    <div class="cup" id="cUp">${ST.open ? `<div class="hint">Upload ist gerade im Account-Fenster offen.</div>` : uploadBox()}</div>
+    ${old.length ? `<details class="ghid" style="margin-top:22px" ${old.length ? "open" : ""}><summary>Batches direkt in den Accounts (${old.reduce((t, [, l]) => t + l.length, 0)})</summary>
+      <div class="hint" style="margin:8px 0">Diese Batches liegen noch fest in einem Account und posten nur dort. In die Bibliothek holen, um sie über Gruppen zu verteilen.</div>
+      ${old.map(([a, l]) => l.map(b => `<div class="prow">${idBadge(a)}<span class="othumbs">${b.posts.slice(0, 3).map(p => `<i style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></i>`).join("")}</span><b>${esc(b.key)}</b><span>${b.posts.length} Posts</span><span class="spacer"></span>
+        <button class="btn sm" data-a="tolib" data-acc="${a}" data-k="${esc(b.key)}">In die Bibliothek</button></div>`).join("")).join("")}</details>` : ""}`;
 }
 function groupModal(n) {
   const g = n ? ST.groups[n] : {batches: []}, th = allThemes(), hidden = hiddenThemes();
@@ -580,14 +596,13 @@ async function moveBatch(from, to, key) {
   if (cf.batches?.[key]) { ct.batches = ct.batches || {}; ct.batches[key] = {...cf.batches[key], ...(ct.batches[key] || {})}; delete cf.batches[key]; }
   files.push(cfgFile());
   await commit(files, `Steuerzentrale: Batch ${key} von ${from} nach ${to} verschoben`);
-  toast(`„${key}“ ist jetzt bei ${to}.`); BM.open = null; await load(true);
+  toast(to === LIB ? `„${key}“ liegt jetzt in der Bibliothek.` : `„${key}“ ist jetzt bei ${to}.`); BM.open = null; await load(true);
 }
 /* ---------- Batch-Manager ---------- */
 const BM = {open: null, sel: null, ren: null, pren: null};
 function batchesTab(a, s) {
   const c = s.c, list = batchesOf(a), themes = Object.fromEntries((ST.stats[a]?.themes || []).map(r => [r.theme, r]));
   if (BM.open && list.some(b => b.key === BM.open)) return batchDetail(a, s, list.find(b => b.key === BM.open));
-  const presets = Object.keys(ST.presets || {});
   return `
     <div class="blist">${list.map((b, i) => {
       const sent = b.posts.filter(p => s.done.has(p.id)).length, slides = Math.max(...b.posts.map(p => p.images.length || 1)), th = themes[b.key];
@@ -603,14 +618,12 @@ function batchesTab(a, s) {
         <div class="bact">
           <label class="switch" title="${b.conf.pausiert ? "Pausiert" : "Aktiv"}"><input type="checkbox" data-bpause="${esc(b.key)}" ${b.conf.pausiert ? "" : "checked"}><span></span></label>
           <button class="btn sm icon ghost" data-a="bren" data-k="${esc(b.key)}" title="Umbenennen">✎</button>
-          <button class="btn sm icon ghost" data-a="bmovacc" data-k="${esc(b.key)}" title="Verschieben nach …">⇄</button>
+
           <button class="btn sm icon ghost danger" data-a="bdel" data-k="${esc(b.key)}" title="Batch löschen">${icon("trash")}</button>
         </div></div>`;
     }).join("") || `<div class="panel empty">Noch keine Batches. Lade im Tab „Posts“ Bilder hoch.</div>`}</div>
-    <div class="hint" style="margin-top:6px">Ein Batch entsteht aus dem Ordnernamen, z. B. „001_luftpolsterfolie_01“ gehört zum Batch „luftpolsterfolie“. Schalter aus = pausiert. Neue Batches lädst du beim Account unter „Posts“ hoch.</div>
-    ${presets.length ? `<details class="pdet" ${BM.pren ? "open" : ""}><summary>Upload-Vorlagen (${presets.length}) <span class="muted">gespeicherte Slide-Sortierung für den Batch-Upload</span></summary>
-      <div class="plist">${presets.map(n => `<div class="prow">${BM.pren === n ? `<input class="input" id="pRenIn" value="${esc(n)}"><button class="btn sm accent" data-a="prengo" data-n="${esc(n)}">${icon("check")}</button><button class="btn sm ghost" data-a="prenx">${icon("x")}</button>`
-        : `<b>${esc(n)}</b><span>${ST.presets[n].slides} Slides${ST.presets[n].thema ? " · " + esc(ST.presets[n].thema) : ""}</span><span class="spacer"></span><button class="btn sm icon ghost" data-a="pren" data-n="${esc(n)}" title="Umbenennen">✎</button><button class="btn sm icon ghost danger" data-a="pdel" data-n="${esc(n)}" title="Löschen">${icon("trash")}</button>`}</div>`).join("")}</div></details>` : ""}`;
+    <div class="hint" style="margin-top:6px">Ein Batch entsteht aus dem Ordnernamen, z. B. „001_luftpolsterfolie_01“ gehört zum Batch „luftpolsterfolie“. Schalter aus = pausiert. Neue Batches lädst du unten hoch.</div>
+`;
 }
 function batchDetail(a, s, b) {
   const tags = (b.conf.hashtags || []).map(t => "#" + t).join(" ");
@@ -635,7 +648,7 @@ function postTile(p, i, s) {
   const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
   return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${st ? `<div class="st">${st}</div>` : ""}
     ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
-    <button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button></div>
+    ${p.lib ? `<span class="libtag" title="Aus der Bibliothek über die Gruppe">Gruppe</span>` : `<button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button>`}</div>
     <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
 }
 const capCache = {};
@@ -779,6 +792,7 @@ document.addEventListener("click", async e => {
   if (a === "open") return openDrawer(acc, el.dataset.tab);
   if (a === "close") return closeDrawer();
   if (a === "tab") { ST.tab = el.dataset.tab; BM.open = null; BM.sel = null; return renderDrawer(); }
+  if (a === "tolib") return busy(el, () => moveBatch(acc, LIB, el.dataset.k));
   if (a === "gout") return busy(null, async () => {
     const g = ST.groups[el.dataset.n]; g.batches = (g.batches || []).filter(k => k !== el.dataset.k);
     await commit([groupsFile()], `Steuerzentrale: ${el.dataset.k} aus Gruppe ${el.dataset.n}`); toast(`„${el.dataset.k}“ aus „${el.dataset.n}“ genommen.`); render();
@@ -1043,8 +1057,10 @@ function addFiles(list) {
 let DRAG = null;
 document.addEventListener("dragstart", e => {
   const c = e.target.closest?.("[data-drag]"), ch = e.target.closest?.("[data-gchip]");
+  const gc = e.target.closest?.("[data-gdrag]");
   if (ch) { DRAG = {key: ch.dataset.gchip, from: ch.dataset.from, chip: true, dropped: false}; }
   else if (c) { DRAG = {key: c.dataset.drag, acc: ST.cAcc, dropped: false}; c.classList.add("dragging"); }
+  else if (gc) { DRAG = {group: gc.dataset.gdrag, key: gc.dataset.gdrag, dropped: false}; gc.classList.add("dragging"); }
   else return;
   e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", DRAG.key); document.body.classList.add("dragmode");
 });
@@ -1058,20 +1074,23 @@ document.addEventListener("dragend", e => {
 });
 ["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => {
   if (!DRAG) return; const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (!t) return;
-  if (t.dataset.adrop && (DRAG.chip || t.dataset.adrop === DRAG.acc)) return;
+  if (t.dataset.adrop ? !DRAG.group : DRAG.group) return;
   e.preventDefault(); e.dataTransfer.dropEffect = "move"; t.classList.add("dhover");
 }));
 document.addEventListener("dragleave", e => { const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (t && !t.contains(e.relatedTarget)) t.classList.remove("dhover"); });
 document.addEventListener("drop", e => {
   if (!DRAG) return; const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (!t) return;
   e.preventDefault(); const d = DRAG; d.dropped = true; t.classList.remove("dhover");
-  if (t.dataset.gdrop) {
+  if (t.dataset.adrop && d.group) {
+    const a = t.dataset.adrop, c = ST.cfg[a]; if (c.gruppe === d.group) return;
+    c.gruppe = d.group;
+    return busy(null, async () => { await saveCfg(`Steuerzentrale: ${a} Gruppe ${d.group}`); toast(`${a} postet jetzt aus „${d.group}“.`); render(); });
+  }
+  if (t.dataset.gdrop && !d.group) {
     const n = t.dataset.gdrop, g = ST.groups[n]; if (!g || (d.chip && d.from === n)) return;
     g.batches = [...new Set([...(g.batches || []), d.key])];
     if (d.chip && ST.groups[d.from]) ST.groups[d.from].batches = ST.groups[d.from].batches.filter(k => k !== d.key);
     busy(null, async () => { await commit([groupsFile()], `Steuerzentrale: ${d.key} in Gruppe ${n}`); toast(`„${d.key}“ ist jetzt in „${n}“.`); render(); });
-  } else if (t.dataset.adrop && !d.chip) {
-    busy(null, () => moveBatch(d.acc, t.dataset.adrop, d.key));
   }
 });
 ["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest?.("#drop"); if (d) { e.preventDefault(); d.classList.add("hover"); } }));
