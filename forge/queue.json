@@ -65,13 +65,13 @@
     ],
     "voiceover": "Your graphics card paints millions of pixels, many times per second. Unlike a CPU with a few powerful cores, a GPU has thousands of small ones. They are grouped into streaming multiprocessors, and each group runs the same instruction on many threads at once. Data sits in video memory, fed through fast caches. Dedicated units handle textures, and special cores speed up ray tracing and AI math. The pipeline turns triangles into pixels, then sends the final image to your screen. Which part surprised you most? Follow for more tech explained simply.",
     "created": "2026-12-06T23:24:48.256Z",
-    "updated": "2026-12-06T23:37:56+00:00",
+    "updated": "2026-12-06T23:38:15+00:00",
     "auto": true,
     "handoff": "",
     "render": {
       "stage": "images",
-      "pct": 44,
-      "at": "2026-12-06T23:37:56+00:00"
+      "pct": 47,
+      "at": "2026-12-06T23:38:15+00:00"
     }
   }
 ]
