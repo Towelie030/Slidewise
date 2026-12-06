@@ -26,9 +26,6 @@
     "viral_hashtags": true,
     "follower_ziel": 10000,
     "batches": {
-      "bubble wrap v1": {
-        "pausiert": true
-      },
       "pop it v1": {
         "pausiert": true
       }
@@ -197,5 +194,12 @@
     "hashtags": [],
     "default_title": "",
     "default_description": ""
+  },
+  "_library": {
+    "batches": {
+      "bubble wrap v1": {
+        "pausiert": true
+      }
+    }
   }
 }
