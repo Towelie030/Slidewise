@@ -13,7 +13,7 @@ from folder_sets import build_sets
 from zoneinfo import ZoneInfo
 from platform_api import timezone_name
 from platform_api import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url, state_dir
-from insights import finalize_caption, match_videos, order_sets, post_scores
+from insights import active_group, finalize_caption, match_videos, order_sets, post_scores
 
 TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
@@ -84,12 +84,22 @@ def foreign_hashes(account, accounts):
     return out
 
 
+def load_groups():
+    f = ROOT / "planner" / "groups.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except ValueError:
+        return {}
+
+
 def post_one(account, cfg, accounts):
     sets = load_sets(account, cfg)
     posted = load_posted(account)
-    wanted = order_sets([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg)
+    groups = load_groups()
+    wanted = order_sets([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg, groups=groups)
     if not wanted:
-        print(f"[{account}] Keine aktiven Posts (Ordner docs/{account}/posts/ leer oder alle Batches pausiert).")
+        print(f"[{account}] Keine aktiven Posts (Ordner docs/{account}/posts/ leer, alle Batches pausiert/ausgeblendet "
+              f"oder die Gruppe enthält keine Batches dieses Accounts).")
         return
     runde = max([p.get("runde", 1) for p in posted if is_ok(p)] or [1])
     done = {p["id"] for p in posted if is_ok(p) and p.get("runde", 1) == runde}
@@ -101,8 +111,9 @@ def post_one(account, cfg, accounts):
         runde += 1
         todo = wanted
         print(f"[{account}] Alle {len(wanted)} Posts sind durch – Runde {runde} beginnt von vorne.")
-    if runde >= 2 and cfg.get("gewinner_zuerst", True):
-        todo = order_sets(todo, cfg, view_scores(account, todo))
+    winners = runde >= 2 and cfg.get("gewinner_zuerst", True)
+    if winners or active_group(cfg, groups):
+        todo = order_sets(todo, cfg, view_scores(account, todo) if winners else None, groups, seed=f"{account}-{runde}")
     s = dict(todo[0])
     s["description"] = finalize_caption(s["id"], s["description"], cfg)
     other = foreign_hashes(account, accounts)

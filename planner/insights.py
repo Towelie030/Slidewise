@@ -89,29 +89,60 @@ def best_hours(videos, tz, count, min_videos=8, earliest=7, latest=23, gap=3):
     return sorted(chosen) if len(chosen) == count else None
 
 
-def order_sets(sets, cfg, scores=None):
-    """Batches (= Thema aus dem Ordnernamen) anwenden: pausierte weglassen, Reihenfolge, nacheinander oder gemischt.
-    scores (optional): Aufrufe pro Post → innerhalb jedes Batches die Gewinner zuerst."""
+def fnv(text: str) -> int:
+    """Kleiner, stabiler Hash (FNV-1a, 32 Bit) – identisch in docs/app.js, damit die Vorschau stimmt."""
+    h = 0x811C9DC5
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def hidden_themes(groups):
+    """Batches, die nur in ausgeblendeten Gruppen stecken, sind komplett aus dem Spiel."""
+    vis, hid = set(), set()
+    for g in (groups or {}).values():
+        (hid if g.get("ausgeblendet") else vis).update(g.get("batches", []))
+    return hid - vis
+
+
+def active_group(cfg, groups):
+    g = (groups or {}).get(cfg.get("gruppe") or "")
+    return g if g and not g.get("ausgeblendet") else None
+
+
+def order_sets(sets, cfg, scores=None, groups=None, seed=""):
+    """Batches (= Thema aus dem Ordnernamen) anwenden: pausierte und ausgeblendete weglassen, Reihenfolge.
+    Hat der Account eine Gruppe, kommen nur deren Batches dran, zufällig gemischt (seed = Account + Runde).
+    scores (optional): Aufrufe pro Post → die Gewinner zuerst."""
     conf = cfg.get("batches", {})
-    groups = {}
+    hidden = hidden_themes(groups)
+    grp = active_group(cfg, groups)
+    allowed = set(grp.get("batches", [])) if grp else None
+    buckets = {}
     for s in sets:
         k = theme_of(s["id"])
-        if conf.get(k, {}).get("pausiert"):
+        if conf.get(k, {}).get("pausiert") or k in hidden or (allowed is not None and k not in allowed):
             continue
-        groups.setdefault(k, []).append(s)
+        buckets.setdefault(k, []).append(s)
+    if grp:                                            # Gruppe: alles zusammengewürfelt
+        out = sorted((s for k in buckets for s in buckets[k]), key=lambda s: fnv(f"{seed}|{s['id']}"))
+        if scores:
+            out.sort(key=lambda s: (s["id"] not in scores, -scores.get(s["id"], 0)))
+        return out
     if scores:
-        for k in groups:
-            groups[k].sort(key=lambda s: (s["id"] not in scores, -scores.get(s["id"], 0)))
-    wish = [k for k in cfg.get("batch_reihenfolge", []) if k in groups]
-    order = wish + [k for k in groups if k not in wish]
+        for k in buckets:
+            buckets[k].sort(key=lambda s: (s["id"] not in scores, -scores.get(s["id"], 0)))
+    wish = [k for k in cfg.get("batch_reihenfolge", []) if k in buckets]
+    order = wish + [k for k in buckets if k not in wish]
     if cfg.get("batch_modus") == "gemischt":          # abwechselnd: A1, B1, C1, A2, B2, …
-        lists, out = [list(groups[k]) for k in order], []
+        lists, out = [list(buckets[k]) for k in order], []
         while any(lists):
             for l in lists:
                 if l:
                     out.append(l.pop(0))
         return out
-    return [s for k in order for s in groups[k]]   # nacheinander: erst alle von A, dann B …
+    return [s for k in order for s in buckets[k]]   # nacheinander: erst alle von A, dann B …
 
 
 def finalize_caption(post_id, desc, cfg):
