@@ -2,8 +2,8 @@
   "q_mxcd19alld8z": [
     {
       "role": "ai",
-      "text": "Ich habe ein Erklärvideo im Circuit-Lab-Stil geschrieben, das zeigt, wie eine GPU mit vielen parallelen Kernen Bilder berechnet. Konkrete Zahlen habe ich bewusst weggelassen.",
-      "at": "2026-12-06T21:52:03+00:00"
+      "text": "Ich habe ein Erklärvideo im Circuit-Lab-Stil geschrieben, das zeigt, wie eine GPU mit vielen kleinen Kernen parallel Pixel berechnet, und zwar ohne erfundene Zahlen.",
+      "at": "2026-12-06T21:52:38+00:00"
     }
   ]
 }

@@ -2,46 +2,46 @@
   {
     "id": "q_mxcd19alld8z",
     "project": "p_mxcd0b6g55nt",
-    "title": "How a Graphics Card Actually Works",
+    "title": "How a GPU Actually Works",
     "status": "review",
-    "hook": "Your GPU solves millions of tiny problems at once. Here's how.",
+    "hook": "Your graphics card is basically an army of tiny workers.",
     "scenes": [
       {
-        "visual": "Dark circuit-board background with glowing green traces; a graphics card slides in from below and its fans spin, light pulses racing along the traces",
+        "visual": "Dark circuit-board background with glowing cyan traces; a graphics card slides in from below and its cooler fades to transparent, revealing a glowing chip at the center",
         "text": "What's inside a GPU?"
       },
       {
-        "visual": "Split screen: on the left, a few large glowing CPU cores working through tasks one after another; on the right, a huge grid of tiny GPU cores lighting up all at once",
-        "text": "Few smart cores vs. many simple ones"
+        "visual": "Split screen on a circuit grid: left side shows a few large glowing cores labeled CPU, right side shows a dense grid of many small pulsing cores labeled GPU",
+        "text": "Few big cores vs. many small ones"
       },
       {
-        "visual": "A game scene breaks apart into a wireframe mesh of triangles, with points snapping into place on a blueprint grid",
-        "text": "Every 3D world = triangles"
+        "visual": "A game frame zooms in until individual pixels appear as a grid; each pixel connects by a thin light trace to its own small core, and they all light up at the same moment",
+        "text": "Every pixel, calculated in parallel"
       },
       {
-        "visual": "The triangles flatten into a pixel grid; each pixel cell connects by a thin glowing line to its own little core, all of them flashing at the same time",
-        "text": "Each pixel calculated in parallel"
+        "visual": "A 3D wireframe triangle mesh of a car rotates; vertices snap into place, then triangles fill with flat color, then lighting and shadows sweep across",
+        "text": "Shapes → pixels → light"
       },
       {
-        "visual": "Animated data packets stream between a VRAM chip and the core grid along a highway of copper traces",
+        "visual": "Data packets flow as glowing dots along circuit traces between the chip and memory blocks labeled VRAM surrounding it; the flow speeds up",
         "text": "VRAM: the GPU's fast memory"
       },
       {
-        "visual": "A completed frame flies out of the card toward a monitor, followed by a rapid stack of more frames rolling like a film strip",
-        "text": "Repeated many times per second"
+        "visual": "The finished frame flashes onto a monitor, then frames stack rapidly like a flipbook, creating smooth motion of the car driving",
+        "text": "Done, then repeat, again and again"
       },
       {
-        "visual": "The same core grid morphs into a neural-network diagram, with nodes lighting up layer by layer",
-        "text": "Same trick powers AI"
+        "visual": "The same grid of cores now processes streams of numbers and a neural network diagram instead of pixels; traces glow purple",
+        "text": "Also powering AI"
       },
       {
-        "visual": "Zoom out from the glowing card to a circuit-pattern background; a question mark is drawn in glowing traces, next to a follow icon",
-        "text": "GPU for gaming or AI?"
+        "visual": "Camera pulls back from the glowing chip into the full circuit board, with the TechHow logo pulsing in the center",
+        "text": "Follow for more tech explained"
       }
     ],
-    "voiceover": "Your graphics card solves millions of tiny problems at the same time. Here's how. A CPU has a few powerful cores that handle complex tasks one after another. A GPU takes the opposite approach: thousands of small, simple cores working in parallel. Every 3D game world is built from triangles. The GPU projects those triangles onto your screen and then works out the color of every single pixel, with many pixels being calculated at once. To keep up, it uses its own super-fast memory, called VRAM, which holds the textures and data it needs. Each finished frame goes to your monitor, and the whole process repeats many times every second. And that same massive parallel power is the reason GPUs now train artificial intelligence. So, what do you use your GPU for, gaming or AI? Follow for more tech explained simply.",
+    "voiceover": "Your graphics card is basically an army of tiny workers. A CPU has a few big, smart cores that handle complex tasks one after another. A GPU takes a different approach: it has a huge number of small, simple cores. Why? Because an image is made of millions of pixels, and each one needs similar math. So the GPU splits up the work and calculates many pixels at the same time. First it builds 3D shapes from triangles, then it turns them into pixels, then it adds color, light and shadows. Its own super fast memory, called VRAM, keeps the textures and data close by. Then the finished frame goes to your screen, and the whole process repeats many times per second. That same parallel power is why GPUs are now used to train AI too. So, what do you use your GPU for most? Follow for more tech explained simply.",
     "created": "2026-12-06T21:35:15.021Z",
-    "updated": "2026-12-06T21:52:03+00:00",
+    "updated": "2026-12-06T21:52:38+00:00",
     "auto": true
   }
 ]
