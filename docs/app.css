@@ -679,3 +679,12 @@ body[data-plat="ig"] .bgfx i:nth-child(3){background:#dd2a7b}
 [data-theme="light"] .pill.mute{background:rgba(21,20,27,.06)}
 [data-theme="light"] .acard.tinted,[data-theme="light"] .acc.tinted{box-shadow:0 10px 30px -18px color-mix(in srgb,var(--ac) 55%,transparent)}
 .cbig.tt{background:linear-gradient(140deg,#0e2a30,#151522 38%,#2b1030 72%,#fe2c55 135%)}
+/* v19: Startkarten nur Logo, Name, aktive Accounts */
+.cbig{align-items:center;justify-content:center;text-align:center;min-height:440px;gap:18px}
+.cbig .plogo{width:120px;height:120px}
+.cbig b{font-size:46px;margin-top:6px}
+.cact{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:7px 14px}
+.cact i{width:8px;height:8px;border-radius:50%;background:#3dd598;box-shadow:0 0 0 4px rgba(61,213,152,.25)}
+.cact.sk{width:150px;height:34px;animation:pulseSk 1.2s ease-in-out infinite}
+.cbig:hover .plogo{transform:scale(1.08) rotate(-4deg)}
+.cbig .plogo{transition:transform .35s cubic-bezier(.2,.8,.2,1)}

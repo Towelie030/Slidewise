@@ -317,21 +317,14 @@ const statsBusy = () => Date.now() - (ST.statsAt || 0) < 180000 || (ST.runs || [
 function syncStatsBtn() { const b = statsBusy(); document.querySelectorAll("[data-a=statsnow]").forEach(x => { x.disabled = b; x.classList.toggle("pulse", b); x.title = b ? "Wird gerade aktualisiert …" : "Stats, Profilbilder und Namen aller Accounts neu abrufen"; }); if (b) { clearTimeout(ST.statsT); ST.statsT = setTimeout(syncStatsBtn, 15000); } }
 function choiceView() {   // Startseite: jedes Mal TikTok, YouTube oder Instagram wählen
   if (!ST.choice) loadChoice();
-  const info = p => {
-    const c = ST.choice?.[p]; if (!c) return `<div class="cinfo"><i class="sk"></i><i class="sk"></i></div>`;
-    if (p !== "tt" && !c.connected) return `<div class="cinfo"><span><b>${c.active}</b> ${c.active === 1 ? "Account" : "Accounts"} angelegt</span><span class="soon">noch nicht verbunden</span></div>`;
-    return `<div class="cinfo"><span><b>${c.active}</b> aktiv</span><span><b>${c.connected}</b> verbunden</span>${c.posts != null ? `<span><b>${c.posts}</b> Posts</span>` : ""}</div>`;
-  };
-  const card = (p, logo, title, sub, bullets) => `<button class="cbig ${p}" data-a="plat" data-p="${p}"><span class="shine"></span>
-      <div class="ctop">${logo}<span class="cgo">Öffnen →</span></div>
-      <b>${title}</b><span class="csub">${sub}</span>
-      <ul>${bullets.map(x => `<li>${x}</li>`).join("")}</ul>${info(p)}</button>`;
+  const info = p => { const c = ST.choice?.[p]; return c ? `<span class="cact"><i></i>${c.active} ${c.active === 1 ? "aktiver Account" : "aktive Accounts"}</span>` : `<span class="cact sk"></span>`; };
+  const card = (p, logo, title) => `<button class="cbig ${p}" data-a="plat" data-p="${p}"><span class="shine"></span>${logo}<b>${title}</b>${info(p)}</button>`;
   return `<div class="choose">
     <div class="chero"><div class="mark big">${icon("logo")}</div><h1>${greeting()}, wohin heute?</h1><p class="lead">Wähle die Plattform. Jede hat ihr eigenes Dashboard, eigene Accounts und eigene Zeitpläne.</p></div>
     <div class="cgrid">
-      ${card("tt", LOGO_TT, "TikTok", "Accounts T1–T10", ["Karussells und Videos", "Entwurf in die Inbox", "Du wählst Sound und postest"])}
-      ${card("yt", LOGO_YT, "YouTube", "Kanäle Y1–Y10", ["Videos und Shorts", "Upload als privat", "Du veröffentlichst selbst"])}
-      ${card("ig", LOGO_IG, "Instagram", "Accounts I1–I10", ["Karussells bis 20 Bilder und Reels", "Geht zur geplanten Zeit online", "Komplett automatisch"])}
+      ${card("tt", LOGO_TT, "TikTok")}
+      ${card("yt", LOGO_YT, "YouTube")}
+      ${card("ig", LOGO_IG, "Instagram")}
     </div>
     <p class="cfoot">Tipp: Oben links kommst du jederzeit zurück zur Auswahl.</p></div>`;
 }
