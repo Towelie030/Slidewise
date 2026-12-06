@@ -84,7 +84,7 @@ function fDashView() {
   const cnt = s => FG.queue.filter(q => q.status === s).length;
   const inQueue = FG.queue.filter(q => !["done", "rejected"].includes(q.status)).length;
   const done = FG.queue.filter(q => q.status === "done").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
-  const work = FG.queue.filter(q => q.status === "idea" || q.status === "script").sort((a, b) => (fProgress(b)?.pct || 0) - (fProgress(a)?.pct || 0));
+  const work = FG.queue.filter(q => ["idea", "script", "approved"].includes(q.status)).sort((a, b) => (fProgress(b)?.pct || 0) - (fProgress(a)?.pct || 0));
   return `
   <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `Bot läuft in ${active.length} ${active.length === 1 ? "Project" : "Projects"}. Alles stoppt im Review, bis du approvest.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
     <div class="spacer"></div><button class="btn" data-f="reload">${icon("refresh")}Aktualisieren</button></div>
@@ -108,14 +108,25 @@ function fVidCard(q) {
 }
 /* Fortschritt bis Review: Stufen + Schätzung fürs Schreiben (~2 Min.) */
 function fProgress(q) {
+  const lab = "bis Review";
+  if (q.status === "approved") {
+    const p = fProj(q.project), r = q.render || {};
+    if (p?.mode === "ad") return {pct: 0, label: "bis fertig", txt: "Ad-Rendering kommt mit V1.30", note: "Ad-Rendering kommt mit V1.30"};
+    if (r.stage === "error") return {pct: 0, label: "bis fertig", txt: r.error || "Fehler", error: r.error || "Render fehlgeschlagen"};
+    const names = {voice: "Stimme wird erzeugt", images: "Bilder werden erzeugt", video: "Animation wird gerendert", upload: "Video wird abgelegt"};
+    return {pct: r.pct || 3, label: "bis fertig", txt: names[r.stage] || "Wartet auf den Render-Lauf (startet nach dem Approve, dauert einige Minuten)"};
+  }
   if (!["idea", "script"].includes(q.status)) return null;
-  if (q.status === "script") return {pct: 90, txt: "Script fertig, bereit fürs Review"};
-  if (fItemQuestion(q.id)) return {pct: 30, txt: "Claude wartet auf deine Antwort"};
+  if (q.status === "script") return {pct: 90, label: lab, txt: "Script fertig, bereit fürs Review"};
+  if (fItemQuestion(q.id)) return {pct: 30, label: lab, txt: "Claude wartet auf deine Antwort"};
   if (fWaiting(q.id)) { const t = Date.parse(q.updated || "") || Date.now(), e = Math.max(0, (Date.now() - t) / 1000);
-    return {pct: Math.round(35 + Math.min(50, e / 120 * 50)), txt: "Claude schreibt das Script"}; }
-  return {pct: 10, txt: "Idea wartet auf den nächsten Slot oder „Schreiben“"};
+    return {pct: Math.round(35 + Math.min(50, e / 120 * 50)), label: lab, txt: "Claude schreibt das Script"}; }
+  return {pct: 10, label: lab, txt: "Idea wartet auf den nächsten Slot oder „Schreiben“"};
 }
-const fProgBar = q => { const g = fProgress(q); return g ? `<div class="fprog" title="${esc(g.txt)}"><div class="fprog-b"><i style="width:${g.pct}%"></i></div><span>${g.pct} % bis Review</span></div>` : ""; };
+const fProgBar = q => { const g = fProgress(q); if (!g) return "";
+  if (g.error) return `<div class="fprog err"><span>Rendern fehlgeschlagen: ${esc(g.error)}</span><button class="btn sm" data-f="rerender" data-id="${esc(q.id)}">${icon("refresh")}Neu rendern</button></div>`;
+  if (g.note) return `<div class="fprog"><span>${esc(g.note)}</span></div>`;
+  return `<div class="fprog" title="${esc(g.txt)}"><div class="fprog-b"><i style="width:${g.pct}%"></i></div><span>${g.pct} % ${g.label} · ${esc(g.txt)}</span></div>`; };
 function fRow(q) {
   const p = fProj(q.project), st = FSTAT[q.status] || FSTAT.idea;
   const acts = q.status === "review" ? `<button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}">${icon("x")}Reject</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button>`
@@ -316,7 +327,7 @@ document.addEventListener("click", e => {
     try { await forgeSave(["settings"], `Daily Limit ${old} → ${v} $`); } catch (err) { FG.settings.daily_limit = old; throw err; }
     closeModal(); toast(`Daily Limit ist jetzt ${fMoney(v)} pro Tag.`); render();
   });
-  if (f === "approve") return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Geht in die Queue von ${fHandoff(fItem(id))}, sobald das Rendern eingebaut ist.` : "Approved. Verknüpf noch einen TikTok-Account, damit es in dessen Queue geht.");
+  if (f === "approve") return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Wird jetzt gerendert und geht danach in die Queue von ${fHandoff(fItem(id))}.` : "Approved. Wird jetzt gerendert. Verknüpf noch einen TikTok-Account, damit es danach in dessen Queue geht.");
   if (f === "reject") return fSetStatus(id, "rejected", el, "Rejected.");
   if (f === "toreview") return fSetStatus(id, "review", el, "Liegt jetzt im Review.");
   if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
@@ -561,6 +572,8 @@ document.addEventListener("click", e => {
   if (f === "chat") return fChatModal(el.dataset.id);
   if (f === "addtime") { const b = $("#fTimes"); if (b.children.length >= 12) return; b.insertAdjacentHTML("beforeend", fTimeRow(b.lastElementChild?.querySelector("input")?.value || "10:00")); return; }
   if (f === "deltime") return el.closest(".ftrow").remove();
+  if (f === "rerender") { const q = fItem(el.dataset.id); if (!q) return; const old = q.render; delete q.render; q.updated = fNow();
+    return busy(el, async () => { try { await forgeSave(["queue"], `Neu rendern: ${q.title}`); } catch (err) { q.render = old; throw err; } toast("Rendern startet neu."); render(); }); }
   if (f === "go") { const q = fItem(el.dataset.id); if (!q) return; q.go = true; q.updated = fNow();
     return busy(el, async () => { try { await forgeSave(["queue"], `Schreiben: ${q.title}`); } catch (err) { delete q.go; throw err; } toast("Claude schreibt das Script, dauert etwa 1–2 Minuten."); render(); forgeSoon(); }); }
   if (f === "gennow") return fGenModal(el.dataset.p);
