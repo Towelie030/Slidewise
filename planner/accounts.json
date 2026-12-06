@@ -48,7 +48,7 @@
     "gewinner_zuerst": true,
     "follow_cta": true,
     "viral_hashtags": true,
-    "follower_ziel": 10000,
+    "follower_ziel": 1000,
     "batches": {}
   },
   "S3": {
