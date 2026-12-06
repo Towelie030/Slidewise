@@ -1,74 +1,38 @@
 {
- "updated": "2026-12-06T12:59:42+00:00",
+ "updated": "2026-12-06T16:09:29+00:00",
  "error": null,
  "profile": {
-  "video_count": 4,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/0ba3936b4f91455912acf71c454f49db~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=53db01ef&x-expires=1796731200&x-signature=4Op2%2F5GPQHrEU7Mkj3WUe0943GI%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "likes_count": 12,
+  "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
+  "username": "scroll_break21",
+  "video_count": 1,
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=52b8b2bc&x-expires=1796745600&x-signature=F6zAihTYylqDPNSutUVAURvnF8o%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "Scroll Break",
   "follower_count": 0,
-  "following_count": 0,
-  "likes_count": 14,
-  "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
-  "username": "scroll_break21"
+  "following_count": 0
  },
  "history": [
   {
    "date": "2026-12-06",
    "followers": 0,
-   "likes": 14,
-   "videos": 4,
+   "likes": 12,
+   "videos": 1,
    "following": 0,
    "views": 568
   }
  ],
  "videos": [
   {
-   "title": "👉 Follow for more! #fyp #foryou #viral #trending",
-   "video_description": "👉 Follow for more! #fyp #foryou #viral #trending",
-   "id": "7716019211826515239",
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716019211826515239?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "create_time": 1796525740,
-   "like_count": 1,
-   "share_count": 0,
-   "view_count": 2,
-   "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/cf070e29b7794f2e9969e8d206d404a1~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_29357140&x-expires=1797854400&x-signature=fdbv%2Btf8ONpVsfTDI6AC%2BN1MnGg%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover"
-  },
-  {
-   "comment_count": 0,
-   "like_count": 1,
-   "share_count": 0,
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716019113780464935?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "view_count": 2,
-   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/d32baedef76d4109a7467bba0d0279eb~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_74dfd0b0&x-expires=1797854400&x-signature=Q1%2BGc6YVcgHvmaNw0u6PhRB0oCI%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "create_time": 1796525720,
-   "id": "7716019113780464935",
-   "title": "Want more? Follow me 🔔 #fyp #foryou #viral #trending",
-   "video_description": "Want more? Follow me 🔔 #fyp #foryou #viral #trending"
-  },
-  {
-   "comment_count": 0,
-   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/6b013f06ea4a4a4d9f69c99e492eb8b3~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_57c42266&x-expires=1797854400&x-signature=nlhhwh%2BC%2FvLx2%2BPNb7tnA16EIEU%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "id": "7716017465993547047",
-   "like_count": 1,
-   "title": "➕ Follow so you don't miss the next one! #fyp #foryou #viral #trending",
-   "video_description": "➕ Follow so you don't miss the next one! #fyp #foryou #viral #trending",
-   "create_time": 1796525336,
-   "share_count": 0,
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716017465993547047?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "view_count": 2
-  },
-  {
-   "create_time": 1796515918,
-   "share_count": 0,
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7715977086053158183?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "👉 Folge für mehr! #fyp #foryou #viral #trending",
-   "view_count": 562,
-   "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/a837daa3e9d842bb80b6a15e75783638~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_0e0fa848&x-expires=1797854400&x-signature=d6A6vug6v7XGMhDGDsfVA5Pi%2FMc%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "id": "7715977086053158183",
-   "like_count": 11,
-   "video_description": "👉 Folge für mehr! #fyp #foryou #viral #trending"
+   "like_count": 12,
+   "share_count": 0,
+   "title": "👉 Folge für mehr! #fyp #foryou #viral #trending",
+   "video_description": "👉 Folge für mehr! #fyp #foryou #viral #trending",
+   "create_time": 1796515918,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/a837daa3e9d842bb80b6a15e75783638~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_2822dac2&x-expires=1797868800&x-signature=soucTdY%2BuFsUJ0s1YzkYWv2Xrho%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7715977086053158183?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "view_count": 568,
+   "comment_count": 0
   }
  ],
  "matches": {},
