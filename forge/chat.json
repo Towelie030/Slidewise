@@ -5,5 +5,12 @@
       "text": "Ich habe ein Erklärvideo im Circuit-Lab-Stil geschrieben, das zeigt, wie eine GPU mit vielen kleinen Kernen parallel Pixel berechnet, und zwar ohne erfundene Zahlen.",
       "at": "2026-12-06T21:52:38+00:00"
     }
+  ],
+  "q_dce9331f41": [
+    {
+      "role": "ai",
+      "text": "Ich habe ein neues Erklärvideo im Circuit-Lab-Stil darüber geschrieben, wie ein kapazitiver Touchscreen erkennt, wo dein Finger ist.",
+      "at": "2026-12-06T22:11:09+00:00"
+    }
   ]
 }
