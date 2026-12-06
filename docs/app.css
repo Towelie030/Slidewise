@@ -729,7 +729,7 @@ footer .copy b{background:linear-gradient(90deg,var(--accent),var(--pink));-webk
 .brand{border:0;background:none;padding:4px 8px 4px 4px;margin-left:-4px;border-radius:12px;color:inherit;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s}
 .brand:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .brand .mark{position:relative;perspective:200px;transition:background .5s,box-shadow .5s}
-.brand .mf{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .3s}
+.brand .mf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .3s}
 .brand .mf.af{transform:rotateY(180deg)}
 body.forge .brand .mf.sw{transform:rotateY(-180deg)}
 body.forge .brand .mf.af{transform:rotateY(0)}
@@ -773,3 +773,17 @@ body.forge .bgfx i:nth-child(3){background:#ff3d5a}
 .ffeat span{color:var(--muted);font-size:13.5px;line-height:1.45}
 @media (max-width:800px){.fgrid{grid-template-columns:1fr}.forgep h1{font-size:46px}}
 @media (prefers-reduced-motion:reduce){.brand .mf,.bname .bn{transition:none}}
+/* V1.02: kräftigere Farben im Light Mode, Footer mittig */
+footer.wrap{text-align:center}
+[data-theme="light"] .bgfx i{opacity:.34;filter:blur(85px)}
+[data-theme="light"] .bgfx i:nth-child(3){opacity:.2}
+[data-theme="light"] .cbig.tt{background:linear-gradient(140deg,#9fe9e6,#c9c3ea 45%,#f4a9bf 80%,#ff7f9c 130%)}
+[data-theme="light"] .cbig.yt{background:linear-gradient(140deg,#ffc9c2,#ff9f94 55%,#ff6a5c 130%)}
+[data-theme="light"] .cbig.ig{background:linear-gradient(140deg,#c9aef0,#e7a6d4 45%,#f9a8b8 75%,#fdc58e 125%)}
+[data-theme="light"] .cbig.yt .plogo{color:#e50914}
+[data-theme="light"] .cbig.ig .plogo{color:#a8237a}
+[data-theme="light"] .cact{background:rgba(255,255,255,.62)}
+[data-theme="light"] .acc.tinted{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 20%,var(--card)),color-mix(in srgb,var(--card) 88%,transparent) 55%)}
+[data-theme="light"] .acard.plan{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 18%,var(--card)),var(--card) 60%)}
+[data-theme="light"] .gcard{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card) 55%)}
+[data-theme="light"] .stat:not(.feature){background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,var(--card)),color-mix(in srgb,var(--card) 85%,transparent))}
