@@ -1,0 +1,39 @@
+name: Autoforge AUTO
+
+on:
+  push:
+    paths:
+      - "forge/queue.json"
+      - "forge/chat.json"
+      - "forge/projects.json"
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autoforge
+  cancel-in-progress: false
+
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic
+      - name: Scripts für neue Ideas schreiben
+        working-directory: planner
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python forge.py
+      - name: Speichern
+        run: |
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
+          git add -A forge/
+          git diff --cached --quiet || (git commit -m "Autoforge: AUTO [skip ci]" && (git push || (git pull --rebase -X theirs -q && git push)))
