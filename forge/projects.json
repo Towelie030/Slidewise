@@ -1,0 +1,19 @@
+[
+  {
+    "id": "p_mxcd0b6g55nt",
+    "name": "TechHow",
+    "mode": "content",
+    "niche": "\"How tech works“: Technik einfach erklärt",
+    "style": "Circuit Lab",
+    "per_day": 3,
+    "color": "#e2445c",
+    "active": false,
+    "accounts": {
+      "tt": "",
+      "yt": "",
+      "ig": ""
+    },
+    "lang": "English",
+    "created": "2026-12-06T21:34:30.808Z"
+  }
+]
