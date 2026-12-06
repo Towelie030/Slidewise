@@ -615,3 +615,12 @@ body[data-plat="yt"] .bgfx i:nth-child(2){background:#ffb02e}
 .vbadge{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border-radius:99px;padding:2px 8px}
 .vbadge svg{width:11px;height:11px;fill:#fff}
 .plat-sw[hidden]{display:none}
+/* v16: Instagram */
+.cgrid{grid-template-columns:repeat(3,1fr)}
+.choose{max-width:1060px}
+.cbig.ig{background:linear-gradient(140deg,#3a1d6e,#8134af 35%,#dd2a7b 70%,#f58529 120%)}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+body[data-plat="ig"]{--accent:#dd2a7b;--accent-soft:rgba(221,42,123,.15);--pink:#f58529;--glow1:rgba(129,52,175,.16);--glow2:rgba(245,133,41,.1)}
+body[data-plat="ig"] .bgfx i:nth-child(1){background:#8134af}
+body[data-plat="ig"] .bgfx i:nth-child(2){background:#f58529}
+body[data-plat="ig"] .bgfx i:nth-child(3){background:#dd2a7b}

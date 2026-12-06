@@ -6,7 +6,9 @@
 const PL = {
   tt: {name: "TikTok", pre: "T", lib: "_library", cfg: "planner/accounts.json", groups: "planner/groups.json"},
   yt: {name: "YouTube", pre: "Y", lib: "_ylibrary", cfg: "planner/youtube_accounts.json", groups: "planner/youtube_groups.json"},
+  ig: {name: "Instagram", pre: "I", lib: "_iglibrary", cfg: "planner/instagram_accounts.json", groups: "planner/instagram_groups.json"},
 };
+const SOON = () => PLAT !== "tt";   // YouTube / Instagram: Oberfläche fertig, Verbindung kommt im nächsten Schritt
 let PLAT = null, ACCOUNTS = [], LIB = "_library";   // Batch-Bibliothek: docs/<lib>/posts/
 const PN = () => PL[PLAT]?.name || "";
 const D = a => (PLAT === "tt" && /^T\d+$/.test(a) ? "S" + a.slice(1) : a);   // Anzeige-ID → Ordner/Schlüssel im Repo
@@ -79,7 +81,7 @@ async function commit(files, message) {
   }
 }
 const dispatch = (wf, inputs) => {
-  if (PLAT === "yt") { const e = new Error("YouTube ist noch nicht angebunden. Die Oberfläche funktioniert schon, das Hochladen zu YouTube kommt im nächsten Schritt."); throw e; }
+  if (SOON()) throw new Error(`${PN()} ist noch nicht angebunden. Die Oberfläche funktioniert schon, das Senden kommt im nächsten Schritt.`);
   if (inputs?.account) inputs = {...inputs, account: D(inputs.account)};
   return gh(`${R()}/actions/workflows/${wf}/dispatches`, {method: "POST", body: JSON.stringify({ref: ST.branch, inputs})});
 };
@@ -250,12 +252,12 @@ async function load(quiet) {
     ST.branch = repo.default_branch;
     const [tree, cfg, runs] = await Promise.all([
       gh(`${R()}/git/trees/${ST.branch}?recursive=1`),
-      gh(`${R()}/contents/${PL[PLAT].cfg}?ref=${ST.branch}`).catch(e => { if (e.status === 404 && PLAT === "yt") return {content: textToB64("{}")}; throw e; }),
+      gh(`${R()}/contents/${PL[PLAT].cfg}?ref=${ST.branch}`).catch(e => { if (e.status === 404 && SOON()) return {content: textToB64("{}")}; throw e; }),
       gh(`${R()}/actions/runs?per_page=8`).catch(() => ({workflow_runs: []})),
     ]);
     ST.tree = tree.tree; ST.paths = new Set(tree.tree.map(t => t.path)); ST.shas = Object.fromEntries(tree.tree.map(t => [t.path, t.sha]));
     ST.cfg = Object.fromEntries(Object.entries(JSON.parse(b64ToText(cfg.content))).map(([k, v]) => [U(k), v]));
-    if (PLAT === "yt") ACCOUNTS.forEach(a => { ST.cfg[a] = {...YT_DEFAULT, ...(ST.cfg[a] || {})}; }); ST.runs = runs.workflow_runs || [];
+    if (SOON()) ACCOUNTS.forEach(a => { ST.cfg[a] = {...YT_DEFAULT, ...(ST.cfg[a] || {})}; }); ST.runs = runs.workflow_runs || [];
     ST.cfg[LIB] = ST.cfg[LIB] || {}; ST.presets = {}; ST.groups = {};
     if (ST.paths.has(PL[PLAT].groups)) { try { ST.groups = JSON.parse(b64ToText((await gh(`${R()}/contents/${PL[PLAT].groups}?ref=${ST.branch}`)).content)); } catch { ST.groups = {}; } }
     if (ST.paths.has("planner/presets.json")) { try { ST.presets = JSON.parse(b64ToText((await gh(`${R()}/contents/planner/presets.json?ref=${ST.branch}`)).content)); } catch { ST.presets = {}; } }
@@ -294,7 +296,7 @@ function render() {
   if (!SET.token || !SET.owner || !SET.repo) { app.innerHTML = setupView(); return; }
   $("#repo").textContent = `${SET.owner}/${SET.repo}`;
   document.body.dataset.plat = PLAT || "";
-  const sw = $("#platSw"); if (sw) { sw.hidden = !PLAT; sw.innerHTML = PLAT ? `${PLAT === "tt" ? LOGO_TT : LOGO_YT}<span>${PN()}</span><em>wechseln</em>` : ""; }
+  const sw = $("#platSw"); if (sw) { sw.hidden = !PLAT; sw.innerHTML = PLAT ? `${{tt: LOGO_TT, yt: LOGO_YT, ig: LOGO_IG}[PLAT]}<span>${PN()}</span><em>wechseln</em>` : ""; }
   $(".nav") && ($(".nav").style.visibility = PLAT ? "" : "hidden"); $(".refresh-all") && ($(".refresh-all").style.visibility = PLAT ? "" : "hidden");
   if (!PLAT) { app.innerHTML = choiceView(); return; }
   if (ST.loading && !ST.cfg) { app.innerHTML = `<div class="hero"><div><h1>Lade …</h1></div></div><div class="grid">${"<div class='skel'></div>".repeat(3)}</div>`; return; }
@@ -308,11 +310,13 @@ function render() {
 
 const LOGO_TT = `<svg class="plogo" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.2v6.2a6 6 0 1 1-6-6h.4v3.3h-.4a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>`;
 const LOGO_YT = `<svg class="plogo" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>`;
+const LOGO_IG = `<svg class="plogo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>`;
 function choiceView() {   // Startseite: jedes Mal TikTok oder YouTube wählen
   return `<div class="choose"><h1>Wohin heute?</h1><p class="lead">Wähle die Plattform. Jede hat ihr eigenes Dashboard und eigene Accounts.</p>
     <div class="cgrid">
       <button class="cbig tt" data-a="plat" data-p="tt">${LOGO_TT}<b>TikTok</b><span>Accounts T1–T10 · Karussells und Videos als Entwurf in die Inbox</span></button>
       <button class="cbig yt" data-a="plat" data-p="yt">${LOGO_YT}<b>YouTube</b><span>Kanäle Y1–Y10 · Videos privat hochladen, du veröffentlichst selbst</span></button>
+      <button class="cbig ig" data-a="plat" data-p="ig">${LOGO_IG}<b>Instagram</b><span>Accounts I1–I10 · Karussells und Reels, gehen zur geplanten Zeit direkt online</span></button>
     </div></div>`;
 }
 function setupView() {
@@ -381,13 +385,13 @@ function dashView() {
   const nxt = active.map(a => [a, states[a]]).filter(([, s]) => s.nextH != null).sort((x, y) => x[1].nextH - y[1].nextH)[0];
   const running = ST.runs.some(r => r.status !== "completed");
   return `
-  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Account läuft" : "Accounts laufen"}. ${PLAT === "yt" ? "Videos landen privat auf deinem Kanal, du veröffentlichst selbst." : "Entwürfe landen in der TikTok-Inbox, du wählst nur noch den Sound und postest."}` : "Noch kein Account aktiv. Schalte unten einen ein."}</p></div>
+  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Account läuft" : "Accounts laufen"}. ${PLAT === "yt" ? "Videos landen privat auf deinem Kanal, du veröffentlichst selbst." : PLAT === "ig" ? "Posts gehen zur geplanten Zeit direkt online (Instagram kennt keine Entwürfe über die Schnittstelle)." : "Entwürfe landen in der TikTok-Inbox, du wählst nur noch den Sound und postest."}` : "Noch kein Account aktiv. Schalte unten einen ein."}</p></div>
     <div class="spacer"></div>
     ${running ? `<span class="pill acc-c">${icon("loader", "spin")} Planer arbeitet gerade</span>` : ""}
     <button class="btn" data-a="reload">${icon("refresh")}Aktualisieren</button></div>
   <div class="stats">
     <div class="stat feature"><div class="k">${icon("clock")}Nächster Entwurf</div><div class="v">${nxt ? esc(nxt[1].nextLabel) : "–"}</div><div class="s">${nxt ? `${nxt[0]}${nxt[1].c.name ? " · " + esc(nxt[1].c.name) : ""}` : "nichts geplant"}</div></div>
-    <div class="stat c-ok"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">${PLAT === "yt" ? "Uploads zu YouTube" : "Entwürfe an TikTok"}</div></div>
+    <div class="stat c-ok"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">${PLAT === "tt" ? "Entwürfe an TikTok" : `Posts zu ${PN()}`}</div></div>
     <div class="stat c-warn"><div class="k">${icon("layers")}Posts im Speicher</div><div class="v">${stock}</div><div class="s">über alle aktiven Accounts</div></div>
     <div class="stat c-pink"><div class="k">${icon("users")}Aktive Accounts</div><div class="v">${active.length}<span style="font-size:15px;color:var(--muted);font-weight:600"> / 10</span></div><div class="s">${active.filter(a => !states[a].connected).length ? `${active.filter(a => !states[a].connected).length} noch nicht verbunden` : "alle verbunden"}</div></div>
   </div>
@@ -401,7 +405,7 @@ function dashView() {
   <div class="panel">${ST.runs.length ? ST.runs.map(runRow).join("") : `<div class="empty">Noch keine Läufe.</div>`}</div>`;
 }
 const ACC_COLORS = {S1: "#ff9e85", S2: "#00d2ef", S3: "#e63322", S4: "#7cd66b", S5: "#ffc83d", S6: "#b07cff", S7: "#ff6bb5", S8: "#3d9bff", S9: "#2fc4a5", S10: "#ff8a3d"};
-const accColor = a => (PLAT === "yt" ? ["#ff3d3d","#ffb02e","#ff6b9a","#b07cff","#3d9bff","#2fc4a5","#7cd66b","#ff8a3d","#00d2ef","#ffc83d"] : Object.values(ACC_COLORS))[ACCOUNTS.indexOf(a)] || "var(--accent)";
+const accColor = a => (PLAT === "ig" ? ["#f58529","#dd2a7b","#8134af","#515bd4","#feda77","#ff6b9a","#b07cff","#3d9bff","#2fc4a5","#ff8a3d"] : PLAT === "yt" ? ["#ff3d3d","#ffb02e","#ff6b9a","#b07cff","#3d9bff","#2fc4a5","#7cd66b","#ff8a3d","#00d2ef","#ffc83d"] : Object.values(ACC_COLORS))[ACCOUNTS.indexOf(a)] || "var(--accent)";
 function greeting() { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"; }
 
 function accCard(a, s) {
@@ -1150,7 +1154,7 @@ document.addEventListener("change", e => {
 const isVideo = f => /^video\//.test(f.type) || /\.(mp4|mov|webm|m4v)$/i.test(f.name);
 async function uploadVideos(list) {   // Video → kurzlebiger Zweig video-inbox/… → Workflow legt es als Release-Datei ab
   const a = ST.open || ST.cAcc; if (!a) return;
-  if (PLAT === "yt") toast("Hinweis: YouTube ist noch nicht angebunden. Das Video wird schon abgelegt und geplant, gesendet wird nach dem Verbinden.");
+  if (SOON()) toast(`Hinweis: ${PN()} ist noch nicht angebunden. Das Video wird schon abgelegt und geplant, gesendet wird nach dem Verbinden.`);
   let n = nextPrefix(a);
   for (const f of list) {
     if (f.size > 95e6) { toast(`${f.name}: zu groß (höchstens 95 MB pro Video).`, true); continue; }
@@ -1306,7 +1310,7 @@ async function resetRounds(t) {
 
 /* ---------- TikTok verbinden ---------- */
 function startConnect(acc) {
-  if (PLAT === "yt") return toast("YouTube verbinden kommt im nächsten Schritt (Google-Cloud-Projekt einrichten).", true);
+  if (SOON()) return toast(PLAT === "yt" ? "YouTube verbinden kommt im nächsten Schritt (Google-Cloud-Projekt einrichten)." : "Instagram verbinden kommt im nächsten Schritt (Meta-Entwickler-App einrichten).", true);
   acc = D(acc);
   if (!SET.clientKey) { toast("Bitte zuerst in den Einstellungen (Zahnrad oben) den TikTok Client Key eintragen.", true); return openSettings(); }
   const state = acc + "." + Math.random().toString(36).slice(2);
