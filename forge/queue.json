@@ -93,13 +93,13 @@
     ],
     "voiceover": "Your touchscreen can't actually feel pressure. So how does it know where you tapped? Under the glass sits an invisible grid of transparent wires, rows and columns. Where they cross, tiny electric fields hum between them. Your finger conducts electricity, so when it gets close, it pulls some of that field away. A controller chip scans every crossing over and over, spots where the signal dropped, and turns that into exact coordinates. That's also why normal gloves don't work: they don't conduct. What gadget should we open up next? Follow for more.",
     "created": "2026-12-06T22:10:54+00:00",
-    "updated": "2026-12-06T22:55:12+00:00",
+    "updated": "2026-12-06T22:55:15+00:00",
     "auto": true,
     "handoff": "",
     "render": {
       "stage": "video",
       "pct": 55,
-      "at": "2026-12-06T22:55:12+00:00"
+      "at": "2026-12-06T22:55:15+00:00"
     }
   }
 ]
