@@ -507,7 +507,7 @@ function settingsTab(a, s) {
     <div class="card togg"><div><b>Virale Hashtags</b><span>Ergänzt #fyp #foryou #viral #trending zu den Themen-Hashtags.</span></div><label class="switch"><input type="checkbox" name="viral_hashtags" ${c.viral_hashtags !== false ? "checked" : ""}><span></span></label></div>
     <div class="field"><label>Stil</label><textarea class="textarea" name="stil" style="min-height:70px">${esc(c.stil || "")}</textarea><div class="hint">So soll die automatische Caption klingen, z. B. „spannend, endet mit einer Frage an die Zuschauer“.</div></div>
     <div class="row2">
-      <div class="field"><label>Sprache</label><select class="select" name="sprache">${["Deutsch", "Englisch", "Spanisch", "Französisch", "Italienisch", "Türkisch", "Polnisch", "Niederländisch"].map(l => `<option ${l === (c.sprache || "Deutsch") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label>Sprache</label><select class="select" name="sprache">${["Deutsch", "Englisch", "Spanisch", "Französisch", "Italienisch", "Türkisch", "Polnisch", "Niederländisch"].map(l => `<option ${l === (c.sprache || "Englisch") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
       <div class="field"><label>Feste Hashtags</label><div class="chips" id="chips">${(c.hashtags || []).map(t => chip(t)).join("")}<input id="chipIn" placeholder="tippen + Enter"></div></div>
     </div>
     <div class="field"><label>Ersatz-Text <span style="font-weight:400;color:var(--muted)">(nur wenn keine automatische Caption möglich ist)</span></label>

@@ -47,7 +47,7 @@ def _claude_batch(names, cfg):
         f"Schreibe TikTok-Captions für {len(names)} Foto-Posts (Karussells) eines Accounts.\n"
         f"Account: {cfg.get('name', '')}\n"
         f"Stil: {cfg.get('stil', 'locker, neugierig machend, regt zum Kommentieren an')}\n"
-        f"Sprache: {cfg.get('sprache', 'Deutsch')}\n"
+        f"Sprache: {cfg.get('sprache', 'Englisch')}\n"
         f"Diese Hashtags kommen sowieso dazu, wiederhole sie nicht: {fixed or 'keine'}\n\n"
         "Ziel: möglichst viel Engagement (Kommentare, Speichern, Teilen), ohne Clickbait, das der Post nicht hält, "
         "ohne erfundene Fakten. Die Captions müssen nicht alle einzigartig sein, aber abwechslungsreich.\n"

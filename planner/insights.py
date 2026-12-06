@@ -95,7 +95,7 @@ def finalize_caption(post_id, desc, cfg):
     body = re.sub(r"(?:\s*#\S+)+\s*$", "", desc).strip()
     tags = re.findall(r"#(\S+)", desc[len(body):])
     if cfg.get("follow_cta", True) and not FOLLOW_RE.search(body):
-        lang = "englisch" if cfg.get("sprache", "Deutsch").lower().startswith(("eng", "en")) else "deutsch"
+        lang = "englisch" if cfg.get("sprache", "Englisch").lower().startswith(("eng", "en")) else "deutsch"
         options = CTA[lang]
         body = (body + "\n" if body else "") + options[sum(map(ord, post_id)) % len(options)]
     if cfg.get("viral_hashtags", True):
