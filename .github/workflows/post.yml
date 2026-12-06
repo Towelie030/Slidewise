@@ -28,7 +28,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: slidewise
+  # Geplante Läufe teilen sich eine Warteschlange; manuelle Sends (Jetzt senden / Rapid Fire) haben pro Account
+  # eine eigene, damit sich mehrere Klicks auf verschiedene Accounts nicht gegenseitig abbrechen.
+  group: slidewise-${{ inputs.account || 'plan' }}
   cancel-in-progress: false
 
 jobs:

@@ -1,0 +1,53 @@
+name: Video ablegen
+
+# Die Steuerzentrale legt ein hochgeladenes Video auf einen kurzlebigen Zweig "video-inbox/…".
+# Dieser Lauf verschiebt es als Release-Datei (Release "videos", bis 2 GB pro Datei), legt im Account
+# einen Post-Ordner mit video<.ext>.json an und löscht den Zweig wieder. So bleibt das Repo klein.
+on:
+  push:
+    branches: ["video-inbox/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slidewise-video
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          path: .inbox
+      - name: Als Release-Datei ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          acc=$(jq -r .account .inbox/meta.json); id=$(jq -r .id .inbox/meta.json); ext=$(jq -r .ext .inbox/meta.json)
+          case "$acc" in */*|*..*|"") echo "ungültiger Account"; exit 1;; esac
+          case "$id" in */*|*..*|"") echo "ungültige ID"; exit 1;; esac
+          asset="${acc}_${id}${ext}"
+          cp ".inbox/video${ext}" "/tmp/${asset}"
+          gh release view videos >/dev/null 2>&1 || gh release create videos --title "Slidewise Videos" --notes "Ablage für Videos aus der Steuerzentrale. Nicht löschen." --latest=false
+          gh release upload videos "/tmp/${asset}" --clobber
+          size=$(stat -c %s "/tmp/${asset}")
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/videos/${asset}"
+          dir="docs/${acc}/posts/${id}"
+          mkdir -p "$dir"
+          type=$(jq -r '.type // "video/mp4"' .inbox/meta.json)
+          jq -n --arg url "$url" --arg asset "$asset" --arg type "$type" --argjson size "$size" '{url:$url, asset:$asset, type:$type, size:$size}' > "$dir/video${ext}.json"
+          if [ "$(jq -r '.caption // ""' .inbox/meta.json)" != "" ]; then jq -r .caption .inbox/meta.json > "$dir/text.txt"; fi
+          rm -rf .inbox
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
+          git add -A docs/
+          git commit -m "Video abgelegt: ${acc}/${id} [skip ci]"
+          for i in 1 2 3; do git push && break || (git pull --rebase -q && sleep 3); done
+          git push origin --delete "${GITHUB_REF_NAME}"

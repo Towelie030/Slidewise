@@ -153,6 +153,21 @@ def post_one(account, cfg, accounts):
         print(f"[{account}] Probelauf ok, nichts hochgeladen.")
         return
     token = fresh_access_token(account)
+    if s.get("video"):
+        pid = send_video(token, s["video"])
+    else:
+        pid = send_photos(token, s, urls, cfg)
+    status, reason = "PROCESSING", ""
+    for _ in range(30):
+        time.sleep(10)
+        st = api("/post/publish/status/fetch/", token, {"publish_id": pid})
+        status, reason = st.get("status", "?"), st.get("fail_reason", "")
+        if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
+            break
+    return finish(account, posted, s, runde, pid, status, reason)
+
+
+def send_photos(token, s, urls, cfg):
     data = api("/post/publish/content/init/", token, {
         "media_type": "PHOTO",
         "post_mode": "MEDIA_UPLOAD",          # landet als Entwurf in der TikTok-Inbox
@@ -160,14 +175,36 @@ def post_one(account, cfg, accounts):
         "post_info": {"title": s["title"][:90], "description": s["description"][:4000]},
         "source_info": {"source": "PULL_FROM_URL", "photo_images": urls, "photo_cover_index": 0},
     })
-    pid = data["publish_id"]
-    status, reason = "PROCESSING", ""
-    for _ in range(20):
-        time.sleep(10)
-        st = api("/post/publish/status/fetch/", token, {"publish_id": pid})
-        status, reason = st.get("status", "?"), st.get("fail_reason", "")
-        if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
-            break
+    return data["publish_id"]
+
+
+def send_video(token, video):
+    """Video als Entwurf in die TikTok-Inbox (FILE_UPLOAD). Die Datei liegt als Release-Datei auf GitHub.
+    Hinweis: Über die Inbox-Schnittstelle lässt sich keine Caption mitgeben, die schreibst du in der App."""
+    r = requests.get(video["url"], timeout=300)
+    r.raise_for_status()
+    blob = r.content
+    size = len(blob)
+    if size <= 64 * 1024 * 1024:
+        chunk, count = size, 1
+    else:
+        chunk = 32 * 1024 * 1024
+        count = size // chunk                     # letzter Teil nimmt den Rest mit (max. 128 MB erlaubt)
+    print(f"Video: {size / 1e6:.1f} MB in {count} Teil(en)")
+    data = api("/post/publish/inbox/video/init/", token, {
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk, "total_chunk_count": count}})
+    url = data["upload_url"]
+    for k in range(count):
+        a = k * chunk
+        b = size if k == count - 1 else a + chunk
+        up = requests.put(url, data=blob[a:b], timeout=600, headers={
+            "Content-Type": video.get("type", "video/mp4"), "Content-Length": str(b - a), "Content-Range": f"bytes {a}-{b - 1}/{size}"})
+        if up.status_code not in (200, 201, 206):
+            raise RuntimeError(f"Video-Upload Teil {k + 1}/{count} fehlgeschlagen ({up.status_code}): {up.text[:200]}")
+    return data["publish_id"]
+
+
+def finish(account, posted, s, runde, pid, status, reason):
     posted.append({"id": s["id"], "runde": runde, "publish_id": pid, "status": status, "fail_reason": reason,
                    **({"manuell": True} if FORCE_ACCOUNT else {}), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     save_posted(account, posted)

@@ -2,8 +2,17 @@
    Der GitHub-Token bleibt nur in diesem Browser (localStorage). */
 "use strict";
 
-const ACCOUNTS = Array.from({length: 10}, (_, i) => "S" + (i + 1));
-const LIB = "_library";   // Batch-Bibliothek: docs/_library/posts/
+/* Plattformen: TikTok (Anzeige T1–T10, intern weiter S1–S10) und YouTube (Y1–Y10) */
+const PL = {
+  tt: {name: "TikTok", pre: "T", lib: "_library", cfg: "planner/accounts.json", groups: "planner/groups.json"},
+  yt: {name: "YouTube", pre: "Y", lib: "_ylibrary", cfg: "planner/youtube_accounts.json", groups: "planner/youtube_groups.json"},
+};
+let PLAT = null, ACCOUNTS = [], LIB = "_library";   // Batch-Bibliothek: docs/<lib>/posts/
+const PN = () => PL[PLAT]?.name || "";
+const D = a => (PLAT === "tt" && /^T\d+$/.test(a) ? "S" + a.slice(1) : a);   // Anzeige-ID → Ordner/Schlüssel im Repo
+const U = k => (PLAT === "tt" && /^S\d+$/.test(k) ? "T" + k.slice(1) : k);   // Schlüssel im Repo → Anzeige-ID
+function setPlat(p) { PLAT = p; ACCOUNTS = p ? Array.from({length: 10}, (_, i) => PL[p].pre + (i + 1)) : []; LIB = p ? PL[p].lib : "_library"; }
+const YT_DEFAULT = {name: "", enabled: false, post_times: [10, 14, 18], rotation: true, sprache: "Englisch", hashtags: [], default_title: "", default_description: "", privat: true};
 const COLORS = ["#5b47ff","#ff5d8f","#12a39a","#f08c2e","#3d7bf0","#9b51e0","#e2445c","#2bb673","#c2861a","#4b5563"];
 const READY = /\.(jpe?g|webp)$/i, PENDING = /\.(png|heic|heif)$/i;
 const SCOPE = "user.info.basic,user.info.profile,user.info.stats,video.upload,video.list";
@@ -69,7 +78,11 @@ async function commit(files, message) {
     catch (e) { if (e.status !== 422 || attempt === 2) throw e; }   // der Planer hat gleichzeitig gespeichert → neu versuchen
   }
 }
-const dispatch = (wf, inputs) => gh(`${R()}/actions/workflows/${wf}/dispatches`, {method: "POST", body: JSON.stringify({ref: ST.branch, inputs})});
+const dispatch = (wf, inputs) => {
+  if (PLAT === "yt") { const e = new Error("YouTube ist noch nicht angebunden. Die Oberfläche funktioniert schon, das Hochladen zu YouTube kommt im nächsten Schritt."); throw e; }
+  if (inputs?.account) inputs = {...inputs, account: D(inputs.account)};
+  return gh(`${R()}/actions/workflows/${wf}/dispatches`, {method: "POST", body: JSON.stringify({ref: ST.branch, inputs})});
+};
 
 /* ---------- Zustand ---------- */
 const ST = {groups: {}, cAcc: null, view: "dash", anaAcc: "all", stats: {}, branch: "main", cfg: null, tree: [], paths: new Set(), shas: {}, posted: {}, runs: [], open: null, tab: "posts", loading: true};
@@ -94,7 +107,7 @@ function relTime(iso) {
 }
 
 function postsFor(acc) {
-  const pre = `docs/${acc}/posts/`, top = new Map();
+  const pre = `docs/${D(acc)}/posts/`, top = new Map();
   for (const t of ST.tree) {
     if (!t.path.startsWith(pre)) continue;
     const rel = t.path.slice(pre.length), parts = rel.split("/");
@@ -108,9 +121,10 @@ function postsFor(acc) {
     if (e.dir) {
       const files = e.files.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), "en"));
       const ready = files.filter(f => READY.test(f)).map(f => pre + name + "/" + f);
-      const pend = files.filter(f => PENDING.test(f));
-      if (!ready.length && !pend.length) continue;
-      out.push({id: name, dir: true, images: ready, pending: pend.length > 0, txt: pre + name + "/text.txt", all: files.map(f => pre + name + "/" + f)});
+      const pend = files.filter(f => PENDING.test(f)), vj = files.find(f => /^video(\.\w+)\.json$/i.test(f));
+      if (!ready.length && !pend.length && !vj) continue;
+      const video = !ready.length && vj ? `https://github.com/${SET.owner}/${SET.repo}/releases/download/videos/${pre.split("/")[1]}_${name}${vj.match(/^video(\.\w+)\.json$/i)[1]}` : null;
+      out.push({id: name, dir: true, images: ready, video, pending: pend.length > 0, txt: pre + name + "/text.txt", all: files.map(f => pre + name + "/" + f)});
     } else if (READY.test(name) || PENDING.test(name)) {
       const base = name.replace(/\.[^.]+$/, "");
       out.push({id: name, dir: false, images: READY.test(name) ? [pre + name] : [], pending: PENDING.test(name), txt: pre + base + ".txt", all: [pre + name, pre + base + ".txt"]});
@@ -206,7 +220,7 @@ function accState(acc) {
   const c = acc === LIB ? c0 : {...c0, batches: {...(ST.cfg[LIB]?.batches || {}), ...(c0.batches || {})}};
   const posted = (ST.posted[acc] || []).filter(p => p.status !== "FAILED");
   const runde = Math.max(1, ...posted.map(p => p.runde || 1)), sd = `${acc}-${runde}`;
-  const ready = planPosts(c, all.filter(p => p.images.length), null, sd), ordered = planPosts(c, all, null, sd);
+  const ready = planPosts(c, all.filter(p => p.images.length || p.video), null, sd), ordered = planPosts(c, all, null, sd);
   const shown = new Set(ordered.map(p => p.id)), posts = [...ordered, ...all.filter(p => !shown.has(p.id))];
   const done = new Set(posted.filter(p => (p.runde || 1) === runde).map(p => p.id));
   let todo = ready.filter(p => !done.has(p.id)), nextRound = false;
@@ -225,7 +239,7 @@ function accState(acc) {
   }
   const last = (ST.posted[acc] || []).slice(-1)[0];
   return {c, posts, ready, runde: nextRound ? runde + 1 : runde, doneCount: nextRound ? 0 : done.size, next: todo[0], nextH, nextLabel, today, hours,
-          connected: ST.paths.has(`state/${acc}/token.enc`), last, done: nextRound ? new Set() : done};
+          connected: ST.paths.has(`state/${D(acc)}/token.enc`), last, done: nextRound ? new Set() : done};
 }
 
 /* ---------- Laden ---------- */
@@ -236,19 +250,20 @@ async function load(quiet) {
     ST.branch = repo.default_branch;
     const [tree, cfg, runs] = await Promise.all([
       gh(`${R()}/git/trees/${ST.branch}?recursive=1`),
-      gh(`${R()}/contents/planner/accounts.json?ref=${ST.branch}`),
+      gh(`${R()}/contents/${PL[PLAT].cfg}?ref=${ST.branch}`).catch(e => { if (e.status === 404 && PLAT === "yt") return {content: textToB64("{}")}; throw e; }),
       gh(`${R()}/actions/runs?per_page=8`).catch(() => ({workflow_runs: []})),
     ]);
     ST.tree = tree.tree; ST.paths = new Set(tree.tree.map(t => t.path)); ST.shas = Object.fromEntries(tree.tree.map(t => [t.path, t.sha]));
-    ST.cfg = JSON.parse(b64ToText(cfg.content)); ST.runs = runs.workflow_runs || [];
+    ST.cfg = Object.fromEntries(Object.entries(JSON.parse(b64ToText(cfg.content))).map(([k, v]) => [U(k), v]));
+    if (PLAT === "yt") ACCOUNTS.forEach(a => { ST.cfg[a] = {...YT_DEFAULT, ...(ST.cfg[a] || {})}; }); ST.runs = runs.workflow_runs || [];
     ST.cfg[LIB] = ST.cfg[LIB] || {}; ST.presets = {}; ST.groups = {};
-    if (ST.paths.has("planner/groups.json")) { try { ST.groups = JSON.parse(b64ToText((await gh(`${R()}/contents/planner/groups.json?ref=${ST.branch}`)).content)); } catch { ST.groups = {}; } }
+    if (ST.paths.has(PL[PLAT].groups)) { try { ST.groups = JSON.parse(b64ToText((await gh(`${R()}/contents/${PL[PLAT].groups}?ref=${ST.branch}`)).content)); } catch { ST.groups = {}; } }
     if (ST.paths.has("planner/presets.json")) { try { ST.presets = JSON.parse(b64ToText((await gh(`${R()}/contents/planner/presets.json?ref=${ST.branch}`)).content)); } catch { ST.presets = {}; } }
-    await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${a}/stats.json`)).map(async a => {
-      try { ST.stats[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${a}/stats.json?ref=${ST.branch}`)).content)); } catch { delete ST.stats[a]; }
+    await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${D(a)}/stats.json`)).map(async a => {
+      try { ST.stats[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${D(a)}/stats.json?ref=${ST.branch}`)).content)); } catch { delete ST.stats[a]; }
     }));
-    await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${a}/posted.json`)).map(async a => {
-      try { ST.posted[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${a}/posted.json?ref=${ST.branch}`)).content)); } catch { ST.posted[a] = []; }
+    await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${D(a)}/posted.json`)).map(async a => {
+      try { ST.posted[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${D(a)}/posted.json?ref=${ST.branch}`)).content)); } catch { ST.posted[a] = []; }
     }));
     ST.loading = false; ST.error = null;
   } catch (e) {
@@ -256,11 +271,12 @@ async function load(quiet) {
   }
   render();
 }
-const groupsFile = () => ({path: "planner/groups.json", b64: textToB64(JSON.stringify(ST.groups, null, 2) + "\n")});
-const cfgFile = () => ({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+const groupsFile = () => ({path: PL[PLAT].groups, b64: textToB64(JSON.stringify(ST.groups, null, 2) + "\n")});
+const cfgText = () => JSON.stringify(Object.fromEntries(Object.entries(ST.cfg).map(([k, v]) => [D(k), v])), null, 2) + "\n";
+const cfgFile = () => ({path: PL[PLAT].cfg, b64: textToB64(cfgText())});
 function reBM() { if (ST.view === "content") render(); else if (ST.open) renderDrawer(); }
 async function saveCfg(msg) {
-  await commit([{path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")}], msg);
+  await commit([cfgFile()], msg);
 }
 
 /* ---------- Oberfläche ---------- */
@@ -277,6 +293,10 @@ function render() {
   const app = $("#app");
   if (!SET.token || !SET.owner || !SET.repo) { app.innerHTML = setupView(); return; }
   $("#repo").textContent = `${SET.owner}/${SET.repo}`;
+  document.body.dataset.plat = PLAT || "";
+  const sw = $("#platSw"); if (sw) { sw.hidden = !PLAT; sw.innerHTML = PLAT ? `${PLAT === "tt" ? LOGO_TT : LOGO_YT}<span>${PN()}</span><em>wechseln</em>` : ""; }
+  $(".nav") && ($(".nav").style.visibility = PLAT ? "" : "hidden"); $(".refresh-all") && ($(".refresh-all").style.visibility = PLAT ? "" : "hidden");
+  if (!PLAT) { app.innerHTML = choiceView(); return; }
   if (ST.loading && !ST.cfg) { app.innerHTML = `<div class="hero"><div><h1>Lade …</h1></div></div><div class="grid">${"<div class='skel'></div>".repeat(3)}</div>`; return; }
   if (ST.error) { app.innerHTML = `<div class="setup"><h1>Verbindung fehlgeschlagen</h1><p class="lead">${esc(ST.error)}</p><div><button class="btn primary" data-a="settings">${icon("gear")}Einstellungen öffnen</button> <button class="btn" data-a="reload">${icon("refresh")}Nochmal</button></div></div>`; return; }
   document.querySelectorAll("[data-a=view]").forEach(b => b.classList.toggle("on", b.dataset.v === ST.view));
@@ -286,6 +306,15 @@ function render() {
   if (ST.open) renderDrawer();
 }
 
+const LOGO_TT = `<svg class="plogo" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.2v6.2a6 6 0 1 1-6-6h.4v3.3h-.4a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>`;
+const LOGO_YT = `<svg class="plogo" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>`;
+function choiceView() {   // Startseite: jedes Mal TikTok oder YouTube wählen
+  return `<div class="choose"><h1>Wohin heute?</h1><p class="lead">Wähle die Plattform. Jede hat ihr eigenes Dashboard und eigene Accounts.</p>
+    <div class="cgrid">
+      <button class="cbig tt" data-a="plat" data-p="tt">${LOGO_TT}<b>TikTok</b><span>Accounts T1–T10 · Karussells und Videos als Entwurf in die Inbox</span></button>
+      <button class="cbig yt" data-a="plat" data-p="yt">${LOGO_YT}<b>YouTube</b><span>Kanäle Y1–Y10 · Videos privat hochladen, du veröffentlichst selbst</span></button>
+    </div></div>`;
+}
 function setupView() {
   return `<div class="setup">
     <div class="mark" style="width:46px;height:46px;border-radius:14px">${icon("logo")}</div>
@@ -352,13 +381,13 @@ function dashView() {
   const nxt = active.map(a => [a, states[a]]).filter(([, s]) => s.nextH != null).sort((x, y) => x[1].nextH - y[1].nextH)[0];
   const running = ST.runs.some(r => r.status !== "completed");
   return `
-  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Account läuft" : "Accounts laufen"}. Entwürfe landen in der TikTok-Inbox, du wählst nur noch den Sound und postest.` : "Noch kein Account aktiv. Schalte unten einen ein."}</p></div>
+  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Account läuft" : "Accounts laufen"}. ${PLAT === "yt" ? "Videos landen privat auf deinem Kanal, du veröffentlichst selbst." : "Entwürfe landen in der TikTok-Inbox, du wählst nur noch den Sound und postest."}` : "Noch kein Account aktiv. Schalte unten einen ein."}</p></div>
     <div class="spacer"></div>
     ${running ? `<span class="pill acc-c">${icon("loader", "spin")} Planer arbeitet gerade</span>` : ""}
     <button class="btn" data-a="reload">${icon("refresh")}Aktualisieren</button></div>
   <div class="stats">
     <div class="stat feature"><div class="k">${icon("clock")}Nächster Entwurf</div><div class="v">${nxt ? esc(nxt[1].nextLabel) : "–"}</div><div class="s">${nxt ? `${nxt[0]}${nxt[1].c.name ? " · " + esc(nxt[1].c.name) : ""}` : "nichts geplant"}</div></div>
-    <div class="stat c-ok"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">Entwürfe an TikTok</div></div>
+    <div class="stat c-ok"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">${PLAT === "yt" ? "Uploads zu YouTube" : "Entwürfe an TikTok"}</div></div>
     <div class="stat c-warn"><div class="k">${icon("layers")}Posts im Speicher</div><div class="v">${stock}</div><div class="s">über alle aktiven Accounts</div></div>
     <div class="stat c-pink"><div class="k">${icon("users")}Aktive Accounts</div><div class="v">${active.length}<span style="font-size:15px;color:var(--muted);font-weight:600"> / 10</span></div><div class="s">${active.filter(a => !states[a].connected).length ? `${active.filter(a => !states[a].connected).length} noch nicht verbunden` : "alle verbunden"}</div></div>
   </div>
@@ -372,7 +401,7 @@ function dashView() {
   <div class="panel">${ST.runs.length ? ST.runs.map(runRow).join("") : `<div class="empty">Noch keine Läufe.</div>`}</div>`;
 }
 const ACC_COLORS = {S1: "#ff9e85", S2: "#00d2ef", S3: "#e63322", S4: "#7cd66b", S5: "#ffc83d", S6: "#b07cff", S7: "#ff6bb5", S8: "#3d9bff", S9: "#2fc4a5", S10: "#ff8a3d"};
-const accColor = a => ACC_COLORS[a] || "var(--accent)";
+const accColor = a => (PLAT === "yt" ? ["#ff3d3d","#ffb02e","#ff6b9a","#b07cff","#3d9bff","#2fc4a5","#7cd66b","#ff8a3d","#00d2ef","#ffc83d"] : Object.values(ACC_COLORS))[ACCOUNTS.indexOf(a)] || "var(--accent)";
 function greeting() { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"; }
 
 function accCard(a, s) {
@@ -396,7 +425,7 @@ function accCard(a, s) {
 }
 function pausedCard(a, s) {
   const pr = profileOf(a);
-  const who = pr.username ? "@" + pr.username : "Mit TikTok verbunden";
+  const who = pr.username ? "@" + pr.username : `Mit ${PN()} verbunden`;
   return `<div class="acc paused">
     <div class="acc-h">${avatar(a)}<div class="t"><b>${nameHtml(a)}</b><span>${esc(who)} · ${s.ready.length} Posts</span></div><span class="pill mute"><i></i>Pausiert</span></div>
     <div class="meta"><div><small>Status</small><span>Verbunden, sendet aber nichts</span></div><div><small>Uhrzeiten</small><span>${s.hours.map(h => String(h).padStart(2, "0") + ":00").join(", ") || "keine"}</span></div></div>
@@ -423,7 +452,7 @@ function closeDrawer() { ST.open = null; $("#drawer").classList.remove("on"); $(
 function renderDrawer() {
   const a = ST.open, s = accState(a);
   $("#drawer").innerHTML = `
-    <div class="drawer-h">${avatar(a, true)}<div class="t" style="flex:1;min-width:0"><b>${nameHtml(a)}</b><span>${s.connected ? "Mit TikTok verbunden" : "Noch nicht mit TikTok verbunden"} · ${s.ready.length} Posts</span></div>
+    <div class="drawer-h">${avatar(a, true)}<div class="t" style="flex:1;min-width:0"><b>${nameHtml(a)}</b><span>${s.connected ? "Mit ${PN()} verbunden" : "Noch nicht mit ${PN()} verbunden"} · ${s.ready.length} Posts</span></div>
       <button class="btn icon ghost" data-a="close" title="Schließen">${icon("x")}</button></div>
     <div class="tabs"><button class="tab ${ST.tab === "posts" ? "on" : ""}" data-a="tab" data-tab="posts">Posts</button><button class="tab ${ST.tab === "settings" ? "on" : ""}" data-a="tab" data-tab="settings">Einstellungen</button></div>
     <div class="drawer-b">${ST.tab === "posts" ? postsTab(a, s) : settingsTab(a, s)}</div>`;
@@ -432,8 +461,8 @@ function renderDrawer() {
 function uploadBox() {
   const names = [];
   return `${names.length ? `<div class="prebar"><label for="prePreset">Batch-Vorlage für die nächsten Bilder</label><select class="input" id="prePreset"><option value="">Keine, selbst entscheiden</option>${names.map(n => `<option ${n === DR.prePreset ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>` : ""}
-    <label class="drop" id="drop"><input type="file" id="files" accept="image/*,.heic,.heif" multiple hidden>
-      ${icon("upload")}<b>Bilder hierher ziehen oder klicken</b><span>JPG, PNG, WEBP oder iPhone-Fotos. Werden automatisch fürs Hochformat vorbereitet.</span></label>
+    <label class="drop" id="drop"><input type="file" id="files" accept="image/*,.heic,.heif,video/*,.mp4,.mov,.webm" multiple hidden>
+      ${icon("upload")}<b>Bilder oder Videos hierher ziehen oder klicken</b><span>JPG, PNG, WEBP, iPhone-Fotos oder Videos (MP4, MOV, bis 95 MB). Videos werden sofort hochgeladen und als eigener Post geplant.</span></label>
     <div class="queue ${DR.queue.length ? "on" : ""}" id="queue">${queueView()}</div>`;
 }
 function postsTab(a, s) {
@@ -581,7 +610,7 @@ function allThemes() {   // Batch -> {Bibliothek: Anzahl Posts}
 }
 function groupCard(n, g, th) {
   const posts = (g.batches || []).reduce((t, k) => t + Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0), 0);
-  const accs = ACCOUNTS.filter(a => ST.cfg[a]?.enabled || ST.paths.has(`state/${a}/token.enc`) || ST.cfg[a]?.gruppe === n);
+  const accs = ACCOUNTS.filter(a => ST.cfg[a]?.enabled || ST.paths.has(`state/${D(a)}/token.enc`) || ST.cfg[a]?.gruppe === n);
   return `<div class="gcard" data-gdrop="${esc(n)}" data-gdrag="${esc(n)}" draggable="true">
     <div class="gh"><span class="bgrip" title="Gruppe auf einen Account ziehen">⋮⋮</span><div><b>${esc(n)}</b><span>${(g.batches || []).length} Batches · ${posts} Posts</span></div><span class="spacer"></span>
       <button class="btn sm icon ghost" data-a="gedit" data-n="${esc(n)}" title="Bearbeiten">✎</button>
@@ -594,7 +623,7 @@ function groupCard(n, g, th) {
 function contentView() {
   ST.cAcc = LIB;
   const th = allThemes(), gs = Object.entries(ST.groups || {}), vis = gs.filter(([, g]) => !g.ausgeblendet), hid = gs.filter(([, g]) => g.ausgeblendet);
-  const s = accState(LIB), accs = ACCOUNTS.filter(a => ST.cfg[a] && (ST.cfg[a].enabled || ST.paths.has(`state/${a}/token.enc`) || ST.cfg[a].gruppe));
+  const s = accState(LIB), accs = ACCOUNTS.filter(a => ST.cfg[a] && (ST.cfg[a].enabled || ST.paths.has(`state/${D(a)}/token.enc`) || ST.cfg[a].gruppe));
   const old = ACCOUNTS.map(a => [a, batchesOf(a, true)]).filter(([, l]) => l.length);
   return `<div class="hero"><div><h1>Content</h1><p>Batches liegen in der Bibliothek. Pack sie in Gruppen und zieh eine Gruppe auf einen Account: Die Posts werden auf alle Accounts der Gruppe aufgeteilt, jeder Post geht nur an einen Account. Pro Gruppe wählst du „Zufällig“ oder „Der Reihe nach“ (Teil 1 vor Teil 2).</p></div><div class="spacer"></div>
       <button class="btn accent" data-a="gedit">${icon("plus")}Neue Gruppe</button></div>
@@ -646,7 +675,7 @@ function groupModal(n) {
 async function moveBatch(from, to, key) {
   if (from === to) return;
   const b = batchesOf(from, true).find(x => x.key === key); if (!b) return;
-  let n = nextPrefix(to); const files = [], pre = `docs/${from}/posts/`, npre = `docs/${to}/posts/`;
+  let n = nextPrefix(to); const files = [], pre = `docs/${D(from)}/posts/`, npre = `docs/${D(to)}/posts/`;
   for (const p of b.posts) {
     const nid = String(n++).padStart(3, "0") + stemOf(p.id).replace(/^\d+/, "");
     for (const path of p.all.filter(x => ST.paths.has(x))) files.push({path: npre + nid + path.slice((pre + stemOf(p.id)).length), sha: ST.shas[path]}, {path, del: true});
@@ -705,7 +734,7 @@ function postTile(p, i, s) {
   const paused = (s.c.batches || {})[themeOf(p.id)]?.pausiert || hiddenThemes().has(themeOf(p.id)) || (activeGroup(s.c) && !(activeGroup(s.c).batches || []).includes(themeOf(p.id)));
   const st = paused ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#cfcbe0">Pausiert</span>` : p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
   const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
-  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${st ? `<div class="st">${st}</div>` : ""}
+  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${p.video ? `<video src="${esc(p.video)}#t=0.5" muted playsinline preload="metadata"></video><div class="vbadge">${icon("play")}Video</div>` : ""}${st ? `<div class="st">${st}</div>` : ""}
     ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
     ${p.lib ? `<span class="libtag" title="Aus der Bibliothek über die Gruppe">Gruppe</span>` : `<button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button>`}</div>
     <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
@@ -726,7 +755,7 @@ function settingsTab(a, s) {
   return `<form class="form" id="setForm">
     <div class="card togg"><div><b>Account aktiv</b><span>Wenn aus, sendet der Planer für diesen Account nichts.</span></div><label class="switch"><input type="checkbox" name="enabled" ${c.enabled ? "checked" : ""}><span></span></label></div>
     <div class="card">
-      <div class="togg"><div><b>TikTok-Verbindung</b><span>${s.connected ? "Verbunden. Neu verbinden, falls du das Konto wechseln willst." : "Melde dich einmal mit dem TikTok-Konto für diesen Account an."}</span></div>
+      <div class="togg"><div><b>TikTok-Verbindung</b><span>${s.connected ? "Verbunden. Neu verbinden, falls du das Konto wechseln willst." : "Melde dich einmal mit dem ${PN()}-Konto für diesen Account an."}</span></div>
       <button type="button" class="btn sm ${s.connected ? "" : "accent"}" data-a="connect" data-acc="${a}">${icon("link")}${s.connected ? "Neu verbinden" : "Verbinden"}</button></div></div>
     <div class="field"><label>Name</label><input class="input" name="name" value="${esc(c.name || "")}" placeholder="z. B. Satisfying, Kurzgeschichten, Hauptaccount"><div class="hint">Nur für dich, damit du die Accounts auseinanderhältst.</div></div>
     <div class="field"><label>Uhrzeiten <span id="hcount" style="font-weight:500;color:var(--muted)"></span></label>
@@ -766,7 +795,7 @@ async function openEdit(id) {
   if (ST.paths.has(p.txt)) { try { const f = await gh(`${R()}/contents/${p.txt.split("/").map(encodeURIComponent).join("/")}?ref=${ST.branch}`); sha = f.sha; const lines = b64ToText(f.content).replace(/^﻿/, "").replace(/\s+$/, "").split("\n"); title = lines[0] || ""; desc = lines.slice(1).join("\n").trim(); } catch {} }
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(p.id.replace(/\.[^.]+$/, ""))}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">
-      <div class="strip">${p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>
+      <div class="strip">${p.video ? `<video src="${esc(p.video)}" controls playsinline preload="metadata" style="max-height:420px;border-radius:12px"></video>` : p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>${p.video && PLAT === "tt" ? `<div class="hint">TikTok nimmt bei Video-Entwürfen keine Caption an. Die Caption hier ist deine Vorlage, du fügst sie in der App ein.</div>` : ""}
       <div class="field"><label>Titel / Hook</label><input class="input" id="eTitle" value="${esc(title)}" maxlength="90" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}"></div>
       <div class="field"><label>Beschreibung mit Hashtags</label><textarea class="textarea" id="eDesc" style="min-height:120px" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}">${esc(desc)}</textarea>
         <div class="hint">${ST.paths.has(p.txt) ? "Beide Felder leeren und speichern, damit der Planer die Caption neu schreibt." : "Noch keine Caption. Der Planer schreibt sie automatisch, oder du trägst hier selbst eine ein."}</div></div>
@@ -803,7 +832,7 @@ async function doUpload(btn) {
     if (!B.posts.length) throw new Error("Noch keine vollständigen Posts. Markiere ein Beispiel pro Slide.");
     const theme = slug(B.theme || "batch").toLowerCase();
     B.posts.forEach((p, k) => {
-      const dir = `docs/${a}/posts/${String(n++).padStart(3, "0")}_${theme}_${String(k + 1).padStart(2, "0")}`;
+      const dir = `docs/${D(a)}/posts/${String(n++).padStart(3, "0")}_${theme}_${String(k + 1).padStart(2, "0")}`;
       p.forEach((i, j) => files.push({path: `${dir}/${j + 1}${ext(DR.queue[i].file)}`, file: DR.queue[i].file}));
       if (capText) files.push({path: `${dir}/text.txt`, b64: textToB64(capText)});
     });
@@ -821,12 +850,12 @@ async function doUpload(btn) {
     return;
   }
   if (DR.mode === "carousel" && DR.queue.length > 1) {
-    const dir = `docs/${a}/posts/${String(n).padStart(3, "0")}_karussell`;
+    const dir = `docs/${D(a)}/posts/${String(n).padStart(3, "0")}_karussell`;
     for (let i = 0; i < DR.queue.length; i++) files.push({path: `${dir}/${String(i + 1).padStart(2, "0")}${ext(DR.queue[i].file)}`, b64: await readFile(DR.queue[i].file)});
     if (capText) files.push({path: `${dir}/text.txt`, b64: textToB64(capText)});
   } else {
     for (const q of DR.queue) {
-      const base = `docs/${a}/posts/${String(n++).padStart(3, "0")}_${slug(q.file.name)}`;
+      const base = `docs/${D(a)}/posts/${String(n++).padStart(3, "0")}_${slug(q.file.name)}`;
       files.push({path: base + ext(q.file), b64: await readFile(q.file)});
       if (capText) files.push({path: base + ".txt", b64: textToB64(capText)});
     }
@@ -843,6 +872,8 @@ document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]"); if (!el) return;
   const a = el.dataset.a, acc = el.dataset.acc;
   if (a === "reload") return load();
+  if (a === "plat") { setPlat(el.dataset.p); Object.assign(ST, {cfg: null, posted: {}, stats: {}, groups: {}, tree: [], paths: new Set(), view: "dash", open: null, lastView: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return load(); }
+  if (a === "platsw") { setPlat(null); Object.assign(ST, {cfg: null, open: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return render(); }
   if (a === "view") { ST.view = el.dataset.v; return render(); }
   if (a === "ana") { ST.anaAcc = el.dataset.acc; return render(); }
   if (a === "theme") return toggleTheme();
@@ -917,7 +948,7 @@ document.addEventListener("click", async e => {
     const sl = slug(name).toLowerCase(), key = themeOf("000_" + sl + "_00");
     if (!sl || key === old) { BM.ren = null; return reBM(); }
     if (batchesOf(acc).some(b => b.key === key)) throw new Error(`Einen Batch „${key}“ gibt es schon.`);
-    const pre = `docs/${acc}/posts/`, files = [], ren = {};
+    const pre = `docs/${D(acc)}/posts/`, files = [], ren = {};
     for (const p of batchesOf(acc).find(b => b.key === old).posts) {
       const nid = newStem(p.id, sl); ren[p.id] = nid;
       for (const path of p.all.filter(x => ST.paths.has(x))) {
@@ -928,11 +959,11 @@ document.addEventListener("click", async e => {
     const c = ST.cfg[acc];   // Einstellungen und Fortschritt mitnehmen
     if (c.batches?.[old]) { c.batches[key] = c.batches[old]; delete c.batches[old]; }
     if (c.batch_reihenfolge) c.batch_reihenfolge = c.batch_reihenfolge.map(k => k === old ? key : k);
-    files.push({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+    files.push(cfgFile());
     const stillOld = ACCOUNTS.some(x => x !== acc && batchesOf(x, true).some(b => b.key === old)); let gch = false;
     Object.values(ST.groups).forEach(g => { if ((g.batches || []).includes(old)) { g.batches = [...new Set([...g.batches.filter(k => stillOld || k !== old), key])]; gch = true; } });
     if (gch) files.push(groupsFile());
-    if (ST.posted[acc]?.length) files.push({path: `state/${acc}/posted.json`, b64: textToB64(JSON.stringify(ST.posted[acc].map(e => ren[e.id] ? {...e, id: ren[e.id]} : e), null, 1) + "\n")});
+    if (ST.posted[acc]?.length) files.push({path: `state/${D(acc)}/posted.json`, b64: textToB64(JSON.stringify(ST.posted[acc].map(e => ren[e.id] ? {...e, id: ren[e.id]} : e), null, 1) + "\n")});
     await commit(files, `Steuerzentrale: Batch ${old} → ${key} (${acc})`);
     BM.ren = null; toast(`Batch heißt jetzt „${key}“.`); await load(true); reBM();
   });
@@ -947,7 +978,7 @@ document.addEventListener("click", async e => {
     const acc = ST.cAcc, k = el.dataset.k, b = batchesOf(acc).find(x => x.key === k), c = ST.cfg[acc];
     const files = b.posts.flatMap(p => p.all).filter(x => ST.paths.has(x)).map(path => ({path, del: true}));
     if (c.batches?.[k]) delete c.batches[k]; if (c.batch_reihenfolge) c.batch_reihenfolge = c.batch_reihenfolge.filter(x => x !== k);
-    files.push({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+    files.push(cfgFile());
     await commit(files, `Steuerzentrale: Batch ${k} gelöscht (${acc})`);
     closeModal(); BM.open = null; toast("Batch gelöscht."); await load(true); reBM();
   });
@@ -966,7 +997,7 @@ document.addEventListener("click", async e => {
   if (a === "bsave") return busy(el, async () => {
     const acc = ST.cAcc, k = el.dataset.k, c = ST.cfg[acc], files = [];
     c.batches = c.batches || {}; c.batches[k] = {...(c.batches[k] || {}), hashtags: $("#bTags").value.split(/[\s,]+/).map(t => t.replace(/^#/, "")).filter(Boolean)};
-    files.push({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+    files.push(cfgFile());
     const ti = $("#bCapT").value.trim(), de = $("#bCapD").value.trim();
     if (ti || de) batchesOf(acc).find(b => b.key === k).posts.forEach(p => files.push({path: p.txt, b64: textToB64(`${ti}\n${de}\n`)}));
     await commit(files, `Steuerzentrale: Batch ${k} angepasst (${acc})`); toast("Gespeichert."); await load(true); reBM();
@@ -1116,7 +1147,28 @@ document.addEventListener("change", e => {
   }
   if (e.target.id === "files") addFiles(e.target.files);
 });
+const isVideo = f => /^video\//.test(f.type) || /\.(mp4|mov|webm|m4v)$/i.test(f.name);
+async function uploadVideos(list) {   // Video → kurzlebiger Zweig video-inbox/… → Workflow legt es als Release-Datei ab
+  const a = ST.open || ST.cAcc; if (!a) return;
+  if (PLAT === "yt") toast("Hinweis: YouTube ist noch nicht angebunden. Das Video wird schon abgelegt und geplant, gesendet wird nach dem Verbinden.");
+  let n = nextPrefix(a);
+  for (const f of list) {
+    if (f.size > 95e6) { toast(`${f.name}: zu groß (höchstens 95 MB pro Video).`, true); continue; }
+    const id = `${String(n++).padStart(3, "0")}_${slug(f.name).toLowerCase()}`, ext = (f.name.match(/\.[^.]+$/)?.[0] || ".mp4").toLowerCase();
+    toast(`${f.name}: wird hochgeladen …`);
+    try {
+      const blob = await gh(R() + "/git/blobs", {method: "POST", body: JSON.stringify({content: await readFile(f), encoding: "base64"})});
+      const meta = {account: D(a), id, ext, type: f.type || "video/mp4", caption: ""};
+      const tree = await gh(R() + "/git/trees", {method: "POST", body: JSON.stringify({tree: [{path: "video" + ext, mode: "100644", type: "blob", sha: blob.sha}, {path: "meta.json", mode: "100644", type: "blob", content: JSON.stringify(meta)}]})});
+      const c = await gh(R() + "/git/commits", {method: "POST", body: JSON.stringify({message: `Video ${id} für ${a}`, tree: tree.sha, parents: []})});
+      await gh(R() + "/git/refs", {method: "POST", body: JSON.stringify({ref: `refs/heads/video-inbox/${Date.now()}-${n}`, sha: c.sha})});
+      toast(`${f.name}: hochgeladen. In 1–2 Minuten erscheint es als Post bei ${a}.`);
+    } catch (e) { toast(`${f.name}: ${e.message}`, true); }
+  }
+  [70000, 130000].forEach(t => setTimeout(() => load(true), t));
+}
 function addFiles(list) {
+  const vids = [...list].filter(isVideo); if (vids.length) uploadVideos(vids);
   const added = [];
   for (const f of list) if (/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)) added.push({file: f, url: URL.createObjectURL(f), feat: null});
   // innerhalb eines Reinziehens nach Dateiname, aber hinten anhängen: frühere Bilder bleiben, wo sie sind
@@ -1241,11 +1293,11 @@ async function resetRounds(t) {
   if (!accs.length) { closeModal(); return toast("Da gibt es nichts zurückzusetzen."); }
   const files = [];
   for (const a of accs) {   // Verlauf ins Archiv, posted.json leeren
-    let arch = []; const ap = `state/${a}/posted_archiv.json`;
+    let arch = []; const ap = `state/${D(a)}/posted_archiv.json`;
     if (ST.paths.has(ap)) { try { arch = JSON.parse(b64ToText((await gh(`${R()}/contents/${ap}?ref=${ST.branch}`)).content)); } catch { arch = []; } }
     const stamp = new Date().toISOString();
     files.push({path: ap, b64: textToB64(JSON.stringify([...arch, ...ST.posted[a].map(e => ({...e, zurueckgesetzt: stamp}))], null, 1) + "\n")},
-               {path: `state/${a}/posted.json`, b64: textToB64("[]\n")});
+               {path: `state/${D(a)}/posted.json`, b64: textToB64("[]\n")});
   }
   await commit(files, `Steuerzentrale: Post-Runden zurückgesetzt (${accs.join(", ")})`);
   accs.forEach(a => { ST.posted[a] = []; });
@@ -1254,6 +1306,8 @@ async function resetRounds(t) {
 
 /* ---------- TikTok verbinden ---------- */
 function startConnect(acc) {
+  if (PLAT === "yt") return toast("YouTube verbinden kommt im nächsten Schritt (Google-Cloud-Projekt einrichten).", true);
+  acc = D(acc);
   if (!SET.clientKey) { toast("Bitte zuerst in den Einstellungen (Zahnrad oben) den TikTok Client Key eintragen.", true); return openSettings(); }
   const state = acc + "." + Math.random().toString(36).slice(2);
   sessionStorage.setItem("tt_state", state); sessionStorage.setItem("tt_account", acc);
@@ -1265,7 +1319,7 @@ function startConnect(acc) {
 /* ---------- Start ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   render();
-  if (SET.token && SET.owner && SET.repo) load();
+  // Plattform wird bei jedem Öffnen neu gewählt (Startseite), deshalb hier noch nichts laden
   setInterval(() => { if (document.visibilityState === "visible" && SET.token && ST.cfg && !$("#modal").classList.contains("on") && !DR.queue.length && !(ST.open && ST.tab === "settings") && !(ST.view === "content" && (BM.ren || BM.pren || BM.sel))) load(true); }, 60000);
 });
 window.__CD = {ST, postsFor, accState, tzNow};   // für Tests
@@ -1327,7 +1381,7 @@ function analyticsView() {
     <div class="seg ana-seg"><button class="${ST.anaAcc === "all" ? "on" : ""}" data-a="ana" data-acc="all">Alle Accounts</button>${accs.map(a => `<button class="${ST.anaAcc === a ? "on" : ""}" data-a="ana" data-acc="${a}">${a} · ${esc(nameText(a))}</button>`).join("")}</div>`;
   const problems = sel.map(a => {
     const st = ST.stats[a];
-    if (!ST.paths.has(`state/${a}/token.enc`)) return `<div class="note">${idBadge(a)}<div><b>${a} ist noch nicht mit TikTok verbunden.</b><span>Ohne Verbindung keine Statistiken.</span></div><button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button></div>`;
+    if (!ST.paths.has(`state/${D(a)}/token.enc`)) return `<div class="note">${idBadge(a)}<div><b>${a} ist noch nicht mit ${PN()} verbunden.</b><span>Ohne Verbindung keine Statistiken.</span></div><button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button></div>`;
     if (st?.error === "scope") return `<div class="note">${idBadge(a)}<div><b>${a}: Analytics-Rechte fehlen.</b><span>In deiner TikTok-Developer-App unter <b>Scopes</b> „user.info.stats“, „user.info.profile“ und „video.list“ hinzufügen, dann neu verbinden.</span></div><button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Neu verbinden</button></div>`;
     if (!st) return `<div class="note">${idBadge(a)}<div><b>${a}: Noch keine Daten.</b><span>Kommen mit dem nächsten Lauf des Planers, oder klick oben auf „Jetzt aktualisieren“.</span></div></div>`;
     return "";

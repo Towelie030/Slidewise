@@ -1,4 +1,5 @@
 """Baut Sets aus dem Ordner docs/<account>/posts/ und bereitet Bilder für TikTok vor."""
+import json
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -44,6 +45,18 @@ def prepare(posts: Path) -> bool:
     return changed
 
 
+def video_of(entry: Path):
+    """Video-Post: Ordner mit video<.ext>.json (das Video selbst liegt als Release-Datei auf GitHub)."""
+    if not entry.is_dir():
+        return None
+    for f in sorted(entry.glob("video*.json")):
+        try:
+            return json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            return None
+    return None
+
+
 def _entries(posts: Path):
     for entry in sorted(posts.iterdir(), key=lambda p: p.name.lower()):
         if entry.name.startswith("."):
@@ -56,7 +69,7 @@ def _entries(posts: Path):
             imgs, txt = [entry], entry.with_suffix(".txt")
         else:
             continue
-        if imgs:
+        if imgs or video_of(entry):
             yield entry, imgs, txt
 
 
@@ -76,6 +89,10 @@ def build_sets(account: str, docs: Path, cfg: dict) -> list:
         return sets
     for entry, imgs, txt in _entries(posts):
         title, desc = _read_text(txt, cfg)
-        sets.append({"id": entry.name, "title": title, "description": desc,
-                     "images": [str(p.relative_to(docs)).replace("\\", "/") for p in imgs]})
+        st = {"id": entry.name, "title": title, "description": desc,
+              "images": [str(p.relative_to(docs)).replace("\\", "/") for p in imgs]}
+        vid = video_of(entry)
+        if vid and not imgs:
+            st["video"] = vid
+        sets.append(st)
     return sets
