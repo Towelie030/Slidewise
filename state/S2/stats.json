@@ -1,27 +1,40 @@
 {
- "updated": "2026-12-06T16:55:19+00:00",
+ "updated": "2026-12-06T17:01:44+00:00",
  "error": null,
  "profile": {
+  "video_count": 1,
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=963fc81d&x-expires=1796749200&x-signature=mtAPHM0yLlFrZI2jVyfD4jcEyE4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "display_name": "Scroll Break",
+  "follower_count": 0,
   "following_count": 0,
   "likes_count": 12,
   "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
-  "username": "scroll_break21",
-  "video_count": 0,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=52b8b2bc&x-expires=1796745600&x-signature=F6zAihTYylqDPNSutUVAURvnF8o%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
-  "display_name": "Scroll Break",
-  "follower_count": 0
+  "username": "scroll_break21"
  },
  "history": [
   {
    "date": "2026-12-06",
    "followers": 0,
    "likes": 12,
-   "videos": 0,
+   "videos": 1,
    "following": 0,
    "views": 0
   }
  ],
- "videos": [],
+ "videos": [
+  {
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716235404269112615?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "👉 Follow for more! #fyp #foryou #viral #trending",
+   "video_description": "👉 Follow for more! #fyp #foryou #viral #trending",
+   "create_time": 1796576061,
+   "like_count": 0,
+   "id": "7716235404269112615",
+   "share_count": 0,
+   "view_count": 0,
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/f3f9fdbfd6184fe8a221df0b73b13e71~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_24b28c49&x-expires=1797872400&x-signature=9nIeyjgREJ6K77Lk9nwF8Ur8k4c%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&biz_tag=tt_photomode"
+  }
+ ],
  "matches": {},
  "themes": [],
  "best_hours": null
