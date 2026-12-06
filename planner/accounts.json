@@ -50,7 +50,8 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 10000,
-    "batches": {}
+    "batches": {},
+    "gruppe": "V2"
   },
   "S3": {
     "name": "",
