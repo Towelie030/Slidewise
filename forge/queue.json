@@ -51,59 +51,6 @@
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_mxcd19alld8z.mp4"
   },
   {
-    "id": "q_dce9331f41",
-    "project": "p_mxcd0b6g55nt",
-    "title": "How Your Touchscreen Feels Your Finger",
-    "status": "done",
-    "invented": true,
-    "hook": "Your screen can't feel pressure. So how does it know?",
-    "scenes": [
-      {
-        "visual": "Extreme close-up of a fingertip approaching a glowing smartphone screen. The glass turns transparent, revealing faint glowing circuit lines beneath, styled like a lab schematic on a dark blueprint background.",
-        "text": "It's not pressure"
-      },
-      {
-        "visual": "Camera dives through the glass layers. An invisible grid lights up: horizontal cyan traces and vertical magenta traces crossing like a fine woven mesh, labeled with small schematic tags.",
-        "text": "A hidden grid"
-      },
-      {
-        "visual": "Zoom into one intersection of the grid. Soft animated electric field lines arc between the row and column traces, pulsing steadily like a heartbeat on an oscilloscope.",
-        "text": "Tiny electric fields"
-      },
-      {
-        "visual": "The fingertip descends into frame. Field lines bend toward the finger and some get pulled away into it. The oscilloscope waveform at that intersection dips sharply.",
-        "text": "Your finger steals charge"
-      },
-      {
-        "visual": "A chip labeled 'Controller' sits at the grid edge. A bright scanning beam sweeps row by row across the mesh, rapidly checking each intersection; one crossing glows red where the signal dropped.",
-        "text": "Scanning every crossing"
-      },
-      {
-        "visual": "The grid transforms into a heat map with a glowing blob where the finger is. A crosshair snaps to the blob's center and outputs X and Y coordinates in monospace text.",
-        "text": "X and Y found"
-      },
-      {
-        "visual": "A gloved finger touches the screen. Field lines pass through undisturbed, the waveform stays flat, and a small 'No signal' indicator blinks on the schematic.",
-        "text": "Why gloves fail"
-      },
-      {
-        "visual": "Pull back out through the layers to the full phone screen with a finger swiping smoothly, circuit traces fading into the glass. Subtle follow icon pulses at the bottom.",
-        "text": "Follow for more"
-      }
-    ],
-    "voiceover": "Your touchscreen can't actually feel pressure. So how does it know where you tapped? Under the glass sits an invisible grid of transparent wires, rows and columns. Where they cross, tiny electric fields hum between them. Your finger conducts electricity, so when it gets close, it pulls some of that field away. A controller chip scans every crossing over and over, spots where the signal dropped, and turns that into exact coordinates. That's also why normal gloves don't work: they don't conduct. What gadget should we open up next? Follow for more.",
-    "created": "2026-12-06T22:10:54+00:00",
-    "updated": "2026-12-06T22:56:08+00:00",
-    "auto": true,
-    "handoff": "",
-    "render": {
-      "stage": "done",
-      "pct": 100,
-      "at": "2026-12-06T22:56:08+00:00"
-    },
-    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_dce9331f41.mp4"
-  },
-  {
     "id": "q_mxcgy58gm2di",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie Funktioniert eine Grafikarte, gehe detailiert auf die einzelnen kleinen Komponenten ein, es sollte Fachlich korrekt sein tiefgehend aber auch kurz und knapp",
