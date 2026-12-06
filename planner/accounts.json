@@ -75,8 +75,7 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 10000,
-    "batches": {},
-    "gruppe": "V2"
+    "batches": {}
   },
   "S4": {
     "name": "",
