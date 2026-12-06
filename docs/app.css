@@ -688,3 +688,5 @@ body[data-plat="ig"] .bgfx i:nth-child(3){background:#dd2a7b}
 .cact.sk{width:150px;height:34px;animation:pulseSk 1.2s ease-in-out infinite}
 .cbig:hover .plogo{transform:scale(1.08) rotate(-4deg)}
 .cbig .plogo{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+footer .copy{text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+footer .copy b{background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
