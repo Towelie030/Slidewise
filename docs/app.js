@@ -215,10 +215,12 @@ function accState(acc) {
   if (win || activeGroup(c) || (c.direkt || []).length) todo = planPosts(c, todo, win ? viewScores(acc) : null, `${acc}-${rr}`);
   const now = tzNow(), hours = localHours(c);
   const today = posted.filter(p => tzNow(new Date(p.at)).date === now.date).length;
-  const passed = hours.filter(h => h <= now.hour).length, planned = posted.filter(p => !p.manuell && tzNow(new Date(p.at)).date === now.date).length;   // Rapid Fire zählt nicht
+  // wie post.py due(): nur die letzte vergangene Uhrzeit (max. 3 h her), seitdem kein geplanter Post; nichts wird nachgeholt
+  const lastH = Math.max(-1, ...hours.filter(h => h <= now.hour)), slotDone = posted.some(p => !p.manuell && tzNow(new Date(p.at)).date === now.date && tzNow(new Date(p.at)).hour >= lastH);
+  const dueNow = lastH >= 0 && now.hour - lastH < 3 && !slotDone;
   let nextH = null, nextLabel = "–";
   if (c.enabled && ready.length) {
-    if (passed > planned) { nextLabel = "in Kürze"; nextH = now.hour; }
+    if (dueNow) { nextLabel = "in Kürze"; nextH = now.hour; }
     else { const h = hours.find(h => h > now.hour); if (h != null) { nextH = h; nextLabel = `heute ${String(h).padStart(2, "0")}:00`; } else if (hours.length) { nextH = hours[0] + 24; nextLabel = `morgen ${String(hours[0]).padStart(2, "0")}:00`; } }
   }
   const last = (ST.posted[acc] || []).slice(-1)[0];

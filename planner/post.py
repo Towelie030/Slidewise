@@ -1,7 +1,7 @@
 """Lädt pro Account das nächste noch nicht gepostete Karussell als Entwurf in die TikTok-Inbox.
 
 Ohne ACCOUNT: prüft alle aktiven Accounts und postet dort, wo laut Zeitplan heute noch ein Post fällig ist
-(robust gegen verspätete GitHub-Läufe: fällig = Anzahl vergangener Uhrzeiten heute > Anzahl Posts heute).
+(fällig = letzte eingestellte Uhrzeit ist höchstens 3 h her und seitdem kein geplanter Post; nichts wird nachgeholt).
 Mit ACCOUNT=name: postet sofort ein Set für diesen Account (mit ANZAHL=n gleich mehrere, "Rapid Fire").
 Manuelle Sends werden als "manuell" markiert und zählen nicht für die geplanten Uhrzeiten.
 TikTok erlaubt höchstens 5 offene Entwürfe in 24 Stunden, deshalb wird die Anzahl darauf begrenzt.
@@ -50,17 +50,22 @@ def is_ok(p):
 
 
 def due(cfg, posted, now):
-    """Fällig, wenn heute (deutsche Zeit) mehr Uhrzeiten vorbei sind als schon Posts gesendet wurden."""
+    """Fällig nur zur eingestellten Uhrzeit: die letzte vergangene Uhrzeit von heute, höchstens 3 Stunden her
+    (GitHub startet Zeitplan-Läufe oft verspätet), und seit dieser Uhrzeit noch kein geplanter Post.
+    Verpasste frühere Uhrzeiten werden NICHT nachgeholt. Manuelle Sends (Jetzt senden, Rapid Fire) zählen nicht."""
     if "post_times" in cfg:                       # Uhrzeiten in lokaler Zeit (Standard)
         local = now.astimezone(TZ)
         hours = cfg["post_times"]
     else:                                         # ältere Konfiguration in UTC
         local = now.astimezone(timezone.utc)
         hours = cfg.get("post_times_utc", [])
-    slots = sum(1 for h in hours if int(h) <= local.hour)
-    done_today = sum(1 for p in posted if is_ok(p) and not p.get("manuell") and   # Rapid Fire / Jetzt senden zählt nicht
-                     datetime.fromisoformat(p["at"]).astimezone(local.tzinfo).date() == local.date())
-    return slots > done_today
+    passed = sorted(int(h) for h in hours if int(h) <= local.hour)
+    if not passed:
+        return False
+    slot = local.replace(hour=passed[-1], minute=0, second=0, microsecond=0)
+    if local - slot > timedelta(hours=3):
+        return False
+    return not any(is_ok(p) and not p.get("manuell") and datetime.fromisoformat(p["at"]) >= slot for p in posted)
 
 
 def load_sets(account, cfg):
