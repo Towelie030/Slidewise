@@ -73,11 +73,7 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 10000,
-    "batches": {
-      "soap v1": {
-        "pausiert": true
-      }
-    }
+    "batches": {}
   },
   "S4": {
     "name": "",
@@ -197,6 +193,9 @@
         "pausiert": true
       },
       "pop it v1": {
+        "pausiert": true
+      },
+      "soap v1": {
         "pausiert": true
       }
     }
