@@ -438,3 +438,17 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
 .gpi b{display:block;font-size:14px}
 .gpi em{font-style:normal;font-size:12px;color:var(--muted)}
 @media (max-width:560px){.cwide .blist{grid-template-columns:1fr}.ggrid{grid-template-columns:1fr}}
+/* Ziehen & Ablegen */
+.bgrip{cursor:grab;color:var(--muted);font-size:15px;letter-spacing:-3px;padding:0 2px;user-select:none}
+.drawer .bgrip{display:none}
+.bcard.dragging{opacity:.45}
+.dragmode [data-gdrop],.dragmode [data-adrop]{outline:2px dashed var(--line-strong);outline-offset:3px}
+.dhover{outline:2px solid var(--accent)!important;background:var(--accent-soft)!important}
+.gchip{cursor:grab}
+.gchip button{border:0;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 0 0 2px;opacity:.6}
+.gchip button:hover{opacity:1}
+.pdet{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.pdet summary{cursor:pointer;font-weight:600;font-size:14px}
+.pdet summary .muted{font-weight:400;font-size:12.5px;margin-left:6px}
+.pdet .plist{margin-top:10px}
+.cup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
