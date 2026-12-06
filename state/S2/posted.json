@@ -1,0 +1,42 @@
+[
+ {
+  "id": "001_batch_01",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7715974827168876566",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T00:04:10+00:00"
+ },
+ {
+  "id": "002_batch_02",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7715974827168991254",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T00:04:21+00:00"
+ },
+ {
+  "id": "003_batch_03",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7715974919519193110",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T00:04:34+00:00"
+ },
+ {
+  "id": "004_batch_04",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7715975067661846550",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T00:04:46+00:00"
+ },
+ {
+  "id": "005_batch_05",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7715974961283319830",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T00:04:57+00:00"
+ }
+]
