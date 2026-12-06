@@ -408,7 +408,7 @@ function queueView() {
   if (!DR.queue.length) return "";
   return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b style="flex:1">${DR.queue.length} ${DR.queue.length === 1 ? "Bild" : "Bilder"} bereit</b>
       ${DR.queue.length > 1 ? `<div class="seg"><button class="${DR.mode === "single" ? "on" : ""}" data-a="mode" data-m="single">Jedes Bild ein Post</button><button class="${DR.mode === "carousel" ? "on" : ""}" data-a="mode" data-m="carousel">Ein Karussell</button><button class="${DR.mode === "batch" ? "on" : ""}" data-a="mode" data-m="batch">Batch</button></div>` : ""}</div>
-    ${DR.mode === "batch" && DR.queue.length > 1 ? batchView() : `<div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')">${DR.mode === "carousel" ? i + 1 : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`).join("")}</div>`}
+    ${DR.mode === "batch" && DR.queue.length > 1 ? batchView() : `<div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')" data-qt="${i}" draggable="true" title="Ziehen zum Verschieben">${DR.mode === "carousel" ? i + 1 : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`).join("")}</div>`}
     <div class="field" style="margin-top:12px"><label>Eigene Caption <span style="font-weight:400;color:var(--muted)">(optional, sonst schreibt der Planer sie)</span></label>
       <input class="input" id="qTitle" placeholder="Titel / Hook"><textarea class="textarea" id="qDesc" style="margin-top:8px;min-height:70px" placeholder="Beschreibung mit #hashtags"></textarea>
       ${DR.mode !== "carousel" && DR.queue.length > 1 ? `<div class="hint">Gilt für alle ${DR.queue.length} Posts. Leer lassen für automatische, abwechslungsreiche Captions.</div>` : ""}</div>
@@ -457,6 +457,11 @@ function batchSort() {
   const B = DR.batch, P = batchProtos(), fname = q => q.file.webkitRelativePath || q.file.name, byName = (x, y) => fname(DR.queue[x]).localeCompare(fname(DR.queue[y]), "de", {numeric: true});
   const groups = {}; for (let k = 1; k <= B.slides; k++) groups[k] = [];
   const ready = Object.values(P).every(p => p.length);
+  if (!ready) {   // keine Beispiele markiert: Reihenfolge wie reingezogen, je B.slides Bilder = ein Post
+    const seq = [...(B.order || []).filter(i => i < DR.queue.length), ...DR.queue.map((_, i) => i).filter(i => !(B.order || []).includes(i))];
+    B.posts = []; for (let i = 0; i + B.slides <= seq.length; i += B.slides) B.posts.push(seq.slice(i, i + B.slides));
+    B.rest = seq.slice(B.posts.length * B.slides); B.ready = false; return;
+  }
   const idx = DR.queue.map((_, i) => i).sort(byName);
   if (ready) {
     // Start: Mittelwert der Beispiele; dann 8 Runden verfeinern. Jede Slide-Position bekommt gleich viele Bilder.
@@ -502,7 +507,7 @@ function batchView() {
   const B = DR.batch, names = Object.keys(ST.presets || {});
   if (!B.frozen) batchSort();
   const missing = []; for (let k = 1; k <= B.slides; k++) if (!batchProtos()[k].length) missing.push(k);
-  const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`;
+  const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" data-bt="${i}" draggable="true" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`;
   return `<div class="batch">
     <div class="bgrid">
       <div class="field"><label>Slides pro Post</label><select class="input" id="bSlides">${[2, 3, 4, 5, 6].map(n => `<option ${n === B.slides ? "selected" : ""}>${n}</option>`).join("")}</select></div>
@@ -510,7 +515,7 @@ function batchView() {
       <div class="field"><label>Zusammenstellen</label><select class="input" id="bPair"><option value="name" ${B.pairing === "name" ? "selected" : ""}>Nach Dateinamen</option><option value="motiv" ${B.pairing === "motiv" ? "selected" : ""}>Nach Farben (Test)</option></select></div>
     </div>
     <div class="hint" style="margin:2px 0 10px">${missing.length
-      ? `${icon("spark")} Klicke ein Bild an und markiere es als Beispiel für <b>Slide ${missing[0]}</b>${missing.length > 1 ? ` (danach Slide ${missing.slice(1).join(", ")})` : ""}. Ein Beispiel pro Slide reicht, der Rest wird automatisch sortiert.`
+      ? `${icon("check")} <b>${B.posts.length} Posts</b> mit je ${B.slides} Slides, in der Reihenfolge wie reingezogen (Bild 1–${B.slides} = Post 1 usw.)${B.rest.length ? `, ${B.rest.length} übrig` : ""}. Bilder ziehen oder zwei nacheinander anklicken zum Tauschen. Durcheinander? Ein Bild anklicken und als Beispiel für jede Slide markieren, dann sortiert Slidewise automatisch.`
       : `${icon("check")} Sortiert: <b>${B.posts.length} Posts</b> mit je ${B.slides} Slides${B.rest.length ? `, <b>${B.rest.length}</b> ${B.rest.length === 1 ? "Bild passt" : "Bilder passen"} nicht auf (unten)` : ""}. Zum Tauschen zwei Bilder nacheinander anklicken.`}</div>
     ${B.sel != null ? `<div class="bmark">Ausgewähltes Bild ist ${[...Array(B.slides)].map((_, k) => `<button class="btn sm ${B.marks[B.sel] === k + 1 ? "accent" : ""}" data-a="bmark" data-k="${k + 1}">Slide ${k + 1}</button>`).join("")}<button class="btn sm ghost" data-a="bmark" data-k="0">kein Beispiel</button></div>` : ""}
     <div class="bposts">${B.posts.map((p, n) => `<div class="bpost"><span>${n + 1}</span>${p.map(th).join("")}</div>`).join("")}</div>
@@ -525,7 +530,7 @@ function batchClick(i) {
   else {   // zwei Bilder angeklickt → Plätze tauschen, danach bleibt die Aufteilung so
     const lists = [...B.posts, B.rest], find = x => { for (const l of lists) { const j = l.indexOf(x); if (j >= 0) return [l, j]; } };
     const [la, ja] = find(B.sel), [lb, jb] = find(i); la[ja] = i; lb[jb] = B.sel;
-    B.frozen = true; B.sel = null;
+    B.frozen = true; B.sel = null; B.order = [...B.posts.flat(), ...B.rest];
   }
   $("#queue").innerHTML = queueView();
 }
@@ -545,7 +550,7 @@ function groupCard(n, g, th) {
       <button class="btn sm icon ghost" data-a="ghide" data-n="${esc(n)}" title="Ausblenden">${icon("eye-off")}</button>
       <button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (Batches bleiben, zweimal klicken)">${icon("trash")}</button></div>
     <div class="gbat">${(g.batches || []).map(k => `<span class="gchip" draggable="true" data-gchip="${esc(k)}" data-from="${esc(n)}">${esc(k)}<em>${Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0)}</em><button data-a="gout" data-n="${esc(n)}" data-k="${esc(k)}" title="Aus der Gruppe nehmen">×</button></span>`).join("") || `<span class="muted">Batch hierher ziehen oder über ✎ hinzufügen.</span>`}</div>
-    <div class="gacc"><span class="muted">Postet auf:</span>${accs.map(a => `<button class="gaccb ${ST.cfg[a]?.gruppe === n ? "on" : ""}" data-a="gacc" data-n="${esc(n)}" data-acc="${a}" title="${esc(nameText(a))}">${a}</button>`).join("") || `<span class="muted">noch kein Account aktiv</span>`}</div>
+    <div class="gacc"><span class="muted">Postet auf:</span>${accs.map(a => `<button class="gaccb ${ST.cfg[a]?.gruppe === n ? "on" : ""}" data-a="gacc" data-n="${esc(n)}" data-acc="${a}" title="${esc(nameText(a))}">${avatar(a)}${a}</button>`).join("") || `<span class="muted">noch kein Account aktiv</span>`}</div>
   </div>`;
 }
 function contentView() {
@@ -561,7 +566,7 @@ function contentView() {
         <button class="btn sm" data-a="ghide" data-n="${esc(n)}">${icon("eye")}Einblenden</button><button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (zweimal klicken)">${icon("trash")}</button></div>`).join("")}</details>` : ""}
     <div class="section-h"><h2>Accounts</h2><span class="count">${accs.length}</span><span class="muted" style="font-size:13px">Gruppe mit ⋮⋮ auf einen Account ziehen</span></div>
     <div class="agrid">${accs.map(a => { const c = ST.cfg[a], g = activeGroup(c), n = libFor(a).length;
-      return `<div class="acard" data-adrop="${a}">${idBadge(a)}<div><b>${esc(nameText(a))}</b><span>${g ? `Gruppe <i>${esc(c.gruppe)}</i> · ${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "keine Gruppe"}${c.enabled ? "" : " · pausiert"}</span></div>
+      return `<div class="acard" data-adrop="${a}">${avatar(a)}<div><b>${nameHtml(a)}</b><span>${g ? `Gruppe <i>${esc(c.gruppe)}</i> · ${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "keine Gruppe"}${c.enabled ? "" : " · pausiert"}</span></div>
         ${g ? `<button class="btn sm icon ghost" data-a="gacc" data-n="${esc(c.gruppe)}" data-acc="${a}" title="Gruppe entfernen">${icon("x")}</button>` : ""}</div>`; }).join("") || `<div class="panel empty">Noch kein Account aktiv.</div>`}</div>
     <div class="section-h"><h2>Batches</h2><span class="count">${batchesOf(LIB).length}</span><span class="muted" style="font-size:13px">Bibliothek · mit ⋮⋮ in eine Gruppe ziehen</span></div>
     <div class="cwide">${batchesOf(LIB, true).length ? batchesTab(LIB, s) : `<div class="panel empty">Noch keine Batches in der Bibliothek. Lade unten welche hoch${old.length ? " oder hol deine bisherigen Batches aus den Accounts (ganz unten)" : ""}.</div>`}</div>
@@ -569,7 +574,7 @@ function contentView() {
     <div class="cup" id="cUp">${ST.open ? `<div class="hint">Upload ist gerade im Account-Fenster offen.</div>` : uploadBox()}</div>
     ${old.length ? `<details class="ghid" style="margin-top:22px" ${old.length ? "open" : ""}><summary>Batches direkt in den Accounts (${old.reduce((t, [, l]) => t + l.length, 0)})</summary>
       <div class="hint" style="margin:8px 0">Diese Batches liegen noch fest in einem Account und posten nur dort. In die Bibliothek holen, um sie über Gruppen zu verteilen.</div>
-      ${old.map(([a, l]) => l.map(b => `<div class="prow">${idBadge(a)}<span class="othumbs">${b.posts.slice(0, 3).map(p => `<i style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></i>`).join("")}</span><b>${esc(b.key)}</b><span>${b.posts.length} Posts</span><span class="spacer"></span>
+      ${old.map(([a, l]) => l.map(b => `<div class="prow">${avatar(a)}<span class="othumbs">${b.posts.slice(0, 3).map(p => `<i style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></i>`).join("")}</span><b>${esc(b.key)}</b><span>${b.posts.length} Posts</span><span class="spacer"></span>
         <button class="btn sm" data-a="tolib" data-acc="${a}" data-k="${esc(b.key)}">In die Bibliothek</button></div>`).join("")).join("")}</details>` : ""}`;
 }
 function groupModal(n) {
@@ -913,7 +918,8 @@ document.addEventListener("click", async e => {
   if (a === "bsel") return batchClick(+el.dataset.i);
   if (a === "qdel") {   // ein Bild aus der Warteschlange nehmen
     const i = +el.dataset.i, q = DR.queue.splice(i, 1)[0]; if (q) URL.revokeObjectURL(q.url);
-    if (DR.batch) { const m = {}; Object.entries(DR.batch.marks).forEach(([k, v]) => { k = +k; if (k < i) m[k] = v; else if (k > i) m[k - 1] = v; }); DR.batch.marks = m; DR.batch.frozen = false; DR.batch.sel = null; }
+    if (DR.batch) { const m = {}; Object.entries(DR.batch.marks).forEach(([k, v]) => { k = +k; if (k < i) m[k] = v; else if (k > i) m[k - 1] = v; }); DR.batch.marks = m;
+      const ord = DR.batch.frozen ? [...DR.batch.posts.flat(), ...DR.batch.rest] : (DR.batch.order || []); DR.batch.order = ord.filter(x => x !== i).map(x => x > i ? x - 1 : x); DR.batch.frozen = false; DR.batch.sel = null; }
     if (DR.queue.length < 2) DR.mode = "single";
     const qq = $("#queue"); qq.innerHTML = queueView(); qq.classList.toggle("on", DR.queue.length > 0); return;
   }
@@ -1040,9 +1046,12 @@ document.addEventListener("change", e => {
 });
 function addFiles(list) {
   const added = [];
-  for (const f of list) if (/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)) { const q = {file: f, url: URL.createObjectURL(f), feat: null}; DR.queue.push(q); added.push(q); }
-  DR.queue.sort((x, y) => (x.file.webkitRelativePath || x.file.name).localeCompare(y.file.webkitRelativePath || y.file.name, "de", {numeric: true}));
-  if (DR.batch) { DR.batch.marks = {}; DR.batch.frozen = false; DR.batch.sel = null; }
+  for (const f of list) if (/^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)) added.push({file: f, url: URL.createObjectURL(f), feat: null});
+  // innerhalb eines Reinziehens nach Dateiname, aber hinten anhängen: frühere Bilder bleiben, wo sie sind
+  added.sort((x, y) => (x.file.webkitRelativePath || x.file.name).localeCompare(y.file.webkitRelativePath || y.file.name, "de", {numeric: true}));
+  if (DR.batch && DR.batch.frozen) DR.batch.order = [...DR.batch.posts.flat(), ...DR.batch.rest];
+  DR.queue.push(...added);
+  if (DR.batch) { DR.batch.frozen = false; DR.batch.sel = null; }
   DR.mode = DR.queue.length > 1 ? (DR.queue.length >= 6 && DR.mode === "single" && !DR.touched ? "batch" : DR.mode) : "single";
   if (DR.mode === "batch" && !DR.batch) DR.batch = newBatch();
   const pr = DR.prePreset && ST.presets?.[DR.prePreset];
@@ -1053,6 +1062,17 @@ function addFiles(list) {
   Promise.all(added.map(async q => { q.feat = await featureOf(q.url); })).then(() => { if (DR.mode === "batch" && DR.queue.length) $("#queue").innerHTML = queueView(); });
   const q = $("#queue"); q.innerHTML = queueView(); q.classList.toggle("on", DR.queue.length > 0);
 }
+/* Vorschaubilder in der Warteschlange ziehen: im Batch tauschen, sonst an die Stelle schieben */
+let TDRAG = null;
+document.addEventListener("dragstart", e => { const t = e.target.closest?.("[data-bt],[data-qt]"); if (!t) return; TDRAG = {bt: t.dataset.bt != null ? +t.dataset.bt : null, qt: t.dataset.qt != null ? +t.dataset.qt : null}; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "thumb"); t.classList.add("dragging"); e.stopPropagation(); }, true);
+document.addEventListener("dragend", () => { if (TDRAG) { TDRAG = null; document.querySelectorAll(".dragging,.thover").forEach(x => x.classList.remove("dragging", "thover")); } }, true);
+document.addEventListener("dragover", e => { if (!TDRAG) return; const t = e.target.closest?.(TDRAG.bt != null ? "[data-bt]" : "[data-qt]"); if (!t) return; e.preventDefault(); document.querySelectorAll(".thover").forEach(x => x !== t && x.classList.remove("thover")); t.classList.add("thover"); });
+document.addEventListener("drop", e => {
+  if (!TDRAG) return; const d = TDRAG; e.preventDefault(); e.stopPropagation();
+  if (d.bt != null) { const t = e.target.closest?.("[data-bt]"); if (t && +t.dataset.bt !== d.bt) { DR.batch.sel = d.bt; batchClick(+t.dataset.bt); } return; }
+  const t = e.target.closest?.("[data-qt]"); if (!t) return; const to = +t.dataset.qt; if (to === d.qt) return;
+  const [q] = DR.queue.splice(d.qt, 1); DR.queue.splice(to, 0, q); $("#queue").innerHTML = queueView();
+}, true);
 /* Batches ziehen: Karte → Gruppe (hinzufügen) oder Account (verschieben); Chip aus der Gruppe ziehen = entfernen */
 let DRAG = null;
 document.addEventListener("dragstart", e => {
