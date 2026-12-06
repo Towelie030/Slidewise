@@ -7,7 +7,7 @@
     "style": "Circuit Lab",
     "per_day": 3,
     "color": "#e2445c",
-    "active": true,
+    "active": false,
     "accounts": {
       "tt": "",
       "yt": "",
@@ -18,6 +18,6 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-06T21:51:40.002Z"
+    "updated": "2026-12-06T21:52:01.557Z"
   }
 ]
