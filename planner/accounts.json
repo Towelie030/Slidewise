@@ -30,9 +30,11 @@
     "name": "",
     "enabled": true,
     "post_times": [
+      8,
       10,
+      12,
       14,
-      18
+      16
     ],
     "rotation": true,
     "is_aigc": false,
@@ -40,7 +42,12 @@
     "sprache": "Deutsch",
     "hashtags": [],
     "default_title": "",
-    "default_description": ""
+    "default_description": "",
+    "zeiten_auto": false,
+    "gewinner_zuerst": true,
+    "follow_cta": true,
+    "viral_hashtags": true,
+    "follower_ziel": 10000
   },
   "S3": {
     "name": "",
