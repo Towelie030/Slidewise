@@ -46,5 +46,21 @@
   "status": "SEND_TO_USER_INBOX",
   "fail_reason": "",
   "at": "2026-12-06T02:45:09+00:00"
+ },
+ {
+  "id": "082_color_mix_v2_04",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7716016765049817110",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T02:49:09+00:00"
+ },
+ {
+  "id": "047_odd_one_v2_05",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7716016765049833494",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-06T02:49:21+00:00"
  }
 ]
