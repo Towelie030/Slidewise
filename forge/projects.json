@@ -17,7 +17,12 @@
     "created": "2026-12-06T21:34:30.808Z",
     "product": "",
     "auto": true,
-    "watermark": null,
-    "updated": "2026-12-06T21:52:01.557Z"
+    "watermark": {
+      "file": "forge/watermarks/p_mxcd0b6g55nt.png",
+      "pos": "bl",
+      "claim": true,
+      "claim_text": ""
+    },
+    "updated": "2026-12-06T21:53:51.700Z"
   }
 ]
