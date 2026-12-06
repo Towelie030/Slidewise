@@ -1,0 +1,314 @@
+/* Autoforge (V1.10): Grundgerüst. Projects, Queue mit Freigabe, Script-Editor, Vorschau fertiger Videos,
+   Daily Limit und API-Key-Status. Daten liegen im Repo unter forge/ (projects.json, queue.json, settings.json).
+   Gerendert wird noch nichts: Videos und Skripte per KI kommen in den nächsten Paketen. */
+"use strict";
+
+const FG = {view: "dash", loaded: false, loading: false, projects: [], queue: [], settings: null, secrets: null, filter: "all"};
+const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json"};
+const FORGE_DEFAULT_SETTINGS = {daily_limit: 5, currency: "USD", spent: {}};
+const FSTAT = {   // Reihenfolge = Ablauf
+  idea: {label: "Idea", cls: "mute"},
+  script: {label: "Script", cls: "acc-c"},
+  review: {label: "Review", cls: "warn"},
+  approved: {label: "Approved", cls: "ok"},
+  done: {label: "Done", cls: "ok"},
+  rejected: {label: "Rejected", cls: "err"},
+};
+const FKEYS = [
+  {name: "ANTHROPIC_API_KEY", what: "Claude schreibt Ideen und Scripts", need: "Paket A"},
+  {name: "HIGGSFIELD_API_KEY", what: "KI-Videos für den Ad mode", need: "später"},
+  {name: "ELEVENLABS_API_KEY", what: "Premium-Voiceover (optional, Kokoro ist kostenlos)", need: "optional"},
+];
+const fid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const fToday = () => new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Berlin"});
+const fMoney = n => (Math.round((n || 0) * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " $";
+const fProj = id => FG.projects.find(p => p.id === id);
+const fItem = id => FG.queue.find(q => q.id === id);
+const fSpentToday = () => (FG.settings?.spent || {})[fToday()] || 0;
+
+async function forgeRead(path, fallback) {
+  try { return JSON.parse(b64ToText((await gh(`${R()}/contents/${path}?ref=${ST.branch}`)).content)); }
+  catch (e) { if (e.status === 404) return fallback; throw e; }
+}
+async function forgeLoad() {
+  if (FG.loading) return; FG.loading = true; FG.error = null;
+  try {
+    const repo = await gh(R()); ST.branch = repo.default_branch;
+    const [p, q, s] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null)]);
+    FG.projects = Array.isArray(p) ? p : []; FG.queue = Array.isArray(q) ? q : [];
+    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.loaded = true;
+    forgeSecrets();
+  } catch (e) { FG.error = e.message || String(e); }
+  FG.loading = false; if (FORGE) render();
+}
+async function forgeSecrets() {   // nur die Namen; GitHub gibt Werte nie heraus. Braucht Token-Recht "Secrets: read".
+  try { FG.secrets = new Set(((await gh(`${R()}/actions/secrets?per_page=100`)).secrets || []).map(s => s.name)); }
+  catch { FG.secrets = "unknown"; }
+  if (FORGE && FG.view === "settings") render();
+}
+const fFile = k => ({path: FORGE_FILES[k], b64: textToB64(JSON.stringify(k === "projects" ? FG.projects : k === "queue" ? FG.queue : FG.settings, null, 2) + "\n")});
+async function forgeSave(keys, msg) { await commit(keys.map(fFile), "Autoforge: " + msg); }
+
+/* ---------- Ansichten ---------- */
+function forgeView() {
+  if (!FG.loaded && !FG.loading && !FG.error) forgeLoad();
+  document.title = "Autoforge";
+  const tab = (v, t, n) => `<button data-f="view" data-v="${v}" class="${FG.view === v ? "on" : ""}">${t}${n ? ` <em>${n}</em>` : ""}</button>`;
+  const open = FG.queue.filter(q => q.status === "review").length;
+  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("queue", "Queue", open || "")}${tab("settings", "Settings")}</div></div>`;
+  if (FG.error) return head + `<div class="setup"><h1>Autoforge konnte nicht laden</h1><p class="lead">${esc(FG.error)}</p><button class="btn" data-f="reload">${icon("refresh")}Nochmal</button></div>`;
+  if (!FG.loaded) return head + `<div class="grid" style="margin-top:24px">${"<div class='skel'></div>".repeat(3)}</div>`;
+  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "queue" ? fQueueView() : FG.view === "settings" ? fSettingsView() : fDashView());
+}
+
+function fLimitBar() {
+  const lim = FG.settings.daily_limit, sp = fSpentToday(), pct = lim > 0 ? Math.min(100, sp / lim * 100) : 0;
+  return `<div class="flimit"><div class="flimit-bar"><i style="width:${pct}%" class="${pct >= 90 ? "hot" : ""}"></i></div><span>${fMoney(sp)} von ${fMoney(lim)}</span></div>`;
+}
+function fDashView() {
+  const active = FG.projects.filter(p => p.active !== false);
+  const cnt = s => FG.queue.filter(q => q.status === s).length;
+  const inQueue = FG.queue.filter(q => !["done", "rejected"].includes(q.status)).length;
+  const done = FG.queue.filter(q => q.status === "done").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+  return `
+  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Project aktiv" : "Projects aktiv"}. In der Testphase geht nichts ohne dein Approve raus.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
+    <div class="spacer"></div><button class="btn" data-f="reload">${icon("refresh")}Aktualisieren</button></div>
+  <div class="stats">
+    <div class="stat feature"><div class="k">${icon("layers")}Aktive Projects</div><div class="v">${active.length}</div><div class="s">${FG.projects.length - active.length ? `${FG.projects.length - active.length} pausiert` : "alle aktiv"}</div></div>
+    <div class="stat c-warn"><div class="k">${icon("inbox")}In der Queue</div><div class="v">${inQueue}</div><div class="s">${cnt("review")} warten auf Review</div></div>
+    <div class="stat c-ok"><div class="k">${icon("play")}Fertige Videos</div><div class="v">${done.length}</div><div class="s">${cnt("approved")} approved, warten aufs Rendern</div></div>
+    <div class="stat c-pink"><div class="k">${icon("spark")}Kosten heute</div><div class="v">${fMoney(fSpentToday())}</div><div class="s">${fLimitBar()}</div></div>
+  </div>
+  <div class="section-h"><h2>Fertige Videos</h2><span class="count">${done.length}</span></div>
+  ${done.length ? `<div class="fvids">${done.slice(0, 12).map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch keine fertigen Videos. Sobald Autoforge rendert, siehst du sie hier als Vorschau.</div>`}
+  <div class="section-h"><h2>Wartet auf dich</h2><span class="count">${cnt("review")}</span><span class="spacer"></span><button class="btn sm ghost" data-f="view" data-v="queue">Zur Queue</button></div>
+  <div class="panel">${FG.queue.filter(q => q.status === "review").slice(0, 5).map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
+}
+function fVidCard(q) {
+  const p = fProj(q.project);
+  return `<button class="fvid" data-f="play" data-id="${esc(q.id)}">${q.video_url ? `<video src="${esc(q.video_url)}#t=0.5" muted preload="metadata" playsinline></video>` : `<div class="fvid-ph">${icon("play")}</div>`}
+    <span class="fvid-play">${icon("play")}</span><span class="fvid-t"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "–")}</span></span></button>`;
+}
+function fRow(q) {
+  const p = fProj(q.project), st = FSTAT[q.status] || FSTAT.idea;
+  const acts = q.status === "review" ? `<button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}">${icon("x")}Reject</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button>`
+    : q.status === "idea" || q.status === "script" ? `<button class="btn sm" data-f="script" data-id="${esc(q.id)}">${icon("layers")}Script</button>${q.status === "script" ? `<button class="btn sm accent" data-f="toreview" data-id="${esc(q.id)}">Zum Review</button>` : ""}`
+    : q.status === "done" ? `<button class="btn sm" data-f="play" data-id="${esc(q.id)}">${icon("play")}Ansehen</button>`
+    : q.status === "rejected" ? `<button class="btn sm ghost" data-f="revive" data-id="${esc(q.id)}">${icon("refresh")}Zurück zu Idea</button>` : "";
+  return `<div class="frow"><span class="fdot" style="background:${esc(p?.color || "var(--accent)")}"></span>
+    <div class="frow-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "Project gelöscht")} · ${p ? (p.mode === "ad" ? "Ad" : "Content") : ""}${q.hook ? " · " + esc(q.hook.slice(0, 70)) : ""}</span></div>
+    <span class="pill ${st.cls}">${st.label}</span><div class="frow-a">${acts}</div></div>`;
+}
+
+function fProjectsView() {
+  const card = p => {
+    const n = FG.queue.filter(q => q.project === p.id && !["done", "rejected"].includes(q.status)).length;
+    const acc = [p.accounts?.tt && `TikTok ${esc(U2(p.accounts.tt))}`, p.accounts?.yt && `YouTube ${esc(p.accounts.yt)}`, p.accounts?.ig && `Instagram ${esc(p.accounts.ig)}`].filter(Boolean);
+    return `<div class="fproj ${p.active === false ? "off" : ""}" style="--pc:${esc(p.color || "#ff6a1a")}">
+      <div class="fproj-h"><span class="fproj-ic">${icon(p.mode === "ad" ? "send" : "layers")}</span><div><b>${esc(p.name)}</b><span>${p.mode === "ad" ? "Ad mode · nur TikTok" : "Content mode"}${p.niche ? " · " + esc(p.niche) : ""}</span></div>
+        <span class="pill ${p.active === false ? "mute" : "ok"}"><i></i>${p.active === false ? "Pausiert" : "Aktiv"}</span></div>
+      <div class="fproj-m"><span>${icon("clock")}${p.per_day || 0} Videos/Tag</span><span>${icon("spark")}${esc(p.style || "Style offen")}</span><span>${icon("inbox")}${n} in der Queue</span></div>
+      <div class="fproj-acc">${acc.length ? acc.map(a => `<span class="chip">${a}</span>`).join("") : `<span class="hint">Noch keine Accounts verknüpft</span>`}</div>
+      <div class="fproj-f"><button class="btn sm" data-f="idea" data-p="${esc(p.id)}">${icon("plus")}Idea</button><button class="btn sm ghost" data-f="pedit" data-p="${esc(p.id)}">${icon("gear")}Bearbeiten</button></div></div>`;
+  };
+  return `<div class="hero"><div><h1>Projects</h1><p>Ein Project ist eine Marke: ein Thema, ein Style und die Accounts, auf die die Videos gehen.</p></div><div class="spacer"></div>
+    <button class="btn accent" data-f="pedit">${icon("plus")}Neues Project</button></div>
+    ${FG.projects.length ? `<div class="fprojs">${FG.projects.map(card).join("")}</div>` : `<div class="panel empty">Noch kein Project. Klick auf „Neues Project“.</div>`}`;
+}
+const U2 = k => /^S\d+$/.test(k) ? "T" + k.slice(1) : k;
+
+function fQueueView() {
+  const order = Object.keys(FSTAT), f = FG.filter;
+  const list = FG.queue.filter(q => f === "all" ? q.status !== "rejected" : q.status === f)
+    .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || (b.updated || "").localeCompare(a.updated || ""));
+  const chip = (k, t) => `<button data-f="filter" data-k="${k}" class="${f === k ? "on" : ""}">${t} <em>${k === "all" ? FG.queue.filter(q => q.status !== "rejected").length : FG.queue.filter(q => q.status === k).length}</em></button>`;
+  return `<div class="hero"><div><h1>Queue</h1><p>Idea → Script → Review → Approved → Done. Nur was du approvest, wird später gerendert und gepostet.</p></div><div class="spacer"></div>
+    <button class="btn accent" data-f="idea" ${FG.projects.length ? "" : "disabled title='Zuerst ein Project anlegen'"}>${icon("plus")}Neue Idea</button></div>
+    <div class="seg fseg">${chip("all", "Alle")}${order.map(k => chip(k, FSTAT[k].label)).join("")}</div>
+    <div class="panel" style="margin-top:14px">${list.map(fRow).join("") || `<div class="empty">${FG.projects.length ? "Hier ist gerade nichts." : "Leg zuerst ein Project an, dann kannst du Ideas sammeln."}</div>`}</div>`;
+}
+
+function fSettingsView() {
+  const s = FG.secrets, lim = FG.settings.daily_limit;
+  const row = k => {
+    const st = s === "unknown" || s == null ? `<span class="pill mute">${s == null ? "prüfe …" : "nicht prüfbar"}</span>` : s.has(k.name) ? `<span class="pill ok"><i></i>Hinterlegt</span>` : `<span class="pill ${k.need === "Paket A" ? "err" : "mute"}"><i></i>Fehlt</span>`;
+    return `<div class="frow"><div class="frow-t"><b><code>${k.name}</code></b><span>${esc(k.what)} · ${k.need}</span></div>${st}</div>`;
+  };
+  return `<div class="hero"><div><h1>Settings</h1><p>Kosten und Zugänge für Autoforge.</p></div></div>
+  <div class="fset">
+    <div class="panel fcard"><h3>${icon("spark")}Daily Limit</h3>
+      <p class="hint">So viel darf Autoforge pro Tag höchstens ausgeben (KI-Videos, Scripts, Voiceover). Ist es erreicht, stoppt alles bis morgen.</p>
+      <div class="fbig">${fMoney(lim)}<span>pro Tag</span></div>${fLimitBar()}
+      <button class="btn" data-f="limit">${icon("gear")}Limit ändern</button></div>
+    <div class="panel fcard"><h3>${icon("link")}API-Keys</h3>
+      <p class="hint">Die Keys liegen als Secrets im Repo. Angezeigt wird nur, ob sie da sind, nie der Wert.</p>
+      <div class="flist">${FKEYS.map(row).join("")}</div>
+      ${s === "unknown" ? `<p class="hint">Dein GitHub-Token darf die Secrets-Liste nicht lesen. Gib ihm das Recht „Secrets: Read-only“ oder schau direkt auf GitHub nach.</p>` : ""}
+      <a class="btn sm" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/settings/secrets/actions" target="_blank" rel="noopener">Secrets auf GitHub ${icon("ext")}</a></div>
+  </div>`;
+}
+
+/* ---------- Fenster ---------- */
+const FCOLORS = ["#ff6a1a", "#ffb020", "#ff3d5a", "#12a39a", "#3d7bf0", "#9b51e0", "#2bb673", "#e2445c"];
+function fProjectModal(id) {
+  const p = id ? fProj(id) : {mode: "content", per_day: 3, active: true, accounts: {}, color: FCOLORS[FG.projects.length % FCOLORS.length]};
+  const opts = (pre, keyPre, sel) => `<option value="">–</option>` + Array.from({length: 10}, (_, i) => `<option value="${keyPre}${i + 1}" ${sel === keyPre + (i + 1) ? "selected" : ""}>${pre}${i + 1}</option>`).join("");
+  $("#modal").innerHTML = `<div class="box wide"><div class="mh"><b>${id ? `„${esc(p.name)}“ bearbeiten` : "Neues Project"}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <form class="mb form" id="fProjForm" data-id="${esc(id || "")}">
+      <div class="row2"><div class="field"><label>Name</label><input class="input" name="name" required value="${esc(p.name || "")}" placeholder="z. B. AI Explained"></div>
+        <div class="field"><label>Mode</label><div class="seg" id="fMode"><button type="button" data-m="content" class="${p.mode !== "ad" ? "on" : ""}">Content</button><button type="button" data-m="ad" class="${p.mode === "ad" ? "on" : ""}">Ad</button></div>
+          <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
+      <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
+        <div class="field"><label>Style</label><input class="input" name="style" value="${esc(p.style || "")}" placeholder="z. B. Clean motion graphics, dark"></div></div>
+      <div class="row2"><div class="field"><label>Videos pro Tag</label><input class="input" name="per_day" type="number" min="0" max="10" value="${esc(p.per_day ?? 3)}"></div>
+        <div class="field"><label>Farbe</label><div class="fcolors">${FCOLORS.map(c => `<label><input type="radio" name="color" value="${c}" ${p.color === c ? "checked" : ""}><i style="background:${c}"></i></label>`).join("")}</div></div></div>
+      <div class="field"><label>Verknüpfte Accounts</label><div class="row3">
+        <div><span class="hint">TikTok</span><select class="select" name="tt">${opts("T", "S", p.accounts?.tt)}</select></div>
+        <div class="fad-hide"><span class="hint">YouTube</span><select class="select" name="yt">${opts("Y", "Y", p.accounts?.yt)}</select></div>
+        <div class="fad-hide"><span class="hint">Instagram</span><select class="select" name="ig">${opts("I", "I", p.accounts?.ig)}</select></div></div></div>
+      <label class="fcheck"><input type="checkbox" name="active" ${p.active !== false ? "checked" : ""}> Aktiv</label>
+      <div class="mf">${id ? `<button type="button" class="btn danger" data-f="pdel" data-p="${esc(id)}">${icon("trash")}Löschen</button>` : "<span></span>"}
+        <div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div></div>
+    </form></div>`;
+  $("#modal").classList.add("on"); fModeSync();
+}
+function fModeSync() { const ad = $("#fMode .on")?.dataset.m === "ad"; document.querySelectorAll("#fProjForm .fad-hide").forEach(x => x.style.display = ad ? "none" : ""); }
+
+function fIdeaModal(pid) {
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Neue Idea</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <form class="mb form" id="fIdeaForm">
+      <div class="field"><label>Project</label><select class="select" name="project">${FG.projects.map(p => `<option value="${esc(p.id)}" ${p.id === pid ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>Titel / Idee</label><input class="input" name="title" required placeholder="z. B. How does ChatGPT actually work?"></div>
+      <div class="hint">Später schlägt Claude hier automatisch Ideas vor. Jetzt kannst du sie selbst sammeln.</div>
+      <div class="mf"><span></span><div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("plus")}Hinzufügen</button></div></div>
+    </form></div>`;
+  $("#modal").classList.add("on"); setTimeout(() => $("#fIdeaForm [name=title]")?.focus(), 50);
+}
+
+function fScriptModal(id) {
+  const q = fItem(id); if (!q) return; const p = fProj(q.project), st = FSTAT[q.status] || FSTAT.idea;
+  const scenes = (q.scenes && q.scenes.length ? q.scenes : [{visual: "", text: ""}]);
+  const ro = ["approved", "done"].includes(q.status);
+  $("#modal").innerHTML = `<div class="box wide"><div class="mh"><b>Script · ${esc(q.title || "Ohne Titel")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <form class="mb form" id="fScriptForm" data-id="${esc(id)}">
+      <div class="hint"><span class="pill ${st.cls}">${st.label}</span> ${esc(p?.name || "–")} · ${p?.mode === "ad" ? "Ad mode" : "Content mode"}${ro ? " · schon approved, nur noch lesen" : ""}</div>
+      <div class="field"><label>Titel</label><input class="input" name="title" value="${esc(q.title || "")}" ${ro ? "readonly" : ""}></div>
+      <div class="field"><label>Hook <span class="hint">(die ersten 2 Sekunden)</span></label><input class="input" name="hook" value="${esc(q.hook || "")}" placeholder="z. B. Your phone knows more about you than your best friend." ${ro ? "readonly" : ""}></div>
+      <div class="field"><label>Szenen</label><div id="fScenes">${scenes.map((s, i) => fSceneRow(s, i, ro)).join("")}</div>
+        ${ro ? "" : `<button type="button" class="btn sm" data-f="addscene">${icon("plus")}Szene</button>`}</div>
+      <div class="field"><label>Voiceover-Text</label><textarea class="textarea" name="voiceover" rows="4" ${ro ? "readonly" : ""} placeholder="Was die Stimme sagt (Englisch).">${esc(q.voiceover || "")}</textarea>
+        <div class="hint" id="fVoLen"></div></div>
+      ${q.video_url ? `<div class="field"><label>Video</label><video class="fplayer sm" src="${esc(q.video_url)}" controls playsinline></video></div>` : ""}
+      <div class="mf"><button type="button" class="btn danger" data-f="qdel" data-id="${esc(id)}">${icon("trash")}Löschen</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-a="mclose">Schließen</button>
+        ${ro ? "" : `<button class="btn" type="submit" name="go" value="save">${icon("check")}Speichern</button>`}
+        ${q.status === "idea" || q.status === "script" ? `<button class="btn accent" type="submit" name="go" value="review">Speichern + zum Review</button>` : ""}
+        ${q.status === "review" ? `<button type="button" class="btn danger" data-f="reject" data-id="${esc(id)}">${icon("x")}Reject</button><button class="btn accent" type="submit" name="go" value="approve">${icon("check")}Approve</button>` : ""}</div></div>
+    </form></div>`;
+  $("#modal").classList.add("on"); fVoLen();
+}
+const fSceneRow = (s, i, ro) => `<div class="fscene"><span class="fscene-n">${i + 1}</span><input class="input" name="sv" placeholder="Was man sieht" value="${esc(s.visual || "")}" ${ro ? "readonly" : ""}><input class="input" name="st" placeholder="Text im Bild" value="${esc(s.text || "")}" ${ro ? "readonly" : ""}>${ro ? "" : `<button type="button" class="btn icon ghost" data-f="delscene" title="Szene entfernen">${icon("x")}</button>`}</div>`;
+function fVoLen() { const t = $("#fScriptForm [name=voiceover]")?.value || "", w = t.trim() ? t.trim().split(/\s+/).length : 0, el = $("#fVoLen"); if (el) el.textContent = w ? `${w} Wörter · etwa ${Math.round(w / 2.5)} Sekunden gesprochen` : ""; }
+
+function fPlayModal(id) {
+  const q = fItem(id); if (!q) return; const p = fProj(q.project);
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(q.title || "Video")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
+      <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p></div></div>`;
+  $("#modal").classList.add("on");
+}
+
+function fLimitModal(step, val) {
+  const cur = FG.settings.daily_limit;
+  $("#modal").innerHTML = step === 2
+    ? `<div class="box"><div class="mh"><b>Daily Limit ändern?</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+      <div class="mb"><p style="margin:0 0 6px">Von <b>${fMoney(cur)}</b> auf <b>${fMoney(val)}</b> pro Tag.</p>
+      <p class="hint" style="margin:0 0 14px">${val > cur ? `Autoforge darf dann bis zu ${fMoney(val * 30)} im Monat ausgeben.` : "Ist das neue Limit heute schon erreicht, stoppt Autoforge bis morgen."}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-f="limit">Zurück</button><button class="btn accent" data-f="limitgo" data-v="${val}">${icon("check")}Ja, ändern</button></div></div></div>`
+    : `<div class="box"><div class="mh"><b>Daily Limit</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+      <form class="mb form" id="fLimitForm"><div class="field"><label>Neues Limit in $ pro Tag</label>
+        <div class="flimit-q">${[3, 5, 10].map(n => `<button type="button" class="btn ${n === cur ? "accent" : ""}" data-f="limitq" data-v="${n}">${n} $</button>`).join("")}</div>
+        <input class="input" name="limit" type="number" min="0" max="500" step="0.5" value="${esc(cur)}"><div class="hint">0 = Autoforge gibt nichts aus.</div></div>
+      <div class="mf"><span></span><div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">Weiter</button></div></div></form></div>`;
+  $("#modal").classList.add("on");
+}
+
+/* ---------- Aktionen ---------- */
+const fNow = () => new Date().toISOString();
+async function fSetStatus(id, status, btn, msg) {
+  const q = fItem(id); if (!q) return; const old = q.status;
+  q.status = status; q.updated = fNow();
+  const ok = await busy(btn, async () => { await forgeSave(["queue"], `${q.title} → ${status}`); return true; });
+  if (!ok) { q.status = old; return; }
+  if (msg) toast(msg); closeModal(); render();
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-f]"); if (!el || !FORGE) return;
+  const f = el.dataset.f, id = el.dataset.id;
+  if (f === "view") { FG.view = el.dataset.v; render(); window.scrollTo(0, 0); return; }
+  if (f === "reload") { FG.loaded = false; FG.secrets = null; render(); return forgeLoad(); }
+  if (f === "filter") { FG.filter = el.dataset.k; return render(); }
+  if (f === "pedit") return fProjectModal(el.dataset.p);
+  if (f === "idea") return fIdeaModal(el.dataset.p);
+  if (f === "script") return fScriptModal(id);
+  if (f === "play") return fPlayModal(id);
+  if (f === "limit") return fLimitModal(1);
+  if (f === "limitq") { const i = $("#fLimitForm [name=limit]"); if (i) i.value = el.dataset.v; document.querySelectorAll(".flimit-q .btn").forEach(b => b.classList.toggle("accent", b === el)); return; }
+  if (f === "limitgo") return busy(el, async () => {
+    const v = parseFloat(el.dataset.v), old = FG.settings.daily_limit; FG.settings.daily_limit = v;
+    try { await forgeSave(["settings"], `Daily Limit ${old} → ${v} $`); } catch (err) { FG.settings.daily_limit = old; throw err; }
+    closeModal(); toast(`Daily Limit ist jetzt ${fMoney(v)} pro Tag.`); render();
+  });
+  if (f === "approve") return fSetStatus(id, "approved", el, "Approved. Wird gerendert, sobald das Rendern eingebaut ist.");
+  if (f === "reject") return fSetStatus(id, "rejected", el, "Rejected.");
+  if (f === "toreview") return fSetStatus(id, "review", el, "Liegt jetzt im Review.");
+  if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
+  if (f === "addscene") { const box = $("#fScenes"); box.insertAdjacentHTML("beforeend", fSceneRow({}, box.children.length, false)); box.lastElementChild.querySelector("input").focus(); return; }
+  if (f === "delscene") { const box = $("#fScenes"); if (box.children.length > 1) el.closest(".fscene").remove(); [...box.children].forEach((r, i) => r.querySelector(".fscene-n").textContent = i + 1); return; }
+  if (f === "qdel" || f === "pdel") {
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + "Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Löschen"; }, 3000); return; }
+    return busy(el, async () => {
+      if (f === "qdel") { const q = fItem(id); FG.queue = FG.queue.filter(x => x.id !== id); await forgeSave(["queue"], `${q?.title} gelöscht`); toast("Gelöscht."); }
+      else { const p = fProj(el.dataset.p); FG.projects = FG.projects.filter(x => x.id !== p.id); const n = FG.queue.length; FG.queue = FG.queue.filter(q => q.project !== p.id || q.status === "done");
+        await forgeSave(n !== FG.queue.length ? ["projects", "queue"] : ["projects"], `Project ${p.name} gelöscht`); toast(`„${p.name}“ gelöscht.`); }
+      closeModal(); render();
+    });
+  }
+});
+document.addEventListener("click", e => {   // Mode-Umschalter im Project-Fenster
+  const b = e.target.closest("#fMode button"); if (!b) return;
+  document.querySelectorAll("#fMode button").forEach(x => x.classList.toggle("on", x === b)); fModeSync();
+});
+document.addEventListener("input", e => { if (e.target.name === "voiceover" && e.target.closest("#fScriptForm")) fVoLen(); });
+document.addEventListener("submit", async e => {
+  const form = e.target; if (!["fProjForm", "fIdeaForm", "fScriptForm", "fLimitForm"].includes(form.id)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const fd = new FormData(form), btn = e.submitter || form.querySelector("[type=submit]");
+  if (form.id === "fLimitForm") { const v = Math.max(0, Math.min(500, Math.round((parseFloat(fd.get("limit")) || 0) * 100) / 100)); if (v === FG.settings.daily_limit) return closeModal(); return fLimitModal(2, v); }
+  await busy(btn, async () => {
+    if (form.id === "fProjForm") {
+      const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
+      const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), style: String(fd.get("style")).trim(),
+        per_day: Math.max(0, Math.min(10, parseInt(fd.get("per_day"), 10) || 0)), color: fd.get("color") || FCOLORS[0], active: fd.get("active") === "on",
+        accounts: mode === "ad" ? {tt: fd.get("tt") || ""} : {tt: fd.get("tt") || "", yt: fd.get("yt") || "", ig: fd.get("ig") || ""}, lang: "English"};
+      if (id) Object.assign(fProj(id), data, {updated: fNow()}); else FG.projects.push({id: fid("p_"), ...data, created: fNow()});
+      await forgeSave(["projects"], `Project ${data.name} ${id ? "geändert" : "angelegt"}`);
+      toast(id ? "Gespeichert." : `„${data.name}“ angelegt.`); closeModal(); FG.view = "projects"; render();
+    }
+    if (form.id === "fIdeaForm") {
+      FG.queue.push({id: fid("q_"), project: fd.get("project"), title: String(fd.get("title")).trim(), status: "idea", hook: "", scenes: [], voiceover: "", created: fNow(), updated: fNow()});
+      await forgeSave(["queue"], `Idea „${fd.get("title")}“`); toast("Idea gespeichert."); closeModal(); render();
+    }
+    if (form.id === "fScriptForm") {
+      const q = fItem(form.dataset.id), go = btn?.value || "save";
+      const sv = fd.getAll("sv"), stx = fd.getAll("st");
+      Object.assign(q, {title: String(fd.get("title") ?? q.title).trim(), hook: String(fd.get("hook") ?? "").trim(), voiceover: String(fd.get("voiceover") ?? "").trim(),
+        scenes: sv.map((v, i) => ({visual: v.trim(), text: (stx[i] || "").trim()})).filter(s => s.visual || s.text), updated: fNow()});
+      if (q.status === "idea" && (q.hook || q.scenes.length || q.voiceover)) q.status = "script";
+      if (go === "review") q.status = "review"; if (go === "approve") q.status = "approved";
+      await forgeSave(["queue"], `Script „${q.title}“${go !== "save" ? " → " + q.status : ""}`);
+      toast(go === "approve" ? "Approved." : go === "review" ? "Liegt jetzt im Review." : "Script gespeichert."); closeModal(); render();
+    }
+  });
+}, true);

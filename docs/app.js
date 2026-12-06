@@ -298,7 +298,7 @@ function render() {
   if (!SET.token || !SET.owner || !SET.repo) { app.innerHTML = setupView(); return; }
   $("#repo").textContent = `${SET.owner}/${SET.repo}`;
   document.body.classList.toggle("forge", FORGE);
-  document.title = FORGE ? "Autoforge – Coming soon" : "Slidewise – Steuerzentrale";
+  document.title = FORGE ? "Autoforge" : "Slidewise – Steuerzentrale";
   const bt = $(".brand"); if (bt) bt.title = FORGE ? "Zurück zu Slidewise" : "Zu Autoforge wechseln";
   const cn = $("footer .cname"); if (cn) cn.textContent = FORGE ? "Autoforge" : "Slidewise";
   if (FORGE) { document.body.dataset.plat = ""; const sw0 = $("#platSw"); if (sw0) sw0.hidden = true; $(".nav") && ($(".nav").style.visibility = "hidden"); $(".refresh-all") && ($(".refresh-all").style.visibility = "hidden"); app.innerHTML = forgeView(); return; }
@@ -335,20 +335,7 @@ function choiceView() {   // Startseite: jedes Mal TikTok, YouTube oder Instagra
     </div>
     <p class="cfoot">Tipp: Über „wechseln“ oben kommst du jederzeit zurück zur Auswahl, ein Klick aufs Logo öffnet Autoforge.</p></div>`;
 }
-function forgeView() {   // Autoforge: zweites Tool (V2), bis zum Start eine Coming-soon-Seite
-  const f = (ic, t, d) => `<div class="ffeat">${icon(ic)}<div><b>${t}</b><span>${d}</span></div></div>`;
-  return `<div class="forgep">
-    <div class="mark big">${icon("forge")}</div>
-    <span class="fsoon"><i></i>Coming soon</span>
-    <h1>Autoforge</h1>
-    <p class="lead">Vom Thema oder Produkt automatisch zum fertigen Faceless-Video, in verschiedenen Styles.</p>
-    <div class="fgrid">
-      ${f("layers", "Content-Projekte", "Ein Projekt = ein Account auf TikTok, YouTube und Instagram. Gleiches Video, alle drei Plattformen.")}
-      ${f("play", "Werbung für den TikTok Shop", "Ein Produkt rein, ansprechende Videos raus, nur für TikTok.")}
-      ${f("check", "Freigabe vor jedem Post", "In der Testphase geht nichts ohne dein OK raus.")}
-    </div>
-    <button class="btn" data-a="forge">${icon("logo")}Zurück zu Slidewise</button></div>`;
-}
+// forgeView(): siehe forge.js
 let forgeBusy = false;
 function toggleForge() {   // sauberer Übergang: Kreis-Wipe ab dem Logo, Logo dreht sich ins andere
   if (forgeBusy) return; forgeBusy = true;
@@ -827,7 +814,7 @@ function settingsTab(a, s) {
     <div class="card togg"><div><b>Beste Uhrzeit automatisch</b><span>${bestHint(a)} Sobald du oben selbst Uhrzeiten anklickst, schaltet sich das aus.</span></div><label class="switch"><input type="checkbox" name="zeiten_auto" id="zAuto" ${c.zeiten_auto !== false ? "checked" : ""}><span></span></label></div>
     <div class="field"><label>Gruppe</label><select class="select" name="gruppe"><option value="">Keine Gruppe (alle Batches dieses Accounts)</option>${Object.entries(ST.groups || {}).filter(([, g]) => !g.ausgeblendet).map(([n]) => `<option ${n === c.gruppe ? "selected" : ""}>${esc(n)}</option>`).join("")}</select><div class="hint">Mit Gruppe postet der Account nur deren Batches, zufällig gemischt oder der Reihe nach (an der Gruppe einstellbar). Gruppen verwaltest du oben unter „Content“.${c.gruppe && !activeGroup(c) ? ` <b>Die Gruppe „${esc(c.gruppe)}“ ist ausgeblendet oder gelöscht, deshalb gelten gerade alle Batches.</b>` : ""}</div></div>
     <div class="card togg"><div><b>Gewinner zuerst</b><span>Ab Runde 2 kommen die Posts mit den meisten Aufrufen zuerst dran.</span></div><label class="switch"><input type="checkbox" name="gewinner_zuerst" ${c.gewinner_zuerst !== false ? "checked" : ""}><span></span></label></div>
-    <div class="field"><label>Follower-Ziel</label><input class="input" name="follower_ziel" type="number" min="100" step="100" value="${esc(c.follower_ziel || 10000)}"><div class="hint">Wird in Analytics als Ziel mit Meilensteinen angezeigt.</div></div>
+    <div class="field"><label>Follower-Ziel</label><input class="input" name="follower_ziel" type="number" min="100" step="100" value="${esc(c.follower_ziel || 1000)}"><div class="hint">Wird in Analytics als Ziel mit Meilensteinen angezeigt.</div></div>
     <div class="card togg"><div><b>Rotation</b><span>Wenn alle Posts durch sind, wieder von vorne anfangen.</span></div><label class="switch"><input type="checkbox" name="rotation" ${c.rotation !== false ? "checked" : ""}><span></span></label></div>
     <div class="card togg"><div><b>Als KI-Inhalt kennzeichnen</b><span>Für Bilder, die mit KI erstellt wurden.</span></div><label class="switch"><input type="checkbox" name="is_aigc" ${c.is_aigc ? "checked" : ""}><span></span></label></div>
     <div class="section-h" style="margin:8px 0 -4px"><h2>Captions</h2></div>
@@ -1180,7 +1167,7 @@ document.addEventListener("submit", async e => {
     c.stil = f.get("stil").trim(); c.sprache = f.get("sprache"); if (f.get("gruppe")) c.gruppe = f.get("gruppe"); else delete c.gruppe;
     c.hashtags = [...document.querySelectorAll("#chips .chip")].map(x => x.dataset.tag);
     const pend = $("#chipIn").value.trim(); if (pend) c.hashtags.push(...pend.split(/[\s,]+/).map(t => t.replace(/^#/, "")).filter(Boolean));
-    c.follower_ziel = Math.max(100, parseInt(f.get("follower_ziel"), 10) || 10000);
+    c.follower_ziel = Math.max(100, parseInt(f.get("follower_ziel"), 10) || 1000);
     c.default_title = f.get("default_title").trim(); c.default_description = f.get("default_description").trim();
     const btn = e.target.querySelector("[type=submit]");
     return busy(btn, async () => {
@@ -1404,7 +1391,7 @@ function toggleTheme() {
 /* ---------- Analytics ---------- */
 const nf = new Intl.NumberFormat("de-DE"), nfc = new Intl.NumberFormat("de-DE", {notation: "compact", maximumFractionDigits: 1});
 const fmt = n => n == null ? "–" : Math.abs(n) >= 100000 ? nfc.format(n) : nf.format(n);
-const goalOf = a => (ST.cfg[a] && ST.cfg[a].follower_ziel) || 10000;
+const goalOf = a => (ST.cfg[a] && ST.cfg[a].follower_ziel) || 1000;
 const followersOf = a => ST.stats[a]?.profile?.follower_count ?? (ST.stats[a]?.history || []).slice(-1)[0]?.followers;
 
 function growth(hist, days = 7) {
@@ -1425,7 +1412,7 @@ function eta(a) {
   const span = days < 14 ? `${days} Tagen` : days < 90 ? `${Math.round(days / 7)} Wochen` : `${Math.round(days / 30)} Monaten`;
   return `Bei aktuellem Tempo in ca. ${span} (${when})`;
 }
-function milestones(goal) { return [...new Set([1000, 2500, 5000, 7500].filter(m => m < goal).concat(goal))]; }
+function milestones(goal) { return [...new Set([.1, .25, .5, .75].map(x => Math.round(goal * x)).filter(m => m > 0 && m < goal).concat(goal))]; }
 
 function goalBar(a, big) {
   const f = followersOf(a) || 0, goal = goalOf(a), pct = Math.min(100, 100 * f / goal);
@@ -1488,7 +1475,7 @@ function analyticsView() {
   }).join("");
 
   return head + (problems ? `<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">${problems}</div>` : "") + `
-  <div class="section-h"><h2>Ziel: ${ST.anaAcc === "all" ? "10.000 Follower pro Account" : fmt(goalOf(ST.anaAcc)) + " Follower"}</h2></div>
+  <div class="section-h"><h2>Ziel: ${ST.anaAcc === "all" ? "1.000 Follower pro Account" : fmt(goalOf(ST.anaAcc)) + " Follower"}</h2></div>
   <div class="goals ${ST.anaAcc === "all" ? "" : "single"}">${goals}</div>
   <div class="stats" style="margin-top:16px">
     <div class="stat feature"><div class="k">${icon("users")}Follower</div><div class="v">${fmt(followers)}</div><div class="s">${hasDelta ? `<span class="${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${fmt(delta)}</span> in 7 Tagen` : "Veränderung ab dem 2. Tag"}</div></div>
