@@ -68,7 +68,7 @@ function forgeView() {
   document.title = "Autoforge";
   const tab = (v, t, n) => `<button data-f="view" data-v="${v}" class="${FG.view === v ? "on" : ""}">${t}${n ? ` <em>${n}</em>` : ""}</button>`;
   const open = FG.queue.filter(q => q.status === "review").length;
-  const head = `<div class="fhead"><div class="fnav">${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("dash", "Dashboard")}${tab("settings", "Settings")}</div></div>`;
+  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("settings", "Settings")}</div></div>`;
   if (FG.error) return head + `<div class="setup"><h1>Autoforge konnte nicht laden</h1><p class="lead">${esc(FG.error)}</p><button class="btn" data-f="reload">${icon("refresh")}Nochmal</button></div>`;
   if (!FG.loaded) return head + `<div class="grid" style="margin-top:24px">${"<div class='skel'></div>".repeat(3)}</div>`;
   setTimeout(fBell);
@@ -84,6 +84,7 @@ function fDashView() {
   const cnt = s => FG.queue.filter(q => q.status === s).length;
   const inQueue = FG.queue.filter(q => !["done", "rejected"].includes(q.status)).length;
   const done = FG.queue.filter(q => q.status === "done").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+  const work = FG.queue.filter(q => q.status === "idea" || q.status === "script").sort((a, b) => (fProgress(b)?.pct || 0) - (fProgress(a)?.pct || 0));
   return `
   <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `Bot läuft in ${active.length} ${active.length === 1 ? "Project" : "Projects"}. Alles stoppt im Review, bis du approvest.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
     <div class="spacer"></div><button class="btn" data-f="reload">${icon("refresh")}Aktualisieren</button></div>
@@ -93,6 +94,8 @@ function fDashView() {
     <div class="stat c-ok"><div class="k">${icon("play")}Fertige Videos</div><div class="v">${done.length}</div><div class="s">${cnt("approved")} approved, warten aufs Rendern</div></div>
     <div class="stat c-pink"><div class="k">${icon("spark")}Kosten heute</div><div class="v">${fMoney(fSpentToday())}</div><div class="s">${fLimitBar()}</div></div>
   </div>
+  <div class="section-h"><h2>In Arbeit</h2><span class="count">${work.length}</span></div>
+  <div class="panel">${work.map(fRow).join("") || `<div class="empty">Gerade nichts in Arbeit. Alles liegt im Review oder ist fertig.</div>`}</div>
   <div class="section-h"><h2>Fertige Videos</h2><span class="count">${done.length}</span></div>
   ${done.length ? `<div class="fvids">${done.slice(0, 12).map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch keine fertigen Videos. Sobald Autoforge rendert, siehst du sie hier als Vorschau.</div>`}
   <div class="section-h"><h2>Wartet auf dich</h2><span class="count">${cnt("review")}</span><span class="spacer"></span><button class="btn sm ghost" data-f="view" data-v="queue">Zur Queue</button></div>
