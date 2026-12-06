@@ -3,6 +3,7 @@
 Ohne ACCOUNT: prüft alle aktiven Accounts und postet dort, wo laut Zeitplan heute noch ein Post fällig ist
 (robust gegen verspätete GitHub-Läufe: fällig = Anzahl vergangener Uhrzeiten heute > Anzahl Posts heute).
 Mit ACCOUNT=name: postet sofort ein Set für diesen Account (mit ANZAHL=n gleich mehrere, "Rapid Fire").
+Manuelle Sends werden als "manuell" markiert und zählen nicht für die geplanten Uhrzeiten.
 TikTok erlaubt höchstens 5 offene Entwürfe in 24 Stunden, deshalb wird die Anzahl darauf begrenzt.
 Ab Runde 2 kommen die Posts mit den meisten Aufrufen zuerst ("Gewinner zuerst").
 """
@@ -13,7 +14,7 @@ from folder_sets import build_sets
 from zoneinfo import ZoneInfo
 from platform_api import timezone_name
 from platform_api import _config, ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url, state_dir
-from insights import LIB, theme_of, active_group, finalize_caption, lib_share, match_videos, order_sets, post_scores
+from insights import LIB, theme_of, active_group, direct_share, finalize_caption, lib_share, match_videos, plan_order, post_scores
 
 TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
@@ -57,7 +58,7 @@ def due(cfg, posted, now):
         local = now.astimezone(timezone.utc)
         hours = cfg.get("post_times_utc", [])
     slots = sum(1 for h in hours if int(h) <= local.hour)
-    done_today = sum(1 for p in posted if is_ok(p) and
+    done_today = sum(1 for p in posted if is_ok(p) and not p.get("manuell") and   # Rapid Fire / Jetzt senden zählt nicht
                      datetime.fromisoformat(p["at"]).astimezone(local.tzinfo).date() == local.date())
     return slots > done_today
 
@@ -99,7 +100,11 @@ def library_sets(account, cfg, accounts, groups):
     lib = [s for s in build_sets(LIB, ROOT / "docs", lib_cfg)
            if not _config().get(LIB, {}).get("batches", {}).get(theme_of(s["id"]), {}).get("pausiert")]
     elsewhere = {p["id"] for a in accounts if a != account for p in load_posted(a) if is_ok(p)}
-    return lib_share(lib, account, cfg, accounts, groups, elsewhere)
+    out, seen = [], set()
+    for s in lib_share(lib, account, cfg, accounts, groups, elsewhere) + direct_share(lib, account, cfg, accounts, elsewhere):
+        if s["id"] not in seen:
+            seen.add(s["id"]); out.append(s)
+    return out
 
 
 def post_one(account, cfg, accounts):
@@ -107,7 +112,7 @@ def post_one(account, cfg, accounts):
     sets = load_sets(account, cfg) + library_sets(account, cfg, accounts, groups)
     posted = load_posted(account)
     cfg = {**cfg, "batches": {**_config().get(LIB, {}).get("batches", {}), **cfg.get("batches", {})}}
-    wanted = order_sets([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg, groups=groups)
+    wanted = plan_order([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg, groups=groups)
     if not wanted:
         print(f"[{account}] Keine aktiven Posts (Ordner docs/{account}/posts/ leer, alle Batches pausiert/ausgeblendet "
               f"oder die Gruppe enthält keine Batches dieses Accounts).")
@@ -123,8 +128,8 @@ def post_one(account, cfg, accounts):
         todo = wanted
         print(f"[{account}] Alle {len(wanted)} Posts sind durch – Runde {runde} beginnt von vorne.")
     winners = runde >= 2 and cfg.get("gewinner_zuerst", True)
-    if winners or active_group(cfg, groups):
-        todo = order_sets(todo, cfg, view_scores(account, todo) if winners else None, groups, seed=f"{account}-{runde}")
+    if winners or active_group(cfg, groups) or cfg.get("direkt"):
+        todo = plan_order(todo, cfg, view_scores(account, todo) if winners else None, groups, seed=f"{account}-{runde}")
     s = dict(todo[0])
     s["description"] = finalize_caption(s["id"], s["description"], cfg)
     other = foreign_hashes(account, accounts)
@@ -159,7 +164,7 @@ def post_one(account, cfg, accounts):
         if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
             break
     posted.append({"id": s["id"], "runde": runde, "publish_id": pid, "status": status, "fail_reason": reason,
-                   "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                   **({"manuell": True} if FORCE_ACCOUNT else {}), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     save_posted(account, posted)
     if status == "FAILED":
         raise RuntimeError(f"TikTok hat {s['id']} abgelehnt: {reason}. Wird beim nächsten Lauf erneut versucht.")

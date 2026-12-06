@@ -520,3 +520,71 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
 .dzone .card{margin-top:10px;border-color:color-mix(in srgb,var(--err) 35%,var(--line))}
 @media (max-width:760px){.refresh-all span{display:none}.refresh-all{width:34px;padding:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Mehr Schwung (v13) ---------- */
+/* lebendiger Hintergrund: drei langsam treibende Farbwolken + feines Punkteraster */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%)}
+.bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.38;animation:drift 26s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){background:#8270ff;left:-14vmax;top:-18vmax}
+.bgfx i:nth-child(2){background:#ff6b9a;right:-16vmax;top:8vmax;animation-duration:32s;animation-delay:-8s;opacity:.26}
+.bgfx i:nth-child(3){background:#00d2ef;left:30vw;bottom:-28vmax;animation-duration:38s;animation-delay:-16s;opacity:.18}
+[data-theme="light"] .bgfx i{opacity:.2}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-4vmax,7vmax) scale(.94)}}
+body{background-image:none}
+/* Einblenden beim Seitenwechsel */
+#app.enter .hero,#app.enter .stats > *,#app.enter .grid > *,#app.enter .ggrid > *,#app.enter .agrid > *,#app.enter .panel,#app.enter .goals > *,#app.enter .charts > *,#app.enter .cwide{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+#app.enter .stats > *:nth-child(2),#app.enter .agrid > *:nth-child(2),#app.enter .ggrid > *:nth-child(2),#app.enter .charts > *:nth-child(2){animation-delay:.05s}
+#app.enter .stats > *:nth-child(3),#app.enter .agrid > *:nth-child(3),#app.enter .ggrid > *:nth-child(3){animation-delay:.1s}
+#app.enter .stats > *:nth-child(4),#app.enter .agrid > *:nth-child(4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Überschriften */
+.section-h h2{display:flex;align-items:center;gap:9px}
+.section-h h2::before{content:"";width:6px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--pink))}
+.hero h1{font-size:34px}
+/* Glas-Karten */
+.panel,.stat,.gcard,.acard,.goal,.bcard,.acc{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel,.stat:not(.feature),.goal,.bcard{background:color-mix(in srgb,var(--card) 82%,transparent)}
+.stat.feature{background:linear-gradient(135deg,#3b2a8f,#7a2c7c 60%,#b8436b);box-shadow:0 18px 40px -20px rgba(184,67,107,.7)}
+/* Analytics */
+.chart .line{stroke:url(#gLine);stroke-width:2.6;filter:drop-shadow(0 6px 10px rgba(255,107,154,.35))}
+.chart .area{fill:url(#gArea)}
+.chart .barr{fill:url(#gBar)}
+.chart .dot{fill:var(--pink)}
+.chart-p{position:relative;overflow:hidden}
+.chart-p::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink),#ffb36b)}
+.chart-p,.goal{transition:transform .18s,box-shadow .18s}
+.chart-p:hover,.goal:hover{transform:translateY(-2px);box-shadow:0 20px 44px -22px rgba(130,112,255,.55)}
+.goalbar .fill{background:linear-gradient(90deg,var(--accent),var(--pink),#ffb36b);background-size:200% 100%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.toprow{position:relative;transition:background .15s}
+.toprow:not(.head):hover{background:linear-gradient(90deg,var(--accent-soft),transparent 70%)}
+.toprow:not(.head):hover::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--pink))}
+.toprow .cover{box-shadow:0 6px 14px -8px rgba(0,0,0,.6);transition:transform .2s}
+.toprow:hover .cover{transform:scale(1.06) rotate(-2deg)}
+.ana-seg button.on{background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff}
+/* Content: Farbe pro Batch */
+.gchip{background:color-mix(in srgb,var(--hc) 16%,transparent)!important;color:color-mix(in srgb,var(--hc) 75%,var(--ink))!important;border:1px solid color-mix(in srgb,var(--hc) 35%,transparent)!important}
+.bcard{border-left:4px solid var(--hc);transition:transform .15s,box-shadow .15s}
+.bcard:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px var(--hc)}
+.gcard{border-top:0;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card) 55%)}
+.gcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink),#ffb36b)}
+.gcard{position:relative;overflow:hidden}
+.gcard.dhover,.acard.dhover{outline:2px dashed var(--accent);outline-offset:3px;transform:scale(1.015)}
+/* Account-Reihenfolge */
+.agrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.acard.plan{flex-direction:column;align-items:stretch;gap:10px;padding:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card) 60%)}
+.acard.plan .ph{display:flex;align-items:center;gap:10px}
+.acard.plan .ph > div:not(.avatar){flex:1;min-width:0}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pitem{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:7px 9px;cursor:grab;font-size:13px}
+.pitem.g{background:linear-gradient(90deg,var(--accent-soft),var(--card2));border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.pitem em{font-style:normal;font-weight:800;font-size:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#111;flex:none}
+.pitem b{display:flex;align-items:center;gap:6px;font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem b svg{width:14px;height:14px;color:var(--accent)}
+.pitem small{color:var(--muted);margin-left:auto;white-space:nowrap}
+.pitem button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
+.pitem button:hover{color:var(--err)}
+.pitem.dhover{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pitem.dragging{opacity:.4}
+.pempty{border:1.5px dashed var(--line-strong);border-radius:11px;padding:12px;text-align:center;color:var(--muted);font-size:13px}

@@ -130,6 +130,7 @@ function viewScores(acc) {
   return Object.keys(out).length ? out : null;
 }
 /* ---------- Gruppen (wie planner/insights.py) ---------- */
+const hueOf = k => `hsl(${fnv(k) % 360} 85% 66%)`;   // eigene Farbe pro Batch
 function fnv(t) { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 function hiddenThemes() {
   const vis = new Set(), hid = new Set();
@@ -137,7 +138,23 @@ function hiddenThemes() {
   return new Set([...hid].filter(k => !vis.has(k)));
 }
 function activeGroup(c) { const g = (ST.groups || {})[c.gruppe || ""]; return g && !g.ausgeblendet ? g : null; }
-function libFor(acc) {   // Bibliotheks-Posts, die dieser Account über seine Gruppe bekommt
+const byId = (x, y) => x.id.localeCompare(y.id);
+function directFor(acc) {   // einzeln zugewiesene Batches (cfg.direkt), wie insights.direct_share
+  const c = ST.cfg[acc] || {}, out = [], lp = ST.cfg[LIB]?.batches || {};
+  const elsewhere = new Set(ACCOUNTS.filter(a => a !== acc).flatMap(a => (ST.posted[a] || []).filter(p => p.status !== "FAILED").map(p => p.id)));
+  for (const k of c.direkt || []) {
+    if (lp[k]?.pausiert) continue;
+    const members = ACCOUNTS.filter(a => ST.cfg[a] && (ST.cfg[a].direkt || []).includes(k) && (ST.cfg[a].enabled !== false || a === acc));
+    if (!members.includes(acc)) continue;
+    postsFor(LIB).filter(p => themeOf(p.id) === k).sort(byId).forEach((p, i) => { if (members[(i >> 1) % members.length] === acc && !elsewhere.has(p.id)) out.push({...p, lib: true}); });
+  }
+  return out;
+}
+function libFor(acc) {   // Bibliotheks-Posts dieses Accounts: über seine Gruppe + einzeln zugewiesene Batches
+  const g = libForGroup(acc), ids = new Set(g.map(p => p.id));
+  return [...g, ...directFor(acc).filter(p => !ids.has(p.id))];
+}
+function libForGroup(acc) {
   const c = ST.cfg[acc] || {}, grp = activeGroup(c); if (!grp) return [];
   const members = ACCOUNTS.filter(a => ST.cfg[a] && ST.cfg[a].gruppe === c.gruppe && (ST.cfg[a].enabled !== false || a === acc));
   if (!members.includes(acc)) return [];
@@ -153,7 +170,7 @@ function libFor(acc) {   // Bibliotheks-Posts, die dieser Account über seine Gr
 function orderPosts(c, list, scores, seed) {
   const conf = c.batches || {}, groups = new Map(), hidden = hiddenThemes(), grp = activeGroup(c), allowed = grp ? new Set(grp.batches || []) : null;
   for (const p of list) { const k = themeOf(p.id); if (conf[k]?.pausiert || hidden.has(k) || (allowed && !allowed.has(k))) continue; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
-  if (grp && grp.reihe) return [...groups.values()].flat().sort((x, y) => x.id.localeCompare(y.id));   // der Reihe nach (Ordnernummer)
+  if (grp && grp.reihe) return (grp.batches || []).flatMap(k => [...(groups.get(k) || [])].sort(byId));   // der Reihe nach: Batch für Batch, je 1 … N
   if (grp) {   // Gruppe: alles zusammengewürfelt
     const out = [...groups.values()].flat().map(p => [fnv(`${seed || ""}|${p.id}`), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
     if (scores) out.sort((x, y) => ((x.id in scores) ? 0 : 1) - ((y.id in scores) ? 0 : 1) || (scores[y.id] || 0) - (scores[x.id] || 0));
@@ -163,6 +180,20 @@ function orderPosts(c, list, scores, seed) {
   const wish = (c.batch_reihenfolge || []).filter(k => groups.has(k)), order = [...wish, ...[...groups.keys()].filter(k => !wish.includes(k))];
   if (c.batch_modus === "gemischt") { const ls = order.map(k => [...groups.get(k)]), out = []; while (ls.some(l => l.length)) ls.forEach(l => { if (l.length) out.push(l.shift()); }); return out; }
   return order.flatMap(k => groups.get(k));
+}
+function planItems(c) {   // Reihenfolge des Accounts: einzelne Batches + Gruppe an Position gruppe_pos
+  const items = (c.direkt || []).map(k => ({t: "b", k}));
+  if (activeGroup(c)) items.splice(Math.max(0, Math.min(+c.gruppe_pos || 0, items.length)), 0, {t: "g", k: c.gruppe});
+  return items;
+}
+function planPosts(c, list, scores, seed) {   // wie insights.plan_order
+  if (!(c.direkt || []).length) return orderPosts(c, list, scores, seed);
+  const out = [], used = new Set(), conf = c.batches || {};
+  for (const it of planItems(c)) {
+    const seg = it.t === "g" ? orderPosts(c, list, scores, seed) : conf[it.k]?.pausiert ? [] : list.filter(p => themeOf(p.id) === it.k).sort(byId);
+    seg.forEach(p => { if (!used.has(p.id)) { used.add(p.id); out.push(p); } });
+  }
+  return out;
 }
 function batchesOf(acc, withHidden) {   // alle Batches eines Accounts (ohne ausgeblendete) in der gewünschten Reihenfolge
   const c = ST.cfg[acc] || {}, map = new Map(), hidden = withHidden ? new Set() : hiddenThemes();
@@ -175,19 +206,19 @@ function accState(acc) {
   const c = acc === LIB ? c0 : {...c0, batches: {...(ST.cfg[LIB]?.batches || {}), ...(c0.batches || {})}};
   const posted = (ST.posted[acc] || []).filter(p => p.status !== "FAILED");
   const runde = Math.max(1, ...posted.map(p => p.runde || 1)), sd = `${acc}-${runde}`;
-  const ready = orderPosts(c, all.filter(p => p.images.length), null, sd), ordered = orderPosts(c, all, null, sd);
+  const ready = planPosts(c, all.filter(p => p.images.length), null, sd), ordered = planPosts(c, all, null, sd);
   const shown = new Set(ordered.map(p => p.id)), posts = [...ordered, ...all.filter(p => !shown.has(p.id))];
   const done = new Set(posted.filter(p => (p.runde || 1) === runde).map(p => p.id));
   let todo = ready.filter(p => !done.has(p.id)), nextRound = false;
   if (!todo.length && ready.length && c.rotation !== false) { todo = ready; nextRound = true; }
   const rr = nextRound ? runde + 1 : runde, win = rr >= 2 && c.gewinner_zuerst !== false;
-  if (win || activeGroup(c)) todo = orderPosts(c, todo, win ? viewScores(acc) : null, `${acc}-${rr}`);
+  if (win || activeGroup(c) || (c.direkt || []).length) todo = planPosts(c, todo, win ? viewScores(acc) : null, `${acc}-${rr}`);
   const now = tzNow(), hours = localHours(c);
   const today = posted.filter(p => tzNow(new Date(p.at)).date === now.date).length;
-  const passed = hours.filter(h => h <= now.hour).length;
+  const passed = hours.filter(h => h <= now.hour).length, planned = posted.filter(p => !p.manuell && tzNow(new Date(p.at)).date === now.date).length;   // Rapid Fire zählt nicht
   let nextH = null, nextLabel = "–";
   if (c.enabled && ready.length) {
-    if (passed > today) { nextLabel = "in Kürze"; nextH = now.hour; }
+    if (passed > planned) { nextLabel = "in Kürze"; nextH = now.hour; }
     else { const h = hours.find(h => h > now.hour); if (h != null) { nextH = h; nextLabel = `heute ${String(h).padStart(2, "0")}:00`; } else if (hours.length) { nextH = hours[0] + 24; nextLabel = `morgen ${String(hours[0]).padStart(2, "0")}:00`; } }
   }
   const last = (ST.posted[acc] || []).slice(-1)[0];
@@ -247,6 +278,7 @@ function render() {
   if (ST.loading && !ST.cfg) { app.innerHTML = `<div class="hero"><div><h1>Lade …</h1></div></div><div class="grid">${"<div class='skel'></div>".repeat(3)}</div>`; return; }
   if (ST.error) { app.innerHTML = `<div class="setup"><h1>Verbindung fehlgeschlagen</h1><p class="lead">${esc(ST.error)}</p><div><button class="btn primary" data-a="settings">${icon("gear")}Einstellungen öffnen</button> <button class="btn" data-a="reload">${icon("refresh")}Nochmal</button></div></div>`; return; }
   document.querySelectorAll("[data-a=view]").forEach(b => b.classList.toggle("on", b.dataset.v === ST.view));
+  if (ST.view !== ST.lastView) { ST.lastView = ST.view; app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); clearTimeout(ST.enterT); ST.enterT = setTimeout(() => app.classList.remove("enter"), 900); }
   app.innerHTML = ST.view === "analytics" ? analyticsView() : ST.view === "content" ? contentView() : dashView();
   if (ST.view === "analytics") bindCharts();
   if (ST.open) renderDrawer();
@@ -553,7 +585,7 @@ function groupCard(n, g, th) {
       <button class="btn sm icon ghost" data-a="gedit" data-n="${esc(n)}" title="Bearbeiten">✎</button>
       <button class="btn sm icon ghost" data-a="ghide" data-n="${esc(n)}" title="Ausblenden">${icon("eye-off")}</button>
       <button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (Batches bleiben, zweimal klicken)">${icon("trash")}</button></div>
-    <div class="gbat">${(g.batches || []).map(k => `<span class="gchip" draggable="true" data-gchip="${esc(k)}" data-from="${esc(n)}">${esc(k)}<em>${Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0)}</em><button data-a="gout" data-n="${esc(n)}" data-k="${esc(k)}" title="Aus der Gruppe nehmen">×</button></span>`).join("") || `<span class="muted">Batch hierher ziehen oder über ✎ hinzufügen.</span>`}</div>
+    <div class="gbat">${(g.batches || []).map(k => `<span class="gchip" style="--hc:${hueOf(k)}" draggable="true" data-gchip="${esc(k)}" data-from="${esc(n)}">${esc(k)}<em>${Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0)}</em><button data-a="gout" data-n="${esc(n)}" data-k="${esc(k)}" title="Aus der Gruppe nehmen">×</button></span>`).join("") || `<span class="muted">Batch hierher ziehen oder über ✎ hinzufügen.</span>`}</div>
     <div class="gacc"><span class="muted">Postet auf:</span>${accs.map(a => `<button class="gaccb ${ST.cfg[a]?.gruppe === n ? "on" : ""}" data-a="gacc" data-n="${esc(n)}" data-acc="${a}" title="${esc(nameText(a))}">${avatar(a)}${a}</button>`).join("") || `<span class="muted">noch kein Account aktiv</span>`}<span class="spacer"></span><button class="gmode ${g.reihe ? "seq" : ""}" data-a="gseq" data-n="${esc(n)}" title="${g.reihe ? "Posts gehen nach Ordnernummer raus, Teil 1 immer vor Teil 2. Klicken für zufällig." : "Posts gehen zufällig gemischt raus. Klicken für der Reihe nach (Teil 1 vor Teil 2)."}">${g.reihe ? "1→2 Der Reihe nach" : "⤨ Zufällig"}</button></div>
   </div>`;
 }
@@ -568,11 +600,9 @@ function contentView() {
     ${vis.length ? `<div class="ggrid">${vis.map(([n, g]) => groupCard(n, g, th)).join("")}</div>` : `<div class="panel empty">Noch keine Gruppen. Leg eine an und zieh Batches aus der Bibliothek hinein.</div>`}
     ${hid.length ? `<details class="ghid"><summary>Ausgeblendet (${hid.length})</summary>${hid.map(([n, g]) => `<div class="prow"><b>${esc(n)}</b><span>${(g.batches || []).length} Batches · nicht sichtbar und werden nicht gepostet</span><span class="spacer"></span>
         <button class="btn sm" data-a="ghide" data-n="${esc(n)}">${icon("eye")}Einblenden</button><button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (zweimal klicken)">${icon("trash")}</button></div>`).join("")}</details>` : ""}
-    <div class="section-h"><h2>Accounts</h2><span class="count">${accs.length}</span><span class="muted" style="font-size:13px">Gruppe mit ⋮⋮ auf einen Account ziehen</span></div>
-    <div class="agrid">${accs.map(a => { const c = ST.cfg[a], g = activeGroup(c), n = libFor(a).length;
-      return `<div class="acard tinted" style="--ac:${accColor(a)}" data-adrop="${a}">${avatar(a)}<div><b>${nameHtml(a)}</b><span>${g ? `Gruppe <i>${esc(c.gruppe)}</i> · ${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "keine Gruppe"}${c.enabled ? "" : " · pausiert"}</span></div>
-        ${g ? `<button class="btn sm icon ghost" data-a="gacc" data-n="${esc(c.gruppe)}" data-acc="${a}" title="Gruppe entfernen">${icon("x")}</button>` : ""}</div>`; }).join("") || `<div class="panel empty">Noch kein Account aktiv.</div>`}</div>
-    <div class="section-h"><h2>Batches</h2><span class="count">${batchesOf(LIB).length}</span><span class="muted" style="font-size:13px">Bibliothek · mit ⋮⋮ in eine Gruppe ziehen</span></div>
+    <div class="section-h"><h2>Accounts</h2><span class="count">${accs.length}</span><span class="muted" style="font-size:13px">Gruppe oder einzelnen Batch mit ⋮⋮ auf einen Account ziehen · Reihenfolge per Ziehen ändern</span></div>
+    <div class="agrid">${accs.map(planCard).join("") || `<div class="panel empty">Noch kein Account aktiv.</div>`}</div>
+    <div class="section-h"><h2>Batches</h2><span class="count">${batchesOf(LIB).length}</span><span class="muted" style="font-size:13px">Bibliothek · mit ⋮⋮ in eine Gruppe oder auf einen Account ziehen</span></div>
     <div class="cwide">${batchesOf(LIB, true).length ? batchesTab(LIB, s) : `<div class="panel empty">Noch keine Batches in der Bibliothek. Lade unten welche hoch${old.length ? " oder hol deine bisherigen Batches aus den Accounts (ganz unten)" : ""}.</div>`}</div>
     <div class="section-h"><h2>Neue Batches hochladen</h2><span class="count">in die Bibliothek</span></div>
     <div class="cup" id="cUp">${ST.open ? `<div class="hint">Upload ist gerade im Account-Fenster offen.</div>` : uploadBox()}</div>
@@ -580,6 +610,23 @@ function contentView() {
       <div class="hint" style="margin:8px 0">Diese Batches liegen noch fest in einem Account und posten nur dort. In die Bibliothek holen, um sie über Gruppen zu verteilen.</div>
       ${old.map(([a, l]) => l.map(b => `<div class="prow">${avatar(a)}<span class="othumbs">${b.posts.slice(0, 3).map(p => `<i style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></i>`).join("")}</span><b>${esc(b.key)}</b><span>${b.posts.length} Posts</span><span class="spacer"></span>
         <button class="btn sm" data-a="tolib" data-acc="${a}" data-k="${esc(b.key)}">In die Bibliothek</button></div>`).join("")).join("")}</details>` : ""}`;
+}
+function planCard(a) {   // Account mit seiner Reihenfolge: Gruppe + einzelne Batches, von oben nach unten
+  const c = ST.cfg[a], items = planItems(c), n = libFor(a).length, th = allThemes();
+  const cnt = k => Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0);
+  return `<div class="acard plan tinted" style="--ac:${accColor(a)}" data-adrop="${a}">
+    <div class="ph">${avatar(a)}<div><b>${nameHtml(a)}</b><span>${items.length ? `${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "noch nichts zugewiesen"}${c.enabled ? "" : " · pausiert"}</span></div></div>
+    ${items.length ? `<ol class="plist">${items.map((it, i) => `<li class="pitem ${it.t}" draggable="true" data-pitem="${a}|${i}"><span class="bgrip">⋮⋮</span><em>${i + 1}</em>
+      ${it.t === "g" ? `<b>${icon("layers")}${esc(it.k)}</b><small>Gruppe · ${ST.groups[it.k]?.reihe ? "der Reihe nach" : "zufällig"}</small><button data-a="gacc" data-n="${esc(it.k)}" data-acc="${a}" title="Gruppe entfernen">×</button>`
+        : `<b>${esc(it.k)}</b><small>Batch · 1→${cnt(it.k)}</small><button data-a="pdel" data-k="${esc(it.k)}" data-acc="${a}" title="Batch entfernen">×</button>`}</li>`).join("")}</ol>`
+      : `<div class="pempty">Gruppe oder Batch hierher ziehen</div>`}
+  </div>`;
+}
+async function savePlan(a, items, msg) {   // Reihenfolge → cfg.direkt + cfg.gruppe_pos
+  const c = ST.cfg[a], gi = items.findIndex(it => it.t === "g");
+  c.direkt = items.filter(it => it.t === "b").map(it => it.k); if (!c.direkt.length) delete c.direkt;
+  if (gi > 0) c.gruppe_pos = gi; else delete c.gruppe_pos;
+  await saveCfg(msg); render();
 }
 function groupModal(n) {
   const g = n ? ST.groups[n] : {batches: []}, th = allThemes(), hidden = hiddenThemes();
@@ -617,7 +664,7 @@ function batchesTab(a, s) {
     <div class="blist">${list.map((b, i) => {
       const sent = b.posts.filter(p => s.done.has(p.id)).length, slides = Math.max(...b.posts.map(p => p.images.length || 1)), th = themes[b.key];
       const outside = activeGroup(c) && !(activeGroup(c).batches || []).includes(b.key);
-      return `<div class="bcard ${b.conf.pausiert || outside ? "off" : ""}" draggable="true" data-drag="${esc(b.key)}" ${outside ? `title="Nicht in der Gruppe dieses Accounts"` : ""}>
+      return `<div style="--hc:${hueOf(b.key)}" class="bcard ${b.conf.pausiert || outside ? "off" : ""}" draggable="true" data-drag="${esc(b.key)}" ${outside ? `title="Nicht in der Gruppe dieses Accounts"` : ""}>
         <span class="bgrip" title="Ziehen: auf eine Gruppe oder einen Account">⋮⋮</span>
         <div class="bthumbs" data-a="bopen" data-k="${esc(b.key)}">${b.posts.slice(0, 5).map(p => `<span style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></span>`).join("")}${b.posts.length > 5 ? `<em>+${b.posts.length - 5}</em>` : ""}</div>
         <div class="binfo">
@@ -843,6 +890,10 @@ document.addEventListener("click", async e => {
       await commit(files, `Steuerzentrale: Gruppe ${n} gelöscht`); toast(`Gruppe „${n}“ gelöscht, die Batches sind noch da.`); render();
     });
   }
+  if (a === "pdel") return busy(el, async () => {
+    const items = planItems(ST.cfg[acc]).filter(it => !(it.t === "b" && it.k === el.dataset.k));
+    await savePlan(acc, items, `Steuerzentrale: ${acc} ohne ${el.dataset.k}`); toast(`„${el.dataset.k}“ von ${acc} entfernt.`);
+  });
   if (a === "gacc") return busy(el, async () => {
     const c = ST.cfg[acc], n = el.dataset.n; if (c.gruppe === n) delete c.gruppe; else c.gruppe = n;
     await saveCfg(`Steuerzentrale: ${acc} Gruppe ${c.gruppe || "keine"}`); toast(c.gruppe ? `${acc} postet jetzt aus „${n}“.` : `${acc} postet wieder aus allen Batches.`); render();
@@ -1096,8 +1147,9 @@ document.addEventListener("drop", e => {
 let DRAG = null;
 document.addEventListener("dragstart", e => {
   const c = e.target.closest?.("[data-drag]"), ch = e.target.closest?.("[data-gchip]");
-  const gc = e.target.closest?.("[data-gdrag]");
-  if (ch) { DRAG = {key: ch.dataset.gchip, from: ch.dataset.from, chip: true, dropped: false}; }
+  const gc = e.target.closest?.("[data-gdrag]"), pi = e.target.closest?.("[data-pitem]");
+  if (pi) { const [acc, i] = pi.dataset.pitem.split("|"); DRAG = {plan: acc, idx: +i, key: pi.dataset.pitem, dropped: false}; pi.classList.add("dragging"); }
+  else if (ch) { DRAG = {key: ch.dataset.gchip, from: ch.dataset.from, chip: true, dropped: false}; }
   else if (c) { DRAG = {key: c.dataset.drag, acc: ST.cAcc, dropped: false}; c.classList.add("dragging"); }
   else if (gc) { DRAG = {group: gc.dataset.gdrag, key: gc.dataset.gdrag, dropped: false}; gc.classList.add("dragging"); }
   else return;
@@ -1112,17 +1164,32 @@ document.addEventListener("dragend", e => {
   }
 });
 ["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => {
-  if (!DRAG) return; const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (!t) return;
-  if (t.dataset.adrop ? !DRAG.group : DRAG.group) return;
+  if (!DRAG) return;
+  const pt = DRAG.plan && e.target.closest?.("[data-pitem]");
+  if (DRAG.plan) { if (pt && pt.dataset.pitem.startsWith(DRAG.plan + "|")) { e.preventDefault(); pt.classList.add("dhover"); } return; }
+  const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (!t) return;
+  if (t.dataset.adrop ? !(DRAG.group || DRAG.chip || DRAG.acc === LIB) : DRAG.group) return;
   e.preventDefault(); e.dataTransfer.dropEffect = "move"; t.classList.add("dhover");
 }));
-document.addEventListener("dragleave", e => { const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (t && !t.contains(e.relatedTarget)) t.classList.remove("dhover"); });
+document.addEventListener("dragleave", e => { const t = e.target.closest?.("[data-gdrop],[data-adrop],[data-pitem]"); if (t && !t.contains(e.relatedTarget)) t.classList.remove("dhover"); });
 document.addEventListener("drop", e => {
-  if (!DRAG) return; const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (!t) return;
+  if (!DRAG) return;
+  if (DRAG.plan) {   // Reihenfolge im Account ändern
+    const pt = e.target.closest?.("[data-pitem]"); if (!pt) return; e.preventDefault();
+    const [a, to] = pt.dataset.pitem.split("|"), d = DRAG; d.dropped = true; if (a !== d.plan || +to === d.idx) return;
+    const items = planItems(ST.cfg[a]); items.splice(+to, 0, items.splice(d.idx, 1)[0]);
+    return busy(null, async () => { await savePlan(a, items, `Steuerzentrale: ${a} Reihenfolge`); toast(`${a}: Reihenfolge gespeichert.`); });
+  }
+  const t = e.target.closest?.("[data-gdrop],[data-adrop]"); if (!t) return;
   e.preventDefault(); const d = DRAG; d.dropped = true; t.classList.remove("dhover");
+  if (t.dataset.adrop && !d.group) {   // einzelner Batch → Account (kommt ans Ende der Reihenfolge)
+    const a = t.dataset.adrop, items = planItems(ST.cfg[a]); if (items.some(it => it.t === "b" && it.k === d.key)) return toast(`„${d.key}“ ist bei ${a} schon drin.`);
+    items.push({t: "b", k: d.key}); d.chip = false;
+    return busy(null, async () => { await savePlan(a, items, `Steuerzentrale: ${d.key} an ${a}`); toast(`„${d.key}“ ist jetzt bei ${a}, der Reihe nach 1 → Ende.`); });
+  }
   if (t.dataset.adrop && d.group) {
     const a = t.dataset.adrop, c = ST.cfg[a]; if (c.gruppe === d.group) return;
-    c.gruppe = d.group;
+    c.gruppe = d.group; delete c.gruppe_pos;
     return busy(null, async () => { await saveCfg(`Steuerzentrale: ${a} Gruppe ${d.group}`); toast(`${a} postet jetzt aus „${d.group}“.`); render(); });
   }
   if (t.dataset.gdrop && !d.group) {
@@ -1299,10 +1366,10 @@ function analyticsView() {
   <div class="section-h"><h2>Ziel: ${ST.anaAcc === "all" ? "10.000 Follower pro Account" : fmt(goalOf(ST.anaAcc)) + " Follower"}</h2></div>
   <div class="goals ${ST.anaAcc === "all" ? "" : "single"}">${goals}</div>
   <div class="stats" style="margin-top:16px">
-    <div class="stat"><div class="k">${icon("users")}Follower</div><div class="v">${fmt(followers)}</div><div class="s">${hasDelta ? `<span class="${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${fmt(delta)}</span> in 7 Tagen` : "Veränderung ab dem 2. Tag"}</div></div>
-    <div class="stat"><div class="k">${icon("spark")}Likes gesamt</div><div class="v">${fmt(likes)}</div><div class="s">auf allen Posts</div></div>
-    <div class="stat"><div class="k">${icon("play")}Aufrufe</div><div class="v">${fmt(views)}</div><div class="s">letzte ${vids.length} Posts</div></div>
-    <div class="stat"><div class="k">${icon("send")}Engagement-Rate</div><div class="v">${er == null ? "–" : er.toFixed(1).replace(".", ",") + " %"}</div><div class="s">Likes + Kommentare + Shares pro Aufruf</div></div>
+    <div class="stat feature"><div class="k">${icon("users")}Follower</div><div class="v">${fmt(followers)}</div><div class="s">${hasDelta ? `<span class="${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${fmt(delta)}</span> in 7 Tagen` : "Veränderung ab dem 2. Tag"}</div></div>
+    <div class="stat c-pink"><div class="k">${icon("spark")}Likes gesamt</div><div class="v">${fmt(likes)}</div><div class="s">auf allen Posts</div></div>
+    <div class="stat c-ok"><div class="k">${icon("play")}Aufrufe</div><div class="v">${fmt(views)}</div><div class="s">letzte ${vids.length} Posts</div></div>
+    <div class="stat c-warn"><div class="k">${icon("send")}Engagement-Rate</div><div class="v">${er == null ? "–" : er.toFixed(1).replace(".", ",") + " %"}</div><div class="s">Likes + Kommentare + Shares pro Aufruf</div></div>
   </div>
   <div class="charts">
     <div class="panel chart-p"><div class="chart-h"><b>Follower-Verlauf</b><span>${ST.anaAcc === "all" ? "alle Accounts zusammen" : ST.anaAcc}</span></div>

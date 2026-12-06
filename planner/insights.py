@@ -151,8 +151,8 @@ def order_sets(sets, cfg, scores=None, groups=None, seed=""):
         if conf.get(k, {}).get("pausiert") or k in hidden or (allowed is not None and k not in allowed):
             continue
         buckets.setdefault(k, []).append(s)
-    if grp and grp.get("reihe"):                      # Gruppe der Reihe nach: Ordnernummer, Teil 1 vor Teil 2
-        return sorted((s for k in buckets for s in buckets[k]), key=lambda s: s["id"])
+    if grp and grp.get("reihe"):                      # Gruppe der Reihe nach: Batch für Batch (Reihenfolge der Gruppe), je 1 … N
+        return [s for k in grp.get("batches", []) for s in sorted(buckets.get(k, []), key=lambda s: s["id"])]
     if grp:                                            # Gruppe: alles zusammengewürfelt
         out = sorted((s for k in buckets for s in buckets[k]), key=lambda s: fnv(f"{seed}|{s['id']}"))
         if scores:
@@ -171,6 +171,46 @@ def order_sets(sets, cfg, scores=None, groups=None, seed=""):
                     out.append(l.pop(0))
         return out
     return [s for k in order for s in buckets[k]]   # nacheinander: erst alle von A, dann B …
+
+
+def direct_share(lib_sets, account, cfg, accounts, posted_elsewhere=()):
+    """Einzeln zugewiesene Batches (cfg["direkt"]): alle Posts des Batches, der Reihe nach. Hat mehr als ein
+    Account denselben Batch, wird paarweise aufgeteilt (Teil 1 + Teil 2 bleiben zusammen)."""
+    out = []
+    for k in cfg.get("direkt", []):
+        members = [a for a, c in accounts.items() if k in c.get("direkt", []) and (c.get("enabled", True) or a == account)]
+        if account not in members:
+            continue
+        lst = sorted((s for s in lib_sets if theme_of(s["id"]) == k), key=lambda s: s["id"])
+        out += [s for i, s in enumerate(lst) if members[(i // 2) % len(members)] == account and s["id"] not in posted_elsewhere]
+    return out
+
+
+def plan_items(cfg, groups):
+    """Reihenfolge des Accounts: einzelne Batches (cfg["direkt"]) und die Gruppe an Position cfg["gruppe_pos"]."""
+    items = [("b", k) for k in cfg.get("direkt", [])]
+    if active_group(cfg, groups):
+        items.insert(max(0, min(int(cfg.get("gruppe_pos", 0) or 0), len(items))), ("g", cfg["gruppe"]))
+    return items
+
+
+def plan_order(sets, cfg, scores=None, groups=None, seed=""):
+    """Postreihenfolge eines Accounts. Ohne einzelne Batches wie bisher (order_sets). Mit einzelnen Batches
+    von oben nach unten: Gruppe nach ihrer Einstellung, einzelne Batches immer der Reihe nach (1 … N)."""
+    if not cfg.get("direkt"):
+        return order_sets(sets, cfg, scores, groups, seed)
+    conf, out, used = cfg.get("batches", {}), [], set()
+    for t, v in plan_items(cfg, groups):
+        if t == "g":
+            seg = order_sets(sets, cfg, scores, groups, seed)
+        elif conf.get(v, {}).get("pausiert"):
+            continue
+        else:
+            seg = sorted((s for s in sets if theme_of(s["id"]) == v), key=lambda s: s["id"])
+        for s in seg:
+            if s["id"] not in used:
+                used.add(s["id"]); out.append(s)
+    return out
 
 
 def finalize_caption(post_id, desc, cfg):
