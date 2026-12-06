@@ -129,6 +129,11 @@ def render_one(item, proj):
         if ch.get("kind") not in (None, "", "none") and ch.get("values"):
             import forge_manim
             if forge_manim.render(ch, JOB / f"card{i}.mp4"): card = f"card{i}.mp4"
+        so = s.get("solid") or {}
+        if not card and so.get("shape") not in (None, "", "none"):
+            import forge_blender
+            secs = min(4.0, max(2.0, tm[i][1] - 0.4))
+            if forge_blender.render(so, JOB / f"card{i}.mp4", secs): card = f"card{i}.mp4"
         sc.append({"card": card, "text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "dur": tm[i][1],
                    "motion": s.get("motion"), "fx": s.get("fx"), "trans": s.get("trans"), "physics": s.get("physics")})
         progress(iid, "images", 30 + int(20 * (i + 1) / len(scenes)))
