@@ -306,11 +306,15 @@ function render() {
   app.innerHTML = ST.view === "analytics" ? analyticsView() : ST.view === "content" ? contentView() : dashView();
   if (ST.view === "analytics") bindCharts();
   if (ST.open) renderDrawer();
+  syncStatsBtn();
 }
 
 const LOGO_TT = `<svg class="plogo" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.2v6.2a6 6 0 1 1-6-6h.4v3.3h-.4a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>`;
 const LOGO_YT = `<svg class="plogo" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>`;
 const LOGO_IG = `<svg class="plogo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>`;
+// Refresh Statistics: gesperrt, solange ein Statistik-Lauf wartet/läuft oder seit dem Klick < 3 Minuten vergangen sind
+const statsBusy = () => Date.now() - (ST.statsAt || 0) < 180000 || (ST.runs || []).some(r => /statist/i.test(r.name || "") && r.status !== "completed");
+function syncStatsBtn() { const b = statsBusy(); document.querySelectorAll("[data-a=statsnow]").forEach(x => { x.disabled = b; x.classList.toggle("pulse", b); x.title = b ? "Wird gerade aktualisiert …" : "Stats, Profilbilder und Namen aller Accounts neu abrufen"; }); if (b) { clearTimeout(ST.statsT); ST.statsT = setTimeout(syncStatsBtn, 15000); } }
 function choiceView() {   // Startseite: jedes Mal TikTok oder YouTube wählen
   return `<div class="choose"><h1>Wohin heute?</h1><p class="lead">Wähle die Plattform. Jede hat ihr eigenes Dashboard und eigene Accounts.</p>
     <div class="cgrid">
@@ -881,12 +885,17 @@ document.addEventListener("click", async e => {
   if (a === "view") { ST.view = el.dataset.v; return render(); }
   if (a === "ana") { ST.anaAcc = el.dataset.acc; return render(); }
   if (a === "theme") return toggleTheme();
-  if (a === "statsnow") return busy(el, async () => {   // alles neu: Stats, Profilbilder, Namen aller verbundenen Accounts
-    await dispatch("stats.yml", {account: ""}); await load(true);
+  if (a === "statsnow") {   // alles neu: Stats, Profilbilder, Namen aller verbundenen Accounts – nur einmal gleichzeitig
+    if (statsBusy()) return toast("Die Statistiken werden schon aktualisiert. Bitte kurz warten.");
+    ST.statsAt = Date.now(); syncStatsBtn();
+    return busy(el, async () => {
+    try { await dispatch("stats.yml", {account: ""}); } catch (e) { ST.statsAt = 0; syncStatsBtn(); throw e; }
+    await load(true);
     toast("Alles wird aktualisiert: Stats, Profilbilder und Namen aller Accounts. Dauert etwa 1 Minute, die Seite lädt dann von selbst neu.");
     document.querySelectorAll("[data-a=statsnow]").forEach(b => b.classList.add("pulse"));
     [50000, 90000, 150000].forEach((t, i, l) => setTimeout(() => { load(true); if (i === l.length - 1) document.querySelectorAll("[data-a=statsnow]").forEach(b => b.classList.remove("pulse")); }, t));
-  });
+    });
+  }
   if (a === "reset1") { const t = $("#resetAcc")?.value || "all"; return resetModal(t, 1); }
   if (a === "reset2") return resetModal(el.dataset.t, 2);
   if (a === "resetgo") return busy(el, () => resetRounds(el.dataset.t));
@@ -1381,7 +1390,7 @@ function analyticsView() {
   const withData = sel.filter(a => ST.stats[a]?.profile && Object.keys(ST.stats[a].profile).length);
   const upd = withData.map(a => ST.stats[a].updated).sort().pop();
   const head = `<div class="hero"><div><h1>Analytics</h1><p>${upd ? `Stand: ${relTime(upd)} · aktualisiert sich alle paar Stunden automatisch` : "Statistiken deiner verbundenen Accounts"}</p></div><div class="spacer"></div>
-    <button class="btn" data-a="statsnow">${icon("refresh")}Alles aktualisieren</button></div>
+    <button class="btn" data-a="statsnow">${icon("refresh")}Refresh Statistics</button></div>
     <div class="seg ana-seg"><button class="${ST.anaAcc === "all" ? "on" : ""}" data-a="ana" data-acc="all">Alle Accounts</button>${accs.map(a => `<button class="${ST.anaAcc === a ? "on" : ""}" data-a="ana" data-acc="${a}">${a} · ${esc(nameText(a))}</button>`).join("")}</div>`;
   const problems = sel.map(a => {
     const st = ST.stats[a];
