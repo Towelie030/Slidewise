@@ -59,9 +59,20 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4"
           cd planner/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Git-Identität
+        run: |
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
       - name: Rendern
         if: steps.chk.outputs.n != '0'
         working-directory: planner
         env:
           ITEM: ${{ github.event.inputs.item }}
         run: python forge_render.py
+      - name: Sicherheitsnetz speichern
+        if: always() && steps.chk.outputs.n != '0'
+        run: |
+          git add -A forge/ docs/
+          git diff --cached --quiet || git commit -m "Autoforge: Render gespeichert [skip ci]"
+          git pull --rebase -q -X theirs || true
+          git push || true

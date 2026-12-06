@@ -52,7 +52,8 @@ def save_item(item_id, fn, msg, push=True):
         (FORGE / "queue.json").write_text(json.dumps(q, ensure_ascii=False, indent=2), encoding="utf-8")
         if not (push and os.environ.get("CI")): return it
         subprocess.run(["git", "add", "-A", "forge/", "docs/"], cwd=REPO)
-        subprocess.run(["git", "commit", "-q", "-m", f"Autoforge: {msg} [skip ci]"], cwd=REPO)
+        c = subprocess.run(["git", "commit", "-q", "-m", f"Autoforge: {msg} [skip ci]"], cwd=REPO, capture_output=True, text=True)
+        if c.returncode not in (0, 1): print("commit:", c.stderr.strip(), flush=True)
         if subprocess.run(["git", "push", "-q"], cwd=REPO).returncode == 0: return it
     return it
 

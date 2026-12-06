@@ -3,7 +3,7 @@
    Gerendert wird noch nichts: Videos und Skripte per KI kommen in den nächsten Paketen. */
 "use strict";
 
-const FG = {view: "projects", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
+const FG = {view: "dash", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
 const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json"};
 const FORGE_DEFAULT_SETTINGS = {daily_limit: 5, currency: "USD", spent: {}};
 const FSTAT = {   // Reihenfolge = Ablauf
