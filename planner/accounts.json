@@ -59,10 +59,9 @@
     "enabled": true,
     "post_times": [
       8,
+      9,
       10,
-      12,
-      14,
-      16
+      11
     ],
     "rotation": true,
     "is_aigc": false,
