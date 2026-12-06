@@ -351,7 +351,7 @@ function accCard(a, s) {
     <div class="meta"><div><small>Als Nächstes</small><span title="${esc(s.next?.id || "")}">${esc(s.next ? s.next.id.replace(/\.[^.]+$/, "") : "–")}</span></div><div><small>Letzter Entwurf</small><span>${esc(last)}</span></div></div>
     <div class="acc-f">
       ${s.connected ? `<button class="btn sm" data-a="send" data-acc="${a}" ${s.ready.length && free ? "" : "disabled"}>${icon("send")}Jetzt senden</button>
-        <button class="btn sm" data-a="rapid" data-acc="${a}" ${s.ready.length && free ? "" : "disabled"} title="Mehrere Entwürfe am Stück">${icon("spark")}Rapid Fire</button>` : `<button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button>`}
+        <button class="btn sm" data-a="rapid" data-acc="${a}" ${s.ready.length ? "" : "disabled"} title="${free ? "Mehrere Entwürfe am Stück" : `TikTok-Limit erreicht, ${esc(freeAt(a))}`}">${icon("spark")}Rapid Fire</button>` : `<button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button>`}
       <button class="btn sm icon" data-a="open" data-acc="${a}" data-tab="posts" title="Posts">${icon("img")}</button>
       <button class="btn sm icon" data-a="open" data-acc="${a}" data-tab="settings" title="Einstellungen">${icon("gear")}</button>
     </div></div>`;
@@ -721,12 +721,21 @@ async function openEdit(id) {
     </div></div>`;
   $("#modal").classList.add("on");
 }
+function freeAt(a) {   // wann der älteste der letzten 5 Entwürfe aus dem 24-h-Fenster fällt
+  const ts = (ST.posted[a] || []).filter(p => p.status !== "FAILED" && Date.now() - new Date(p.at).getTime() < 864e5).map(p => new Date(p.at).getTime()).sort((x, y) => x - y);
+  if (ts.length < 5) return "";
+  const d = new Date(ts[ts.length - 5] + 864e5), t = tzNow(d), now = tzNow();
+  return `${t.date === now.date ? "heute" : "morgen"} ab ${String(t.hour).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} Uhr`;
+}
 function rapidModal(acc) {
   const free = Math.max(0, 5 - sentLast24h(acc));
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Rapid Fire · ${esc(nameText(acc))}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb"><p style="margin:0 0 6px">Wie viele Entwürfe sollen jetzt direkt hintereinander in deine TikTok-Inbox?</p>
     <p class="hint" style="margin:0 0 14px">TikTok erlaubt höchstens 5 Entwürfe in 24 Stunden. Frei: <b>${free} von 5</b>. Geplante Posts zählen mit, danach pausiert der Zeitplan bis wieder Platz ist.</p>
-    <div class="rapid">${[1, 2, 3, 4, 5].map(n => `<button class="btn ${n === Math.min(free, 5) ? "accent" : ""}" data-a="rapidgo" data-acc="${acc}" data-n="${n}" ${n > free ? "disabled" : ""}>${n}</button>`).join("")}</div></div></div>`;
+    <div class="rapid">${[1, 2, 3, 4, 5].map(n => `<button class="btn ${n === Math.min(free, 5) ? "accent" : ""}" data-a="rapidgo" data-acc="${acc}" data-n="${n}" ${n > free ? "disabled" : ""}>${n}</button>`).join("")}</div>
+    ${free < 5 ? `<div class="card" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><b>Trotzdem versuchen (Test)</b>
+      <span class="hint" style="margin:0">${free === 0 && freeAt(acc) ? `Laut Zähler wieder frei ${freeAt(acc)}. ` : ""}Überspringt unsere Sperre und lässt TikTok entscheiden. Lehnt TikTok ab, steht das in der Aktivität, kaputt geht nichts.</span>
+      <div class="rapid">${[1, 2, 3, 4, 5].map(n => `<button class="btn" data-a="rapidgo" data-acc="${acc}" data-n="${n}" data-try="1">${n}</button>`).join("")}</div></div>` : ""}</div></div>`;
   $("#modal").classList.add("on");
 }
 const closeModal = () => $("#modal").classList.remove("on");
@@ -949,7 +958,7 @@ document.addEventListener("click", async e => {
   if (a === "edit") return openEdit(el.dataset.id);
   if (a === "mclose") return closeModal();
   if (a === "rapid") return rapidModal(acc);
-  if (a === "rapidgo") { const n = +el.dataset.n; return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: "", anzahl: String(n)}); closeModal(); toast(`${acc}: ${n} ${n === 1 ? "Entwurf wird" : "Entwürfe werden"} gesendet. Dauert etwa ${n * 1}–${n * 2} Minuten.`); setTimeout(() => load(true), 5000); }); }
+  if (a === "rapidgo") { const n = +el.dataset.n; return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: "", anzahl: String(n), ...(el.dataset.try ? {limit_ignorieren: "true"} : {})}); closeModal(); toast(`${acc}: ${n} ${n === 1 ? "Entwurf wird" : "Entwürfe werden"} gesendet. Dauert etwa ${n * 1}–${n * 2} Minuten.`); setTimeout(() => load(true), 5000); }); }
   if (a === "activate") return busy(el, async () => { ST.cfg[acc].enabled = true; try { await saveCfg(`${acc} aktiviert`); } catch (e) { ST.cfg[acc].enabled = false; throw e; } toast(`${acc} ist jetzt aktiv.`); render(); });
   if (a === "send") return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: ""}); toast(`${acc}: Entwurf wird gesendet. In 1–2 Minuten in der TikTok-Inbox.`); setTimeout(() => load(true), 4000); });
   if (a === "connect") return startConnect(acc);

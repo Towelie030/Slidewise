@@ -24,6 +24,7 @@ try:
 except ValueError:
     COUNT = 1
 DAILY_LIMIT = 5   # TikTok: max. 5 offene Entwürfe pro 24 h
+TRY_ANYWAY = os.environ.get("LIMIT_IGNORIEREN", "") in ("1", "true")   # Test: eigene 5er-Sperre überspringen, TikTok entscheidet
 
 
 def sent_last_24h(posted, now):
@@ -181,6 +182,9 @@ for a in targets:
     try:
         n = COUNT if FORCE_ACCOUNT else 1
         free = DAILY_LIMIT - sent_last_24h(load_posted(a), now)
+        if TRY_ANYWAY and FORCE_ACCOUNT:
+            print(f"[{a}] Test: eigene Sperre aus ({max(free, 0)} von {DAILY_LIMIT} laut Zähler frei), TikTok entscheidet selbst.")
+            free = n
         if free <= 0:
             print(f"[{a}] TikTok-Limit erreicht: schon {DAILY_LIMIT} Entwürfe in den letzten 24 Stunden. Später erneut versuchen.")
             continue
@@ -193,6 +197,8 @@ for a in targets:
             if not post_one(a, accounts[a], accounts) or DRY:
                 break
     except Exception as e:                   # ein Account-Fehler stoppt die anderen nicht
+        if "pending_share" in str(e):
+            print(f"[{a}] TikTok sagt nein: Das Limit von {DAILY_LIMIT} offenen Entwürfen pro 24 Stunden gilt (auch nach dem Veröffentlichen).")
         print(f"[{a}] FEHLER: {e}")
         errors.append(a)
 if errors:
