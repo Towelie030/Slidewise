@@ -1,50 +1,62 @@
 {
- "updated": "2026-12-06T18:30:58+00:00",
+ "updated": "2026-12-06T20:32:17+00:00",
  "error": null,
  "profile": {
-  "username": "scroll_break21",
-  "video_count": 2,
-  "avatar_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=1a2c85fd&x-expires=1796752800&x-signature=lxJaqepr93bfaTBPScZQqyBSbYk%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=4f90b0fa&x-expires=1796760000&x-signature=O9nQhGZzIgVpr7vyy8z5LqQTRDk%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "Scroll Break",
   "follower_count": 0,
   "following_count": 1,
   "likes_count": 12,
-  "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi"
+  "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
+  "username": "scroll_break21",
+  "video_count": 3
  },
  "history": [
   {
    "date": "2026-12-06",
    "followers": 0,
    "likes": 12,
-   "videos": 2,
+   "videos": 3,
    "following": 1,
-   "views": 0
+   "views": 1
   }
  ],
  "videos": [
   {
    "view_count": 0,
-   "id": "7716243990953168167",
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/6e92adc1efa04e6688e99a4d5fbd1d01~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_b5a31c67&x-expires=1797883200&x-signature=spIc0uEH%2BA6yLCSwX8POo7X1GLQ%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "share_count": 0,
-   "title": "➕ Follow so you don't miss the next one! #fyp #foryou #viral #trending",
-   "video_description": "➕ Follow so you don't miss the next one! #fyp #foryou #viral #trending",
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716243990953168167?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "id": "7716278572175871265",
+   "like_count": 0,
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716278572175871265?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "👉 Follow for more! #fyp #foryou #viral #trending",
+   "video_description": "👉 Follow for more! #fyp #foryou #viral #trending",
    "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/2ebc1e85416944f488c7df865d2873ea~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_41ca59d2&x-expires=1797876000&x-signature=fp0OAe35V0BMrIcsxBznzrKQ%2Be0%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "create_time": 1796578059,
-   "like_count": 0
+   "create_time": 1796586112
   },
   {
    "like_count": 0,
    "share_count": 0,
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716235404269112615?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/f3f9fdbfd6184fe8a221df0b73b13e71~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_c3598f8e&x-expires=1797876000&x-signature=zYhOaG1FqhsDD2fHC1qnHvSnagk%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "create_time": 1796576061,
-   "title": "👉 Follow for more! #fyp #foryou #viral #trending",
-   "video_description": "👉 Follow for more! #fyp #foryou #viral #trending",
-   "view_count": 0,
+   "video_description": "➕ Follow so you don't miss the next one! #fyp #foryou #viral #trending",
+   "view_count": 1,
    "comment_count": 0,
-   "id": "7716235404269112615"
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/2ebc1e85416944f488c7df865d2873ea~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_0f4df675&x-expires=1797883200&x-signature=QVk36k2GTEMXxo%2Bmhd%2FkYawyp44%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "create_time": 1796578059,
+   "id": "7716243990953168167",
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716243990953168167?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "➕ Follow so you don't miss the next one! #fyp #foryou #viral #trending"
+  },
+  {
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/f3f9fdbfd6184fe8a221df0b73b13e71~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_c7ca4288&x-expires=1797883200&x-signature=EenDB2hPY4ySBcFx%2FyVH8iRIDcY%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&biz_tag=tt_photomode",
+   "create_time": 1796576061,
+   "like_count": 0,
+   "share_count": 0,
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7716235404269112615?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "video_description": "👉 Follow for more! #fyp #foryou #viral #trending",
+   "comment_count": 0,
+   "id": "7716235404269112615",
+   "title": "👉 Follow for more! #fyp #foryou #viral #trending",
+   "view_count": 0
   }
  ],
  "matches": {},
