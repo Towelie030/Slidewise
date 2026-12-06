@@ -89,6 +89,31 @@ def best_hours(videos, tz, count, min_videos=8, earliest=7, latest=23, gap=3):
     return sorted(chosen) if len(chosen) == count else None
 
 
+def order_sets(sets, cfg, scores=None):
+    """Batches (= Thema aus dem Ordnernamen) anwenden: pausierte weglassen, Reihenfolge, nacheinander oder gemischt.
+    scores (optional): Aufrufe pro Post → innerhalb jedes Batches die Gewinner zuerst."""
+    conf = cfg.get("batches", {})
+    groups = {}
+    for s in sets:
+        k = theme_of(s["id"])
+        if conf.get(k, {}).get("pausiert"):
+            continue
+        groups.setdefault(k, []).append(s)
+    if scores:
+        for k in groups:
+            groups[k].sort(key=lambda s: (s["id"] not in scores, -scores.get(s["id"], 0)))
+    wish = [k for k in cfg.get("batch_reihenfolge", []) if k in groups]
+    order = wish + [k for k in groups if k not in wish]
+    if cfg.get("batch_modus") == "gemischt":          # abwechselnd: A1, B1, C1, A2, B2, …
+        lists, out = [list(groups[k]) for k in order], []
+        while any(lists):
+            for l in lists:
+                if l:
+                    out.append(l.pop(0))
+        return out
+    return [s for k in order for s in groups[k]]   # nacheinander: erst alle von A, dann B …
+
+
 def finalize_caption(post_id, desc, cfg):
     """Folgen-Aufruf und virale Hashtags sicherstellen (gilt auch für schon gespeicherte Captions)."""
     desc = (desc or "").strip()
@@ -98,6 +123,7 @@ def finalize_caption(post_id, desc, cfg):
         lang = "englisch" if cfg.get("sprache", "Englisch").lower().startswith(("eng", "en")) else "deutsch"
         options = CTA[lang]
         body = (body + "\n" if body else "") + options[sum(map(ord, post_id)) % len(options)]
+    tags += [t.lstrip("#") for t in cfg.get("batches", {}).get(theme_of(post_id), {}).get("hashtags", [])]
     if cfg.get("viral_hashtags", True):
         tags += VIRAL_TAGS
     seen, out = set(), []

@@ -380,3 +380,33 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
 .btn.danger-solid{background:var(--err);border-color:var(--err);color:#fff}
 .btn.ghost.danger:hover{background:var(--err-soft)}
 @media (hover:none){.tdel,.qx{opacity:1}}
+/* Paket 5: Batch-Manager */
+.post.paused .img{filter:grayscale(.7) brightness(.7)}
+.blist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.bcard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;transition:opacity .2s}
+.bcard.off{opacity:.55}
+.bthumbs{display:flex;cursor:pointer;flex:none;position:relative}
+.bthumbs span{width:34px;height:60px;border-radius:7px;background:var(--track) center/cover;margin-left:-14px;box-shadow:0 0 0 2px var(--card)}
+.bthumbs span:first-child{margin-left:0}
+.bthumbs em{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:10.5px;font-weight:750;background:var(--accent);color:#fff;border-radius:99px;padding:1px 6px}
+.binfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.binfo b{cursor:pointer;text-transform:capitalize;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.binfo b:hover{color:var(--accent)}
+.binfo span{font-size:12.5px;color:var(--muted)}
+.bact{display:flex;align-items:center;gap:2px;flex:none}
+.bact .switch{margin:0 6px}
+.bren{display:flex;gap:6px}
+.bren .input{padding:6px 9px;font-size:13.5px}
+.btn.icon.danger.sure{background:var(--err);color:#fff}
+.plist{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.prow span{font-size:12.5px;color:var(--muted)}
+.prow .input{flex:1;padding:6px 9px}
+.bdet{display:flex;flex-direction:column;gap:8px}
+.bdrow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.bdn{width:28px;text-align:center;font-weight:750;color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:center}
+.bdn i{font-style:normal;color:var(--ok);font-size:12px}
+.bdimg{width:76px;height:135px;border-radius:9px;background:var(--track) center/cover;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s,transform .15s}
+.bdimg:hover{transform:translateY(-1px)}
+.bdimg.sel{outline-color:var(--accent)}
+@media (max-width:640px){.bcard{flex-wrap:wrap}.bact{width:100%;justify-content:flex-end}}

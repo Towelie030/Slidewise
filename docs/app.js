@@ -57,7 +57,7 @@ async function commit(files, message) {
   // höchstens 4 Uploads gleichzeitig, sonst bremst GitHub große Batches aus
   const blobs = new Array(files.length); let next = 0;
   await Promise.all([0, 1, 2, 3].map(async () => { while (next < files.length) { const k = next++, f = files[k];
-    blobs[k] = f.del ? {path: f.path, mode: "100644", type: "blob", sha: null}
+    blobs[k] = f.del ? {path: f.path, mode: "100644", type: "blob", sha: null} : f.sha ? {path: f.path, mode: "100644", type: "blob", sha: f.sha}
       : {path: f.path, mode: "100644", type: "blob", sha: (await gh(R() + "/git/blobs", {method: "POST", body: JSON.stringify({content: f.b64, encoding: "base64"})})).sha}; } }));
   for (let attempt = 0; attempt < 3; attempt++) {
     const ref = await gh(`${R()}/git/ref/heads/${ST.branch}`);
@@ -117,13 +117,40 @@ function postsFor(acc) {
   }
   return out;
 }
+/* ---------- Batches = Thema aus dem Ordnernamen (wie planner/insights.py) ---------- */
+function themeOf(id) {
+  let n = id.replace(/\.[a-z0-9]+$/i, "").replace(/^\d+[\s_\-.]*/, "").replace(/[\s_\-.]*\d+$/, "");
+  return n.replace(/[_\-.]+/g, " ").trim().toLowerCase() || "sonstiges";
+}
+function viewScores(acc) {
+  const st = ST.stats[acc]; if (!st?.matches) return null;
+  const views = Object.fromEntries((st.videos || []).map(v => [v.id, v.view_count || 0])), out = {};
+  Object.entries(st.matches).forEach(([pid, ids]) => { const v = Math.max(0, ...ids.map(i => views[i] || 0)); out[pid] = v; });
+  return Object.keys(out).length ? out : null;
+}
+function orderPosts(c, list, scores) {
+  const conf = c.batches || {}, groups = new Map();
+  for (const p of list) { const k = themeOf(p.id); if (conf[k]?.pausiert) continue; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+  if (scores) groups.forEach(g => g.sort((x, y) => ((x.id in scores) ? 0 : 1) - ((y.id in scores) ? 0 : 1) || (scores[y.id] || 0) - (scores[x.id] || 0)));
+  const wish = (c.batch_reihenfolge || []).filter(k => groups.has(k)), order = [...wish, ...[...groups.keys()].filter(k => !wish.includes(k))];
+  if (c.batch_modus === "gemischt") { const ls = order.map(k => [...groups.get(k)]), out = []; while (ls.some(l => l.length)) ls.forEach(l => { if (l.length) out.push(l.shift()); }); return out; }
+  return order.flatMap(k => groups.get(k));
+}
+function batchesOf(acc) {   // alle Batches eines Accounts in der gewünschten Reihenfolge
+  const c = ST.cfg[acc] || {}, map = new Map();
+  for (const p of postsFor(acc)) { const k = themeOf(p.id); if (!map.has(k)) map.set(k, []); map.get(k).push(p); }
+  const wish = (c.batch_reihenfolge || []).filter(k => map.has(k));
+  return [...wish, ...[...map.keys()].filter(k => !wish.includes(k))].map(k => ({key: k, posts: map.get(k), conf: (c.batches || {})[k] || {}}));
+}
 function accState(acc) {
-  const c = ST.cfg[acc] || {}, posts = postsFor(acc), ready = posts.filter(p => p.images.length);
+  const c = ST.cfg[acc] || {}, all = postsFor(acc), ready = orderPosts(c, all.filter(p => p.images.length));
+  const active = new Set(ready.map(p => p.id)), posts = [...orderPosts(c, all), ...all.filter(p => !active.has(p.id) && (c.batches || {})[themeOf(p.id)]?.pausiert)];
   const posted = (ST.posted[acc] || []).filter(p => p.status !== "FAILED");
   const runde = Math.max(1, ...posted.map(p => p.runde || 1));
   const done = new Set(posted.filter(p => (p.runde || 1) === runde).map(p => p.id));
   let todo = ready.filter(p => !done.has(p.id)), nextRound = false;
   if (!todo.length && ready.length && c.rotation !== false) { todo = ready; nextRound = true; }
+  if ((nextRound ? runde + 1 : runde) >= 2 && c.gewinner_zuerst !== false) todo = orderPosts(c, todo, viewScores(acc));
   const now = tzNow(), hours = localHours(c);
   const today = posted.filter(p => tzNow(new Date(p.at)).date === now.date).length;
   const passed = hours.filter(h => h <= now.hour).length;
@@ -328,8 +355,8 @@ function renderDrawer() {
   $("#drawer").innerHTML = `
     <div class="drawer-h">${avatar(a, true)}<div class="t" style="flex:1;min-width:0"><b>${nameHtml(a)}</b><span>${s.connected ? "Mit TikTok verbunden" : "Noch nicht mit TikTok verbunden"} · ${s.ready.length} Posts</span></div>
       <button class="btn icon ghost" data-a="close" title="Schließen">${icon("x")}</button></div>
-    <div class="tabs"><button class="tab ${ST.tab === "posts" ? "on" : ""}" data-a="tab" data-tab="posts">Posts</button><button class="tab ${ST.tab === "settings" ? "on" : ""}" data-a="tab" data-tab="settings">Einstellungen</button></div>
-    <div class="drawer-b">${ST.tab === "posts" ? postsTab(a, s) : settingsTab(a, s)}</div>`;
+    <div class="tabs"><button class="tab ${ST.tab === "posts" ? "on" : ""}" data-a="tab" data-tab="posts">Posts</button><button class="tab ${ST.tab === "batches" ? "on" : ""}" data-a="tab" data-tab="batches">Batches</button><button class="tab ${ST.tab === "settings" ? "on" : ""}" data-a="tab" data-tab="settings">Einstellungen</button></div>
+    <div class="drawer-b">${ST.tab === "posts" ? postsTab(a, s) : ST.tab === "batches" ? batchesTab(a, s) : settingsTab(a, s)}</div>`;
   if (ST.tab === "posts") loadCaptions(a, s);
 }
 function postsTab(a, s) {
@@ -470,11 +497,54 @@ function batchClick(i) {
   }
   $("#queue").innerHTML = queueView();
 }
+/* ---------- Batch-Manager ---------- */
+const BM = {open: null, sel: null, ren: null, pren: null};
+function batchesTab(a, s) {
+  const c = s.c, list = batchesOf(a), themes = Object.fromEntries((ST.stats[a]?.themes || []).map(r => [r.theme, r]));
+  if (BM.open && list.some(b => b.key === BM.open)) return batchDetail(a, s, list.find(b => b.key === BM.open));
+  const presets = Object.keys(ST.presets || {});
+  return `
+    <div class="blist">${list.map((b, i) => {
+      const sent = b.posts.filter(p => s.done.has(p.id)).length, slides = Math.max(...b.posts.map(p => p.images.length || 1)), th = themes[b.key];
+      return `<div class="bcard ${b.conf.pausiert ? "off" : ""}">
+        <div class="bthumbs" data-a="bopen" data-k="${esc(b.key)}">${b.posts.slice(0, 5).map(p => `<span style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></span>`).join("")}${b.posts.length > 5 ? `<em>+${b.posts.length - 5}</em>` : ""}</div>
+        <div class="binfo">
+          ${BM.ren === b.key ? `<div class="bren"><input class="input" id="bRenIn" value="${esc(b.key)}"><button class="btn sm accent" data-a="brengo" data-k="${esc(b.key)}">${icon("check")}</button><button class="btn sm ghost" data-a="brenx">${icon("x")}</button></div>`
+            : `<b data-a="bopen" data-k="${esc(b.key)}">${esc(b.key)}</b>`}
+          <span>${b.posts.length} Posts · ${slides} ${slides === 1 ? "Slide" : "Slides"} · ${sent} gesendet${th ? ` · Ø ${fmt(th.avg_views)} Aufrufe · ${String(th.er).replace(".", ",")} %` : ""}</span></div>
+        <div class="bact">
+          <label class="switch" title="${b.conf.pausiert ? "Pausiert" : "Aktiv"}"><input type="checkbox" data-bpause="${esc(b.key)}" ${b.conf.pausiert ? "" : "checked"}><span></span></label>
+          <button class="btn sm icon ghost" data-a="bren" data-k="${esc(b.key)}" title="Umbenennen">✎</button>
+          <button class="btn sm icon ghost danger" data-a="bdel" data-k="${esc(b.key)}" title="Batch löschen">${icon("trash")}</button>
+        </div></div>`;
+    }).join("") || `<div class="panel empty">Noch keine Batches. Lade im Tab „Posts“ Bilder hoch.</div>`}</div>
+    <div class="hint" style="margin-top:6px">Ein Batch entsteht aus dem Ordnernamen, z. B. „001_luftpolsterfolie_01“ gehört zum Batch „luftpolsterfolie“. Schalter aus = pausiert.</div>
+    ${presets.length ? `<div class="section-h" style="margin:22px 0 8px"><h2>Vorlagen</h2><span class="count">${presets.length}</span></div>
+      <div class="plist">${presets.map(n => `<div class="prow">${BM.pren === n ? `<input class="input" id="pRenIn" value="${esc(n)}"><button class="btn sm accent" data-a="prengo" data-n="${esc(n)}">${icon("check")}</button><button class="btn sm ghost" data-a="prenx">${icon("x")}</button>`
+        : `<b>${esc(n)}</b><span>${ST.presets[n].slides} Slides${ST.presets[n].thema ? " · " + esc(ST.presets[n].thema) : ""}</span><span class="spacer"></span><button class="btn sm icon ghost" data-a="pren" data-n="${esc(n)}" title="Umbenennen">✎</button><button class="btn sm icon ghost danger" data-a="pdel" data-n="${esc(n)}" title="Löschen">${icon("trash")}</button>`}</div>`).join("")}</div>` : ""}`;
+}
+function batchDetail(a, s, b) {
+  const tags = (b.conf.hashtags || []).map(t => "#" + t).join(" ");
+  return `<div class="toolbar" style="margin-top:0"><button class="btn sm ghost" data-a="bback">← Alle Batches</button><span class="spacer"></span><b>${esc(b.key)}</b><span class="muted">${b.posts.length} Posts</span></div>
+    <div class="hint" style="margin:8px 0 12px">Zum Tauschen zwei Slides im selben Post nacheinander anklicken.</div>
+    <div class="bdet">${b.posts.map((p, n) => `<div class="bdrow"><span class="bdn">${n + 1}${s.done.has(p.id) ? `<i title="gesendet">✓</i>` : ""}</span>
+      ${p.images.map(img => `<div class="bdimg ${BM.sel === img ? "sel" : ""}" data-a="bslide" data-p="${esc(p.id)}" data-img="${esc(img)}" style="background-image:url('${rawUrl(img, ST.shas[img])}')"></div>`).join("")}
+      <span class="spacer"></span><button class="btn sm icon ghost danger" data-a="bpdel" data-id="${esc(p.id)}" title="Post löschen (zweimal klicken)">${icon("trash")}</button></div>`).join("")}</div>
+    <div class="card" style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+      <b>Für den ganzen Batch</b>
+      <div class="field"><label>Zusätzliche Hashtags</label><input class="input" id="bTags" value="${esc(tags)}" placeholder="#bubblewrap #asmr"><div class="hint">Kommen beim Senden zu jedem Post dieses Batches dazu.</div></div>
+      <div class="field"><label>Caption für alle Posts <span style="font-weight:400;color:var(--muted)">(optional, ersetzt die bisherigen)</span></label><input class="input" id="bCapT" placeholder="Hook / Titel"><textarea class="textarea" id="bCapD" style="margin-top:8px;min-height:60px" placeholder="Beschreibung"></textarea></div>
+      <div style="display:flex;justify-content:flex-end"><button class="btn accent" data-a="bsave" data-k="${esc(b.key)}">${icon("check")}Speichern</button></div>
+    </div>`;
+}
+const newStem = (id, slugName) => { const m = id.match(/^(\d+[\s_\-.]*)?(.*?)([\s_\-.]*\d+)?(\.[a-z0-9]+)?$/i); return (m[1] || "") + slugName + (m[3] || "") + (m[4] || ""); };
+const stemOf = id => id.replace(/\.[a-z0-9]+$/i, "");
 function postTile(p, i, s) {
   const isNext = s.next && s.next.id === p.id, sent = s.done.has(p.id);
-  const st = p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
+  const paused = (s.c.batches || {})[themeOf(p.id)]?.pausiert;
+  const st = paused ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#cfcbe0">Pausiert</span>` : p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
   const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
-  return `<div class="post" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${st ? `<div class="st">${st}</div>` : ""}
+  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${st ? `<div class="st">${st}</div>` : ""}
     ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
     <button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button></div>
     <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
@@ -618,7 +688,87 @@ document.addEventListener("click", async e => {
   if (a === "settings") return openSettings();
   if (a === "open") return openDrawer(acc, el.dataset.tab);
   if (a === "close") return closeDrawer();
-  if (a === "tab") { ST.tab = el.dataset.tab; return renderDrawer(); }
+  if (a === "tab") { ST.tab = el.dataset.tab; BM.open = null; BM.sel = null; return renderDrawer(); }
+  if (a === "bopen") { BM.open = el.dataset.k; BM.sel = null; return renderDrawer(); }
+  if (a === "bback") { BM.open = null; BM.sel = null; return renderDrawer(); }
+  if (a === "bren") { BM.ren = el.dataset.k; renderDrawer(); $("#bRenIn")?.select(); return; }
+  if (a === "brenx") { BM.ren = null; return renderDrawer(); }
+  if (a === "pren") { BM.pren = el.dataset.n; return renderDrawer(); }
+  if (a === "prenx") { BM.pren = null; return renderDrawer(); }
+  if (a === "bmode") return busy(el, async () => { ST.cfg[ST.open].batch_modus = el.dataset.m; await saveCfg(`Steuerzentrale: Batch-Reihenfolge ${ST.open}`); renderDrawer(); });
+  if (a === "bmove") return busy(el, async () => {
+    const acc = ST.open, keys = batchesOf(acc).map(b => b.key), i = keys.indexOf(el.dataset.k), j = i + +el.dataset.d;
+    [keys[i], keys[j]] = [keys[j], keys[i]]; ST.cfg[acc].batch_reihenfolge = keys;
+    await saveCfg(`Steuerzentrale: Batch-Reihenfolge ${acc}`); renderDrawer();
+  });
+  if (a === "brengo") return busy(el, async () => {
+    const acc = ST.open, old = el.dataset.k, name = $("#bRenIn").value.trim();
+    const sl = slug(name).toLowerCase(), key = themeOf("000_" + sl + "_00");
+    if (!sl || key === old) { BM.ren = null; return renderDrawer(); }
+    if (batchesOf(acc).some(b => b.key === key)) throw new Error(`Einen Batch „${key}“ gibt es schon.`);
+    const pre = `docs/${acc}/posts/`, files = [], ren = {};
+    for (const p of batchesOf(acc).find(b => b.key === old).posts) {
+      const nid = newStem(p.id, sl); ren[p.id] = nid;
+      for (const path of p.all.filter(x => ST.paths.has(x))) {
+        const np = pre + stemOf(nid) + path.slice((pre + stemOf(p.id)).length);
+        files.push({path: np, sha: ST.shas[path]}, {path, del: true});
+      }
+    }
+    const c = ST.cfg[acc];   // Einstellungen und Fortschritt mitnehmen
+    if (c.batches?.[old]) { c.batches[key] = c.batches[old]; delete c.batches[old]; }
+    if (c.batch_reihenfolge) c.batch_reihenfolge = c.batch_reihenfolge.map(k => k === old ? key : k);
+    files.push({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+    if (ST.posted[acc]?.length) files.push({path: `state/${acc}/posted.json`, b64: textToB64(JSON.stringify(ST.posted[acc].map(e => ren[e.id] ? {...e, id: ren[e.id]} : e), null, 1) + "\n")});
+    await commit(files, `Steuerzentrale: Batch ${old} → ${key} (${acc})`);
+    BM.ren = null; toast(`Batch heißt jetzt „${key}“.`); await load(true); renderDrawer();
+  });
+  if (a === "bdel") {
+    const acc = ST.open, b = batchesOf(acc).find(x => x.key === el.dataset.k);
+    $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Batch „${esc(b.key)}“ löschen?</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+      <div class="mb"><p style="margin:0">Alle <b>${b.posts.length} Posts</b> dieses Batches werden gelöscht. Schon gesendete Entwürfe in TikTok bleiben erhalten.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn danger-solid" data-a="bdelgo" data-k="${esc(b.key)}">${icon("trash")}Ja, löschen</button></div></div></div>`;
+    $("#modal").classList.add("on"); return;
+  }
+  if (a === "bdelgo") return busy(el, async () => {
+    const acc = ST.open, k = el.dataset.k, b = batchesOf(acc).find(x => x.key === k), c = ST.cfg[acc];
+    const files = b.posts.flatMap(p => p.all).filter(x => ST.paths.has(x)).map(path => ({path, del: true}));
+    if (c.batches?.[k]) delete c.batches[k]; if (c.batch_reihenfolge) c.batch_reihenfolge = c.batch_reihenfolge.filter(x => x !== k);
+    files.push({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+    await commit(files, `Steuerzentrale: Batch ${k} gelöscht (${acc})`);
+    closeModal(); BM.open = null; toast("Batch gelöscht."); await load(true); renderDrawer();
+  });
+  if (a === "bslide") {
+    if (!BM.sel) { BM.sel = el.dataset.img; BM.selP = el.dataset.p; return renderDrawer(); }
+    if (BM.sel === el.dataset.img) { BM.sel = null; return renderDrawer(); }
+    if (BM.selP !== el.dataset.p) { BM.sel = el.dataset.img; BM.selP = el.dataset.p; return renderDrawer(); }
+    const x = BM.sel, y = el.dataset.img; BM.sel = null;
+    return busy(null, async () => { await commit([{path: x, sha: ST.shas[y]}, {path: y, sha: ST.shas[x]}], `Steuerzentrale: Slides getauscht`); toast("Slides getauscht."); await load(true); renderDrawer(); });
+  }
+  if (a === "bpdel") {
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.title = "Nochmal klicken zum Löschen"; setTimeout(() => el.classList.remove("sure"), 3000); return; }
+    return busy(el, async () => { const p = postsFor(ST.open).find(x => x.id === el.dataset.id);
+      await commit(p.all.filter(x => ST.paths.has(x)).map(path => ({path, del: true})), `Steuerzentrale: ${p.id} gelöscht`); toast("Post gelöscht."); await load(true); renderDrawer(); });
+  }
+  if (a === "bsave") return busy(el, async () => {
+    const acc = ST.open, k = el.dataset.k, c = ST.cfg[acc], files = [];
+    c.batches = c.batches || {}; c.batches[k] = {...(c.batches[k] || {}), hashtags: $("#bTags").value.split(/[\s,]+/).map(t => t.replace(/^#/, "")).filter(Boolean)};
+    files.push({path: "planner/accounts.json", b64: textToB64(JSON.stringify(ST.cfg, null, 2) + "\n")});
+    const ti = $("#bCapT").value.trim(), de = $("#bCapD").value.trim();
+    if (ti || de) batchesOf(acc).find(b => b.key === k).posts.forEach(p => files.push({path: p.txt, b64: textToB64(`${ti}\n${de}\n`)}));
+    await commit(files, `Steuerzentrale: Batch ${k} angepasst (${acc})`); toast("Gespeichert."); await load(true); renderDrawer();
+  });
+  if (a === "prengo") return busy(el, async () => {
+    const old = el.dataset.n, name = $("#pRenIn").value.trim(); if (!name || name === old) { BM.pren = null; return renderDrawer(); }
+    if (ST.presets[name]) throw new Error("Diesen Namen gibt es schon.");
+    const np = {}; Object.entries(ST.presets).forEach(([n, v]) => { np[n === old ? name : n] = v; }); ST.presets = np;
+    await commit([{path: "planner/presets.json", b64: textToB64(JSON.stringify(ST.presets) + "\n")}], `Steuerzentrale: Vorlage umbenannt`);
+    BM.pren = null; toast("Vorlage umbenannt."); await load(true); renderDrawer();
+  });
+  if (a === "pdel") {
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.title = "Nochmal klicken zum Löschen"; setTimeout(() => el.classList.remove("sure"), 3000); return; }
+    return busy(el, async () => { const np = {...ST.presets}; delete np[el.dataset.n]; ST.presets = np;
+      await commit([{path: "planner/presets.json", b64: textToB64(JSON.stringify(ST.presets) + "\n")}], `Steuerzentrale: Vorlage gelöscht`); toast("Vorlage gelöscht."); await load(true); renderDrawer(); });
+  }
   if (a === "hour") { el.classList.toggle("on"); const z = $("#zAuto"); if (z) z.checked = false; return updateHourCount(); }
   if (a === "untag") return el.closest(".chip").remove();
   if (a === "mode") { DR.mode = el.dataset.m; DR.touched = true; if (DR.mode === "batch" && !DR.batch) DR.batch = newBatch(); $("#queue").innerHTML = queueView(); return; }
@@ -719,6 +869,12 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "prePreset") { DR.prePreset = e.target.value; return; }
+  if (e.target.dataset?.bpause) {
+    const acc = ST.open, k = e.target.dataset.bpause, c = ST.cfg[acc]; c.batches = c.batches || {};
+    c.batches[k] = {...(c.batches[k] || {}), pausiert: !e.target.checked};
+    saveCfg(`Steuerzentrale: Batch ${k} ${e.target.checked ? "aktiviert" : "pausiert"} (${acc})`).then(() => { toast(`Batch „${k}“ ${e.target.checked ? "aktiv" : "pausiert"}.`); renderDrawer(); }).catch(err => toast(err.message, true));
+    return;
+  }
   const B = DR.batch;
   if (B && ["bPreset", "bSlides", "bPair", "bSave"].includes(e.target.id)) {
     if (e.target.id === "bPreset") { B.preset = e.target.value; const pr = ST.presets[B.preset]; if (pr) { B.slides = pr.slides; B.theme = pr.thema || ""; B.pairing = pr.zuordnung || "name"; } }
@@ -778,7 +934,7 @@ function startConnect(acc) {
 document.addEventListener("DOMContentLoaded", () => {
   render();
   if (SET.token && SET.owner && SET.repo) load();
-  setInterval(() => { if (document.visibilityState === "visible" && SET.token && ST.cfg && !$("#modal").classList.contains("on") && !DR.queue.length && !(ST.open && ST.tab === "settings")) load(true); }, 60000);
+  setInterval(() => { if (document.visibilityState === "visible" && SET.token && ST.cfg && !$("#modal").classList.contains("on") && !DR.queue.length && !(ST.open && ST.tab === "settings") && !(ST.open && ST.tab === "batches" && (BM.ren || BM.pren || BM.sel))) load(true); }, 60000);
 });
 window.__CD = {ST, postsFor, accState, tzNow};   // für Tests
 document.addEventListener("mousedown", e => { if (e.target.id === "modal") closeModal(); });

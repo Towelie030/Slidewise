@@ -13,7 +13,7 @@ from folder_sets import build_sets
 from zoneinfo import ZoneInfo
 from platform_api import timezone_name
 from platform_api import ROOT, api, fresh_access_token, load_accounts, load_posted, save_posted, site_url, state_dir
-from insights import finalize_caption, match_videos, post_scores
+from insights import finalize_caption, match_videos, order_sets, post_scores
 
 TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
@@ -30,19 +30,16 @@ def sent_last_24h(posted, now):
     return sum(1 for p in posted if is_ok(p) and now - datetime.fromisoformat(p["at"]) < timedelta(hours=24))
 
 
-def winners_first(account, sets):
-    """Sortiert nach den Aufrufen der letzten Veröffentlichung; Posts ohne Daten behalten ihren Platz dahinter."""
+def view_scores(account, sets):
+    """Aufrufe der letzten Veröffentlichung pro Post (für „Gewinner zuerst“)."""
     f = state_dir(account) / "stats.json"
     if not f.exists():
-        return sets
+        return None
     try:
         videos = json.loads(f.read_text(encoding="utf-8")).get("videos", [])
     except ValueError:
-        return sets
-    scores = post_scores(match_videos(sets, videos))
-    if not scores:
-        return sets
-    return sorted(sets, key=lambda s: (s["id"] not in scores, -scores.get(s["id"], 0)))
+        return None
+    return post_scores(match_videos(sets, videos)) or None
 
 
 def is_ok(p):
@@ -90,9 +87,9 @@ def foreign_hashes(account, accounts):
 def post_one(account, cfg, accounts):
     sets = load_sets(account, cfg)
     posted = load_posted(account)
-    wanted = [s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()]
+    wanted = order_sets([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg)
     if not wanted:
-        print(f"[{account}] Keine Posts im Ordner docs/{account}/posts/.")
+        print(f"[{account}] Keine aktiven Posts (Ordner docs/{account}/posts/ leer oder alle Batches pausiert).")
         return
     runde = max([p.get("runde", 1) for p in posted if is_ok(p)] or [1])
     done = {p["id"] for p in posted if is_ok(p) and p.get("runde", 1) == runde}
@@ -105,7 +102,7 @@ def post_one(account, cfg, accounts):
         todo = wanted
         print(f"[{account}] Alle {len(wanted)} Posts sind durch – Runde {runde} beginnt von vorne.")
     if runde >= 2 and cfg.get("gewinner_zuerst", True):
-        todo = winners_first(account, todo)
+        todo = order_sets(todo, cfg, view_scores(account, todo))
     s = dict(todo[0])
     s["description"] = finalize_caption(s["id"], s["description"], cfg)
     other = foreign_hashes(account, accounts)
