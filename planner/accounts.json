@@ -6,7 +6,15 @@
   "S1": {
     "name": "",
     "enabled": true,
-    "post_times": [],
+    "post_times": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
     "rotation": true,
     "is_aigc": true,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
@@ -14,7 +22,7 @@
     "hashtags": [],
     "default_title": "",
     "default_description": "",
-    "zeiten_auto": true,
+    "zeiten_auto": false,
     "gewinner_zuerst": true,
     "follow_cta": true,
     "viral_hashtags": true,
