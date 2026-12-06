@@ -97,13 +97,22 @@ def build(props, dest):
             f'<div id="{sid}i" class="abs shapes"><i></i><i></i><i></i></div>'
         text = s.get("text", "").strip()
         ph = s.get("physics") if s.get("physics") in PHYSICS else ""
-        phh, phj = _physics(sid, ph, st, d, 1000 + i * 77) if ph else ("", "")
+        card = s.get("card") or ""
+        phh = phj = cardh = ""
+        if card:
+            cs = st + 0.35; cd = max(0.5, min(d - 0.35, s.get("card_dur") or 99))
+            cardh = (f'<video id="{sid}c" class="clip card" src="{_e(card)}" muted playsinline data-start="{cs:.3f}" '
+                    f'data-duration="{cd:.3f}" data-track-index="{50 + i}"></video>')
+            phj += (f'tl.fromTo("#{sid}c",{{opacity:0,scale:.6,y:60}},{{opacity:1,scale:1,y:0,duration:0.4,ease:"back.out(1.8)"}},{cs:.3f});'
+                    f'tl.to("#{sid}c",{{opacity:0,duration:0.12}},{st + d - 0.12:.3f});')
+        if ph:
+            a, b = _physics(sid, ph, st, d, 1000 + i * 77); phh += a; phj += b
         words = "".join(f'<span class="w">{_e(w)}</span> ' for w in text.split())
         parts.append(
             f'<div id="{sid}" class="clip abs scene" data-start="{st:.3f}" data-duration="{d:.3f}" data-track-index="{i + 1}">'
             f'{img}<div class="abs shade"></div>{phh}'
             f'<div id="{sid}w" class="abs wipe"></div>'
-            f'<div id="{sid}t" class="stext {fx}">{words}</div></div>')
+            f'<div id="{sid}t" class="stext {fx}">{words}</div></div>{cardh}')
         if phj: js.append(phj)
         # Kamerabewegung: langsame Fahrt über die ganze Szene
         z0, z1, x0, x1, y0, y1 = {
@@ -186,6 +195,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
  color:#fff;text-transform:uppercase;letter-spacing:-2px;text-shadow:0 8px 34px rgba(0,0,0,.6)}}
 .stext .w{{display:inline-block}}
 .phys{{pointer-events:none}}
+.card{{position:absolute;left:150px;top:600px;width:780px;height:780px;border:9px solid #1d1530;border-radius:48px;object-fit:cover;box-shadow:0 18px 0 rgba(0,0,0,.3)}}
 .pb{{position:absolute;left:0;top:0;border:7px solid #1d1530;box-shadow:0 10px 0 rgba(0,0,0,.28)}}
 .pb i{{position:absolute;left:18%;top:14%;width:26%;height:16%;border-radius:50%;background:rgba(255,255,255,.55)}}
 .pb u{{position:absolute;top:44%;width:11%;height:15%;border-radius:50%;background:#1d1530}}

@@ -124,7 +124,12 @@ def render_one(item, proj):
     for i, s in enumerate(scenes):
         img = f"s{i}.jpg"
         ok = fetch_image(s.get("visual", ""), style, JOB / img, sum(map(ord, iid)) % 1000 + i)
-        sc.append({"text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "dur": tm[i][1],
+        card = ""
+        ch = s.get("chart") or {}
+        if ch.get("kind") not in (None, "", "none") and ch.get("values"):
+            import forge_manim
+            if forge_manim.render(ch, JOB / f"card{i}.mp4"): card = f"card{i}.mp4"
+        sc.append({"card": card, "text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "dur": tm[i][1],
                    "motion": s.get("motion"), "fx": s.get("fx"), "trans": s.get("trans"), "physics": s.get("physics")})
         progress(iid, "images", 30 + int(20 * (i + 1) / len(scenes)))
 
