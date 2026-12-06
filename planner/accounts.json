@@ -25,7 +25,10 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 1000,
-    "batches": {}
+    "batches": {},
+    "direkt": [
+      "mind tricks v3"
+    ]
   },
   "S2": {
     "name": "",
