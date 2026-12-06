@@ -73,7 +73,7 @@ def fail(item_id, text):
 def fetch_image(visual, style, dest, seed):
     """Kostenloses Bild-Modell (Pollinations, kein Key). Gibt es nichts, bleibt der fließende Verlauf."""
     if OFFLINE: return False
-    prompt = f"{visual}. Style: {style}. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
+    prompt = f"{visual}. Art style (same in every image): {style}. Cartoon, not photo-realistic. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
     url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) + f"?width=1080&height=1920&nologo=true&seed={seed}&model=flux"
     for i in range(3):
         try:
@@ -115,7 +115,11 @@ def render_one(item, proj):
     tm = timing(scenes, total)
 
     progress(iid, "images", 30)
-    style = proj.get("style") or proj.get("niche") or ""
+    style = (proj.get("style") or "").strip()
+    if not style:
+        try: style = json.loads((REPO / "forge" / "styles.json").read_text(encoding="utf-8")).get(proj.get("id"), {}).get("style", "")
+        except Exception: style = ""
+    style = ("cartoon illustration, " + (style or proj.get("niche") or "flat vector")).strip()
     sc = []
     for i, s in enumerate(scenes):
         img = f"s{i}.jpg"

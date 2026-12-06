@@ -4,7 +4,7 @@
 "use strict";
 
 const FG = {view: "dash", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
-const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json"};
+const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json", styles: "forge/styles.json"};
 const FORGE_DEFAULT_SETTINGS = {daily_limit: 5, currency: "USD", spent: {}};
 const FSTAT = {   // Reihenfolge = Ablauf
   idea: {label: "Idea", cls: "mute"},
@@ -34,9 +34,9 @@ async function forgeLoad() {
   if (FG.loading) return; FG.loading = true; FG.error = null;
   try {
     const repo = await gh(R()); ST.branch = repo.default_branch;
-    const [p, q, s, c, st] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null), forgeRead(FORGE_FILES.chat, {}), forgeRead(FORGE_FILES.status, {})]);
+    const [p, q, s, c, st, sty] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null), forgeRead(FORGE_FILES.chat, {}), forgeRead(FORGE_FILES.status, {}), forgeRead(FORGE_FILES.styles, {})]);
     FG.projects = Array.isArray(p) ? p : []; FG.queue = Array.isArray(q) ? q : [];
-    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.loaded = true;
+    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.styles = sty || {}; FG.loaded = true;
     forgeSecrets(); forgeAccounts();
   } catch (e) { FG.error = e.message || String(e); }
   FG.loading = false; if (FORGE) render();
@@ -218,7 +218,8 @@ function fProjectModal(id) {
         <div class="field"><label>Mode</label><div class="seg" id="fMode"><button type="button" data-m="content" class="${p.mode !== "ad" ? "on" : ""}">Content</button><button type="button" data-m="ad" class="${p.mode === "ad" ? "on" : ""}">Ad</button></div>
           <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
       <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
-        <div class="field"><label>Style</label><input class="input" name="style" value="${esc(p.style || "")}" placeholder="z. B. Clean motion graphics, dark"></div></div>
+        <div class="field"><label>Style</label><input class="input" name="style" value="${esc(p.style || "")}" placeholder="${esc(FG.styles?.[id]?.style || "Leer lassen: Claude wählt einen Cartoon-Style passend zum Thema")}">
+          <div class="hint">${FG.styles?.[id] && !p.style ? "Von Claude gewählt (bleibt für alle Videos): " + esc(FG.styles[id].style) : "Alle Videos sind im Cartoon-Look, ein Style pro Project."}</div></div></div>
       <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
           <div id="fTimes">${(p.times || []).filter(fValidT).sort().map(fTimeRow).join("")}</div>
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>

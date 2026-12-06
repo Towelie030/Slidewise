@@ -62,12 +62,17 @@ SCHEMA = {
                 "trans": {"type": "string", "enum": ["fade", "flash", "wipe", "zoom"]},
                 "weight": {"type": "integer"}}}},
         "voiceover": {"type": "string"},
+        "style": {"type": "string"},
     },
 }
 
 RULES = """You write scripts for short faceless vertical videos (TikTok, YouTube Shorts, Instagram Reels).
 Rules:
 - Everything in the script (title, hook, on-screen text, voiceover) is in ENGLISH.
+- ALL visuals are CARTOON / illustrated animation, never photo-realistic. One cartoon style per project, kept for every video.
+  The prompt gives "Art style (locked)": use exactly that style in every scene's "visual" and copy it unchanged into "style".
+  If it says none yet, choose ONE cartoon style that fits the topic and audience (e.g. flat vector, chunky 3D clay toon,
+  retro comic, paper-cut, whiteboard doodle): 20-35 words with look, line work, colour palette, mood. Put it into "style".
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
 - 5 to 8 scenes. Plan the whole video first: hook, build-up with one new idea per scene, payoff, closing question.
@@ -91,12 +96,12 @@ one-sentence German note about what you did in "reply" (question empty)."""
 
 
 def build_prompt(project, item, chat, titles=()):
-    p = project
+    p = dict(project)
     lines = [
         f"Project: {p.get('name', '')}",
         f"Mode: {'Ad (TikTok Shop, product story)' if p.get('mode') == 'ad' else 'Content (explainer)'}",
         f"Niche / topic area: {p.get('niche') or '-'}",
-        f"Style: {p.get('style') or '-'}",
+        f"Art style (locked): {p.get('style')}" if p.get("style") else "Art style (locked): none yet - choose one cartoon style for this project",
         f"Product: {p.get('product') or '-'}" if p.get("mode") == "ad" else "",
         "",
         f"Idea: {item['title']}" if item.get("title") else
@@ -171,6 +176,10 @@ def pick_item(pid, queue, chats, taken):
 
 def main():
     projects = {p["id"]: p for p in read("projects.json", [])}
+    styles = read("styles.json", {})   # von Claude gewählter Cartoon-Style pro Project (bleibt für alle Videos)
+    for p in projects.values():
+        if not (p.get("style") or "").strip() and styles.get(p["id"]):
+            p["style"] = styles[p["id"]]["style"]
     queue = read("queue.json", [])
     chats = read("chat.json", {})
     settings = {"daily_limit": 5, "spent": {}, **read("settings.json", {})}
@@ -229,6 +238,11 @@ def main():
             continue
         spent[today] = round(spent.get(today, 0) + cost, 4)
         changed = True
+        pr = projects[item["project"]]
+        if data.get("style", "").strip() and not (pr.get("style") or "").strip():
+            pr["style"] = data["style"].strip()[:400]
+            styles[pr["id"]] = {"style": pr["style"], "at": now()}
+            write("styles.json", styles)
         item.pop("go", None)
         if data["kind"] == "question" and data["question"].strip() and not invented:
             chat.append({"role": "ai", "text": data["question"].strip(), "question": True, "at": now()})
