@@ -6,7 +6,7 @@
     "niche": "\"How tech works“: Technik einfach erklärt",
     "style": "Circuit Lab",
     "per_day": 3,
-    "color": "#e2445c",
+    "color": "#3d7bf0",
     "active": false,
     "accounts": {
       "tt": "",
@@ -19,10 +19,12 @@
     "auto": true,
     "watermark": {
       "file": "forge/watermarks/p_mxcd0b6g55nt.png",
-      "pos": "bl",
+      "pos": "tl",
       "claim": true,
       "claim_text": ""
     },
-    "updated": "2026-12-06T21:53:51.700Z"
+    "updated": "2026-12-06T22:10:09.898Z",
+    "times": [],
+    "bot_on": false
   }
 ]
