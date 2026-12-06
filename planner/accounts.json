@@ -52,7 +52,12 @@
     "gewinner_zuerst": true,
     "follow_cta": true,
     "viral_hashtags": true,
-    "follower_ziel": 10000
+    "follower_ziel": 10000,
+    "batches": {
+      "batch": {
+        "pausiert": true
+      }
+    }
   },
   "S3": {
     "name": "",
