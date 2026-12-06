@@ -333,18 +333,21 @@ function renderDrawer() {
   if (ST.tab === "posts") loadCaptions(a, s);
 }
 function postsTab(a, s) {
+  const names = Object.keys(ST.presets || {});
   return `
+    ${names.length ? `<div class="prebar"><label for="prePreset">Batch-Vorlage für die nächsten Bilder</label><select class="input" id="prePreset"><option value="">Keine, selbst entscheiden</option>${names.map(n => `<option ${n === DR.prePreset ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>` : ""}
     <label class="drop" id="drop"><input type="file" id="files" accept="image/*,.heic,.heif" multiple hidden>
       ${icon("upload")}<b>Bilder hierher ziehen oder klicken</b><span>JPG, PNG, WEBP oder iPhone-Fotos. Werden automatisch fürs Hochformat vorbereitet.</span></label>
     <div class="queue ${DR.queue.length ? "on" : ""}" id="queue">${queueView()}</div>
-    <div class="toolbar"><h3>Reihenfolge</h3><span class="muted">${s.ready.length ? `Runde ${s.runde} · ${s.doneCount} von ${s.ready.length} gesendet` : "Noch keine Posts"}</span></div>
+    <div class="toolbar"><h3>Reihenfolge</h3><span class="muted">${s.ready.length ? `Runde ${s.runde} · ${s.doneCount} von ${s.ready.length} gesendet` : "Noch keine Posts"}</span>
+      ${s.posts.length ? `<span class="spacer"></span><button class="btn sm ghost danger" data-a="delall">${icon("trash")}Alle löschen</button>` : ""}</div>
     <div class="posts">${s.posts.map((p, i) => postTile(p, i, s)).join("") || `<div class="empty" style="grid-column:1/-1">Lade oben die ersten Bilder hoch.</div>`}</div>`;
 }
 function queueView() {
   if (!DR.queue.length) return "";
   return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b style="flex:1">${DR.queue.length} ${DR.queue.length === 1 ? "Bild" : "Bilder"} bereit</b>
       ${DR.queue.length > 1 ? `<div class="seg"><button class="${DR.mode === "single" ? "on" : ""}" data-a="mode" data-m="single">Jedes Bild ein Post</button><button class="${DR.mode === "carousel" ? "on" : ""}" data-a="mode" data-m="carousel">Ein Karussell</button><button class="${DR.mode === "batch" ? "on" : ""}" data-a="mode" data-m="batch">Batch</button></div>` : ""}</div>
-    ${DR.mode === "batch" && DR.queue.length > 1 ? batchView() : `<div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')">${DR.mode === "carousel" ? i + 1 : ""}</div>`).join("")}</div>`}
+    ${DR.mode === "batch" && DR.queue.length > 1 ? batchView() : `<div class="thumbs">${DR.queue.map((f, i) => `<div style="background-image:url('${f.url}')">${DR.mode === "carousel" ? i + 1 : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`).join("")}</div>`}
     <div class="field" style="margin-top:12px"><label>Eigene Caption <span style="font-weight:400;color:var(--muted)">(optional, sonst schreibt der Planer sie)</span></label>
       <input class="input" id="qTitle" placeholder="Titel / Hook"><textarea class="textarea" id="qDesc" style="margin-top:8px;min-height:70px" placeholder="Beschreibung mit #hashtags"></textarea>
       ${DR.mode !== "carousel" && DR.queue.length > 1 ? `<div class="hint">Gilt für alle ${DR.queue.length} Posts. Leer lassen für automatische, abwechslungsreiche Captions.</div>` : ""}</div>
@@ -438,7 +441,7 @@ function batchView() {
   const B = DR.batch, names = Object.keys(ST.presets || {});
   if (!B.frozen) batchSort();
   const missing = []; for (let k = 1; k <= B.slides; k++) if (!batchProtos()[k].length) missing.push(k);
-  const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}</div>`;
+  const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`;
   return `<div class="batch">
     <div class="bgrid">
       <div class="field"><label>Vorlage</label><select class="input" id="bPreset"><option value="">Neue Vorlage</option>${names.map(n => `<option ${n === B.preset ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
@@ -472,7 +475,8 @@ function postTile(p, i, s) {
   const st = p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
   const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
   return `<div class="post" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${st ? `<div class="st">${st}</div>` : ""}
-    ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div></div>
+    ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
+    <button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button></div>
     <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
 }
 const capCache = {};
@@ -619,6 +623,32 @@ document.addEventListener("click", async e => {
   if (a === "untag") return el.closest(".chip").remove();
   if (a === "mode") { DR.mode = el.dataset.m; DR.touched = true; if (DR.mode === "batch" && !DR.batch) DR.batch = newBatch(); $("#queue").innerHTML = queueView(); return; }
   if (a === "bsel") return batchClick(+el.dataset.i);
+  if (a === "qdel") {   // ein Bild aus der Warteschlange nehmen
+    const i = +el.dataset.i, q = DR.queue.splice(i, 1)[0]; if (q) URL.revokeObjectURL(q.url);
+    if (DR.batch) { const m = {}; Object.entries(DR.batch.marks).forEach(([k, v]) => { k = +k; if (k < i) m[k] = v; else if (k > i) m[k - 1] = v; }); DR.batch.marks = m; DR.batch.frozen = false; DR.batch.sel = null; }
+    if (DR.queue.length < 2) DR.mode = "single";
+    const qq = $("#queue"); qq.innerHTML = queueView(); qq.classList.toggle("on", DR.queue.length > 0); return;
+  }
+  if (a === "tdel") {
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.title = "Nochmal klicken zum Löschen"; setTimeout(() => el.classList.remove("sure"), 3000); return; }
+    return busy(el, async () => {
+      const p = postsFor(ST.open).find(x => x.id === el.dataset.id);
+      await commit(p.all.filter(x => ST.paths.has(x)).map(path => ({path, del: true})), `Steuerzentrale: ${p.id} gelöscht`);
+      toast("Post gelöscht."); await load(true);
+    });
+  }
+  if (a === "delall") {
+    const n = postsFor(ST.open).length;
+    $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Alle Posts löschen?</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+      <div class="mb"><p style="margin:0">Alle <b>${n} Posts</b> von ${esc(nameText(ST.open))} samt Captions werden gelöscht. Das lässt sich nicht rückgängig machen. Schon gesendete Entwürfe in TikTok bleiben erhalten.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn danger-solid" data-a="delallgo">${icon("trash")}Ja, alle ${n} löschen</button></div></div></div>`;
+    $("#modal").classList.add("on"); return;
+  }
+  if (a === "delallgo") return busy(el, async () => {
+    const files = postsFor(ST.open).flatMap(p => p.all).filter(x => ST.paths.has(x)).map(path => ({path, del: true}));
+    await commit(files, `Steuerzentrale: alle Posts von ${ST.open} gelöscht`);
+    closeModal(); toast("Alle Posts gelöscht."); await load(true);
+  });
   if (a === "bmark") { const B = DR.batch, k = +el.dataset.k; if (k) B.marks[B.sel] = k; else delete B.marks[B.sel]; B.sel = null; B.frozen = false; $("#queue").innerHTML = queueView(); return; }
   if (a === "qclear") { DR.queue = []; DR.batch = null; DR.touched = false; $("#queue").classList.remove("on"); $("#queue").innerHTML = ""; return; }
   if (a === "upload") return busy(el, () => doUpload(el));
@@ -688,6 +718,7 @@ document.addEventListener("keydown", e => {
   }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "prePreset") { DR.prePreset = e.target.value; return; }
   const B = DR.batch;
   if (B && ["bPreset", "bSlides", "bPair", "bSave"].includes(e.target.id)) {
     if (e.target.id === "bPreset") { B.preset = e.target.value; const pr = ST.presets[B.preset]; if (pr) { B.slides = pr.slides; B.theme = pr.thema || ""; B.pairing = pr.zuordnung || "name"; } }
@@ -706,6 +737,11 @@ function addFiles(list) {
   if (DR.batch) { DR.batch.marks = {}; DR.batch.frozen = false; DR.batch.sel = null; }
   DR.mode = DR.queue.length > 1 ? (DR.queue.length >= 6 && DR.mode === "single" && !DR.touched ? "batch" : DR.mode) : "single";
   if (DR.mode === "batch" && !DR.batch) DR.batch = newBatch();
+  const pr = DR.prePreset && ST.presets?.[DR.prePreset];
+  if (pr && DR.queue.length > 1) {   // vorher gewählte Vorlage: direkt als Batch danach sortieren
+    DR.mode = "batch"; DR.touched = true; DR.batch = DR.batch || newBatch();
+    Object.assign(DR.batch, {preset: DR.prePreset, slides: pr.slides, theme: pr.thema || "", pairing: pr.zuordnung || "name"});
+  }
   Promise.all(added.map(async q => { q.feat = await featureOf(q.url); })).then(() => { if (DR.mode === "batch" && DR.queue.length) $("#queue").innerHTML = queueView(); });
   const q = $("#queue"); q.innerHTML = queueView(); q.classList.toggle("on", DR.queue.length > 0);
 }
