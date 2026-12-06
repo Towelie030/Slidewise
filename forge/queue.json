@@ -53,13 +53,70 @@
   {
     "id": "q_mxcgy58gm2di",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie Funktioniert eine Grafikarte, gehe detailiert auf die einzelnen kleinen Komponenten ein, es sollte Fachlich korrekt sein tiefgehend aber auch kurz und knapp",
-    "status": "idea",
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "title": "How a Graphics Card Works",
+    "status": "review",
+    "hook": "How does a graphics card draw millions of pixels at once?",
+    "scenes": [
+      {
+        "visual": "Vertical close-up of a cartoon graphics card circuit board filling the frame, a large glowing chip in the center sending light beams outward, and a grid of tiny pixels lighting up in a wave across the foreground. Low angle looking up at the chip for drama. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "Millions of pixels. Every frame.",
+        "motion": "push_in",
+        "fx": "pop",
+        "trans": "zoom",
+        "weight": 2
+      },
+      {
+        "visual": "Split vertical composition: on the left one tall cartoon tower with a few big, sturdy cog-shaped cores, on the right a dense swarm of many tiny cartoon cores working side by side in a bright grid. Eye-level camera, balanced lighting, the right side glowing brighter. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "Few big cores vs many small",
+        "motion": "pan_right",
+        "fx": "split",
+        "trans": "wipe",
+        "weight": 3
+      },
+      {
+        "visual": "Cutaway cartoon of one streaming multiprocessor block, a neat rectangular unit packed with many small cartoon processing units, and a row of tiny figures marching in perfect step, all doing the same action at once. Slightly elevated camera angle, warm light from the top edge. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "Same instruction, many threads",
+        "motion": "push_in",
+        "fx": "slide",
+        "trans": "fade",
+        "weight": 3
+      },
+      {
+        "visual": "Cartoon scene of rows of tall memory modules standing close beside a glowing chip, with small shelves of caches between them and little data packets zipping along fast wide lanes. Camera drifts upward from the memory row toward the chip. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "VRAM: fast memory next to the chip",
+        "motion": "drift_up",
+        "fx": "rise",
+        "trans": "flash",
+        "weight": 3
+      },
+      {
+        "visual": "Three cartoon specialist workstations inside the chip area: one with a tiled texture pattern, one with glowing light rays bouncing off a mirror shape, and one with a small brain-like grid of tensor blocks. Camera pans across them at medium distance, each station softly lit. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "Specialists: textures, ray tracing, AI",
+        "motion": "pan_left",
+        "fx": "pop",
+        "trans": "wipe",
+        "weight": 3
+      },
+      {
+        "visual": "A cartoon conveyor belt running across the frame: flat glowing triangles enter on the left, get chopped into a fine grid of colored pixels in the middle, and come out as a finished picture moving toward a cartoon monitor on the right. Wide angle, bright studio-like light. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "Triangles become pixels",
+        "motion": "pull_out",
+        "fx": "stamp",
+        "trans": "zoom",
+        "weight": 3
+      },
+      {
+        "visual": "A friendly cartoon viewer sitting in front of a large monitor showing a colorful finished game scene, glowing graphics card visible inside an open desktop tower beside them. Camera drifts downward toward the viewer, cozy warm lighting. Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood. No text or letters in the image.",
+        "text": "Which part surprised you?",
+        "motion": "drift_down",
+        "fx": "rise",
+        "trans": "fade",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Your graphics card paints millions of pixels, many times per second. Unlike a CPU with a few powerful cores, a GPU has thousands of small ones. They are grouped into streaming multiprocessors, and each group runs the same instruction on many threads at once. Data sits in video memory, fed through fast caches. Dedicated units handle textures, and special cores speed up ray tracing and AI math. The pipeline turns triangles into pixels, then sends the final image to your screen. Which part surprised you most? Follow for more tech explained simply.",
     "created": "2026-12-06T23:24:48.256Z",
-    "updated": "2026-12-06T23:30:51.460Z",
-    "go": true
+    "updated": "2026-12-06T23:31:54+00:00",
+    "auto": true
   }
 ]
