@@ -4,7 +4,7 @@
     "name": "TechHow",
     "mode": "content",
     "niche": "\"How tech works“: Technik einfach erklärt",
-    "style": "Circuit Lab",
+    "style": "",
     "per_day": 3,
     "color": "#3d7bf0",
     "active": false,
@@ -23,7 +23,7 @@
       "claim": true,
       "claim_text": ""
     },
-    "updated": "2026-12-06T22:10:19.657Z",
+    "updated": "2026-12-06T23:30:38.349Z",
     "times": [],
     "bot_on": false,
     "gen_req": {
