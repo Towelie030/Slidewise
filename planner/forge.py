@@ -1,16 +1,21 @@
 """Autoforge AUTO: schreibt Scripts für Ideas automatisch mit Claude.
 
-Läuft im Workflow forge.yml (nach jeder Änderung an forge/queue.json oder forge/chat.json und stündlich).
-Für jede Idea eines Projects mit AUTO:
-  - fehlt etwas Wichtiges → Claude stellt EINE kurze Rückfrage im Chat (Status bleibt "idea")
-  - sonst → Hook, Szenen, Voiceover werden ausgefüllt, Status "review" (Hans approved selbst)
-Neue Nachrichten von Hans im Chat (Antwort oder Korrektur) lösen eine Überarbeitung aus.
+Läuft im Workflow forge.yml (nach jeder Änderung an forge/*.json und alle 15 Minuten).
+Ein Script wird geschrieben, wenn
+  - ein Zeit-Slot des Projects fällig ist (project.bot_on + project.times, z. B. ["08:00","08:00","08:00"]),
+  - Hans "Jetzt erstellen" geklickt hat (project.gen_req.id, einmalig),
+  - Hans bei einer Idea "Schreiben" geklickt hat (item.go),
+  - Hans im Chat geantwortet oder eine Korrektur geschrieben hat.
+Dabei kommt zuerst die älteste manuell eingetragene Idea dran, sonst erfindet Claude selbst eine Idea.
+Fehlt etwas Wichtiges, stellt Claude EINE kurze Rückfrage im Chat (Status bleibt "idea").
+Sonst werden Hook, Szenen, Voiceover gefüllt und der Status ist "review": hier stoppt alles, Hans approved selbst.
+Erledigte Slots/Anfragen stehen in forge/runs.json (projects.json wird vom Planer nie geschrieben).
 Alle Kosten zählen ins Daily Limit (forge/settings.json → spent).
 """
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -18,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent / "forge"
 MODEL = "claude-opus-5-5"
 PRICE_IN, PRICE_OUT = 4.0 / 1e6, 20.0 / 1e6     # $ pro Token (Claude Opus 5.5)
 MAX_PER_RUN = 10
+SLOT_WINDOW = timedelta(minutes=45)   # ein Slot feuert nur kurz nach seiner Zeit, nie nachträglich
 
 
 def now():
@@ -71,7 +77,7 @@ the owner speaks German, and leave the script fields empty. Otherwise write the 
 one-sentence German note about what you did in "reply" (question empty)."""
 
 
-def build_prompt(project, item, chat):
+def build_prompt(project, item, chat, titles=()):
     p = project
     lines = [
         f"Project: {p.get('name', '')}",
@@ -80,8 +86,12 @@ def build_prompt(project, item, chat):
         f"Style: {p.get('style') or '-'}",
         f"Product: {p.get('product') or '-'}" if p.get("mode") == "ad" else "",
         "",
-        f"Idea: {item.get('title', '')}",
+        f"Idea: {item['title']}" if item.get("title") else
+        "Idea: none given. Invent ONE fresh, specific idea that fits the niche, style and product. Do not ask a question, "
+        "make reasonable assumptions and write the script.",
     ]
+    if not item.get("title") and titles:
+        lines += ["", "Ideas that already exist (do NOT repeat or closely resemble them): " + " | ".join(titles[-40:])]
     if item.get("hook") or item.get("scenes") or item.get("voiceover"):
         lines += ["", "Current script (revise it according to the owner's latest message):",
                   json.dumps({k: item.get(k) for k in ("title", "hook", "scenes", "voiceover")}, ensure_ascii=False)]
@@ -91,7 +101,7 @@ def build_prompt(project, item, chat):
     return "\n".join(x for x in lines if x is not None)
 
 
-def ask_claude(project, item, chat):
+def ask_claude(project, item, chat, titles=()):
     import anthropic
     client = anthropic.Anthropic()
     resp = client.beta.messages.create(
@@ -101,7 +111,7 @@ def ask_claude(project, item, chat):
         fallbacks="default",
         system=RULES,
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": build_prompt(project, item, chat)}],
+        messages=[{"role": "user", "content": build_prompt(project, item, chat, titles)}],
     )
     cost = resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
     if resp.stop_reason == "refusal":
@@ -111,13 +121,41 @@ def ask_claude(project, item, chat):
 
 
 def needs_work(item, chat):
-    """idea ohne offene Frage, oder Hans hat zuletzt geschrieben (Antwort/Korrektur)."""
+    """Hans hat im Chat zuletzt geschrieben (Antwort/Korrektur), oder er hat bei der Idea "Schreiben" geklickt."""
     if item.get("status") not in ("idea", "script", "review"):
         return False
     last = chat[-1] if chat else None
     if last and last["role"] == "user":
         return True
-    return item.get("status") == "idea" and not (last and last["role"] == "ai" and last.get("question"))
+    return item.get("status") == "idea" and bool(item.get("go")) and not (last and last["role"] == "ai" and last.get("question"))
+
+
+def has_question(item, chat):
+    last = chat[-1] if chat else None
+    return bool(last and last["role"] == "ai" and last.get("question") and item.get("status") == "idea")
+
+
+def due_slots(project, now, fired):
+    """Indizes der Zeit-Slots, die jetzt dran sind und heute noch nicht liefen."""
+    out = []
+    for i, t in enumerate(project.get("times") or []):
+        try:
+            h, m = (int(x) for x in str(t).split(":"))
+        except ValueError:
+            continue
+        at = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        if at <= now < at + SLOT_WINDOW and f"{project['id']}|{now.date().isoformat()}|{i}" not in fired:
+            out.append(i)
+    return out
+
+
+def pick_item(pid, queue, chats, taken):
+    """Die älteste manuell eingetragene Idea ohne offene Rückfrage, sonst None (dann erfindet Claude eine)."""
+    for q in sorted(queue, key=lambda x: x.get("created", "")):
+        if (q.get("project") == pid and q.get("status") == "idea" and q["id"] not in taken
+                and not has_question(q, chats.get(q["id"], [])) and not (q.get("hook") or q.get("scenes"))):
+            return q
+    return None
 
 
 def main():
@@ -125,58 +163,97 @@ def main():
     queue = read("queue.json", [])
     chats = read("chat.json", {})
     settings = {"daily_limit": 5, "spent": {}, **read("settings.json", {})}
+    runs = read("runs.json", {"fired": {}, "reqs": []})
     status = {"updated": now(), "problems": []}
-    today = datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
+    berlin = datetime.now(ZoneInfo("Europe/Berlin"))
+    today = berlin.date().isoformat()
     spent = settings.setdefault("spent", {})
 
-    todo = [q for q in queue if projects.get(q.get("project"), {}).get("auto", True)
-            and needs_work(q, chats.get(q["id"], []))]
+    # 1) Chat-Antworten und "Schreiben"-Klicks
+    todo = [(q, None) for q in queue if q.get("project") in projects and needs_work(q, chats.get(q["id"], []))]
+    taken = {q["id"] for q, _ in todo}
+    # 2) fällige Slots und "Jetzt erstellen": erst manuelle Ideas, sonst neue Idea erfinden
+    for p in projects.values():
+        marks = []
+        if p.get("bot_on") and p.get("times"):
+            marks += [f"{p['id']}|{today}|{i}" for i in due_slots(p, berlin, runs["fired"])]
+        req = (p.get("gen_req") or {}).get("id")
+        if req and req not in runs["reqs"]:
+            marks.append(req)
+        for mark in marks:
+            item = pick_item(p["id"], queue, chats, taken)
+            if item is None:
+                item = {"id": "q_" + os.urandom(5).hex(), "project": p["id"], "title": "", "status": "idea", "invented": True,
+                        "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()}
+            else:
+                taken.add(item["id"])
+            todo.append((item, mark))
+
     if not todo:
         print("Nichts zu tun")
     elif not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-        status["problems"].append({"type": "key", "text": "ANTHROPIC_API_KEY fehlt: AUTO kann keine Scripts schreiben."})
+        status["problems"].append({"type": "key", "text": "ANTHROPIC_API_KEY fehlt: Claude kann keine Scripts schreiben."})
         print("Kein ANTHROPIC_API_KEY")
         todo = []
 
-    changed = False
-    for item in todo[:MAX_PER_RUN]:
+    changed = runs_changed = False
+    titles = [q.get("title", "") for q in queue if q.get("title")]
+    for item, mark in todo[:MAX_PER_RUN]:
         if spent.get(today, 0) >= settings["daily_limit"]:
-            status["problems"].append({"type": "limit", "text": f"Daily Limit ({settings['daily_limit']} $) erreicht. AUTO macht morgen weiter."})
+            status["problems"].append({"type": "limit", "text": f"Daily Limit ({settings['daily_limit']} $) erreicht. Es geht weiter, sobald Platz ist."})
             break
-        chat = chats.setdefault(item["id"], [])
+        if mark:
+            if "|" in mark:
+                runs["fired"][mark] = now()
+            else:
+                runs["reqs"].append(mark)
+            runs_changed = True
+        invented = bool(item.get("invented")) and not item.get("title")
+        chat = chats.get(item["id"], []) if invented else chats.setdefault(item["id"], [])
         try:
-            data, cost = ask_claude(projects[item["project"]], item, chat)
+            data, cost = ask_claude(projects[item["project"]], item, chat, titles)
         except Exception as e:
-            print(f"{item['title']}: Fehler {e}")
-            status["problems"].append({"type": "error", "item": item["id"], "text": f"„{item['title']}“: {e}"[:300]})
+            print(f"{item.get('title') or 'neue Idea'}: Fehler {e}")
+            status["problems"].append({"type": "error", "item": item["id"], "text": f"„{item.get('title') or 'neue Idea'}“: {e}"[:300]})
             continue
         spent[today] = round(spent.get(today, 0) + cost, 4)
         changed = True
-        if data["kind"] == "question" and data["question"].strip():
+        item.pop("go", None)
+        if data["kind"] == "question" and data["question"].strip() and not invented:
             chat.append({"role": "ai", "text": data["question"].strip(), "question": True, "at": now()})
             item["updated"] = now()
             print(f"{item['title']}: Rückfrage gestellt ({cost:.3f} $)")
             continue
+        if invented:
+            queue.append(item)
+            chat = chats.setdefault(item["id"], [])
+        if data["kind"] != "script" or not data["hook"].strip():
+            print(f"{item.get('title') or 'neue Idea'}: kein Script bekommen")
+            continue
         item.update({
-            "title": data["title"].strip() or item["title"],
+            "title": data["title"].strip() or item.get("title") or "Untitled",
             "hook": data["hook"].strip(),
             "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip()} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "status": "review", "auto": True, "updated": now(),
         })
+        titles.append(item["title"])
         chat.append({"role": "ai", "text": data["reply"].strip() or "Script ist fertig und liegt im Review.", "at": now()})
         print(f"{item['title']}: Script geschrieben ({cost:.3f} $)")
 
     # offene Rückfragen ebenfalls als Hinweis
     for q in queue:
-        c = chats.get(q["id"], [])
-        if c and c[-1]["role"] == "ai" and c[-1].get("question") and q.get("status") == "idea":
+        if has_question(q, chats.get(q["id"], [])):
             status["problems"].append({"type": "question", "item": q["id"], "text": f"Rückfrage zu „{q['title']}“"})
 
     if changed:
         write("queue.json", queue)
         write("chat.json", chats)
         write("settings.json", settings)
+    if runs_changed:   # alte Tage aufräumen
+        runs["fired"] = {k: v for k, v in runs["fired"].items() if k.split("|")[1] >= (berlin.date() - timedelta(days=2)).isoformat()}
+        runs["reqs"] = runs["reqs"][-50:]
+        write("runs.json", runs)
     old = read("status.json", {})
     if changed or old.get("problems") != status["problems"]:
         write("status.json", status)

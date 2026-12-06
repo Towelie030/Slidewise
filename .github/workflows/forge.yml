@@ -7,7 +7,7 @@ on:
       - "forge/chat.json"
       - "forge/projects.json"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install anthropic
-      - name: Scripts für neue Ideas schreiben
+      - name: Scripts schreiben (Zeit-Slots, Jetzt erstellen, Chat)
         working-directory: planner
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -1,9 +1,9 @@
-/* Autoforge (V1.10): Grundgerüst. Projects, Queue mit Freigabe, Script-Editor, Vorschau fertiger Videos,
+/* Autoforge (V1.12: Bot pro Project, Zeit-Slots, Projects-Startseite; Grundgerüst V1.10): Grundgerüst. Projects, Queue mit Freigabe, Script-Editor, Vorschau fertiger Videos,
    Daily Limit und API-Key-Status. Daten liegen im Repo unter forge/ (projects.json, queue.json, settings.json).
    Gerendert wird noch nichts: Videos und Skripte per KI kommen in den nächsten Paketen. */
 "use strict";
 
-const FG = {view: "dash", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
+const FG = {view: "projects", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
 const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json"};
 const FORGE_DEFAULT_SETTINGS = {daily_limit: 5, currency: "USD", spent: {}};
 const FSTAT = {   // Reihenfolge = Ablauf
@@ -68,11 +68,11 @@ function forgeView() {
   document.title = "Autoforge";
   const tab = (v, t, n) => `<button data-f="view" data-v="${v}" class="${FG.view === v ? "on" : ""}">${t}${n ? ` <em>${n}</em>` : ""}</button>`;
   const open = FG.queue.filter(q => q.status === "review").length;
-  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("queue", "Queue", open || "")}${tab("settings", "Settings")}</div></div>`;
+  const head = `<div class="fhead"><div class="fnav">${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("dash", "Dashboard")}${tab("settings", "Settings")}</div></div>`;
   if (FG.error) return head + `<div class="setup"><h1>Autoforge konnte nicht laden</h1><p class="lead">${esc(FG.error)}</p><button class="btn" data-f="reload">${icon("refresh")}Nochmal</button></div>`;
   if (!FG.loaded) return head + `<div class="grid" style="margin-top:24px">${"<div class='skel'></div>".repeat(3)}</div>`;
   setTimeout(fBell);
-  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "queue" ? fQueueView() : FG.view === "settings" ? fSettingsView() : fDashView());
+  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "settings" ? fSettingsView() : fDashView());
 }
 
 function fLimitBar() {
@@ -80,15 +80,15 @@ function fLimitBar() {
   return `<div class="flimit"><div class="flimit-bar"><i style="width:${pct}%" class="${pct >= 90 ? "hot" : ""}"></i></div><span>${fMoney(sp)} von ${fMoney(lim)}</span></div>`;
 }
 function fDashView() {
-  const active = FG.projects.filter(p => p.active !== false);
+  const active = FG.projects.filter(p => p.bot_on);
   const cnt = s => FG.queue.filter(q => q.status === s).length;
   const inQueue = FG.queue.filter(q => !["done", "rejected"].includes(q.status)).length;
   const done = FG.queue.filter(q => q.status === "done").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
   return `
-  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `${active.length} ${active.length === 1 ? "Project aktiv" : "Projects aktiv"}. In der Testphase geht nichts ohne dein Approve raus.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
+  <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `Bot läuft in ${active.length} ${active.length === 1 ? "Project" : "Projects"}. Alles stoppt im Review, bis du approvest.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
     <div class="spacer"></div><button class="btn" data-f="reload">${icon("refresh")}Aktualisieren</button></div>
   <div class="stats">
-    <div class="stat feature"><div class="k">${icon("layers")}Aktive Projects</div><div class="v">${active.length}</div><div class="s">${FG.projects.length - active.length ? `${FG.projects.length - active.length} pausiert` : "alle aktiv"}</div></div>
+    <div class="stat feature"><div class="k">${icon("layers")}Bot aktiv</div><div class="v">${active.length}</div><div class="s">${FG.projects.length - active.length ? `${FG.projects.length - active.length} aus` : "alle an"}</div></div>
     <div class="stat c-warn"><div class="k">${icon("inbox")}In der Queue</div><div class="v">${inQueue}</div><div class="s">${cnt("review")} warten auf Review</div></div>
     <div class="stat c-ok"><div class="k">${icon("play")}Fertige Videos</div><div class="v">${done.length}</div><div class="s">${cnt("approved")} approved, warten aufs Rendern</div></div>
     <div class="stat c-pink"><div class="k">${icon("spark")}Kosten heute</div><div class="v">${fMoney(fSpentToday())}</div><div class="s">${fLimitBar()}</div></div>
@@ -106,39 +106,56 @@ function fVidCard(q) {
 function fRow(q) {
   const p = fProj(q.project), st = FSTAT[q.status] || FSTAT.idea;
   const acts = q.status === "review" ? `<button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}">${icon("x")}Reject</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button>`
-    : q.status === "idea" || q.status === "script" ? `<button class="btn sm" data-f="script" data-id="${esc(q.id)}">${icon("layers")}Script</button>${q.status === "script" ? `<button class="btn sm accent" data-f="toreview" data-id="${esc(q.id)}">Zum Review</button>` : ""}`
+    : q.status === "idea" || q.status === "script" ? `${q.status === "idea" && !q.go && !fItemQuestion(q.id) ? `<button class="btn sm" data-f="go" data-id="${esc(q.id)}" title="Claude schreibt das Script jetzt, ohne auf den nächsten Zeit-Slot zu warten">${icon("spark")}Schreiben</button>` : ""}<button class="btn sm" data-f="script" data-id="${esc(q.id)}">${icon("layers")}Script</button>${q.status === "script" ? `<button class="btn sm accent" data-f="toreview" data-id="${esc(q.id)}">Zum Review</button>` : ""}`
     : q.status === "done" ? `<button class="btn sm" data-f="play" data-id="${esc(q.id)}">${icon("play")}Ansehen</button>`
     : q.status === "rejected" ? `<button class="btn sm ghost" data-f="revive" data-id="${esc(q.id)}">${icon("refresh")}Zurück zu Idea</button>` : "";
   return `<div class="frow"><span class="fdot" style="background:${esc(p?.color || "var(--accent)")}"></span>
     <div class="frow-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "Project gelöscht")} · ${p ? (p.mode === "ad" ? "Ad" : "Content") : ""}${q.hook ? " · " + esc(q.hook.slice(0, 70)) : ""}</span></div>
-    ${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
+    ${q.handoff ? `<span class="pill ok" title="Geht nach dem Rendern in die Slidewise-Queue dieses Accounts">→ ${esc(q.handoff)}</span>` : ""}${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
     <button class="btn icon ghost fchat-i ${fItemQuestion(q.id) ? "hot" : ""}" data-f="chat" data-id="${esc(q.id)}" title="Chat mit Claude zu dieser Idea">${icon("chat")}${(FG.chat[q.id] || []).length ? `<em>${FG.chat[q.id].length}</em>` : ""}</button><div class="frow-a">${acts}</div></div>`;
 }
 
+const fCount = (pid, st) => FG.queue.filter(q => q.project === pid && q.status === st).length;
+const fValidT = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+function fTimeChips(p) {
+  const t = (p.times || []).filter(fValidT).slice().sort(), c = {};
+  t.forEach(x => c[x] = (c[x] || 0) + 1);
+  return Object.entries(c).map(([x, n]) => `<span class="ftime">${x}${n > 1 ? `<em>×${n}</em>` : ""}</span>`).join("");
+}
+function fNextSlot(p) {   // Berlin-Zeit
+  const t = (p.times || []).filter(fValidT).slice().sort(); if (!t.length) return "";
+  const parts = new Date().toLocaleString("sv-SE", {timeZone: "Europe/Berlin"}).split(" "), hm = parts[1].slice(0, 5);
+  const nxt = t.find(x => x > hm); return nxt ? `heute ${nxt}` : `morgen ${t[0]}`;
+}
 function fProjectsView() {
   const card = p => {
-    const n = FG.queue.filter(q => q.project === p.id && !["done", "rejected"].includes(q.status)).length;
-    const acc = ["tt", "yt", "ig"].filter(k => p.accounts?.[k]).map(k => fAccChip(k, p.accounts[k]));
-    const qs = fOpenQuestions(p.id);
-    return `<div class="fproj ${p.active === false ? "off" : ""}" style="--pc:${esc(p.color || "#ff6a1a")}">
+    const accs = ["tt", "yt", "ig"].filter(k => p.accounts?.[k]).map(k => fAccChip(k, p.accounts[k]));
+    const qs = fOpenQuestions(p.id), rev = FG.queue.filter(q => q.project === p.id && q.status === "review");
+    const hasT = (p.times || []).some(fValidT), on = !!p.bot_on && hasT, claim = fClaim(p);
+    const stat = (k, n, t, cls) => `<button class="fpst ${cls || ""} ${n ? "has" : ""}" data-f="view" data-v="${k === "review" ? "review" : "queue"}" data-p="${esc(p.id)}"><b>${n}</b><span>${t}</span></button>`;
+    return `<div class="fproj big ${on ? "live" : ""}" style="--pc:${esc(p.color || "#ff6a1a")}">
       <div class="fproj-h"><span class="fproj-ic">${icon(p.mode === "ad" ? "send" : "layers")}</span><div><b>${esc(p.name)}</b><span>${p.mode === "ad" ? "Ad mode · nur TikTok" : "Content mode"}${p.niche ? " · " + esc(p.niche) : ""}</span></div>
-        ${p.auto !== false ? `<span class="pill acc-c" title="Claude schreibt Scripts automatisch">AUTO</span>` : ""}<span class="pill ${p.active === false ? "mute" : "ok"}"><i></i>${p.active === false ? "Pausiert" : "Aktiv"}</span></div>
-      <div class="fproj-m"><span>${icon("clock")}${p.per_day || 0} Videos/Tag</span><span>${icon("spark")}${esc(p.style || "Style offen")}</span><span>${icon("inbox")}${n} in der Queue</span></div>
-      <div class="fproj-acc">${acc.join("") || `<span class="hint">Noch keine Accounts verknüpft</span>`}<button class="btn sm ghost fadd" data-f="addacc" data-p="${esc(p.id)}">${icon("plus")}Account</button></div>
-      ${p.watermark?.file ? `<div class="fproj-wm">${fWmImg(p)}<span>Wasserzeichen ${esc(FWPOS[p.watermark.pos] || "")}${p.watermark.claim !== false && fClaim(p) ? " · " + esc(fClaim(p)) : ""}</span></div>` : ""}
-      <div class="fproj-f">${qs.length ? `<button class="btn sm fchat-b" data-f="chat" data-id="${esc(qs[0].id)}">${icon("chat")}${qs.length} ${qs.length === 1 ? "Rückfrage" : "Rückfragen"}</button>` : ""}<span class="spacer"></span><button class="btn sm" data-f="idea" data-p="${esc(p.id)}">${icon("plus")}Idea</button><button class="btn sm ghost" data-f="pedit" data-p="${esc(p.id)}">${icon("gear")}Bearbeiten</button></div></div>`;
+        <label class="botsw ${hasT ? "" : "dis"}" title="${hasT ? (on ? "Bot ist an: erstellt Videos zu den eingestellten Zeiten" : "Bot einschalten") : "Trag zuerst Zeiten ein (Bearbeiten), dann kannst du den Bot aktivieren"}"><input type="checkbox" data-f="botswitch" data-p="${esc(p.id)}" ${on ? "checked" : ""} ${hasT ? "" : "disabled"}><i></i><span>${on ? "Aktiv" : "Aktivieren"}</span></label></div>
+      <div class="fproj-stats">${stat("queue", fCount(p.id, "idea") + fCount(p.id, "script"), "Ideas")}${stat("review", rev.length, "im Review", "warn")}${stat("queue", fCount(p.id, "approved"), "approved", "ok")}${stat("queue", fCount(p.id, "done"), "fertig", "ok")}</div>
+      <div class="fproj-sched"><span class="k">${icon("clock")}${hasT ? "Erstellt um" : "Keine Zeiten"}</span>${hasT ? `<div class="ftimes">${fTimeChips(p)}</div>${on ? `<span class="hint">Nächste: ${fNextSlot(p)} Uhr</span>` : `<span class="hint">Bot ist aus</span>`}` : `<span class="hint">Ohne Zeiten erstellst du Videos per Button. Zeiten stellst du unter Bearbeiten ein.</span>`}</div>
+      <div class="fproj-acc">${accs.join("") || `<span class="hint">Noch keine Accounts verknüpft</span>`}<button class="btn sm ghost fadd" data-f="addacc" data-p="${esc(p.id)}">${icon("plus")}Account</button></div>
+      <div class="fproj-wm">${p.watermark?.file ? fWmImg(p) : ""}<span>Wasserzeichen: ${p.watermark?.file ? "Logo" : ""}${p.watermark?.file && p.watermark.claim !== false && claim ? " + " : ""}${(!p.watermark?.file || p.watermark.claim !== false) ? (claim ? esc(claim) : p.watermark?.file ? "" : "@name, sobald ein Account verknüpft ist") : ""}</span></div>
+      ${rev.length ? `<div class="fproj-rev"><div class="k">${icon("inbox")}Wartet auf dich</div>${rev.slice(0, 3).map(q => `<div class="frev"><div class="frev-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc((q.hook || "").slice(0, 80))}</span></div><button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}" title="Reject">${icon("x")}</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button></div>`).join("")}${rev.length > 3 ? `<button class="btn sm ghost" data-f="view" data-v="review">+ ${rev.length - 3} weitere im Review</button>` : ""}</div>` : ""}
+      <div class="fproj-f">${qs.length ? `<button class="btn sm fchat-b" data-f="chat" data-id="${esc(qs[0].id)}">${icon("chat")}${qs.length} ${qs.length === 1 ? "Rückfrage" : "Rückfragen"}</button>` : ""}<span class="spacer"></span><button class="btn sm ghost" data-f="idea" data-p="${esc(p.id)}">${icon("plus")}Idea</button><button class="btn sm ghost" data-f="pedit" data-p="${esc(p.id)}">${icon("gear")}Bearbeiten</button><button class="btn accent" data-f="gennow" data-p="${esc(p.id)}">${icon("spark")}Jetzt erstellen</button></div></div>`;
   };
-  return `<div class="hero"><div><h1>Projects</h1><p>Ein Project ist eine Marke: ein Thema, ein Style und die Accounts, auf die die Videos gehen.</p></div><div class="spacer"></div>
+  return `<div class="hero"><div><h1>Projects</h1><p>Ein Project ist eine Marke: Thema, Style, Zeiten und die Accounts. Der Bot erstellt Videos, du prüfst sie im Review.</p></div><div class="spacer"></div>
     <button class="btn accent" data-f="pedit">${icon("plus")}Neues Project</button></div>
     ${FG.projects.length ? `<div class="fprojs">${FG.projects.map(card).join("")}</div>` : `<div class="panel empty">Noch kein Project. Klick auf „Neues Project“.</div>`}`;
 }
 const U2 = k => /^S\d+$/.test(k) ? "T" + k.slice(1) : k;
 
-function fQueueView() {
-  const order = Object.keys(FSTAT), f = FG.filter;
+function fQueueView(reviewOnly) {
+  const order = Object.keys(FSTAT), f = reviewOnly ? "review" : FG.filter;
   const list = FG.queue.filter(q => f === "all" ? q.status !== "rejected" : q.status === f)
     .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || (b.updated || "").localeCompare(a.updated || ""));
   const chip = (k, t) => `<button data-f="filter" data-k="${k}" class="${f === k ? "on" : ""}">${t} <em>${k === "all" ? FG.queue.filter(q => q.status !== "rejected").length : FG.queue.filter(q => q.status === k).length}</em></button>`;
+  if (reviewOnly) return `<div class="hero"><div><h1>Review</h1><p>Hier stoppt alles. Approve schickt das Video in die Slidewise-Queue des verknüpften Accounts, Slidewise lädt zu dessen Zeiten hoch.</p></div><div class="spacer"></div></div>
+    <div class="panel">${list.map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
   return `<div class="hero"><div><h1>Queue</h1><p>Idea → Script → Review → Approved → Done. Nur was du approvest, wird später gerendert und gepostet.</p></div><div class="spacer"></div>
     <button class="btn accent" data-f="idea" ${FG.projects.length ? "" : "disabled title='Zuerst ein Project anlegen'"}>${icon("plus")}Neue Idea</button></div>
     <div class="seg fseg">${chip("all", "Alle")}${order.map(k => chip(k, FSTAT[k].label)).join("")}</div>
@@ -168,8 +185,8 @@ function fSettingsView() {
 /* ---------- Fenster ---------- */
 const FCOLORS = ["#ff6a1a", "#ffb020", "#ff3d5a", "#12a39a", "#3d7bf0", "#9b51e0", "#2bb673", "#e2445c"];
 function fProjectModal(id) {
-  const p = id ? fProj(id) : {mode: "content", per_day: 3, active: true, auto: true, accounts: {}, color: FCOLORS[FG.projects.length % FCOLORS.length]};
-  FG.wmEdit = {file: p.watermark?.file || "", pos: p.watermark?.pos || "tr", claim: p.watermark?.claim !== false, newFile: null, url: null};
+  const p = id ? fProj(id) : {mode: "content", times: [], bot_on: false, accounts: {}, color: FCOLORS[FG.projects.length % FCOLORS.length]};
+  FG.wmEdit = {file: p.watermark?.file || "", claim: p.watermark?.claim !== false, newFile: null, url: null};
   const opts = (pre, keyPre, sel) => `<option value="">–</option>` + Array.from({length: 10}, (_, i) => `<option value="${keyPre}${i + 1}" ${sel === keyPre + (i + 1) ? "selected" : ""}>${pre}${i + 1}</option>`).join("");
   $("#modal").innerHTML = `<div class="box wide"><div class="mh"><b>${id ? `„${esc(p.name)}“ bearbeiten` : "Neues Project"}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <form class="mb form" id="fProjForm" data-id="${esc(id || "")}">
@@ -178,7 +195,10 @@ function fProjectModal(id) {
           <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
       <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
         <div class="field"><label>Style</label><input class="input" name="style" value="${esc(p.style || "")}" placeholder="z. B. Clean motion graphics, dark"></div></div>
-      <div class="row2"><div class="field"><label>Videos pro Tag</label><input class="input" name="per_day" type="number" min="0" max="10" value="${esc(p.per_day ?? 3)}"></div>
+      <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
+          <div id="fTimes">${(p.times || []).filter(fValidT).sort().map(fTimeRow).join("")}</div>
+          <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
+          <div class="hint">z. B. dreimal 08:00 oder 10:00, 12:00, 14:00. Zu jeder Zeit nimmt der Bot die älteste Idea von dir, sonst erfindet Claude selbst eine. Ohne Zeiten startest du Videos per Button.</div></div>
         <div class="field"><label>Farbe</label><div class="fcolors">${FCOLORS.map(c => `<label><input type="radio" name="color" value="${c}" ${p.color === c ? "checked" : ""}><i style="background:${c}"></i></label>`).join("")}</div></div></div>
       <div class="field fad-only"><label>Produkt</label><input class="input" name="product" value="${esc(p.product || "")}" placeholder="z. B. Magnetic phone holder"><div class="hint">Wofür die Ad-Stories werben. Kann auch später rein.</div></div>
       <div class="field"><label>Verknüpfte Accounts <span class="hint">(geht auch später über „+ Account“)</span></label><div class="row3">
@@ -186,13 +206,12 @@ function fProjectModal(id) {
         <div class="fad-hide"><span class="hint">YouTube</span>${fPicker("yt", p.accounts?.yt)}</div>
         <div class="fad-hide"><span class="hint">Instagram</span>${fPicker("ig", p.accounts?.ig)}</div></div></div>
       ${fWmEditor(p, id)}
-      <label class="fcheck"><input type="checkbox" name="auto" ${p.auto !== false ? "checked" : ""}> <b>AUTO</b> <span class="hint" style="margin:0">Claude schreibt Scripts für neue Ideas selbst und fragt nur nach, wenn etwas unklar ist. Alles landet im Review.</span></label>
-      <label class="fcheck"><input type="checkbox" name="active" ${p.active !== false ? "checked" : ""}> Aktiv</label>
       <div class="mf">${id ? `<button type="button" class="btn danger" data-f="pdel" data-p="${esc(id)}">${icon("trash")}Löschen</button>` : "<span></span>"}
         <div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div></div>
     </form></div>`;
   $("#modal").classList.add("on"); fModeSync();
 }
+const fTimeRow = t => `<div class="ftrow"><input class="input" type="time" name="tm" value="${esc(t || "")}" required><button type="button" class="btn icon ghost" data-f="deltime" title="Entfernen">${icon("x")}</button></div>`;
 function fModeSync() { const ad = $("#fMode .on")?.dataset.m === "ad"; document.querySelectorAll("#fProjForm .fad-hide").forEach(x => x.style.display = ad ? "none" : ""); document.querySelectorAll("#fProjForm .fad-only").forEach(x => x.style.display = ad ? "" : "none"); fWmPreview(); }
 
 function fIdeaModal(pid) {
@@ -200,7 +219,7 @@ function fIdeaModal(pid) {
     <form class="mb form" id="fIdeaForm">
       <div class="field"><label>Project</label><select class="select" name="project">${FG.projects.map(p => `<option value="${esc(p.id)}" ${p.id === pid ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></div>
       <div class="field"><label>Titel / Idee</label><input class="input" name="title" required placeholder="z. B. How does ChatGPT actually work?"></div>
-      <div class="hint">Bei Projects mit AUTO schreibt Claude danach das Script selbst und meldet sich nur, wenn etwas unklar ist.</div>
+      <div class="hint">Die Idea wartet, bis der Bot sie zu einer der Zeiten nimmt (älteste zuerst). Mit „Schreiben“ in der Liste legt Claude sofort los. Alles stoppt im Review.</div>
       <div class="mf"><span></span><div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("plus")}Hinzufügen</button></div></div>
     </form></div>`;
   $("#modal").classList.add("on"); setTimeout(() => $("#fIdeaForm [name=title]")?.focus(), 50);
@@ -256,11 +275,14 @@ function fLimitModal(step, val) {
 
 /* ---------- Aktionen ---------- */
 const fNow = () => new Date().toISOString();
+function fHandoff(q) {   // Ziel-Account für die Slidewise-Queue (TikTok); das Hochladen übernimmt Slidewise zu den Zeiten des Accounts
+  const acc = fProj(q.project)?.accounts?.tt; return acc ? fAcc("tt", acc).label : "";
+}
 async function fSetStatus(id, status, btn, msg) {
-  const q = fItem(id); if (!q) return; const old = q.status;
-  q.status = status; q.updated = fNow();
+  const q = fItem(id); if (!q) return; const old = q.status, oldH = q.handoff;
+  q.status = status; q.updated = fNow(); if (status === "approved") q.handoff = fHandoff(q) || ""; else delete q.handoff;
   const ok = await busy(btn, async () => { await forgeSave(["queue"], `${q.title} → ${status}`); return true; });
-  if (!ok) { q.status = old; return; }
+  if (!ok) { q.status = old; q.handoff = oldH; return; }
   if (msg) toast(msg); closeModal(); render();
 }
 
@@ -281,7 +303,7 @@ document.addEventListener("click", e => {
     try { await forgeSave(["settings"], `Daily Limit ${old} → ${v} $`); } catch (err) { FG.settings.daily_limit = old; throw err; }
     closeModal(); toast(`Daily Limit ist jetzt ${fMoney(v)} pro Tag.`); render();
   });
-  if (f === "approve") return fSetStatus(id, "approved", el, "Approved. Wird gerendert, sobald das Rendern eingebaut ist.");
+  if (f === "approve") return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Geht in die Queue von ${fHandoff(fItem(id))}, sobald das Rendern eingebaut ist.` : "Approved. Verknüpf noch einen TikTok-Account, damit es in dessen Queue geht.");
   if (f === "reject") return fSetStatus(id, "rejected", el, "Rejected.");
   if (f === "toreview") return fSetStatus(id, "review", el, "Liegt jetzt im Review.");
   if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
@@ -311,13 +333,14 @@ document.addEventListener("submit", async e => {
     if (form.id === "fProjForm") {
       const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
       const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), style: String(fd.get("style")).trim(),
-        per_day: Math.max(0, Math.min(10, parseInt(fd.get("per_day"), 10) || 0)), color: fd.get("color") || FCOLORS[0], active: fd.get("active") === "on",
+        times: fd.getAll("tm").map(x => String(x)).filter(fValidT).sort().slice(0, 12), color: fd.get("color") || FCOLORS[0],
         accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: "English",
-        product: String(fd.get("product") || "").trim(), auto: fd.get("auto") === "on"};
+        product: String(fd.get("product") || "").trim()};
+      if (!id) data.bot_on = false; if (!data.times.length) data.bot_on = false;
       const pid = id || fid("p_"), W = FG.wmEdit, extra = [];
       if (W.newFile) { const ext = (W.newFile.name.match(/\.(png|jpe?g|webp|svg)$/i)?.[1] || "png").toLowerCase(); W.file = `forge/watermarks/${pid}.${ext}`; extra.push({path: W.file, b64: await readFile(W.newFile)}); FG.wmLocal[pid] = W.url; }
       if (!W.file && fProj(pid)?.watermark?.file) extra.push({path: fProj(pid).watermark.file, del: true});
-      data.watermark = W.file ? {file: W.file, pos: W.pos, claim: W.claim} : null;
+      data.watermark = W.file ? {file: W.file, pos: FWM_POS, claim: W.claim} : null;
       if (id) Object.assign(fProj(id), data, {updated: fNow()}); else FG.projects.push({id: pid, ...data, created: fNow()});
       if (data.watermark) data.watermark.claim_text = fClaim(fProj(pid));
       await forgeSave(["projects"], `Project ${data.name} ${id ? "geändert" : "angelegt"}`, extra);
@@ -325,8 +348,8 @@ document.addEventListener("submit", async e => {
     }
     if (form.id === "fIdeaForm") {
       FG.queue.push({id: fid("q_"), project: fd.get("project"), title: String(fd.get("title")).trim(), status: "idea", hook: "", scenes: [], voiceover: "", created: fNow(), updated: fNow()});
-      await forgeSave(["queue"], `Idea „${fd.get("title")}“`); const au = fProj(fd.get("project"))?.auto !== false;
-      toast(au ? "Idea gespeichert. Claude schreibt das Script, dauert etwa 1–2 Minuten." : "Idea gespeichert."); closeModal(); render(); if (au) forgeSoon();
+      await forgeSave(["queue"], `Idea „${fd.get("title")}“`);
+      toast("Idea gespeichert. Der Bot nimmt sie beim nächsten Slot, oder klick auf „Schreiben“."); closeModal(); render();
     }
     if (form.id === "fScriptForm") {
       const q = fItem(form.dataset.id), go = btn?.value || "save";
@@ -334,7 +357,7 @@ document.addEventListener("submit", async e => {
       Object.assign(q, {title: String(fd.get("title") ?? q.title).trim(), hook: String(fd.get("hook") ?? "").trim(), voiceover: String(fd.get("voiceover") ?? "").trim(),
         scenes: sv.map((v, i) => ({visual: v.trim(), text: (stx[i] || "").trim()})).filter(s => s.visual || s.text), updated: fNow()});
       if (q.status === "idea" && (q.hook || q.scenes.length || q.voiceover)) q.status = "script";
-      if (go === "review") q.status = "review"; if (go === "approve") q.status = "approved";
+      if (go === "review") q.status = "review"; if (go === "approve") { q.status = "approved"; q.handoff = fHandoff(q) || ""; }
       await forgeSave(["queue"], `Script „${q.title}“${go !== "save" ? " → " + q.status : ""}`);
       toast(go === "approve" ? "Approved." : go === "review" ? "Liegt jetzt im Review." : "Script gespeichert."); closeModal(); render();
     }
@@ -393,7 +416,9 @@ function fAddAccModal(pid) {
 }
 
 /* Wasserzeichen: Logo per Drag & Drop, @-Name automatisch dazu, Position frei wählbar */
-const FWPOS = {tl: "oben links", tc: "oben mittig", tr: "oben rechts", ml: "Mitte links", mc: "Mitte", mr: "Mitte rechts", bl: "unten links", bc: "unten mittig", br: "unten rechts"};
+/* V1.12: feste Stelle, keine Auswahl mehr. Oben links am Rand (3,5 % vom linken, 4,5 % vom oberen Rand), klein, ca. 55 % deckend.
+   Logo-Höhe ≈ 2,6 % der Bildhöhe, @name ≈ 1,9 %. Ohne Logo steht nur der @name da. Gilt für alle Videos gleich. */
+const FWM_POS = "tl";
 function fClaim(p) {
   const k = ["tt", "yt", "ig"].find(x => p?.accounts?.[x]); if (!k) return "";
   const a = fAcc(k, p.accounts[k]); return a.user ? "@" + a.user : a.name ? "@" + a.name.replace(/\s+/g, "").toLowerCase() : "";
@@ -411,18 +436,18 @@ function fWmEditor(p, id) {
       <label class="fwm-drop ${src ? "has" : ""}" id="fWmDrop"><input type="file" id="fWmFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
         ${src ? `<img src="${esc(src)}" alt="">` : icon("upload")}<span>${src ? "Neues Bild hierher ziehen oder klicken" : "Logo hierher ziehen oder klicken (PNG mit transparentem Hintergrund ist ideal)"}</span></label>
       ${src ? `<button type="button" class="btn sm ghost danger" data-f="wmdel">${icon("trash")}Entfernen</button>` : ""}
-      <label class="fcheck"><input type="checkbox" id="fWmClaim" ${W.claim ? "checked" : ""}> @-Name automatisch dazu <span class="hint" id="fWmClaimTxt" style="margin:0"></span></label>
-      <div><span class="hint">Position</span><div class="fwm-pos">${Object.keys(FWPOS).map(k => `<button type="button" data-f="wmpos" data-k="${k}" class="${W.pos === k ? "on" : ""}" title="${FWPOS[k]}"></button>`).join("")}</div></div>
+      <label class="fcheck"><input type="checkbox" id="fWmClaim" ${W.claim ? "checked" : ""}> ${W.file || W.url ? "@-Name zusätzlich zum Logo" : "@-Name als Wasserzeichen"} <span class="hint" id="fWmClaimTxt" style="margin:0"></span></label>
+      <div class="hint">Sitzt immer klein und fast unsichtbar oben links am Rand, bei allen Videos gleich. Ohne Logo steht nur der @name da.</div>
     </div>
     <div class="fwm-prev" id="fWmPrev"></div></div></div>`;
 }
 function fWmPreview() {
   const box = $("#fWmPrev"); if (!box || !FG.wmEdit) return;
-  const W = FG.wmEdit, id = $("#fProjForm")?.dataset.id, src = W.url || (W.file ? fWmSrc(id, W.file) : ""), claim = W.claim ? fClaimLive() : "";
+  const W = FG.wmEdit, id = $("#fProjForm")?.dataset.id, src = W.url || (W.file ? fWmSrc(id, W.file) : ""), claim = (W.claim || !src) ? fClaimLive() : "";
   const c = $("#fProjForm input[name=color]:checked")?.value || "#ff6a1a";
   const t = $("#fWmClaimTxt"); if (t) t.textContent = claim ? `(${claim})` : "(noch kein Account verknüpft)";
   box.style.setProperty("--pc", c);
-  box.innerHTML = `<div class="fwm-bg"></div>${src || claim ? `<div class="fwm-mark p-${W.pos}">${src ? `<img src="${esc(src)}" alt="">` : ""}${claim ? `<span>${esc(claim)}</span>` : ""}</div>` : `<div class="fwm-empty">Vorschau 9:16</div>`}`;
+  box.innerHTML = `<div class="fwm-bg"></div>${src || claim ? `<div class="fwm-mark">${src ? `<img src="${esc(src)}" alt="">` : ""}${claim ? `<span>${esc(claim)}</span>` : ""}</div>` : `<div class="fwm-empty">Vorschau 9:16</div>`}`;
 }
 function fWmSet(file) {
   if (!file || !/^image\//.test(file.type)) return toast("Bitte ein Bild (PNG, JPG, WebP oder SVG).", true);
@@ -439,15 +464,15 @@ document.addEventListener("drop", e => { const d = e.target.closest?.("#fWmDrop"
 /* Chat mit Claude pro Idea: Rückfragen beantworten, Korrekturen geben */
 const fItemQuestion = id => { const c = FG.chat[id] || [], l = c[c.length - 1]; return !!(l && l.role === "ai" && l.question && fItem(id)?.status === "idea"); };
 const fOpenQuestions = pid => FG.queue.filter(q => (!pid || q.project === pid) && fItemQuestion(q.id));
-const fWaiting = id => { const c = FG.chat[id] || [], l = c[c.length - 1]; return !!(l && l.role === "user") || (fItem(id)?.status === "idea" && fProj(fItem(id)?.project)?.auto !== false && !fItemQuestion(id)); };
+const fWaiting = id => { const c = FG.chat[id] || [], l = c[c.length - 1]; return !!(l && l.role === "user") || (fItem(id)?.status === "idea" && !!fItem(id)?.go && !fItemQuestion(id)); };
 function fChatModal(id) {
   const q = fItem(id); if (!q) return; const p = fProj(q.project), msgs = FG.chat[id] || [];
   FG.chatOpen = id; localStorage.setItem("af.seen." + id, String(msgs.length));
   const bubble = m => `<div class="fmsg ${m.role === "user" ? "me" : "ai"}${m.question ? " q" : ""}"><div>${esc(m.text)}</div><span>${m.role === "user" ? "Du" : "Claude"} · ${esc(relTime(m.at))}</span></div>`;
   $("#modal").innerHTML = `<div class="box fchat"><div class="mh"><b>${icon("chat")} ${esc(q.title || "Idea")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
-    <div class="mb"><div class="hint" style="margin:0 0 8px">${esc(p?.name || "–")}${p?.auto === false ? " · AUTO ist für dieses Project aus" : ""}</div>
-      <div class="fmsgs" id="fMsgs">${msgs.map(bubble).join("") || `<div class="empty">Noch kein Gespräch. ${p?.auto !== false ? "Claude meldet sich hier, wenn etwas unklar ist." : ""} Du kannst auch selbst Korrekturen schreiben, z. B. „Hook kürzer“ oder „mehr Fakten“.</div>`}
-        ${fWaiting(id) && p?.auto !== false ? `<div class="fmsg ai typing"><div><i></i><i></i><i></i></div><span>Claude arbeitet, dauert 1–2 Minuten</span></div>` : ""}</div>
+    <div class="mb"><div class="hint" style="margin:0 0 8px">${esc(p?.name || "–")}</div>
+      <div class="fmsgs" id="fMsgs">${msgs.map(bubble).join("") || `<div class="empty">Noch kein Gespräch. Claude meldet sich hier, wenn etwas unklar ist. Du kannst auch selbst Korrekturen schreiben, z. B. „Hook kürzer“ oder „mehr Fakten“.</div>`}
+        ${fWaiting(id) ? `<div class="fmsg ai typing"><div><i></i><i></i><i></i></div><span>Claude arbeitet, dauert 1–2 Minuten</span></div>` : ""}</div>
       <form id="fChatForm" data-id="${esc(id)}" class="fchat-in"><input class="input" name="msg" autocomplete="off" placeholder="${fItemQuestion(id) ? "Antwort an Claude …" : "Korrektur oder Wunsch an Claude …"}" required><button class="btn accent" type="submit">${icon("send")}</button></form>
       ${q.status !== "idea" ? `<div style="margin-top:10px"><button class="btn sm" data-f="script" data-id="${esc(id)}">${icon("layers")}Script ansehen</button></div>` : ""}</div></div>`;
   $("#modal").classList.add("on"); fBell(); const m = $("#fMsgs"); m.scrollTop = m.scrollHeight; setTimeout(() => $("#fChatForm [name=msg]")?.focus(), 50);
@@ -521,8 +546,41 @@ document.addEventListener("click", e => {
   const f = el.dataset.f;
   if (f === "addacc") return fAddAccModal(el.dataset.p);
   if (f === "chat") return fChatModal(el.dataset.id);
-  if (f === "wmpos") { FG.wmEdit.pos = el.dataset.k; document.querySelectorAll(".fwm-pos button").forEach(b => b.classList.toggle("on", b === el)); return fWmPreview(); }
+  if (f === "addtime") { const b = $("#fTimes"); if (b.children.length >= 12) return; b.insertAdjacentHTML("beforeend", fTimeRow(b.lastElementChild?.querySelector("input")?.value || "10:00")); return; }
+  if (f === "deltime") return el.closest(".ftrow").remove();
+  if (f === "go") { const q = fItem(el.dataset.id); if (!q) return; q.go = true; q.updated = fNow();
+    return busy(el, async () => { try { await forgeSave(["queue"], `Schreiben: ${q.title}`); } catch (err) { delete q.go; throw err; } toast("Claude schreibt das Script, dauert etwa 1–2 Minuten."); render(); forgeSoon(); }); }
+  if (f === "gennow") return fGenModal(el.dataset.p);
+  if (f === "gengo") return fGenGo(el);
   if (f === "wmdel") { const W = FG.wmEdit; W.file = ""; W.newFile = null; W.url = null; const host = $("#fWmDrop").closest(".field"); host.outerHTML = fWmEditor({}, $("#fProjForm").dataset.id); return fWmPreview(); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) forgePoll(); });
 setInterval(forgePoll, 60000); setTimeout(forgePoll, 2500);
+
+/* ---------- V1.12: Bot pro Project: Aktivieren, Jetzt erstellen ---------- */
+document.addEventListener("change", async e => {
+  const el = e.target.closest?.("[data-f=botswitch]"); if (!el || !FORGE) return;
+  const p = fProj(el.dataset.p); if (!p) return; const old = !!p.bot_on; p.bot_on = el.checked; p.updated = fNow();
+  try { await forgeSave(["projects"], `Bot ${p.bot_on ? "an" : "aus"}: ${p.name}`); toast(p.bot_on ? `Bot für „${p.name}“ ist an. Nächste Generierung: ${fNextSlot(p)} Uhr.` : `Bot für „${p.name}“ ist aus.`); }
+  catch (err) { p.bot_on = old; toast(err.message || "Konnte nicht speichern.", true); }
+  render();
+});
+const fNextManual = pid => FG.queue.filter(q => q.project === pid && q.status === "idea" && !q.hook && !(q.scenes || []).length && !fItemQuestion(q.id)).sort((a, b) => (a.created || "").localeCompare(b.created || ""))[0];
+function fGenModal(pid) {
+  const p = fProj(pid); if (!p) return; const idea = fNextManual(pid), pend = p.gen_req && fWaitingGen(p);
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Jetzt erstellen</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb"><p style="margin:0 0 8px">Soll <b>${esc(p.name)}</b> jetzt <b>1 Video</b> erstellen?</p>
+      <div class="fgen-idea">${idea ? `<span class="k">${icon("layers")}Nimmt deine Idea</span><b>${esc(idea.title)}</b>` : `<span class="k">${icon("spark")}Keine eigene Idea da</span><b>Claude erfindet eine Idee und schreibt alles dazu</b>`}</div>
+      <p class="hint" style="margin:10px 0 14px">Kostet etwa 0,02 bis 0,05 $ und zählt ins Daily Limit. Dauert 1–2 Minuten. Das Ergebnis landet im Review, nichts geht ohne dein Approve raus.${pend ? " Eine frühere Anfrage läuft noch." : ""}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-f="gengo" data-p="${esc(pid)}">${icon("check")}Ja, erstellen</button></div></div></div>`;
+  $("#modal").classList.add("on");
+}
+const fWaitingGen = p => p.gen_req && Date.now() - new Date(p.gen_req.at).getTime() < 5 * 60 * 1000;
+function fGenGo(btn) {
+  const p = fProj(btn.dataset.p); if (!p) return;
+  return busy(btn, async () => {
+    const old = p.gen_req; p.gen_req = {id: fid("g_"), at: fNow()}; p.updated = fNow();
+    try { await forgeSave(["projects"], `Jetzt erstellen: ${p.name}`); } catch (err) { p.gen_req = old; throw err; }
+    closeModal(); toast("Läuft. Claude schreibt das Video, in 1–2 Minuten liegt es im Review."); render(); forgeSoon();
+  });
+}
