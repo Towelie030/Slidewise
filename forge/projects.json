@@ -23,8 +23,12 @@
       "claim": true,
       "claim_text": ""
     },
-    "updated": "2026-12-06T22:10:09.898Z",
+    "updated": "2026-12-06T22:10:19.657Z",
     "times": [],
-    "bot_on": false
+    "bot_on": false,
+    "gen_req": {
+      "id": "g_mxcead8pg7z1",
+      "at": "2026-12-06T22:10:19.657Z"
+    }
   }
 ]
