@@ -40,6 +40,7 @@ async function forgeLoad() {
     forgeSecrets(); forgeAccounts();
   } catch (e) { FG.error = e.message || String(e); }
   FG.loading = false; if (FORGE) render();
+  if (document.getElementById("fStyleBox")) { const pid = FG.styleOpen; if (pid) fStyleModal(pid); }
 }
 async function forgeSecrets() {   // nur die Namen; GitHub gibt Werte nie heraus. Braucht Token-Recht "Secrets: read".
   try { FG.secrets = new Set(((await gh(`${R()}/actions/secrets?per_page=100`)).secrets || []).map(s => s.name)); }
@@ -219,7 +220,7 @@ function fProjectModal(id) {
           <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
       <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
         <div class="field"><label>Style</label><input class="input" name="style" value="${esc(p.style || "")}" placeholder="${esc(FG.styles?.[id]?.style || "Leer lassen: Claude wählt einen Cartoon-Style passend zum Thema")}">
-          <div class="hint">${FG.styles?.[id] && !p.style ? "Von Claude gewählt (bleibt für alle Videos): " + esc(FG.styles[id].style) : "Alle Videos sind im Cartoon-Look, ein Style pro Project."}</div></div></div>
+          ${id ? `<button type="button" class="btn sm" style="margin-top:6px" data-f="styles" data-p="${esc(id)}">${icon("spark")}Designs vorschlagen lassen</button>` : ""}<div class="hint">${FG.styles?.[id] && !p.style ? "Von Claude gewählt (bleibt für alle Videos): " + esc(FG.styles[id].style) : "Alle Videos sind im Cartoon-Look, ein Style pro Project."}</div></div></div>
       <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
           <div id="fTimes">${(p.times || []).filter(fValidT).sort().map(fTimeRow).join("")}</div>
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
@@ -592,6 +593,9 @@ document.addEventListener("click", e => {
     return busy(el, async () => { try { await forgeSave(["queue"], `Schreiben: ${q.title}`); } catch (err) { delete q.go; throw err; } toast("Claude schreibt das Script, dauert etwa 1–2 Minuten."); render(); forgeSoon(); }); }
   if (f === "gennow") return fGenModal(el.dataset.p);
   if (f === "gengo") return fGenGo(el);
+  if (f === "styles") return fStyleModal(el.dataset.p);
+  if (f === "styreq") return fStyleReq(el);
+  if (f === "stypick") return fStylePick(el);
   if (f === "wmdel") { const W = FG.wmEdit; W.file = ""; W.newFile = null; W.url = null; const host = $("#fWmDrop").closest(".field"); host.outerHTML = fWmEditor({}, $("#fProjForm").dataset.id); return fWmPreview(); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) forgePoll(); });
@@ -614,6 +618,34 @@ function fGenModal(pid) {
       <p class="hint" style="margin:10px 0 14px">Kostet etwa 0,02 bis 0,05 $ und zählt ins Daily Limit. Dauert 1–2 Minuten. Das Ergebnis landet im Review, nichts geht ohne dein Approve raus.${pend ? " Eine frühere Anfrage läuft noch." : ""}</p>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-f="gengo" data-p="${esc(pid)}">${icon("check")}Ja, erstellen</button></div></div></div>`;
   $("#modal").classList.add("on");
+}
+const fStyleWaiting = p => p.style_req && Date.now() - new Date(p.style_req.at).getTime() < 6 * 60 * 1000 && FG.styles?.[p.id]?.req !== p.style_req.id;
+function fStyleModal(pid) {
+  const p = fProj(pid); if (!p) return; FG.styleOpen = pid; const S = FG.styles?.[pid] || {}, opts = p.style_req && S.req === p.style_req.id ? (S.options || []) : [], wait = fStyleWaiting(p);
+  const cards = opts.map((o, i) => `<div class="fsty ${p.style === o.style ? "on" : ""}"><div class="fsty-c">${(o.colors || []).map(c => `<i style="background:${esc(c)}"></i>`).join("")}</div>
+      <b>${esc(o.name)}</b><p>${esc(o.style)}</p><button class="btn ${p.style === o.style ? "" : "accent"} sm" data-f="stypick" data-p="${esc(pid)}" data-i="${i}">${icon("check")}${p.style === o.style ? "Gewählt" : "Das nehme ich"}</button></div>`).join("");
+  $("#modal").innerHTML = `<div class="box wide" id="fStyleBox"><div class="mh"><b>Cartoon-Style für „${esc(p.name)}“</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb">${p.style ? `<p style="margin:0 0 10px"><span class="hint">Aktuell:</span> ${esc(p.style_name ? p.style_name + ": " : "")}${esc(p.style)}</p>` : `<p class="hint" style="margin:0 0 10px">Noch kein Style gewählt. Mit einem festen Style weiß Claude genau, wie jedes Video aussehen soll.</p>`}
+      ${wait ? `<div class="empty">Claude überlegt sich drei Designs … das dauert etwa eine Minute.</div>` : cards ? `<div class="fsty-g">${cards}</div>` : ""}
+      <p class="hint" style="margin:12px 0">Claude nutzt Name, Thema, Produkt und deine bisherigen Ideas. Kostet etwa 0,01 $.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Schließen</button><button class="btn ${cards || wait ? "" : "accent"}" data-f="styreq" data-p="${esc(pid)}" ${wait ? "disabled" : ""}>${icon("spark")}${cards ? "Neue Vorschläge" : "Drei Designs vorschlagen"}</button></div></div></div>`;
+  $("#modal").classList.add("on");
+}
+function fStyleReq(btn) {
+  const p = fProj(btn.dataset.p); if (!p) return;
+  return busy(btn, async () => {
+    const old = p.style_req; p.style_req = {id: fid("s_"), at: fNow()}; p.updated = fNow();
+    try { await forgeSave(["projects"], `Style-Vorschläge: ${p.name}`); } catch (err) { p.style_req = old; throw err; }
+    fStyleModal(p.id); forgeSoon();
+  });
+}
+function fStylePick(btn) {
+  const p = fProj(btn.dataset.p), o = ((FG.styles?.[p?.id] || {}).options || [])[+btn.dataset.i]; if (!p || !o) return;
+  return busy(btn, async () => {
+    const old = [p.style, p.style_name]; p.style = o.style; p.style_name = o.name; p.updated = fNow();
+    try { await forgeSave(["projects"], `Style gewählt: ${p.name}, ${o.name}`); } catch (err) { [p.style, p.style_name] = old; throw err; }
+    toast(`„${o.name}“ ist jetzt der Style von ${p.name}.`); closeModal(); render();
+  });
 }
 const fWaitingGen = p => p.gen_req && Date.now() - new Date(p.gen_req.at).getTime() < 5 * 60 * 1000;
 function fGenGo(btn) {

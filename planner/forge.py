@@ -139,6 +139,36 @@ def ask_claude(project, item, chat, titles=()):
     return data, cost
 
 
+STYLE_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["options"],
+    "properties": {"options": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["name", "style", "colors"],
+        "properties": {"name": {"type": "string"}, "style": {"type": "string"},
+                       "colors": {"type": "array", "items": {"type": "string"}}}}}}}
+
+STYLE_RULES = """You are an art director for short faceless vertical cartoon videos. Propose exactly THREE clearly different
+cartoon styles for the project below. Each must suit its topic and audience and work for every video of the project.
+For each: "name" = 2-3 words, English; "style" = 30-45 words, English, usable directly as an image-generation style phrase:
+look (flat vector, chunky 3D clay, retro comic, paper-cut, doodle ...), line work, shading, character/object design, mood,
+background treatment; "colors" = exactly 3 hex colours (#rrggbb) of the palette. No text or letters in the images."""
+
+
+def propose_styles(project, titles):
+    import anthropic
+    lines = [f"Project: {project.get('name', '')}", f"Mode: {project.get('mode', 'content')}", f"Niche / topic: {project.get('niche') or '-'}",
+             f"Product: {project.get('product') or '-'}", f"Current style: {project.get('style') or 'none'}",
+             "Existing ideas: " + (" | ".join(titles[-15:]) or "none yet")]
+    resp = anthropic.Anthropic().messages.create(
+        model=MODEL, max_tokens=2000, system=STYLE_RULES,
+        output_config={"format": {"type": "json_schema", "schema": STYLE_SCHEMA}},
+        messages=[{"role": "user", "content": "\n".join(lines)}])
+    cost = resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
+    data = json.loads(next(b.text for b in resp.content if b.type == "text"))
+    opts = [{"name": o["name"].strip()[:40], "style": o["style"].strip()[:500],
+             "colors": [c for c in o["colors"] if isinstance(c, str) and len(c) == 7 and c.startswith("#")][:3]} for o in data["options"]][:3]
+    return opts, cost
+
+
 def needs_work(item, chat):
     """Hans hat im Chat zuletzt geschrieben (Antwort/Korrektur), oder er hat bei der Idea "Schreiben" geklickt."""
     if item.get("status") not in ("idea", "script", "review"):
@@ -181,7 +211,7 @@ def main():
     projects = {p["id"]: p for p in read("projects.json", [])}
     styles = read("styles.json", {})   # von Claude gewählter Cartoon-Style pro Project (bleibt für alle Videos)
     for p in projects.values():
-        if not (p.get("style") or "").strip() and styles.get(p["id"]):
+        if not (p.get("style") or "").strip() and styles.get(p["id"], {}).get("style"):
             p["style"] = styles[p["id"]]["style"]
     queue = read("queue.json", [])
     chats = read("chat.json", {})
@@ -211,6 +241,28 @@ def main():
             else:
                 taken.add(item["id"])
             todo.append((item, mark))
+
+    # 1b) Style-Vorschläge ("Designs vorschlagen lassen")
+    settings_changed = False
+    sreqs = [p for p in projects.values() if (p.get("style_req") or {}).get("id") and styles.get(p["id"], {}).get("req") != p["style_req"]["id"]]
+    if sreqs and os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        titles0 = [q.get("title", "") for q in queue if q.get("title")]
+        for p in sreqs[:3]:
+            try:
+                opts, cost = propose_styles(p, titles0)
+            except Exception as e:
+                status["problems"].append({"type": "error", "text": f"Style-Vorschläge für „{p.get('name')}“: {e}"[:300]})
+                continue
+            spent[today] = round(spent.get(today, 0) + cost, 4)
+            styles.setdefault(p["id"], {})["options"] = opts
+            styles[p["id"]]["req"] = p["style_req"]["id"]
+            write("styles.json", styles)
+            settings_changed = True
+            print(f"{p.get('name')}: 3 Style-Vorschläge ({cost:.3f} $)")
+        if settings_changed:
+            write("settings.json", settings)
+    elif sreqs:
+        status["problems"].append({"type": "key", "text": "ANTHROPIC_API_KEY fehlt: Claude kann keine Style-Vorschläge machen."})
 
     if not todo:
         print("Nichts zu tun")
@@ -244,7 +296,7 @@ def main():
         pr = projects[item["project"]]
         if data.get("style", "").strip() and not (pr.get("style") or "").strip():
             pr["style"] = data["style"].strip()[:400]
-            styles[pr["id"]] = {"style": pr["style"], "at": now()}
+            styles.setdefault(pr["id"], {}).update({"style": pr["style"], "at": now()})
             write("styles.json", styles)
         item.pop("go", None)
         if data["kind"] == "question" and data["question"].strip() and not invented:
