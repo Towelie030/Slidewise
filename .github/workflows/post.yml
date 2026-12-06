@@ -23,10 +23,6 @@ on:
         description: "Rapid Fire: so viele Entwürfe am Stück (1-5, nur zusammen mit Account)"
         required: false
         default: "1"
-      limit_ignorieren:
-        description: "Test: eigene 5-pro-24h-Sperre ignorieren und TikTok entscheiden lassen"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -60,7 +56,6 @@ jobs:
           THEME: ${{ inputs.theme }}
           ACCOUNT: ${{ inputs.account }}
           ANZAHL: ${{ inputs.anzahl }}
-          LIMIT_IGNORIEREN: ${{ inputs.limit_ignorieren && '1' || '0' }}
         run: python post.py
       - name: Statistiken abrufen
         if: always()

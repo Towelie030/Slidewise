@@ -23,8 +23,9 @@ try:
     COUNT = max(1, min(5, int(os.environ.get("ANZAHL", "1") or 1)))
 except ValueError:
     COUNT = 1
-DAILY_LIMIT = 5   # TikTok: max. 5 offene Entwürfe pro 24 h
-TRY_ANYWAY = os.environ.get("LIMIT_IGNORIEREN", "") in ("1", "true")   # Test: eigene 5er-Sperre überspringen, TikTok entscheidet
+DAILY_LIMIT = 5   # TikTok: max. 5 NOCH NICHT VERÖFFENTLICHTE Entwürfe pro 24 h – das prüft TikTok selbst.
+# Getestet 2026-12-06: Nach dem Veröffentlichen nimmt TikTok wieder neue an. Deshalb keine eigene Sperre mehr;
+# lehnt TikTok ab (spam_risk_too_many_pending_share), hören wir für diesen Account auf und versuchen es später.
 
 
 def sent_last_24h(posted, now):
@@ -173,32 +174,22 @@ if FORCE_ACCOUNT:
         raise SystemExit(f"Unbekannter Account '{FORCE_ACCOUNT}'. Vorhanden: {', '.join(accounts)}")
     targets = [FORCE_ACCOUNT]
 else:
-    targets = [a for a, c in accounts.items() if c.get("enabled", True) and due(c, load_posted(a), now)
-               and sent_last_24h(load_posted(a), now) < DAILY_LIMIT]
+    targets = [a for a, c in accounts.items() if c.get("enabled", True) and due(c, load_posted(a), now)]
     print("Fällig:", ", ".join(targets) or "keiner")
 
 errors = []
 for a in targets:
     try:
         n = COUNT if FORCE_ACCOUNT else 1
-        free = DAILY_LIMIT - sent_last_24h(load_posted(a), now)
-        if TRY_ANYWAY and FORCE_ACCOUNT:
-            print(f"[{a}] Test: eigene Sperre aus ({max(free, 0)} von {DAILY_LIMIT} laut Zähler frei), TikTok entscheidet selbst.")
-            free = n
-        if free <= 0:
-            print(f"[{a}] TikTok-Limit erreicht: schon {DAILY_LIMIT} Entwürfe in den letzten 24 Stunden. Später erneut versuchen.")
-            continue
-        if n > free:
-            print(f"[{a}] Nur noch {free} von {n} möglich (TikTok erlaubt {DAILY_LIMIT} Entwürfe pro 24 Stunden).")
-            n = free
         for i in range(n):
             if n > 1:
                 print(f"[{a}] Rapid Fire {i + 1}/{n}")
             if not post_one(a, accounts[a], accounts) or DRY:
                 break
     except Exception as e:                   # ein Account-Fehler stoppt die anderen nicht
-        if "pending_share" in str(e):
-            print(f"[{a}] TikTok sagt nein: Das Limit von {DAILY_LIMIT} offenen Entwürfen pro 24 Stunden gilt (auch nach dem Veröffentlichen).")
+        if "pending_share" in str(e):         # kein Fehler: Inbox voll, später erneut
+            print(f"[{a}] TikTok-Inbox voll: schon {DAILY_LIMIT} unveröffentlichte Entwürfe. Veröffentliche ein paar, dann geht es weiter.")
+            continue
         print(f"[{a}] FEHLER: {e}")
         errors.append(a)
 if errors:
