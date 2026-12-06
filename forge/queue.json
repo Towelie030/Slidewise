@@ -1,56 +1,5 @@
 [
   {
-    "id": "q_mxcd19alld8z",
-    "project": "p_mxcd0b6g55nt",
-    "title": "How a GPU Actually Works",
-    "status": "done",
-    "hook": "Your graphics card is basically an army of tiny workers.",
-    "scenes": [
-      {
-        "visual": "Dark circuit-board background with glowing cyan traces; a graphics card slides in from below and its cooler fades to transparent, revealing a glowing chip at the center",
-        "text": "What's inside a GPU?"
-      },
-      {
-        "visual": "Split screen on a circuit grid: left side shows a few large glowing cores labeled CPU, right side shows a dense grid of many small pulsing cores labeled GPU",
-        "text": "Few big cores vs. many small ones"
-      },
-      {
-        "visual": "A game frame zooms in until individual pixels appear as a grid; each pixel connects by a thin light trace to its own small core, and they all light up at the same moment",
-        "text": "Every pixel, calculated in parallel"
-      },
-      {
-        "visual": "A 3D wireframe triangle mesh of a car rotates; vertices snap into place, then triangles fill with flat color, then lighting and shadows sweep across",
-        "text": "Shapes → pixels → light"
-      },
-      {
-        "visual": "Data packets flow as glowing dots along circuit traces between the chip and memory blocks labeled VRAM surrounding it; the flow speeds up",
-        "text": "VRAM: the GPU's fast memory"
-      },
-      {
-        "visual": "The finished frame flashes onto a monitor, then frames stack rapidly like a flipbook, creating smooth motion of the car driving",
-        "text": "Done, then repeat, again and again"
-      },
-      {
-        "visual": "The same grid of cores now processes streams of numbers and a neural network diagram instead of pixels; traces glow purple",
-        "text": "Also powering AI"
-      },
-      {
-        "visual": "Camera pulls back from the glowing chip into the full circuit board, with the TechHow logo pulsing in the center",
-        "text": "Follow for more tech explained"
-      }
-    ],
-    "voiceover": "Your graphics card is basically an army of tiny workers. A CPU has a few big, smart cores that handle complex tasks one after another. A GPU takes a different approach: it has a huge number of small, simple cores. Why? Because an image is made of millions of pixels, and each one needs similar math. So the GPU splits up the work and calculates many pixels at the same time. First it builds 3D shapes from triangles, then it turns them into pixels, then it adds color, light and shadows. Its own super fast memory, called VRAM, keeps the textures and data close by. Then the finished frame goes to your screen, and the whole process repeats many times per second. That same parallel power is why GPUs are now used to train AI too. So, what do you use your GPU for most? Follow for more tech explained simply.",
-    "created": "2026-12-06T21:35:15.021Z",
-    "updated": "2026-12-06T22:51:56+00:00",
-    "auto": true,
-    "render": {
-      "stage": "done",
-      "pct": 100,
-      "at": "2026-12-06T22:51:56+00:00"
-    },
-    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_mxcd19alld8z.mp4"
-  },
-  {
     "id": "q_mxcgy58gm2di",
     "project": "p_mxcd0b6g55nt",
     "title": "How a Graphics Card Works",
