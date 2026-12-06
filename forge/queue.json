@@ -41,12 +41,12 @@
     ],
     "voiceover": "Your graphics card is basically an army of tiny workers. A CPU has a few big, smart cores that handle complex tasks one after another. A GPU takes a different approach: it has a huge number of small, simple cores. Why? Because an image is made of millions of pixels, and each one needs similar math. So the GPU splits up the work and calculates many pixels at the same time. First it builds 3D shapes from triangles, then it turns them into pixels, then it adds color, light and shadows. Its own super fast memory, called VRAM, keeps the textures and data close by. Then the finished frame goes to your screen, and the whole process repeats many times per second. That same parallel power is why GPUs are now used to train AI too. So, what do you use your GPU for most? Follow for more tech explained simply.",
     "created": "2026-12-06T21:35:15.021Z",
-    "updated": "2026-12-06T22:50:01+00:00",
+    "updated": "2026-12-06T22:50:20+00:00",
     "auto": true,
     "render": {
       "stage": "images",
-      "pct": 47,
-      "at": "2026-12-06T22:50:01+00:00"
+      "pct": 50,
+      "at": "2026-12-06T22:50:20+00:00"
     }
   },
   {
