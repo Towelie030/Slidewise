@@ -28,6 +28,9 @@
     "batches": {
       "bubble wrap v1": {
         "pausiert": true
+      },
+      "pop it v1": {
+        "pausiert": true
       }
     }
   },
@@ -53,11 +56,7 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 10000,
-    "batches": {
-      "pop it v1": {
-        "pausiert": true
-      }
-    }
+    "batches": {}
   },
   "S3": {
     "name": "",
