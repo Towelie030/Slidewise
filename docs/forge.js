@@ -103,6 +103,16 @@ function fVidCard(q) {
   return `<button class="fvid" data-f="play" data-id="${esc(q.id)}">${q.video_url ? `<video src="${esc(q.video_url)}#t=0.5" muted preload="metadata" playsinline></video>` : `<div class="fvid-ph">${icon("play")}</div>`}
     <span class="fvid-play">${icon("play")}</span><span class="fvid-t"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "–")}</span></span></button>`;
 }
+/* Fortschritt bis Review: Stufen + Schätzung fürs Schreiben (~2 Min.) */
+function fProgress(q) {
+  if (!["idea", "script"].includes(q.status)) return null;
+  if (q.status === "script") return {pct: 90, txt: "Script fertig, bereit fürs Review"};
+  if (fItemQuestion(q.id)) return {pct: 30, txt: "Claude wartet auf deine Antwort"};
+  if (fWaiting(q.id)) { const t = Date.parse(q.updated || "") || Date.now(), e = Math.max(0, (Date.now() - t) / 1000);
+    return {pct: Math.round(35 + Math.min(50, e / 120 * 50)), txt: "Claude schreibt das Script"}; }
+  return {pct: 10, txt: "Idea wartet auf den nächsten Slot oder „Schreiben“"};
+}
+const fProgBar = q => { const g = fProgress(q); return g ? `<div class="fprog" title="${esc(g.txt)}"><div class="fprog-b"><i style="width:${g.pct}%"></i></div><span>${g.pct} % bis Review</span></div>` : ""; };
 function fRow(q) {
   const p = fProj(q.project), st = FSTAT[q.status] || FSTAT.idea;
   const acts = q.status === "review" ? `<button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}">${icon("x")}Reject</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button>`
@@ -110,7 +120,7 @@ function fRow(q) {
     : q.status === "done" ? `<button class="btn sm" data-f="play" data-id="${esc(q.id)}">${icon("play")}Ansehen</button>`
     : q.status === "rejected" ? `<button class="btn sm ghost" data-f="revive" data-id="${esc(q.id)}">${icon("refresh")}Zurück zu Idea</button>` : "";
   return `<div class="frow"><span class="fdot" style="background:${esc(p?.color || "var(--accent)")}"></span>
-    <div class="frow-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "Project gelöscht")} · ${p ? (p.mode === "ad" ? "Ad" : "Content") : ""}${q.hook ? " · " + esc(q.hook.slice(0, 70)) : ""}</span></div>
+    <div class="frow-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "Project gelöscht")} · ${p ? (p.mode === "ad" ? "Ad" : "Content") : ""}${q.hook ? " · " + esc(q.hook.slice(0, 70)) : ""}</span>${fProgBar(q)}</div>
     ${q.handoff ? `<span class="pill ok" title="Geht nach dem Rendern in die Slidewise-Queue dieses Accounts">→ ${esc(q.handoff)}</span>` : ""}${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
     <button class="btn icon ghost fchat-i ${fItemQuestion(q.id) ? "hot" : ""}" data-f="chat" data-id="${esc(q.id)}" title="Chat mit Claude zu dieser Idea">${icon("chat")}${(FG.chat[q.id] || []).length ? `<em>${FG.chat[q.id].length}</em>` : ""}</button><div class="frow-a">${acts}</div></div>`;
 }
