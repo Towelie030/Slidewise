@@ -315,13 +315,40 @@ const LOGO_IG = `<svg class="plogo" viewBox="0 0 24 24" fill="none" stroke="curr
 // Refresh Statistics: gesperrt, solange ein Statistik-Lauf wartet/läuft oder seit dem Klick < 3 Minuten vergangen sind
 const statsBusy = () => Date.now() - (ST.statsAt || 0) < 180000 || (ST.runs || []).some(r => /statist/i.test(r.name || "") && r.status !== "completed");
 function syncStatsBtn() { const b = statsBusy(); document.querySelectorAll("[data-a=statsnow]").forEach(x => { x.disabled = b; x.classList.toggle("pulse", b); x.title = b ? "Wird gerade aktualisiert …" : "Stats, Profilbilder und Namen aller Accounts neu abrufen"; }); if (b) { clearTimeout(ST.statsT); ST.statsT = setTimeout(syncStatsBtn, 15000); } }
-function choiceView() {   // Startseite: jedes Mal TikTok oder YouTube wählen
-  return `<div class="choose"><h1>Wohin heute?</h1><p class="lead">Wähle die Plattform. Jede hat ihr eigenes Dashboard und eigene Accounts.</p>
+function choiceView() {   // Startseite: jedes Mal TikTok, YouTube oder Instagram wählen
+  if (!ST.choice) loadChoice();
+  const info = p => {
+    const c = ST.choice?.[p]; if (!c) return `<div class="cinfo"><i class="sk"></i><i class="sk"></i></div>`;
+    if (p !== "tt" && !c.connected) return `<div class="cinfo"><span><b>${c.active}</b> ${c.active === 1 ? "Account" : "Accounts"} angelegt</span><span class="soon">noch nicht verbunden</span></div>`;
+    return `<div class="cinfo"><span><b>${c.active}</b> aktiv</span><span><b>${c.connected}</b> verbunden</span>${c.posts != null ? `<span><b>${c.posts}</b> Posts</span>` : ""}</div>`;
+  };
+  const card = (p, logo, title, sub, bullets) => `<button class="cbig ${p}" data-a="plat" data-p="${p}"><span class="shine"></span>
+      <div class="ctop">${logo}<span class="cgo">Öffnen →</span></div>
+      <b>${title}</b><span class="csub">${sub}</span>
+      <ul>${bullets.map(x => `<li>${x}</li>`).join("")}</ul>${info(p)}</button>`;
+  return `<div class="choose">
+    <div class="chero"><div class="mark big">${icon("logo")}</div><h1>${greeting()}, wohin heute?</h1><p class="lead">Wähle die Plattform. Jede hat ihr eigenes Dashboard, eigene Accounts und eigene Zeitpläne.</p></div>
     <div class="cgrid">
-      <button class="cbig tt" data-a="plat" data-p="tt">${LOGO_TT}<b>TikTok</b><span>Accounts T1–T10 · Karussells und Videos als Entwurf in die Inbox</span></button>
-      <button class="cbig yt" data-a="plat" data-p="yt">${LOGO_YT}<b>YouTube</b><span>Kanäle Y1–Y10 · Videos privat hochladen, du veröffentlichst selbst</span></button>
-      <button class="cbig ig" data-a="plat" data-p="ig">${LOGO_IG}<b>Instagram</b><span>Accounts I1–I10 · Karussells und Reels, gehen zur geplanten Zeit direkt online</span></button>
-    </div></div>`;
+      ${card("tt", LOGO_TT, "TikTok", "Accounts T1–T10", ["Karussells und Videos", "Entwurf in die Inbox", "Du wählst Sound und postest"])}
+      ${card("yt", LOGO_YT, "YouTube", "Kanäle Y1–Y10", ["Videos und Shorts", "Upload als privat", "Du veröffentlichst selbst"])}
+      ${card("ig", LOGO_IG, "Instagram", "Accounts I1–I10", ["Karussells bis 20 Bilder und Reels", "Geht zur geplanten Zeit online", "Komplett automatisch"])}
+    </div>
+    <p class="cfoot">Tipp: Oben links kommst du jederzeit zurück zur Auswahl.</p></div>`;
+}
+async function loadChoice() {   // kleine Live-Infos für die Startseite (Accounts aktiv / verbunden)
+  ST.choice = {};
+  try {
+    const repo = await gh(R()), tree = (await gh(`${R()}/git/trees/${repo.default_branch}?recursive=1`)).tree.map(t => t.path);
+    const out = {};
+    for (const p of Object.keys(PL)) {
+      let cfg = {}; try { if (tree.includes(PL[p].cfg)) cfg = JSON.parse(b64ToText((await gh(`${R()}/contents/${PL[p].cfg}?ref=${repo.default_branch}`)).content)); } catch {}
+      const keys = Object.keys(cfg).filter(k => /^[SYI]\d+$/.test(k));
+      const posts = new Set(tree.filter(t => keys.some(k => t.startsWith(`docs/${k}/posts/`)) || t.startsWith(`docs/${PL[p].lib}/posts/`)).map(t => t.split("/").slice(0, 4).join("/")).filter(t => t.split("/").length === 4));
+      out[p] = {active: keys.filter(k => cfg[k]?.enabled).length, connected: keys.filter(k => tree.includes(`state/${k}/token.enc`)).length, posts: posts.size};
+    }
+    ST.choice = out;
+  } catch { ST.choice = {tt: {active: 0, connected: 0}, yt: {active: 0, connected: 0}, ig: {active: 0, connected: 0}}; }
+  if (!PLAT) render();
 }
 function setupView() {
   return `<div class="setup">
@@ -881,7 +908,7 @@ document.addEventListener("click", async e => {
   const a = el.dataset.a, acc = el.dataset.acc;
   if (a === "reload") return load();
   if (a === "plat") { setPlat(el.dataset.p); Object.assign(ST, {cfg: null, posted: {}, stats: {}, groups: {}, tree: [], paths: new Set(), view: "dash", open: null, lastView: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return load(); }
-  if (a === "platsw") { setPlat(null); Object.assign(ST, {cfg: null, open: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return render(); }
+  if (a === "platsw") { setPlat(null); Object.assign(ST, {cfg: null, open: null, choice: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return render(); }
   if (a === "view") { ST.view = el.dataset.v; return render(); }
   if (a === "ana") { ST.anaAcc = el.dataset.acc; return render(); }
   if (a === "theme") return toggleTheme();
