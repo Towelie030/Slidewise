@@ -49,7 +49,10 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 1000,
-    "batches": {}
+    "batches": {},
+    "direkt": [
+      "brain teaser v3"
+    ]
   },
   "S3": {
     "name": "",
