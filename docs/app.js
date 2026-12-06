@@ -9,6 +9,7 @@ const PL = {
   ig: {name: "Instagram", pre: "I", lib: "_iglibrary", cfg: "planner/instagram_accounts.json", groups: "planner/instagram_groups.json"},
 };
 const SOON = () => PLAT !== "tt";   // YouTube / Instagram: Oberfläche fertig, Verbindung kommt im nächsten Schritt
+let FORGE = false;   // Autoforge (zweites Tool) über das Logo oben links
 let PLAT = null, ACCOUNTS = [], LIB = "_library";   // Batch-Bibliothek: docs/<lib>/posts/
 const PN = () => PL[PLAT]?.name || "";
 const D = a => (PLAT === "tt" && /^T\d+$/.test(a) ? "S" + a.slice(1) : a);   // Anzeige-ID → Ordner/Schlüssel im Repo
@@ -22,6 +23,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const I = {
+  forge:'<path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M8.5 9.3v5.4l4.2-2.7z" fill="currentColor" stroke-width="1.4"/><path d="M21.5 4.5l-2.3 4.2h3l-2.4 4.3"/>',
   logo:'<path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M19 7v10"/><path d="M22 9v6"/>',
   play:'<path d="M7 5v14l11-7z"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>', check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
@@ -295,6 +297,11 @@ function render() {
   const app = $("#app");
   if (!SET.token || !SET.owner || !SET.repo) { app.innerHTML = setupView(); return; }
   $("#repo").textContent = `${SET.owner}/${SET.repo}`;
+  document.body.classList.toggle("forge", FORGE);
+  document.title = FORGE ? "Autoforge – Coming soon" : "Slidewise – Steuerzentrale";
+  const bt = $(".brand"); if (bt) bt.title = FORGE ? "Zurück zu Slidewise" : "Zu Autoforge wechseln";
+  const cn = $("footer .cname"); if (cn) cn.textContent = FORGE ? "Autoforge" : "Slidewise";
+  if (FORGE) { document.body.dataset.plat = ""; const sw0 = $("#platSw"); if (sw0) sw0.hidden = true; $(".nav") && ($(".nav").style.visibility = "hidden"); $(".refresh-all") && ($(".refresh-all").style.visibility = "hidden"); app.innerHTML = forgeView(); return; }
   document.body.dataset.plat = PLAT || "";
   const sw = $("#platSw"); if (sw) { sw.hidden = !PLAT; sw.innerHTML = PLAT ? `${{tt: LOGO_TT, yt: LOGO_YT, ig: LOGO_IG}[PLAT]}<span>${PN()}</span><em>wechseln</em>` : ""; }
   $(".nav") && ($(".nav").style.visibility = PLAT ? "" : "hidden"); $(".refresh-all") && ($(".refresh-all").style.visibility = PLAT ? "" : "hidden");
@@ -326,7 +333,35 @@ function choiceView() {   // Startseite: jedes Mal TikTok, YouTube oder Instagra
       ${card("yt", LOGO_YT, "YouTube")}
       ${card("ig", LOGO_IG, "Instagram")}
     </div>
-    <p class="cfoot">Tipp: Oben links kommst du jederzeit zurück zur Auswahl.</p></div>`;
+    <p class="cfoot">Tipp: Über „wechseln“ oben kommst du jederzeit zurück zur Auswahl, ein Klick aufs Logo öffnet Autoforge.</p></div>`;
+}
+function forgeView() {   // Autoforge: zweites Tool (V2), bis zum Start eine Coming-soon-Seite
+  const f = (ic, t, d) => `<div class="ffeat">${icon(ic)}<div><b>${t}</b><span>${d}</span></div></div>`;
+  return `<div class="forgep">
+    <div class="mark big">${icon("forge")}</div>
+    <span class="fsoon"><i></i>Coming soon</span>
+    <h1>Autoforge</h1>
+    <p class="lead">Vom Thema oder Produkt automatisch zum fertigen Faceless-Video, in verschiedenen Styles.</p>
+    <div class="fgrid">
+      ${f("layers", "Content-Projekte", "Ein Projekt = ein Account auf TikTok, YouTube und Instagram. Gleiches Video, alle drei Plattformen.")}
+      ${f("play", "Werbung für den TikTok Shop", "Ein Produkt rein, ansprechende Videos raus, nur für TikTok.")}
+      ${f("check", "Freigabe vor jedem Post", "In der Testphase geht nichts ohne dein OK raus.")}
+    </div>
+    <button class="btn" data-a="forge">${icon("logo")}Zurück zu Slidewise</button></div>`;
+}
+let forgeBusy = false;
+function toggleForge() {   // sauberer Übergang: Kreis-Wipe ab dem Logo, Logo dreht sich ins andere
+  if (forgeBusy) return; forgeBusy = true;
+  const m = $(".brand .mark")?.getBoundingClientRect(), x = m ? m.left + m.width / 2 : 40, y = m ? m.top + m.height / 2 : 32;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const swap = () => { FORGE = !FORGE; $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); render(); window.scrollTo(0, 0); };
+  if (reduce) { swap(); forgeBusy = false; return; }
+  const w = document.createElement("div"); w.className = "fwipe " + (FORGE ? "to-sw" : "to-af");
+  w.style.setProperty("--x", x + "px"); w.style.setProperty("--y", y + "px");
+  document.body.appendChild(w); document.body.classList.add("fswitch");
+  requestAnimationFrame(() => w.classList.add("grow"));
+  setTimeout(() => { swap(); w.classList.add("fade"); $("#app").classList.add("fin"); }, 480);
+  setTimeout(() => { w.remove(); document.body.classList.remove("fswitch"); $("#app").classList.remove("fin"); forgeBusy = false; }, 1050);
 }
 async function loadChoice() {   // kleine Live-Infos für die Startseite (Accounts aktiv / verbunden)
   ST.choice = {};
@@ -899,6 +934,7 @@ document.addEventListener("input", e => { if (e.target.id === "bTheme" && DR.bat
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]"); if (!el) return;
   const a = el.dataset.a, acc = el.dataset.acc;
+  if (a === "forge") return toggleForge();
   if (a === "reload") return load();
   if (a === "plat") { setPlat(el.dataset.p); Object.assign(ST, {cfg: null, posted: {}, stats: {}, groups: {}, tree: [], paths: new Set(), view: "dash", open: null, lastView: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return load(); }
   if (a === "platsw") { setPlat(null); Object.assign(ST, {cfg: null, open: null, choice: null}); $("#drawer")?.classList.remove("on"); $("#scrim")?.classList.remove("on"); return render(); }
