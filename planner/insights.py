@@ -129,10 +129,11 @@ def lib_share(lib_sets, account, cfg, accounts, groups, posted_elsewhere=()):
         k = theme_of(s["id"])
         if k in want:
             by_theme.setdefault(k, []).append(s)
+    seq = bool(grp.get("reihe"))   # der Reihe nach: Teil 1 + Teil 2 (zwei aufeinanderfolgende Posts) an denselben Account
     out = []
     for k, lst in by_theme.items():
-        lst = sorted(lst, key=lambda s: fnv(f"{k}|{s['id']}"))
-        out += [s for i, s in enumerate(lst) if members[i % len(members)] == account and s["id"] not in posted_elsewhere]
+        lst = sorted(lst, key=lambda s: s["id"]) if seq else sorted(lst, key=lambda s: fnv(f"{k}|{s['id']}"))
+        out += [s for i, s in enumerate(lst) if members[((i // 2) if seq else i) % len(members)] == account and s["id"] not in posted_elsewhere]
     return out
 
 
@@ -150,6 +151,8 @@ def order_sets(sets, cfg, scores=None, groups=None, seed=""):
         if conf.get(k, {}).get("pausiert") or k in hidden or (allowed is not None and k not in allowed):
             continue
         buckets.setdefault(k, []).append(s)
+    if grp and grp.get("reihe"):                      # Gruppe der Reihe nach: Ordnernummer, Teil 1 vor Teil 2
+        return sorted((s for k in buckets for s in buckets[k]), key=lambda s: s["id"])
     if grp:                                            # Gruppe: alles zusammengewürfelt
         out = sorted((s for k in buckets for s in buckets[k]), key=lambda s: fnv(f"{seed}|{s['id']}"))
         if scores:

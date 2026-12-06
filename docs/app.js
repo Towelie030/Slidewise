@@ -145,12 +145,15 @@ function libFor(acc) {   // Bibliotheks-Posts, die dieser Account über seine Gr
   const elsewhere = new Set(ACCOUNTS.filter(a => a !== acc).flatMap(a => (ST.posted[a] || []).filter(p => p.status !== "FAILED").map(p => p.id)));
   for (const p of postsFor(LIB)) { const k = themeOf(p.id); if (!want.has(k) || lp[k]?.pausiert) continue; if (!by.has(k)) by.set(k, []); by.get(k).push(p); }
   const out = [];
-  by.forEach((l, k) => l.map(p => [fnv(`${k}|${p.id}`), p]).sort((x, y) => x[0] - y[0]).forEach(([, p], i) => { if (members[i % members.length] === acc && !elsewhere.has(p.id)) out.push({...p, lib: true}); }));
+  const seq = !!grp.reihe;   // der Reihe nach: Teil 1 + Teil 2 (zwei aufeinanderfolgende Posts) gehen an denselben Account
+  by.forEach((l, k) => (seq ? [...l].sort((x, y) => x.id.localeCompare(y.id)).map(p => [0, p]) : l.map(p => [fnv(`${k}|${p.id}`), p]).sort((x, y) => x[0] - y[0]))
+    .forEach(([, p], i) => { if (members[(seq ? i >> 1 : i) % members.length] === acc && !elsewhere.has(p.id)) out.push({...p, lib: true}); }));
   return out;
 }
 function orderPosts(c, list, scores, seed) {
   const conf = c.batches || {}, groups = new Map(), hidden = hiddenThemes(), grp = activeGroup(c), allowed = grp ? new Set(grp.batches || []) : null;
   for (const p of list) { const k = themeOf(p.id); if (conf[k]?.pausiert || hidden.has(k) || (allowed && !allowed.has(k))) continue; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+  if (grp && grp.reihe) return [...groups.values()].flat().sort((x, y) => x.id.localeCompare(y.id));   // der Reihe nach (Ordnernummer)
   if (grp) {   // Gruppe: alles zusammengewürfelt
     const out = [...groups.values()].flat().map(p => [fnv(`${seed || ""}|${p.id}`), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
     if (scores) out.sort((x, y) => ((x.id in scores) ? 0 : 1) - ((y.id in scores) ? 0 : 1) || (scores[y.id] || 0) - (scores[x.id] || 0));
@@ -281,7 +284,7 @@ const profileOf = a => ST.stats[a]?.profile || {};
 function avatar(a, big) {
   const url = profileOf(a).avatar_url;
   if (!url) return idBadge(a, big);
-  return `<div class="avatar${big ? " big" : ""}" style="--c:${COLORS[ACCOUNTS.indexOf(a)]}"><img src="${esc(url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><span class="fb">${a}</span><i>${a}</i></div>`;
+  return `<div class="avatar${big ? " big" : ""}" style="--c:${accColor(a)}"><img src="${esc(url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><span class="fb">${a}</span><i>${a}</i></div>`;
 }
 /* Anzeigename: eigener Name, sonst TikTok-Name; bei eigenem Namen TikTok-Name klein in Klammern dahinter */
 function tiktokName(a) { const p = profileOf(a); return p.display_name || (p.username ? "@" + p.username : ""); }
@@ -321,9 +324,9 @@ function dashView() {
     <button class="btn" data-a="reload">${icon("refresh")}Aktualisieren</button></div>
   <div class="stats">
     <div class="stat feature"><div class="k">${icon("clock")}Nächster Entwurf</div><div class="v">${nxt ? esc(nxt[1].nextLabel) : "–"}</div><div class="s">${nxt ? `${nxt[0]}${nxt[1].c.name ? " · " + esc(nxt[1].c.name) : ""}` : "nichts geplant"}</div></div>
-    <div class="stat"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">Entwürfe an TikTok</div></div>
-    <div class="stat"><div class="k">${icon("layers")}Posts im Speicher</div><div class="v">${stock}</div><div class="s">über alle aktiven Accounts</div></div>
-    <div class="stat"><div class="k">${icon("users")}Aktive Accounts</div><div class="v">${active.length}<span style="font-size:15px;color:var(--muted);font-weight:600"> / 10</span></div><div class="s">${active.filter(a => !states[a].connected).length ? `${active.filter(a => !states[a].connected).length} noch nicht verbunden` : "alle verbunden"}</div></div>
+    <div class="stat c-ok"><div class="k">${icon("send")}Heute gesendet</div><div class="v">${today}</div><div class="s">Entwürfe an TikTok</div></div>
+    <div class="stat c-warn"><div class="k">${icon("layers")}Posts im Speicher</div><div class="v">${stock}</div><div class="s">über alle aktiven Accounts</div></div>
+    <div class="stat c-pink"><div class="k">${icon("users")}Aktive Accounts</div><div class="v">${active.length}<span style="font-size:15px;color:var(--muted);font-weight:600"> / 10</span></div><div class="s">${active.filter(a => !states[a].connected).length ? `${active.filter(a => !states[a].connected).length} noch nicht verbunden` : "alle verbunden"}</div></div>
   </div>
   <div class="section-h"><h2>Aktive Accounts</h2><span class="count">${active.length}</span></div>
   <div class="grid">${active.map(a => accCard(a, states[a])).join("") || `<div class="panel empty">Noch kein aktiver Account.${paused.length ? " Aktiviere unten einen verbundenen Account." : ""}</div>`}</div>
@@ -334,6 +337,8 @@ function dashView() {
   <div class="section-h"><h2>Aktivität</h2><span class="spacer"></span><a class="btn sm ghost" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/actions" target="_blank" rel="noopener">Alle auf GitHub ${icon("ext")}</a></div>
   <div class="panel">${ST.runs.length ? ST.runs.map(runRow).join("") : `<div class="empty">Noch keine Läufe.</div>`}</div>`;
 }
+const ACC_COLORS = {S1: "#ff9e85", S2: "#00d2ef", S3: "#e63322", S4: "#7cd66b", S5: "#ffc83d", S6: "#b07cff", S7: "#ff6bb5", S8: "#3d9bff", S9: "#2fc4a5", S10: "#ff8a3d"};
+const accColor = a => ACC_COLORS[a] || "var(--accent)";
 function greeting() { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"; }
 
 function accCard(a, s) {
@@ -342,7 +347,7 @@ function accCard(a, s) {
   const status = !s.connected ? `<span class="pill warn"><i></i>Nicht verbunden</span>`
     : !s.ready.length ? `<span class="pill mute"><i></i>Keine Posts</span>` : `<span class="pill ok"><i></i>Aktiv</span>`;
   const last = s.last ? `${s.last.status === "FAILED" ? "Fehler · " : ""}${relTime(s.last.at)}` : "noch keiner";
-  return `<div class="acc">
+  return `<div class="acc tinted" style="--ac:${accColor(a)}">
     <div class="acc-h">${avatar(a)}<div class="t"><b>${nameHtml(a)}</b><span>${s.doneCount} / ${s.ready.length} Posts · Runde ${s.runde}</span></div>${status}</div>
     <div class="prog"><div class="row"><span>${icon("play")}Aufrufe heute</span><b>${tv.today == null ? "–" : fmt(tv.today)}</b></div><div class="bar vbar"><div style="width:${vpct}%"></div></div><small class="phint">${esc(vhint)}</small></div>
     ${goalMini(a)}
@@ -509,7 +514,7 @@ function batchView() {
   const th = i => `<div class="bt ${B.sel === i ? "sel" : ""}" data-a="bsel" data-i="${i}" data-bt="${i}" draggable="true" style="background-image:url('${DR.queue[i].url}')">${B.marks[i] ? `<b class="mk">★ ${B.marks[i]}</b>` : ""}<button class="qx" data-a="qdel" data-i="${i}" title="Entfernen">${icon("x")}</button></div>`;
   return `<div class="batch">
     <div class="bgrid">
-      <div class="field"><label>Slides pro Post</label><select class="input" id="bSlides">${[2, 3, 4, 5, 6].map(n => `<option ${n === B.slides ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="field"><label>Slides pro Post</label><select class="input" id="bSlides">${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<option ${n === B.slides ? "selected" : ""}>${n}</option>`).join("")}</select></div>
       <div class="field"><label>Thema</label><input class="input" id="bTheme" value="${esc(B.theme)}" placeholder="z. B. luftpolsterfolie"></div>
       <div class="field"><label>Zusammenstellen</label><select class="input" id="bPair"><option value="name" ${B.pairing === "name" ? "selected" : ""}>Nach Dateinamen</option><option value="motiv" ${B.pairing === "motiv" ? "selected" : ""}>Nach Farben (Test)</option></select></div>
     </div>
@@ -549,7 +554,7 @@ function groupCard(n, g, th) {
       <button class="btn sm icon ghost" data-a="ghide" data-n="${esc(n)}" title="Ausblenden">${icon("eye-off")}</button>
       <button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (Batches bleiben, zweimal klicken)">${icon("trash")}</button></div>
     <div class="gbat">${(g.batches || []).map(k => `<span class="gchip" draggable="true" data-gchip="${esc(k)}" data-from="${esc(n)}">${esc(k)}<em>${Object.values(th.get(k) || {}).reduce((x, y) => x + y, 0)}</em><button data-a="gout" data-n="${esc(n)}" data-k="${esc(k)}" title="Aus der Gruppe nehmen">×</button></span>`).join("") || `<span class="muted">Batch hierher ziehen oder über ✎ hinzufügen.</span>`}</div>
-    <div class="gacc"><span class="muted">Postet auf:</span>${accs.map(a => `<button class="gaccb ${ST.cfg[a]?.gruppe === n ? "on" : ""}" data-a="gacc" data-n="${esc(n)}" data-acc="${a}" title="${esc(nameText(a))}">${avatar(a)}${a}</button>`).join("") || `<span class="muted">noch kein Account aktiv</span>`}</div>
+    <div class="gacc"><span class="muted">Postet auf:</span>${accs.map(a => `<button class="gaccb ${ST.cfg[a]?.gruppe === n ? "on" : ""}" data-a="gacc" data-n="${esc(n)}" data-acc="${a}" title="${esc(nameText(a))}">${avatar(a)}${a}</button>`).join("") || `<span class="muted">noch kein Account aktiv</span>`}<span class="spacer"></span><button class="gmode ${g.reihe ? "seq" : ""}" data-a="gseq" data-n="${esc(n)}" title="${g.reihe ? "Posts gehen nach Ordnernummer raus, Teil 1 immer vor Teil 2. Klicken für zufällig." : "Posts gehen zufällig gemischt raus. Klicken für der Reihe nach (Teil 1 vor Teil 2)."}">${g.reihe ? "1→2 Der Reihe nach" : "⤨ Zufällig"}</button></div>
   </div>`;
 }
 function contentView() {
@@ -557,7 +562,7 @@ function contentView() {
   const th = allThemes(), gs = Object.entries(ST.groups || {}), vis = gs.filter(([, g]) => !g.ausgeblendet), hid = gs.filter(([, g]) => g.ausgeblendet);
   const s = accState(LIB), accs = ACCOUNTS.filter(a => ST.cfg[a] && (ST.cfg[a].enabled || ST.paths.has(`state/${a}/token.enc`) || ST.cfg[a].gruppe));
   const old = ACCOUNTS.map(a => [a, batchesOf(a, true)]).filter(([, l]) => l.length);
-  return `<div class="hero"><div><h1>Content</h1><p>Batches liegen in der Bibliothek. Pack sie in Gruppen und zieh eine Gruppe auf einen Account: Die Posts werden zufällig auf alle Accounts der Gruppe aufgeteilt, jeder Post geht nur an einen Account.</p></div><div class="spacer"></div>
+  return `<div class="hero"><div><h1>Content</h1><p>Batches liegen in der Bibliothek. Pack sie in Gruppen und zieh eine Gruppe auf einen Account: Die Posts werden auf alle Accounts der Gruppe aufgeteilt, jeder Post geht nur an einen Account. Pro Gruppe wählst du „Zufällig“ oder „Der Reihe nach“ (Teil 1 vor Teil 2).</p></div><div class="spacer"></div>
       <button class="btn accent" data-a="gedit">${icon("plus")}Neue Gruppe</button></div>
     <div class="section-h"><h2>Gruppen</h2><span class="count">${vis.length}</span></div>
     ${vis.length ? `<div class="ggrid">${vis.map(([n, g]) => groupCard(n, g, th)).join("")}</div>` : `<div class="panel empty">Noch keine Gruppen. Leg eine an und zieh Batches aus der Bibliothek hinein.</div>`}
@@ -565,7 +570,7 @@ function contentView() {
         <button class="btn sm" data-a="ghide" data-n="${esc(n)}">${icon("eye")}Einblenden</button><button class="btn sm icon ghost danger" data-a="gdel" data-n="${esc(n)}" title="Gruppe löschen (zweimal klicken)">${icon("trash")}</button></div>`).join("")}</details>` : ""}
     <div class="section-h"><h2>Accounts</h2><span class="count">${accs.length}</span><span class="muted" style="font-size:13px">Gruppe mit ⋮⋮ auf einen Account ziehen</span></div>
     <div class="agrid">${accs.map(a => { const c = ST.cfg[a], g = activeGroup(c), n = libFor(a).length;
-      return `<div class="acard" data-adrop="${a}">${avatar(a)}<div><b>${nameHtml(a)}</b><span>${g ? `Gruppe <i>${esc(c.gruppe)}</i> · ${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "keine Gruppe"}${c.enabled ? "" : " · pausiert"}</span></div>
+      return `<div class="acard tinted" style="--ac:${accColor(a)}" data-adrop="${a}">${avatar(a)}<div><b>${nameHtml(a)}</b><span>${g ? `Gruppe <i>${esc(c.gruppe)}</i> · ${n} ${n === 1 ? "Post" : "Posts"} zugeteilt` : "keine Gruppe"}${c.enabled ? "" : " · pausiert"}</span></div>
         ${g ? `<button class="btn sm icon ghost" data-a="gacc" data-n="${esc(c.gruppe)}" data-acc="${a}" title="Gruppe entfernen">${icon("x")}</button>` : ""}</div>`; }).join("") || `<div class="panel empty">Noch kein Account aktiv.</div>`}</div>
     <div class="section-h"><h2>Batches</h2><span class="count">${batchesOf(LIB).length}</span><span class="muted" style="font-size:13px">Bibliothek · mit ⋮⋮ in eine Gruppe ziehen</span></div>
     <div class="cwide">${batchesOf(LIB, true).length ? batchesTab(LIB, s) : `<div class="panel empty">Noch keine Batches in der Bibliothek. Lade unten welche hoch${old.length ? " oder hol deine bisherigen Batches aus den Accounts (ganz unten)" : ""}.</div>`}</div>
@@ -582,6 +587,7 @@ function groupModal(n) {
   $("#modal").innerHTML = `<div class="box wide"><div class="mh"><b>${n ? `Gruppe „${esc(n)}“ bearbeiten` : "Neue Gruppe"}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <form class="mb" id="gForm" data-old="${esc(n || "")}">
       <div class="field"><label>Name</label><input class="input" name="gname" value="${esc(n || "")}" placeholder="z. B. Quiz-Mix, Satisfying" required></div>
+      <label class="gpi" style="margin-bottom:14px"><input type="checkbox" name="greihe" ${g.reihe ? "checked" : ""}><span><b>Der Reihe nach</b><em>Posts nach Ordnernummer statt zufällig. Teil 1 kommt immer vor Teil 2, beide Teile landen auf demselben Account.</em></span></label>
       <div class="field"><label>Batches <span style="font-weight:400;color:var(--muted)">(alle Accounts)</span></label>
         <div class="gpick">${keys.map(k => `<label class="gpi"><input type="checkbox" name="gb" value="${esc(k)}" ${(g.batches || []).includes(k) ? "checked" : ""}><span><b>${esc(k)}</b><em>${Object.entries(th.get(k)).map(([a, c]) => `${a}: ${c}`).join(" · ")}${hidden.has(k) ? " · ausgeblendet" : ""}</em></span></label>`).join("") || `<span class="muted">Noch keine Batches hochgeladen.</span>`}</div></div>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div>
@@ -678,7 +684,7 @@ function settingsTab(a, s) {
       <div class="hours" id="hours">${Array.from({length: 24}, (_, h) => `<button type="button" class="hour ${hours.has(h) ? "on" : ""}" data-a="hour" data-h="${h}">${String(h).padStart(2, "0")}</button>`).join("")}</div>
       <div class="hint">Deutsche Zeit, Sommer- und Winterzeit werden automatisch beachtet. Empfehlung: höchstens 4 pro Tag.</div></div>
     <div class="card togg"><div><b>Beste Uhrzeit automatisch</b><span>${bestHint(a)} Sobald du oben selbst Uhrzeiten anklickst, schaltet sich das aus.</span></div><label class="switch"><input type="checkbox" name="zeiten_auto" id="zAuto" ${c.zeiten_auto !== false ? "checked" : ""}><span></span></label></div>
-    <div class="field"><label>Gruppe</label><select class="select" name="gruppe"><option value="">Keine Gruppe (alle Batches dieses Accounts)</option>${Object.entries(ST.groups || {}).filter(([, g]) => !g.ausgeblendet).map(([n]) => `<option ${n === c.gruppe ? "selected" : ""}>${esc(n)}</option>`).join("")}</select><div class="hint">Mit Gruppe postet der Account nur deren Batches, zufällig gemischt. Gruppen verwaltest du oben unter „Content“.${c.gruppe && !activeGroup(c) ? ` <b>Die Gruppe „${esc(c.gruppe)}“ ist ausgeblendet oder gelöscht, deshalb gelten gerade alle Batches.</b>` : ""}</div></div>
+    <div class="field"><label>Gruppe</label><select class="select" name="gruppe"><option value="">Keine Gruppe (alle Batches dieses Accounts)</option>${Object.entries(ST.groups || {}).filter(([, g]) => !g.ausgeblendet).map(([n]) => `<option ${n === c.gruppe ? "selected" : ""}>${esc(n)}</option>`).join("")}</select><div class="hint">Mit Gruppe postet der Account nur deren Batches, zufällig gemischt oder der Reihe nach (an der Gruppe einstellbar). Gruppen verwaltest du oben unter „Content“.${c.gruppe && !activeGroup(c) ? ` <b>Die Gruppe „${esc(c.gruppe)}“ ist ausgeblendet oder gelöscht, deshalb gelten gerade alle Batches.</b>` : ""}</div></div>
     <div class="card togg"><div><b>Gewinner zuerst</b><span>Ab Runde 2 kommen die Posts mit den meisten Aufrufen zuerst dran.</span></div><label class="switch"><input type="checkbox" name="gewinner_zuerst" ${c.gewinner_zuerst !== false ? "checked" : ""}><span></span></label></div>
     <div class="field"><label>Follower-Ziel</label><input class="input" name="follower_ziel" type="number" min="100" step="100" value="${esc(c.follower_ziel || 10000)}"><div class="hint">Wird in Analytics als Ziel mit Meilensteinen angezeigt.</div></div>
     <div class="card togg"><div><b>Rotation</b><span>Wenn alle Posts durch sind, wieder von vorne anfangen.</span></div><label class="switch"><input type="checkbox" name="rotation" ${c.rotation !== false ? "checked" : ""}><span></span></label></div>
@@ -791,7 +797,15 @@ document.addEventListener("click", async e => {
   if (a === "view") { ST.view = el.dataset.v; return render(); }
   if (a === "ana") { ST.anaAcc = el.dataset.acc; return render(); }
   if (a === "theme") return toggleTheme();
-  if (a === "statsnow") return busy(el, async () => { await dispatch("stats.yml", {account: ""}); toast("Statistiken werden abgerufen. In ca. 1 Minute aktualisieren."); setTimeout(() => load(true), 60000); });
+  if (a === "statsnow") return busy(el, async () => {   // alles neu: Stats, Profilbilder, Namen aller verbundenen Accounts
+    await dispatch("stats.yml", {account: ""}); await load(true);
+    toast("Alles wird aktualisiert: Stats, Profilbilder und Namen aller Accounts. Dauert etwa 1 Minute, die Seite lädt dann von selbst neu.");
+    document.querySelectorAll("[data-a=statsnow]").forEach(b => b.classList.add("pulse"));
+    [50000, 90000, 150000].forEach((t, i, l) => setTimeout(() => { load(true); if (i === l.length - 1) document.querySelectorAll("[data-a=statsnow]").forEach(b => b.classList.remove("pulse")); }, t));
+  });
+  if (a === "reset1") { const t = $("#resetAcc")?.value || "all"; return resetModal(t, 1); }
+  if (a === "reset2") return resetModal(el.dataset.t, 2);
+  if (a === "resetgo") return busy(el, () => resetRounds(el.dataset.t));
   if (a === "settings") return openSettings();
   if (a === "open") return openDrawer(acc, el.dataset.tab);
   if (a === "close") return closeDrawer();
@@ -811,6 +825,11 @@ document.addEventListener("click", async e => {
   if (a === "bmovgo") return busy(el, async () => { await moveBatch(ST.cAcc, acc, el.dataset.k); closeModal(); });
   if (a === "cacc") { ST.cAcc = acc; BM.open = null; BM.sel = null; BM.ren = null; return render(); }
   if (a === "gedit") return groupModal(el.dataset.n);
+  if (a === "gseq") return busy(el, async () => {
+    const g = ST.groups[el.dataset.n]; g.reihe = !g.reihe; if (!g.reihe) delete g.reihe;
+    await commit([groupsFile()], `Steuerzentrale: Gruppe ${el.dataset.n} ${g.reihe ? "der Reihe nach" : "zufällig"}`);
+    toast(g.reihe ? `„${el.dataset.n}“ postet jetzt der Reihe nach: Teil 1 vor Teil 2.` : `„${el.dataset.n}“ postet wieder zufällig gemischt.`); render();
+  });
   if (a === "ghide") return busy(el, async () => {
     const g = ST.groups[el.dataset.n]; g.ausgeblendet = !g.ausgeblendet; if (!g.ausgeblendet) delete g.ausgeblendet;
     await commit([groupsFile()], `Steuerzentrale: Gruppe ${el.dataset.n} ${g.ausgeblendet ? "ausgeblendet" : "eingeblendet"}`);
@@ -986,14 +1005,15 @@ document.addEventListener("submit", async e => {
     saveSettings(SET); closeModal(); ST.cfg = null; return load();
   }
   if (e.target.id === "gForm") {
-    const f = new FormData(e.target), old = e.target.dataset.old, name = f.get("gname").trim(), batches = f.getAll("gb");
+    const f = new FormData(e.target), old = e.target.dataset.old, name = f.get("gname").trim(), batches = f.getAll("gb"), reihe = f.get("greihe") === "on";
     if (!name) return;
     if (name !== old && ST.groups[name]) return toast(`Eine Gruppe „${name}“ gibt es schon.`, true);
     const btn = e.target.querySelector("[type=submit]");
     return busy(btn, async () => {
       const ng = {}, files = [];
-      Object.entries(ST.groups).forEach(([n, g]) => { ng[n === old ? name : n] = n === old ? {...g, batches} : g; });
-      if (!old) ng[name] = {batches};
+      Object.entries(ST.groups).forEach(([n, g]) => { ng[n === old ? name : n] = n === old ? {...g, batches, reihe} : g; });
+      if (!old) ng[name] = {batches, reihe};
+      Object.values(ng).forEach(g => { if (!g.reihe) delete g.reihe; });
       ST.groups = ng; files.push(groupsFile());
       if (old && old !== name && ACCOUNTS.some(x => ST.cfg[x]?.gruppe === old)) { ACCOUNTS.forEach(x => { if (ST.cfg[x]?.gruppe === old) ST.cfg[x].gruppe = name; }); files.push(cfgFile()); }
       await commit(files, `Steuerzentrale: Gruppe ${name} gespeichert`); closeModal(); toast(`Gruppe „${name}“ gespeichert.`); render();
@@ -1126,9 +1146,41 @@ function openSettings() {
       <div class="card"><h4>TikTok-Signaturdatei</h4><p>Für die URL-Verifizierung in der TikTok-Developer-App: die heruntergeladene Datei hier auswählen. Sie wird direkt auf deine Seite gelegt.</p>
         <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><input type="file" id="sigFile" accept=".txt,text/plain"><button type="button" class="btn sm accent" data-a="sigup">${icon("upload")}Hochladen</button></div>
         <div class="hint" id="sigHint">${(ST.tree || []).filter(t => /^docs\/tiktok[^/]*\.txt$/i.test(t.path)).map(t => "Vorhanden: " + esc(t.path.slice(5))).join(" · ")}</div></div>
+      <details class="dzone"><summary>Erweitert</summary>
+        <div class="card"><h4>Post-Runden zurücksetzen</h4><p>Setzt die Runden und „Heute gesendet“ auf 0, alle Posts kommen wieder von vorne dran. Statistiken, Aufrufe, Follower und deine Posts bleiben erhalten.</p>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><select class="select" id="resetAcc" style="width:auto"><option value="all">Alle Accounts</option>${ACCOUNTS.filter(a => (ST.posted[a] || []).length).map(a => `<option value="${a}">${a} · ${esc(nameText(a))}</option>`).join("")}</select>
+          <button type="button" class="btn sm danger" data-a="reset1">${icon("refresh")}Zurücksetzen …</button></div></div>
+      </details>
       <div class="mf"><button type="button" class="btn danger" data-a="logout">Abmelden</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div>
     </form></div>`;
   $("#modal").classList.add("on");
+}
+
+/* ---------- Post-Runden zurücksetzen (doppelte Bestätigung) ---------- */
+function resetModal(t, step) {
+  const accs = t === "all" ? ACCOUNTS.filter(a => (ST.posted[a] || []).length) : [t];
+  const who = t === "all" ? `alle Accounts (${accs.join(", ") || "keine Daten"})` : `${t} · ${esc(nameText(t))}`;
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${step === 1 ? "Post-Runden zurücksetzen?" : "Letzte Bestätigung"}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb"><p style="margin:0 0 10px">${step === 1 ? `Für <b>${who}</b> werden Runde und „Heute gesendet“ auf 0 gesetzt. Alle Posts kommen wieder von vorne dran.`
+      : `Bist du ganz sicher? <b>${who}</b> startet danach wieder bei Runde 1. Stats und Posts bleiben, der bisherige Verlauf wird im Archiv aufgehoben.`}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button>
+      ${step === 1 ? `<button class="btn danger" data-a="reset2" data-t="${t}">Ja, weiter</button>` : `<button class="btn danger-solid" data-a="resetgo" data-t="${t}">${icon("refresh")}Endgültig zurücksetzen</button>`}</div></div></div>`;
+  $("#modal").classList.add("on");
+}
+async function resetRounds(t) {
+  const accs = (t === "all" ? ACCOUNTS : [t]).filter(a => (ST.posted[a] || []).length);
+  if (!accs.length) { closeModal(); return toast("Da gibt es nichts zurückzusetzen."); }
+  const files = [];
+  for (const a of accs) {   // Verlauf ins Archiv, posted.json leeren
+    let arch = []; const ap = `state/${a}/posted_archiv.json`;
+    if (ST.paths.has(ap)) { try { arch = JSON.parse(b64ToText((await gh(`${R()}/contents/${ap}?ref=${ST.branch}`)).content)); } catch { arch = []; } }
+    const stamp = new Date().toISOString();
+    files.push({path: ap, b64: textToB64(JSON.stringify([...arch, ...ST.posted[a].map(e => ({...e, zurueckgesetzt: stamp}))], null, 1) + "\n")},
+               {path: `state/${a}/posted.json`, b64: textToB64("[]\n")});
+  }
+  await commit(files, `Steuerzentrale: Post-Runden zurückgesetzt (${accs.join(", ")})`);
+  accs.forEach(a => { ST.posted[a] = []; });
+  closeModal(); toast(`Zurückgesetzt: ${accs.join(", ")}. Runde 1, heute gesendet 0.`); load(true);
 }
 
 /* ---------- TikTok verbinden ---------- */
@@ -1202,7 +1254,7 @@ function analyticsView() {
   const withData = sel.filter(a => ST.stats[a]?.profile && Object.keys(ST.stats[a].profile).length);
   const upd = withData.map(a => ST.stats[a].updated).sort().pop();
   const head = `<div class="hero"><div><h1>Analytics</h1><p>${upd ? `Stand: ${relTime(upd)} · aktualisiert sich alle paar Stunden automatisch` : "Statistiken deiner verbundenen Accounts"}</p></div><div class="spacer"></div>
-    <button class="btn" data-a="statsnow">${icon("refresh")}Jetzt aktualisieren</button></div>
+    <button class="btn" data-a="statsnow">${icon("refresh")}Alles aktualisieren</button></div>
     <div class="seg ana-seg"><button class="${ST.anaAcc === "all" ? "on" : ""}" data-a="ana" data-acc="all">Alle Accounts</button>${accs.map(a => `<button class="${ST.anaAcc === a ? "on" : ""}" data-a="ana" data-acc="${a}">${a} · ${esc(nameText(a))}</button>`).join("")}</div>`;
   const problems = sel.map(a => {
     const st = ST.stats[a];

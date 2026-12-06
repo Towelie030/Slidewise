@@ -473,3 +473,50 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
 .gaccb .avatar i{display:none}
 .prow .avatar{width:28px;height:28px}
 .prow .avatar i{display:none}
+
+/* ---------- Frische (v12): Akzentfarben pro Account, Verläufe, farbige Kacheln ---------- */
+.hero h1{background:linear-gradient(100deg,var(--ink) 0%,var(--accent) 55%,var(--pink) 90%);width:fit-content;-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{border-bottom:0}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ff9e85,#00d2ef 30%,var(--accent) 60%,var(--pink));opacity:.75}
+.nav button{transition:color .15s,background .15s}
+.nav button.on{background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff;box-shadow:0 6px 14px -8px var(--accent)}
+.nav button:not(.on):hover{color:var(--ink)}
+.refresh-all{height:34px;border-radius:99px;border:0;color:#fff;background:linear-gradient(135deg,var(--accent),var(--pink));box-shadow:0 8px 18px -10px var(--accent)}
+.refresh-all:hover{filter:brightness(1.08)}
+.btn.pulse svg{animation:sp 1.2s linear infinite}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+/* Kacheln mit eigener Farbe */
+.stat{transition:transform .18s,box-shadow .18s}
+.stat:hover{transform:translateY(-2px)}
+.stat .k svg{box-sizing:content-box;padding:5px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.stat.feature .k svg{background:rgba(255,255,255,.14);color:#fff}
+.stat.c-ok .k svg{background:var(--ok-soft);color:var(--ok)}
+.stat.c-warn .k svg{background:var(--warn-soft);color:var(--warn)}
+.stat.c-pink .k svg{background:rgba(255,107,154,.14);color:var(--pink)}
+.stat.c-ok{border-top:2px solid var(--ok)}
+.stat.c-warn{border-top:2px solid var(--warn)}
+.stat.c-pink{border-top:2px solid var(--pink)}
+/* Account-Karten in ihrer Stil-Farbe */
+.tinted{position:relative;overflow:hidden}
+.acc.tinted{border-color:color-mix(in srgb,var(--ac) 28%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 9%,var(--card)),var(--card) 46%)}
+.acc.tinted::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 35%,transparent))}
+.acc.tinted:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--ac) 60%,transparent)}
+.acc.tinted .bar > div{background:linear-gradient(90deg,var(--ac),var(--pink))}
+.acard.tinted{border-left:4px solid var(--ac);transition:transform .15s,box-shadow .15s}
+.acard.tinted:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.gcard{transition:transform .15s,box-shadow .15s;border-top:3px solid var(--accent)}
+.gcard:hover{transform:translateY(-2px)}
+.pill.ok{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,transparent)}
+.pill.warn{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 30%,transparent)}
+.pill.ok i{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 8%,transparent)}}
+/* Gruppen: zufällig / der Reihe nach */
+.gmode{border:1px solid var(--line-strong);background:var(--chip);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:650;cursor:pointer;color:var(--muted);white-space:nowrap}
+.gmode.seq{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+/* Einstellungen: versteckter Bereich */
+.dzone{margin:4px 0 14px}
+.dzone summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}
+.dzone .card{margin-top:10px;border-color:color-mix(in srgb,var(--err) 35%,var(--line))}
+@media (max-width:760px){.refresh-all span{display:none}.refresh-all{width:34px;padding:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
