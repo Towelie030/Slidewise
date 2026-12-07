@@ -5,156 +5,184 @@
  },
  "voices": [
   {
-   "id": "en-US-AvaMultilingualNeural",
-   "label": "Ava",
+   "id": "el_rachel_en",
+   "vid": "21m00Tcm4TlvDq8ikWAM",
+   "label": "Rachel",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "warm, very natural"
+   "note": "calm, clear narrator"
   },
   {
-   "id": "en-US-EmmaMultilingualNeural",
-   "label": "Emma",
+   "id": "el_sarah_en",
+   "vid": "EXAVITQu4vr4xnSDxMaL",
+   "label": "Sarah",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "friendly, clear"
+   "note": "soft, friendly"
   },
   {
-   "id": "en-US-JennyNeural",
-   "label": "Jenny",
+   "id": "el_alice_en",
+   "vid": "Xb7hH8MSUJpSbSDYk0k2",
+   "label": "Alice",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "calm narrator"
+   "note": "British, confident"
   },
   {
-   "id": "en-US-AriaNeural",
-   "label": "Aria",
+   "id": "el_matilda_en",
+   "vid": "XrExE9yKIg1WjnnlVkGX",
+   "label": "Matilda",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "lively, expressive"
+   "note": "warm, upbeat"
   },
   {
-   "id": "en-GB-SoniaNeural",
-   "label": "Sonia (UK)",
+   "id": "el_jessica_en",
+   "vid": "cgSgspJ2msm6clMCkdW9",
+   "label": "Jessica",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "British, polished"
+   "note": "young, expressive"
   },
   {
-   "id": "af_heart",
-   "label": "Heart",
+   "id": "el_adam_en",
+   "vid": "pNInz6obpgDQGcFmaJgB",
+   "label": "Adam",
    "lang": "en",
-   "engine": "kokoro",
-   "gender": "f",
-   "note": "soft, current default"
-  },
-  {
-   "id": "af_bella",
-   "label": "Bella",
-   "lang": "en",
-   "engine": "kokoro",
-   "gender": "f",
-   "note": "bright"
-  },
-  {
-   "id": "en-US-AndrewMultilingualNeural",
-   "label": "Andrew",
-   "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "m",
-   "note": "warm, confident"
+   "note": "deep, authoritative"
   },
   {
-   "id": "en-US-BrianMultilingualNeural",
+   "id": "el_josh_en",
+   "vid": "TxGEqnHWrfWFTfGW9XjX",
+   "label": "Josh",
+   "lang": "en",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "young, energetic"
+  },
+  {
+   "id": "el_daniel_en",
+   "vid": "onwK4e9ZLuTAKqWW03F9",
+   "label": "Daniel",
+   "lang": "en",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "British, news-anchor"
+  },
+  {
+   "id": "el_brian_en",
+   "vid": "nPczCjzI2devNBz1zQrb",
    "label": "Brian",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "m",
-   "note": "smooth narrator"
+   "note": "deep, resonant"
   },
   {
-   "id": "en-US-GuyNeural",
-   "label": "Guy",
+   "id": "el_charlie_en",
+   "vid": "IKne3meq5aSn9XLyUdCD",
+   "label": "Charlie",
    "lang": "en",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "m",
-   "note": "deep, steady"
+   "note": "casual, Australian"
   },
   {
-   "id": "en-GB-RyanNeural",
-   "label": "Ryan (UK)",
-   "lang": "en",
-   "engine": "edge",
-   "gender": "m",
-   "note": "British, crisp"
-  },
-  {
-   "id": "am_michael",
-   "label": "Michael",
-   "lang": "en",
-   "engine": "kokoro",
-   "gender": "m",
-   "note": "current default"
-  },
-  {
-   "id": "bm_george",
-   "label": "George (UK)",
-   "lang": "en",
-   "engine": "kokoro",
-   "gender": "m",
-   "note": "British, calm"
-  },
-  {
-   "id": "de-DE-SeraphinaMultilingualNeural",
-   "label": "Seraphina",
+   "id": "el_rachel_de",
+   "vid": "21m00Tcm4TlvDq8ikWAM",
+   "label": "Rachel",
    "lang": "de",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "sehr natürlich"
+   "note": "calm, clear narrator"
   },
   {
-   "id": "de-DE-KatjaNeural",
-   "label": "Katja",
+   "id": "el_sarah_de",
+   "vid": "EXAVITQu4vr4xnSDxMaL",
+   "label": "Sarah",
    "lang": "de",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "klar, Standard"
+   "note": "soft, friendly"
   },
   {
-   "id": "de-DE-AmalaNeural",
-   "label": "Amala",
+   "id": "el_alice_de",
+   "vid": "Xb7hH8MSUJpSbSDYk0k2",
+   "label": "Alice",
    "lang": "de",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "f",
-   "note": "weich"
+   "note": "British, confident"
   },
   {
-   "id": "de-DE-FlorianMultilingualNeural",
-   "label": "Florian",
+   "id": "el_matilda_de",
+   "vid": "XrExE9yKIg1WjnnlVkGX",
+   "label": "Matilda",
    "lang": "de",
-   "engine": "edge",
-   "gender": "m",
-   "note": "sehr natürlich"
+   "engine": "eleven",
+   "gender": "f",
+   "note": "warm, upbeat"
   },
   {
-   "id": "de-DE-ConradNeural",
-   "label": "Conrad",
+   "id": "el_jessica_de",
+   "vid": "cgSgspJ2msm6clMCkdW9",
+   "label": "Jessica",
    "lang": "de",
-   "engine": "edge",
-   "gender": "m",
-   "note": "ruhig, Standard"
+   "engine": "eleven",
+   "gender": "f",
+   "note": "young, expressive"
   },
   {
-   "id": "de-DE-KillianNeural",
-   "label": "Killian",
+   "id": "el_adam_de",
+   "vid": "pNInz6obpgDQGcFmaJgB",
+   "label": "Adam",
    "lang": "de",
-   "engine": "edge",
+   "engine": "eleven",
    "gender": "m",
-   "note": "jung, kräftig"
+   "note": "deep, authoritative"
+  },
+  {
+   "id": "el_josh_de",
+   "vid": "TxGEqnHWrfWFTfGW9XjX",
+   "label": "Josh",
+   "lang": "de",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "young, energetic"
+  },
+  {
+   "id": "el_daniel_de",
+   "vid": "onwK4e9ZLuTAKqWW03F9",
+   "label": "Daniel",
+   "lang": "de",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "British, news-anchor"
+  },
+  {
+   "id": "el_brian_de",
+   "vid": "nPczCjzI2devNBz1zQrb",
+   "label": "Brian",
+   "lang": "de",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "deep, resonant"
+  },
+  {
+   "id": "el_charlie_de",
+   "vid": "IKne3meq5aSn9XLyUdCD",
+   "label": "Charlie",
+   "lang": "de",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "casual, Australian"
   }
  ]
 }

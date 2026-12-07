@@ -1,6 +1,6 @@
 """Autoforge RENDER: macht aus einer approved Idea ein fertiges 1080x1920-Video (Content-Modus).
 
-Ablauf pro Idea: Voiceover (Kokoro) -> Animation (Claude Code schreibt die HyperFrames-Komposition)-> Video (HyperFrames)
+Ablauf pro Idea: Voiceover (ElevenLabs) -> Animation (Claude Code schreibt die HyperFrames-Komposition)-> Video (HyperFrames)
 -> Release-Datei "videos" -> Post-Ordner im TikTok-Account (docs/S<n>/posts/<id>/), den Slidewise zu den Zeiten
 des Accounts als Entwurf in die TikTok-Inbox legt. Status danach: "done".
 Fortschritt steht in item.render {stage, pct, at, error} und wird zwischendurch committed (Anzeige in der Steuerzentrale).

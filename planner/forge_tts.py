@@ -1,4 +1,4 @@
-"""Voiceover mit Kokoro (freie KI-Stimme, läuft kostenlos auf GitHub Actions).
+"""Voiceover mit ElevenLabs (Secret ELEVENLABS_API_KEY, Modell eleven_multilingual_v2: Englisch und Deutsch).
 Liefert eine WAV-Datei und Wort-Zeitpunkte für die Untertitel. Fehlen die Zeitpunkte im Modell,
 werden sie anhand der Wortlängen über die Sprechdauer verteilt."""
 import re
@@ -30,9 +30,7 @@ def _align(text, toks):
     return out if i >= len(toks) - 2 else None
 
 
-VOICES = {("en", "f"): "af_heart", ("en", "m"): "am_michael",
-          ("de", "f"): "de-DE-KatjaNeural", ("de", "m"): "de-DE-ConradNeural"}
-_PIPE = {}
+VOICES = {("en", "f"): "el_rachel_en", ("en", "m"): "el_adam_en", ("de", "f"): "el_rachel_de", ("de", "m"): "el_adam_de"}
 
 
 def catalog():
@@ -45,46 +43,30 @@ def catalog():
 
 
 def resolve(lang, voice):
-    """voice = Stimmen-ID aus dem Katalog oder 'f'/'m' (alt). Gibt (Engine, Stimmenname) zurück."""
-    v = catalog().get(voice)
-    if v and v["lang"] == lang: return v["engine"], v["id"]
-    name = VOICES.get((lang, "m" if voice == "m" else "f")) or VOICES[("en", "f")]
-    return ("edge" if lang == "de" or "Neural" in name else "kokoro"), name
+    """voice = Stimmen-ID aus dem Katalog oder 'f'/'m' (alt/unbekannt). Gibt (Engine, ElevenLabs-Voice-ID) zurück."""
+    cat = catalog()
+    v = cat.get(voice)
+    if not (v and v["lang"] == lang): v = cat.get(VOICES.get((lang, "m" if voice == "m" else "f")) or VOICES[("en", "f")])
+    return "eleven", (v or {}).get("vid") or "21m00Tcm4TlvDq8ikWAM"
 
 
-def _kokoro(text, voice):
-    import numpy as np
-    from kokoro import KPipeline
-    pipe = _PIPE.setdefault("a", KPipeline(lang_code="a"))
-    audio, toks, offset = [], [], 0.0
-    for r in pipe(text, voice=voice, speed=1.0, split_pattern=r"\n+"):
-        a = r.audio.numpy() if hasattr(r.audio, "numpy") else np.asarray(r.audio)
-        for tk in (getattr(r, "tokens", None) or []):
-            s, e = getattr(tk, "start_ts", None), getattr(tk, "end_ts", None)
-            if s is None or e is None or not str(tk.text).strip(): continue
-            toks.append({"text": str(tk.text), "start": offset + s, "end": offset + e})
-        audio.append(a); offset += len(a) / SR
-    if not audio: raise RuntimeError("Kokoro lieferte kein Audio")
-    return np.concatenate(audio), toks
-
-
-def _edge(text, voice):
-    """Deutsche Stimme: Microsoft Edge TTS (kostenlos, kein Key), liefert Wortzeiten."""
-    import asyncio
+def _eleven(text, voice):
+    """ElevenLabs mit Zeitstempeln pro Zeichen; liefert (Audio float32 @24k, Zeichen-Tokens)."""
+    import base64
+    import os
     import subprocess
     import numpy as np
-    import edge_tts
-
-    async def go():
-        mp3, toks = bytearray(), []
-        com = edge_tts.Communicate(text, voice, boundary="WordBoundary")
-        async for ch in com.stream():
-            if ch["type"] == "audio": mp3.extend(ch["data"])
-            elif ch["type"] == "WordBoundary":
-                s = ch["offset"] / 1e7; toks.append({"text": ch["text"], "start": s, "end": s + ch["duration"] / 1e7})
-        return bytes(mp3), toks
-    mp3, toks = asyncio.run(go())
-    if not mp3: raise RuntimeError("Edge TTS lieferte kein Audio")
+    import requests
+    key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not key: raise RuntimeError("ELEVENLABS_API_KEY fehlt (GitHub-Secret setzen)")
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
+                      params={"output_format": "mp3_44100_128"}, headers={"xi-api-key": key},
+                      json={"text": text, "model_id": "eleven_multilingual_v2"}, timeout=180)
+    if r.status_code != 200: raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:200]}")
+    j = r.json(); mp3 = base64.b64decode(j["audio_base64"])
+    al = j.get("normalized_alignment") or j.get("alignment") or {}
+    toks = [{"text": c, "start": s0, "end": e0} for c, s0, e0 in
+            zip(al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])) if c.strip()]
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "s16le", "-ac", "1", "-ar", str(SR), "pipe:1"],
                          input=mp3, capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0, toks
@@ -93,7 +75,7 @@ def _edge(text, voice):
 def speak(text, lang="en", gender="f"):
     """Spricht den Text. lang en/de, gender = Stimmen-ID oder f/m. Gibt (Audio float32 @24k, Wörter [{w,start,end}]) zurück."""
     engine, voice = resolve(lang, gender)
-    audio, toks = (_edge if engine == "edge" else _kokoro)(text, voice)
+    audio, toks = _eleven(text, voice)
     dur = len(audio) / SR
     return audio, (_align(text, toks) or _spread(text.split(), dur))
 

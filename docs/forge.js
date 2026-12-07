@@ -17,7 +17,7 @@ const FSTAT = {   // Reihenfolge = Ablauf
 const FKEYS = [
   {name: "ANTHROPIC_API_KEY", what: "Claude schreibt Ideen und Scripts", need: "Paket A"},
   {name: "HIGGSFIELD_API_KEY", what: "KI-Videos für den Ad mode", need: "später"},
-  {name: "ELEVENLABS_API_KEY", what: "Premium-Voiceover (optional, Kokoro ist kostenlos)", need: "optional"},
+  {name: "ELEVENLABS_API_KEY", what: "Voiceover (ElevenLabs)", need: "Videos"},
 ];
 const fid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const fToday = () => new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Berlin"});
