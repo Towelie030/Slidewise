@@ -801,13 +801,86 @@
   {
     "id": "q_d1fe502127",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie der Fingerabdruck-Sensor unter dem Handy-Display funktioniert",
+    "title": "Fingerabdruck-Sensor unter dem Display erklärt",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy sieht durch das Display hindurch. Aber wie?",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. A large smartphone with a dark OLED screen, bezel and side buttons lies in the center on a soft teal-to-violet gradient. From the lower right, a fully drawn simplified isometric hand with five fingers, thumb, palm and wrist, attached to a forearm in a sleeve, moves in and presses the index finger onto the glass at the lower third of the screen. A soft glowing circle fades in beneath the fingertip and pulses twice. Slow camera push-in toward the circle. Small light particles drift upward from the glow and gentle shadows shift under the hand.",
+        "text": "Sensor im Display?",
+        "weight": 2
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. The smartphone separates into an exploded layer stack, floating slightly apart on the gradient: on top a thin transparent glass slab, below it a glowing grid of tiny colored pixel squares forming the OLED layer, below that a flat dark chip plate with a small round sensor disc in its center. The layers lift apart one after another over about two seconds, each with a soft shadow. A thin vertical line runs through all layers, ending at the sensor disc, which pulses. The camera tilts slowly downward along the stack, and little sparkles on the pixel layer twinkle.",
+        "text": "Sensor liegt unter dem Bildschirm",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. The frame splits diagonally into two isometric platforms. On the left platform a small lamp-shaped light icon beams soft yellow rays onto a round fingertip pad block. On the right platform a speaker-like emitter block sends concentric blue wave rings toward the same block. The platforms slide in from opposite sides, then each one gets a bobbing round marker, one glowing orange and one glowing blue, hovering above. Camera does a gentle parallax drift between both platforms, and tiny particles float along the rays and waves.",
+        "text": "Zwei Techniken: Licht oder Schall",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Cross-section of the layer stack in isometric view: glass on top, a layer of pixel squares below, and the sensor disc at the bottom. A fingertip block rests on the glass. At the start the pixels directly under the finger switch on one by one in a bright white-green circular patch, spreading outward like a ripple within one second. Soft yellow arrows travel from the lit pixels upward through the glass to the finger, then glow stays steady. Slow push-in on the lit patch, with the surrounding pixels staying dim and a faint halo pulsing around the circle.",
+        "text": "Display leuchtet den Finger an",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. A large close-up of a fingertip surface built as geometric wavy stripes: raised ridges as rounded orange ridges and valleys as gaps between them, resting above a flat glass slab. The ridges lower and touch the glass, while the valleys keep a visible air gap shown as a pale blue strip. Yellow light arrows bounce up from the glass: from ridge contact points they are dimmer and shorter, from the air gaps they are bright and longer. The camera zooms dramatically into one ridge and one valley to show the difference, with tiny glints looping along the gaps.",
+        "text": "Rillen und Täler reflektieren anders",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Cross-section below the pixel layer: the pixel layer is drawn as a plate with tiny round gaps between pixels. Thin reflected light beams from the fingertip travel down through these gaps like needle-thin rays, each passing through a small lens dot, and land on a square sensor chip with a grid of tiny cells. The cells light up in light and dark gray, one row at a time from top to bottom over about three seconds, building a striped fingerprint pattern on the chip. Camera pushes in slowly onto the chip, while a soft scanning bar glides across it.",
+        "text": "Winzige Lücken lassen Licht durch",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. The right platform from before fills the frame: a flat emitter plate under a glass slab with a fingertip block on top. Blue pulse rings expand upward from the plate through the glass, hit the ridges and valleys of the finger, and echo back as thinner rings. The ridges are drawn as three-dimensional bumps of different heights, and the returning echo times are shown with small stopwatch-like dots: short for ridges, longer for valleys. A relief-like blue height map rises as a glowing terrain next to the finger. Camera orbits slightly to show depth, with small echo sparkles pulsing.",
+        "text": "Ultraschall misst sogar die Tiefe",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. The striped gray fingerprint image floats on a tile at the left. Small glowing dots appear on it at the ridge endings and forks, one by one, then lines connect them into a small geometric constellation. The constellation lifts off the image and morphs into a string of small cubes, standing for a numerical code, which slides along a conveyor path into a metal chip box with a lock icon on its side at the right. The original image fades away with a soft dissolve. Camera pans slowly from left to right and little sparks follow the cubes.",
+        "text": "Aus dem Bild wird ein Code",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Two tiles stand side by side on the gradient: the left tile holds the stored cube code inside the lock chip, the right tile holds a freshly generated code from a new touch. A balance-like comparison bridge forms between them, with small matching cubes snapping together one by one with soft clicks of light. When enough cubes fit, the lock icon on the chip box turns from closed to open with a smooth rotation, and a green ring pulses outward. On the background a simplified phone lights up and its dark screen switches to a bright home screen grid of app icons. Camera pushes in slightly.",
+        "text": "Passt der Code, geht das Handy auf",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. A fingertip block rests on the glass, and three small disturbance elements appear one after another: blue water drops landing on the glass, a thin crack line drawing across it, and a translucent protective film layer sliding on top with a few dust specks. Each disturbance makes the sensor's light or wave lines wobble and fade, shown as dashed, broken beams hitting the sensor disc. A small orange caution triangle without text pulses above. Then the glass is wiped clean by a soft cloth shape and the beams become solid again. Slow camera drift with particles.",
+        "text": "Wasser, Kratzer, Folie stören",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. The smartphone returns to the center, tilted slightly, with a glowing round fingerprint zone on its screen. Around it, the two scene icons from before orbit slowly: a light bulb with rays on one side and a blue wave ring on the other. A large floating question mark made of soft geometric blocks rises above the phone and bobs gently. The fully drawn isometric hand from the first scene comes in from the lower right and hovers its index finger above the glow, then waits. Slow pull-out camera move, and soft particles rise and fade.",
+        "text": "Welche Technik steckt in deinem Handy?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Dein Handy erkennt dich durch den Bildschirm hindurch. Wie geht das? Unter dem Display sitzt ein kleiner Sensor. Es gibt zwei Techniken: Licht oder Schall. Bei der optischen leuchtet das Display deinen Finger an. Die Rillen deiner Haut berühren das Glas, die Täler dazwischen nicht, und deshalb reflektieren sie das Licht unterschiedlich. Durch winzige Lücken zwischen den Pixeln fällt es auf den Sensor, und der macht daraus ein Bild. Die Ultraschall-Variante schickt stattdessen Schallimpulse los und misst die Echos. So entsteht sogar ein Höhenprofil deines Fingers. Danach speichert das Handy kein Foto, sondern einen Code aus Merkmalen, geschützt in einem sicheren Chip. Beim Entsperren wird dein Finger neu gescannt und mit diesem Code verglichen. Passt er, geht das Handy auf. Nur Wasser, Kratzer oder eine schlechte Folie können stören. Welche Technik steckt wohl in deinem Handy?",
+    "created": "2026-12-07T20:46:14+00:00",
+    "updated": "2026-12-07T21:52:18+00:00",
+    "prewrite": true,
+    "outro": "Als Nächstes: Wie dich dein Handy per Gesichtserkennung im Dunkeln erkennt.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_64c41f2ad3",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie die Gesichtserkennung am Handy funktioniert, auch im Dunkeln",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T20:46:14+00:00",
-    "updated": "2026-12-07T20:46:14+00:00"
+    "created": "2026-12-07T21:52:18+00:00",
+    "updated": "2026-12-07T21:52:18+00:00"
   }
 ]
