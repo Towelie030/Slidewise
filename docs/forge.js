@@ -138,10 +138,18 @@ const fProgBar = q => { const g = fProgress(q); if (!g) return "";
   if (g.error) return `<div class="fprog err"><span>Rendern fehlgeschlagen: ${esc(g.error)}</span><button class="btn sm" data-f="rerender" data-id="${esc(q.id)}">${icon("refresh")}Neu rendern</button></div>`;
   if (g.note) return `<div class="fprog"><span>${esc(g.note)}</span></div>`;
   return `<div class="fprog" title="${esc(g.txt)}"><div class="fprog-b"><i style="width:${g.pct}%"></i></div><span>${g.pct} % ${g.label} · ${esc(g.txt)}</span></div>`; };
+/* Sperre: pro Project nur ein Video gleichzeitig (Script schreiben, Jetzt erstellen, Render). Gibt den Grund zurück oder "". */
+function fLock(pid) {
+  const p = fProj(pid); if (!p) return "";
+  if (p.gen_req && fWaitingGen(p)) return "Ein Video wird gerade erstellt";
+  const q = FG.queue.find(x => x.project === pid && ((x.status === "idea" && x.go && !x.hook) || (x.status === "approved" && !x.video_url && (x.render || {}).stage !== "error")));
+  return q ? (q.status === "approved" ? "Ein Video wird gerade gerendert" : "Ein Script wird gerade geschrieben") : "";
+}
+const fLk = pid => { const r = fLock(pid); return r ? ` disabled title="${esc(r)}"` : ""; };
 function fRow(q) {
   const p = fProj(q.project), st = FSTAT[q.status] || FSTAT.idea;
-  const acts = q.status === "review" ? `<button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}">${icon("x")}Reject</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button>`
-    : q.status === "idea" || q.status === "script" ? `${q.status === "idea" && !q.go && !fItemQuestion(q.id) ? `<button class="btn sm" data-f="go" data-id="${esc(q.id)}" title="Claude schreibt das Script jetzt, ohne auf den nächsten Zeit-Slot zu warten">${icon("spark")}Schreiben</button>` : ""}<button class="btn sm" data-f="script" data-id="${esc(q.id)}">${icon("layers")}Script</button>${q.status === "script" ? `<button class="btn sm accent" data-f="toreview" data-id="${esc(q.id)}">Zum Review</button>` : ""}`
+  const acts = q.status === "review" ? `<button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}">${icon("x")}Reject</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}"${fLk(q.project)}>${icon("check")}Approve</button>`
+    : q.status === "idea" || q.status === "script" ? `${q.status === "idea" && !q.go && !fItemQuestion(q.id) ? `<button class="btn sm" data-f="go" data-id="${esc(q.id)}"${fLk(q.project)} title="Claude schreibt das Script jetzt, ohne auf den nächsten Zeit-Slot zu warten">${icon("spark")}Schreiben</button>` : ""}<button class="btn sm" data-f="script" data-id="${esc(q.id)}">${icon("layers")}Script</button>${q.status === "script" ? `<button class="btn sm accent" data-f="toreview" data-id="${esc(q.id)}">Zum Review</button>` : ""}`
     : q.status === "done" ? `<button class="btn sm" data-f="play" data-id="${esc(q.id)}">${icon("play")}Ansehen</button>`
     : q.status === "rejected" ? `<button class="btn sm ghost" data-f="revive" data-id="${esc(q.id)}">${icon("refresh")}Zurück zu Idea</button>` : "";
   return `<div class="frow"><span class="fdot" style="background:${esc(p?.color || "var(--accent)")}"></span>
@@ -175,8 +183,8 @@ function fProjectsView() {
       <div class="fproj-sched"><span class="k">${icon("clock")}${hasT ? "Erstellt um" : "Keine Zeiten"}</span>${hasT ? `<div class="ftimes">${fTimeChips(p)}</div>${on ? `<span class="hint">Nächste: ${fNextSlot(p)} Uhr</span>` : `<span class="hint">Bot ist aus</span>`}` : `<span class="hint">Ohne Zeiten erstellst du Videos per Button. Zeiten stellst du unter Bearbeiten ein.</span>`}</div>
       <div class="fproj-acc">${accs.join("") || `<span class="hint">Noch keine Accounts verknüpft</span>`}<button class="btn sm ghost fadd" data-f="addacc" data-p="${esc(p.id)}">${icon("plus")}Account</button></div>
       <div class="fproj-wm">${p.watermark?.file ? fWmImg(p) : ""}<span>Wasserzeichen: ${p.watermark?.file ? "Logo" : ""}${p.watermark?.file && p.watermark.claim !== false && claim ? " + " : ""}${(!p.watermark?.file || p.watermark.claim !== false) ? (claim ? esc(claim) : p.watermark?.file ? "" : "@name, sobald ein Account verknüpft ist") : ""}</span></div>
-      ${rev.length ? `<div class="fproj-rev"><div class="k">${icon("inbox")}Wartet auf dich</div>${rev.slice(0, 3).map(q => `<div class="frev"><div class="frev-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc((q.hook || "").slice(0, 80))}</span></div><button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}" title="Reject">${icon("x")}</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}">${icon("check")}Approve</button></div>`).join("")}${rev.length > 3 ? `<button class="btn sm ghost" data-f="view" data-v="review">+ ${rev.length - 3} weitere im Review</button>` : ""}</div>` : ""}
-      <div class="fproj-f">${qs.length ? `<button class="btn sm fchat-b" data-f="chat" data-id="${esc(qs[0].id)}">${icon("chat")}${qs.length} ${qs.length === 1 ? "Rückfrage" : "Rückfragen"}</button>` : ""}<span class="spacer"></span><button class="btn sm ghost" data-f="idea" data-p="${esc(p.id)}">${icon("plus")}Idea</button><button class="btn sm ghost" data-f="pedit" data-p="${esc(p.id)}">${icon("gear")}Bearbeiten</button><button class="btn accent" data-f="gennow" data-p="${esc(p.id)}">${icon("spark")}Jetzt erstellen</button></div></div>`;
+      ${rev.length ? `<div class="fproj-rev"><div class="k">${icon("inbox")}Wartet auf dich</div>${rev.slice(0, 3).map(q => `<div class="frev"><div class="frev-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc((q.hook || "").slice(0, 80))}</span></div><button class="btn sm danger" data-f="reject" data-id="${esc(q.id)}" title="Reject">${icon("x")}</button><button class="btn sm accent" data-f="approve" data-id="${esc(q.id)}"${fLk(q.project)}>${icon("check")}Approve</button></div>`).join("")}${rev.length > 3 ? `<button class="btn sm ghost" data-f="view" data-v="review">+ ${rev.length - 3} weitere im Review</button>` : ""}</div>` : ""}
+      <div class="fproj-f">${qs.length ? `<button class="btn sm fchat-b" data-f="chat" data-id="${esc(qs[0].id)}">${icon("chat")}${qs.length} ${qs.length === 1 ? "Rückfrage" : "Rückfragen"}</button>` : ""}<span class="spacer"></span><button class="btn sm ghost" data-f="idea" data-p="${esc(p.id)}">${icon("plus")}Idea</button><button class="btn sm ghost" data-f="pedit" data-p="${esc(p.id)}">${icon("gear")}Bearbeiten</button><button class="btn accent" data-f="gennow" data-p="${esc(p.id)}"${fLk(p.id)}>${icon("spark")}Jetzt erstellen</button></div></div>`;
   };
   return `<div class="hero"><div><h1>Projects</h1><p>Ein Project ist eine Marke: Thema, Style, Zeiten und die Accounts. Der Bot erstellt Videos, du prüfst sie im Review.</p></div><div class="spacer"></div>
     <button class="btn accent" data-f="pedit">${icon("plus")}Neues Project</button></div>
@@ -280,7 +288,7 @@ function fScriptModal(id) {
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-a="mclose">Schließen</button>
         ${ro ? "" : `<button class="btn" type="submit" name="go" value="save">${icon("check")}Speichern</button>`}
         ${q.status === "idea" || q.status === "script" ? `<button class="btn accent" type="submit" name="go" value="review">Speichern + zum Review</button>` : ""}
-        ${q.status === "review" ? `<button type="button" class="btn danger" data-f="reject" data-id="${esc(id)}">${icon("x")}Reject</button><button class="btn accent" type="submit" name="go" value="approve">${icon("check")}Approve</button>` : ""}</div></div>
+        ${q.status === "review" ? `<button type="button" class="btn danger" data-f="reject" data-id="${esc(id)}">${icon("x")}Reject</button><button class="btn accent" type="submit" name="go" value="approve"${fLk(q.project)}>${icon("check")}Approve</button>` : ""}</div></div>
     </form></div>`;
   $("#modal").classList.add("on"); fVoLen();
 }
@@ -341,6 +349,7 @@ document.addEventListener("click", e => {
     try { await forgeSave(["settings"], `Daily Limit ${old} → ${v} $`); } catch (err) { FG.settings.daily_limit = old; throw err; }
     closeModal(); toast(`Daily Limit ist jetzt ${fMoney(v)} pro Tag.`); render();
   });
+  if (f === "approve") { const r = fLock(fItem(id)?.project); if (r) return toast(r + ". Bitte warten, bis es fertig ist.", true); }
   if (f === "approve") return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Wird jetzt gerendert und geht danach in die Queue von ${fHandoff(fItem(id))}.` : "Approved. Wird jetzt gerendert. Verknüpf noch einen TikTok-Account, damit es danach in dessen Queue geht.");
   if (f === "reject") return fSetStatus(id, "rejected", el, "Rejected.");
   if (f === "toreview") return fSetStatus(id, "review", el, "Liegt jetzt im Review.");
@@ -407,6 +416,7 @@ document.addEventListener("submit", async e => {
       Object.assign(q, {title: String(fd.get("title") ?? q.title).trim(), hook: String(fd.get("hook") ?? "").trim(), voiceover: String(fd.get("voiceover") ?? "").trim(),
         scenes: sv.map((v, i) => ({visual: v.trim(), text: (stx[i] || "").trim()})).filter(s => s.visual || s.text), updated: fNow()});
       if (q.status === "idea" && (q.hook || q.scenes.length || q.voiceover)) q.status = "script";
+      if (go === "approve") { const r = fLock(q.project); if (r) throw new Error(r + ". Bitte warten, bis es fertig ist."); }
       if (go === "review") q.status = "review"; if (go === "approve") { q.status = "approved"; q.handoff = fHandoff(q) || ""; }
       await forgeSave(["queue"], `Script „${q.title}“${go !== "save" ? " → " + q.status : ""}`);
       toast(go === "approve" ? "Approved." : go === "review" ? "Liegt jetzt im Review." : "Script gespeichert."); closeModal(); render();
@@ -602,9 +612,9 @@ document.addEventListener("click", e => {
   if (f === "deltime") return el.closest(".ftrow").remove();
   if (f === "rerender") { const q = fItem(el.dataset.id); if (!q) return; const old = q.render; delete q.render; q.updated = fNow();
     return busy(el, async () => { try { await forgeSave(["queue"], `Neu rendern: ${q.title}`); } catch (err) { q.render = old; throw err; } toast("Rendern startet neu."); render(); }); }
-  if (f === "go") { const q = fItem(el.dataset.id); if (!q) return; q.go = true; q.updated = fNow();
+  if (f === "go") { const q = fItem(el.dataset.id); if (!q) return; { const r = fLock(q.project); if (r) return toast(r + ". Bitte warten, bis es fertig ist.", true); } q.go = true; q.updated = fNow();
     return busy(el, async () => { try { await forgeSave(["queue"], `Schreiben: ${q.title}`); } catch (err) { delete q.go; throw err; } toast("Claude schreibt das Script, dauert etwa 1–2 Minuten."); render(); forgeSoon(); }); }
-  if (f === "gennow") return fGenModal(el.dataset.p);
+  if (f === "gennow") { const r = fLock(el.dataset.p); if (r) return toast(r + ". Bitte warten, bis es fertig ist.", true); return fGenModal(el.dataset.p); }
   if (f === "gengo") return fGenGo(el);
   if (f === "lookprev") return fLookPrev(el);
   if (f === "lookok") return fLookDecide(el, true);
