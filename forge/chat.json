@@ -110,5 +110,12 @@
       "text": "Ich habe erklärt, wie der Beschleunigungssensor die Richtung der Schwerkraft misst und die Software daraus die Bildschirmdrehung ableitet, mit Gyroskop als Zusatz.",
       "at": "2026-12-07T16:13:35+00:00"
     }
+  ],
+  "q_b556aa5444": [
+    {
+      "role": "ai",
+      "text": "Ich habe ein Erklärvideo zur 3D-Gesichtsentsperrung geschrieben: von den unsichtbaren Infrarotpunkten über die Tiefenkarte bis zum Vergleich im sicheren Chip.",
+      "at": "2026-12-07T18:13:33+00:00"
+    }
   ]
 }

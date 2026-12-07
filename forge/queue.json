@@ -553,13 +553,86 @@
   {
     "id": "q_b556aa5444",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie die Gesichtsentsperrung am Handy dein Gesicht dreidimensional erkennt",
+    "title": "So erkennt dein Handy dein Gesicht in 3D",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy sieht dein Gesicht nicht als Foto, sondern als Landschaft.",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration at 30 degrees on a smooth soft blue-to-violet gradient background. In the centre stands a tidy geometric smartphone with screen, bezel and a small notch, floating above a rounded square platform with a soft shadow. In front of it sits a simple low-poly head bust in light grey geometric facets. In the first second the phone screen shows a closed padlock icon. Then a glowing question mark made of simple shapes rises and pulses above the head. The camera does a slow push-in toward the phone while the platform bobs gently up and down. Small soft glowing particles drift upward in the background. The head turns slowly by about 20 degrees to show its 3D volume, and the padlock icon pulses once softly.",
+        "text": "Wie erkennt dein Handy dich?",
+        "weight": 2
+      },
+      {
+        "visual": "Same isometric style and gradient background. On the left a flat rectangular photo card stands upright on the platform, showing a simplified face portrait, drawn thin with visible edge thickness. On the right stands the low-poly head bust. A tidy geometric camera icon, a box with a lens, slides in from the top and projects a pale beam onto both. Beneath each object a small label shape appears: a flat single-layer square under the photo and a stack of three layers under the head. The camera view turns the head into a flat image: the bust visibly squashes to a flat card with a soft animation of about one second. Then the camera pans slowly across both objects, with subtle sparkle particles.",
+        "text": "Ein normales Foto ist flach",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric close-up of the top part of a large geometric smartphone, tilted at 30 degrees and filling the vertical frame. In the notch area three tidy components are shown as separate blocks that pop up one after another with a small bounce: a small dark circle with a purple tint (infrared projector), a round camera lens (infrared camera) and a small flat lamp-shaped block (flood illuminator). Each block gets a thin coloured outline and a small icon above it: dots, an eye, and a light bulb. Soft shadows lie under each. The camera slowly pushes in on the notch, then pans down along the phone. Faint glowing pulses ring outward from the projector every second.",
+        "text": "Drei Helfer im Notch",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene on the same gradient background. The geometric smartphone stands at the left edge of the platform and the low-poly head bust at the right. From the projector in the phone's notch a cone of light opens toward the head. Inside the cone, small glowing cyan dots appear in a tidy regular grid, first a few, then hundreds, spreading across the face like a pattern of tiny lights. The dots land on forehead, nose, cheeks and chin. The dots flicker gently. The camera slowly orbits about 15 degrees around the head so the dot grid looks three-dimensional. Tiny sparkles float around the cone. At the end the whole face is covered evenly in dots, glowing softly.",
+        "text": "Tausende unsichtbare Infrarotpunkte",
+        "weight": 3
+      },
+      {
+        "visual": "Split isometric composition. At the top a flat wall panel with a perfectly even grid of cyan dots, all spaced identically, with small neat tick marks between them. Below it the low-poly head with the same dot grid, but the dots are visibly bent: they bunch together on the sides of the nose, stretch across the cheeks and shift outward at the chin. Thin yellow arrows animate from the original grid positions to the shifted positions on the face, one after another, starting at the nose. A soft highlight circle zooms in on the nose area for emphasis, then pulls back out. Gentle gradient background, soft shadows under both objects, tiny particles drifting.",
+        "text": "Die Punkte verziehen sich",
+        "weight": 4
+      },
+      {
+        "visual": "Isometric scene: the small geometric infrared camera block on the phone looks at the head. A beam of light returns from the face to the camera as thin dotted lines travelling back toward the lens with a rhythmic pulse. Next to the head a floating rounded panel appears that shows the face as a depth map: a smooth mesh surface coloured by distance, with the nose in warm orange, the cheeks in yellow, the eyes and sides in green and cool blue. The mesh builds up line by line over about two seconds, as if drawn by an invisible scanner moving left to right. The camera slowly pushes in on the mesh. Small glowing contour lines ripple across it.",
+        "text": "Daraus entsteht eine Tiefenkarte",
+        "weight": 4
+      },
+      {
+        "visual": "Isometric night scene. The gradient background shifts to a deep navy blue with a small crescent moon made of simple shapes. The phone stands on the platform facing the head bust, which is now in dark grey tones, barely visible. The small flood illuminator block in the notch flashes with a soft pale violet glow, a wide, even pulse of rings that spreads over the whole face and lights it in a ghostly outline. The infrared camera block next to it lights up with a green outline to show that it is reading. A simple eye icon appears above the head with a soft glow. The camera does a slow push-in. A few stars twinkle in the background.",
+        "text": "Funktioniert auch im Dunkeln",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene. On the left the depth-map mesh of the face hovers above the platform. It collapses into a tidy stream of small glowing number blocks, cyan and orange cubes marked with simple tick patterns, that flow along a curved conveyor belt to the right. In the middle of the belt stands a geometric neural network made of three columns of small spheres connected by thin lines, which light up in a wave from left to right as the cubes pass through. At the right end a chunky vault box with a shield icon and a chip drawn on it opens briefly, swallows the cubes and closes with a soft click and a green glow pulse. The camera pans slowly from left to right.",
+        "text": "Dein Gesicht wird zu Zahlen",
+        "weight": 4
+      },
+      {
+        "visual": "Isometric scene. A new scan appears as a small mesh hovering above the phone, shifted slightly: this time the head bust wears simple geometric glasses and its angle is slightly different. Beside it, from the vault with the shield icon, the stored mesh slides out. Both meshes glide toward each other and overlap, outlines in cyan and orange. A horizontal progress bar with rounded ends fills quickly from empty to full, with a green glow. The phone screen above lights up and the padlock icon opens, turning into a green check mark with a soft pop. Small confetti-like particles burst softly. The camera slowly pushes in on the opened padlock. Soft shadows below all objects.",
+        "text": "Passt der Vergleich? Dann auf!",
+        "weight": 4
+      },
+      {
+        "visual": "Isometric scene. On the left the flat photo card of a face stands upright in front of the phone. The cone of light from the projector sends cyan dots to it. The dots land perfectly evenly spaced on the flat surface, in a straight regular grid. A small flat depth panel next to it shows a single uniform grey area without any colours. A red lock icon on the phone screen shakes once from side to side and a red X appears. Then the low-poly head with open eyes steps in, shown by two simple eye shapes with a small green check mark above them. The camera pans slowly between both. Subtle particles drift upward.",
+        "text": "Ein Foto hat keine Tiefe",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric closing scene on the smooth gradient background. The phone stands in the centre of the platform with the lock open and a soft green glow. Around it the three components from earlier, the dot projector, the infrared camera and the vault chip, float in a slow circle as simple small blocks, each with its icon. In the middle above the phone a large question mark made of simple geometric shapes appears and pulses gently. The head bust at the right turns slowly toward the camera. The camera pulls back with a slow zoom-out so the whole platform shrinks into a calm centred composition. Soft light particles drift slowly upward.",
+        "text": "Würdest du ihm dein Gesicht anvertrauen?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Dein Handy sieht dein Gesicht nicht als Foto, sondern als kleine Landschaft aus Hügeln und Tälern. Denn ein normales Foto ist flach, und genau das wäre unsicher. Deshalb sitzen oben am Rand gleich mehrere Helfer: ein Punktprojektor, eine Infrarotkamera und ein kleines Infrarotlicht. Der Projektor wirft tausende unsichtbare Punkte auf dein Gesicht. Und jetzt kommt der Trick: Die Punkte verziehen sich. An der Nase rücken sie anders zusammen als an der Wange. Die Infrarotkamera erkennt diese Verzerrung und rechnet daraus eine Tiefenkarte. Und das geht sogar im Dunkeln, weil das Infrarotlicht dein Gesicht sanft anstrahlt. Diese Karte wird zu Zahlen umgerechnet, und die liegen in einem besonders geschützten Bereich im Chip. Beim nächsten Entsperren wird alles neu gescannt und verglichen. Passt es, geht das Handy auf, auch mit Brille oder anderer Frisur. Ein Foto dagegen hat keine Tiefe, und damit hat es keine Chance. Wobei, nicht jedes Handy macht das so aufwendig. Würdest du deinem Handy deine Gesichtsdaten anvertrauen?",
+    "created": "2026-12-07T16:13:35+00:00",
+    "updated": "2026-12-07T18:13:33+00:00",
+    "prewrite": true,
+    "outro": "Als Nächstes: Wie dein Fingerabdruck im Display gelesen wird. Folg mir!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_02425e3aef",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie der Fingerabdrucksensor unter dem Handydisplay deinen Finger erkennt",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T16:13:35+00:00",
-    "updated": "2026-12-07T16:13:35+00:00"
+    "created": "2026-12-07T18:13:33+00:00",
+    "updated": "2026-12-07T18:13:33+00:00"
   }
 ]
