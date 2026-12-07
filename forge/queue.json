@@ -55,5 +55,70 @@
       "at": "2026-12-07T02:39:49+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_f87945f712.mp4"
+  },
+  {
+    "id": "q_64c4ecd3e5",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie dein Touchscreen deinen Finger spürt",
+    "status": "review",
+    "invented": true,
+    "hook": "Dein Finger ist ein Stromleiter, und dein Handy weiß das ganz genau.",
+    "scenes": [
+      {
+        "visual": "Vertikaler Vollbild-Hintergrund mit sanftem Verlauf von Petrolblau oben zu tiefem Nachtblau unten. Im Zentrum schwebt eine isometrische Smartphone-Scheibe aus abgerundeten Kanten, mit weichem Schatten darunter. Die Glasfläche leuchtet dezent hellcyan. Langsame Kamerafahrt nach vorne. Zuerst erscheint von oben rechts eine stilisierte, runde Fingerform, die in etwa einer Sekunde sanft auf das Glas zufährt. Beim Kontakt entsteht ein kleiner leuchtender Punkt mit zwei sich ausbreitenden Ringen, die pulsieren und verblassen. Ganz leichte Partikel schweben um das Gerät. Die Komposition ist zentriert, der Finger wirkt als klarer Kontrast in warmem Orange.",
+        "text": "Finger = Stromleiter",
+        "weight": 2
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Dunkelblau oben nach Violett unten. Ein isometrischer Display-Stapel liegt im Zentrum und löst sich langsam in Schichten auf, die sich mit Parallaxe voneinander entfernen. Ganz oben eine klare Glasplatte, darunter eine dünne Gitterschicht, darunter eine dunklere Bildschirmschicht mit Pixelraster. Die Gitterschicht ist der Hauptfokus: feine, halbtransparente cyanfarbene Leiterbahnen laufen in Zeilen waagerecht und in Spalten senkrecht, mit gleichmäßigem Abstand. Die Bahnen erscheinen nacheinander von links nach rechts, jeweils in etwa einer halben Sekunde. Weiche Schatten trennen die Schichten. Am Ende leuchten die Bahnen kurz auf und bleiben als sauberes Raster sichtbar.",
+        "text": "Das Leiterbahn-Gitter",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Nachtblau zu Dunkelteal. Die Kamera zoomt dramatisch auf einen einzelnen Ausschnitt des Gitters. Im Zentrum befinden sich vier Leiterbahnen, die sich an einer Kreuzung treffen. An jeder Kreuzung sitzt ein kleiner isometrischer Würfel aus mattem Silber, der einen Kondensator darstellt. Aus dem Würfel steigt eine weiche blaue Ladungsanzeige nach oben, als kleine Säule mit Glühen. Die Säulen der Kreuzungen leuchten nacheinander im Wellenmuster auf und zeigen so, dass jeder Punkt einzeln Ladung speichert. Feine Lichtpartikel wandern entlang der Leiterbahnen. Die Komposition hat die Kreuzung im Zentrum, Nachbarpunkte am Rand verblassen leicht.",
+        "text": "Jede Kreuzung speichert Ladung",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Dunkelteal oben nach Blaugrau unten. Im oberen Bereich schwebt eine stilisierte, abgerundete Fingerform, die langsam auf die Gitterkreuzung im Zentrum zufährt. Die Gitterpunkte bleiben als isometrische Würfel sichtbar. Sobald der Finger nahe ist, lösen sich kleine blaue Ladungspartikel aus dem nächstgelegenen Würfel und fließen als feiner Strom in die Fingerform. Der Strom ist schwach und in kurzen Schüben sichtbar. Die Säule des Würfels wird etwas niedriger, sichtbar als Abnahme. Der Finger leuchtet leicht auf, wenn er Ladung aufnimmt. Weiche Schatten unter allen Elementen, sanfte Glüheffekte an den Partikeln.",
+        "text": "Der Finger zieht Ladung ab",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Blaugrau zu Dunkelblau. Oben rechts im Eck sitzt ein isometrischer Mikrochip aus dunklem Material mit feinen Kontaktstiften an den Kanten, als Controller. Vom Chip aus läuft ein heller Scanstrahl über das Gitter: zuerst Zeile für Zeile waagerecht, dann Spalte für Spalte senkrecht. Jeder Kreuzungspunkt, den der Strahl berührt, zeigt kurz einen kleinen Messbalken, der seine Höhe im Verhältnis zum Normalwert anzeigt. Die Balken sind in Cyan und grün für normal, leicht gelb bei Abweichung. Der Scanstrahl bewegt sich gleichmäßig, Lichtspuren bleiben kurz sichtbar. Die Gesamtansicht bleibt ruhig und geometrisch.",
+        "text": "Der Controller misst jeden Punkt",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Dunkelblau oben nach dunklem Violett unten. Das Gitter liegt flach im Zentrum als Raster aus kleinen isometrischen Kacheln, je eine pro Kreuzung. Jede Kachel hat eine Höhe entsprechend ihres Messwerts: normale Kacheln sind flach und grau-blau, eine Gruppe in der Mitte wird durch den Finger deutlich höher und leuchtet in warmem Orange. Die Höhen wachsen Schritt für Schritt, sichtbar als sanfte Animation. Die Kacheln um das Maximum werden zunehmend schwächer, weiche Schatten geben Tiefe. Die Kamera schwenkt leicht nach rechts, sodass das Relief als Landschaft wirkt.",
+        "text": "Stärkster Ausschlag gewinnt",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Violett zu Dunkelblau. Im Zentrum liegt eine Gruppe aus vier Gitterkacheln mit unterschiedlichen Höhen, die höchste Kachel ist orange. Eine glatte, weiche Kurve legt sich über die Höhen und bildet eine Hügelform. Auf der Spitze dieser Hügelform erscheint ein präzises, dünnes Fadenkreuz aus Weiß und Cyan, das sich zwischen den Kacheln einpendelt und nicht genau auf einem Gitterpunkt liegt. Das Fadenkreuz wird von einem kleinen Ring umgeben, der kurz aufleuchtet, sobald es seine Position fixiert. Feine Lichtlinien verbinden die Kacheln mit dem Fadenkreuz. Die Kamera bleibt ruhig nah am Zentrum.",
+        "text": "Genaue Position berechnet",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Blau zu tiefem Nachtblau. Das Gitter erscheint als flache Fläche im Zentrum mit zwei getrennten Hügeln aus Kacheln, je einer links und rechts oben. Auf jedem Hügel liegt ein eigenes Fadenkreuz, beide leuchten nacheinander auf: links zuerst in Orange, dann rechts in Türkis. Zwischen den beiden Hügeln liegt ein leerer, dunkler Bereich, der klar macht, dass die Punkte unabhängig sind. Zwei stilisierte Fingerformen schweben darüber und bewegen sich leicht auseinander, die Fadenkreuze folgen ihnen. Die Bewegung ist ruhig und zeigt, dass beide Punkte gleichzeitig verfolgt werden.",
+        "text": "Zwei Finger, zwei Punkte",
+        "weight": 3
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Nachtblau oben zu Dunkelteal unten. Das Smartphone aus der ersten Szene steht zentriert, das Gitter leuchtet darunter als dünnes Raster. Um das Gerät herum läuft eine kreisförmige Pfeilschleife aus Cyan, die sich in regelmäßigem Takt schließt. Auf dem Pfeil wandert ein heller Punkt im Kreis, der immer wieder den Scanvorgang des Gitters symbolisiert. Neben dem Gerät zählt eine schlichte isometrische Anzeige sichtbar hoch, als Symbol für viele Messungen pro Sekunde, ohne konkrete Zahl. Die Kamera zieht langsam leicht zurück, sodass das Gerät kleiner wird und die Schleife ruhig weiterläuft.",
+        "text": "Ständig neu gescannt",
+        "weight": 2
+      },
+      {
+        "visual": "Vertikales Vollbild, Verlauf von Dunkelblau oben nach Petrolblau unten. Im Zentrum steht die Glasplatte des Smartphones, darauf liegt eine stilisierte Fingerform, die sich leicht bewegt. Das darunterliegende Gitter leuchtet in einem sanften Welleneffekt auf, der von der Fingerposition ausgeht und sich langsam nach außen ausbreitet, bis er verblasst. Eine kleine Fragezeichen-Form aus weichem Licht schwebt am oberen Rand über dem Gerät und pulsiert leise. Die Komposition wird zum Abschluss ruhig, Schatten werden weicher, die Partikel verlangsamen sich und verschwinden langsam.",
+        "text": "Wusstest du das?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Dein Finger ist ein Stromleiter, und dein Handy weiß das ganz genau. Unter dem Glas liegt ein feines Gitter aus durchsichtigen Leiterbahnen, in Zeilen und Spalten. An jeder Kreuzung speichert ein kleiner Kondensator eine Ladung. Kommt dein Finger nah, fließt ein Teil dieser Ladung in deinen Körper ab. Der Controller misst diese Veränderung an jedem einzelnen Punkt. Die stärkste Veränderung zeigt, wo du berührst, und die Position wird genau berechnet. Weil jeder Punkt einzeln gemessen wird, funktionieren auch zwei Finger gleichzeitig. Das Gitter wird ständig neu gescannt. Wusstest du, dass dein Finger Teil eines Stromkreises ist?",
+    "created": "2026-12-07T03:34:48+00:00",
+    "updated": "2026-12-07T03:35:19+00:00",
+    "outro": "Nächste Folge: Warum Wassertropfen dein Display durcheinanderbringen können.",
+    "auto": true
   }
 ]
