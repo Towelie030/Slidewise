@@ -225,7 +225,7 @@
     "id": "q_8f59ad194d",
     "project": "p_mxcd0b6g55nt",
     "title": "Bezahlen ohne Batterie: So funktioniert NFC",
-    "status": "review",
+    "status": "approved",
     "teaser": true,
     "hook": "Deine Karte hat keine Batterie – und bezahlt trotzdem. Wie?",
     "scenes": [
@@ -287,10 +287,11 @@
     ],
     "voiceover": "Deine Bankkarte hat keine Batterie – und bezahlt trotzdem. Wie geht das? Der Trick steckt im Kartenrand: eine hauchdünne Kupferspule. Auch das Terminal hat eine Spule, und die erzeugt ein magnetisches Wechselfeld. Kommt die Karte näher, wird in ihrer Spule Strom induziert – genau wie beim kabellosen Laden. Das reicht, um den Chip kurz aufzuwecken. Das Feld schwingt mit dreizehn Komma fünf sechs Megahertz, reicht aber nur wenige Zentimeter weit. Zum Antworten belastet der Chip seine Spule im Takt der Daten, und das Terminal spürt dieses Muster. Dein Geheimschlüssel verlässt den Chip nie. Er schickt nur einen Einmalcode, der für genau diese Zahlung gilt. Abgefangen bringt er nichts. Und beim Handy steht sogar nur ein Ersatzwert statt deiner Kartennummer. Verrückt, oder? Welche Alltagstechnik soll ich dir als Nächstes erklären?",
     "created": "2026-12-07T04:49:39+00:00",
-    "updated": "2026-12-07T06:49:39+00:00",
+    "updated": "2026-12-07T14:50:12.742Z",
     "outro": "Als Nächstes: Wie GPS dich findet, ohne dass dein Handy etwas nach oben sendet.",
     "auto": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "handoff": "T4"
   },
   {
     "id": "q_14ee0b2316",
