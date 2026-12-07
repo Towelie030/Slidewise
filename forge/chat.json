@@ -124,5 +124,12 @@
       "text": "Ich habe die Idee als zehnteiligen Erklärer geschrieben: optischer Sensor, Ultraschall-Variante, Mustervergleich und sichere Speicherung, alles im isometrischen Look.",
       "at": "2026-12-07T19:44:02+00:00"
     }
+  ],
+  "q_61a76a1d15": [
+    {
+      "role": "ai",
+      "text": "Ich habe die Gesichtserkennung mit Tiefensensor erklärt, vom Punktmuster bis zur Tiefenkarte, und am Ende kurz erwähnt, dass einfache Kamera-Systeme weniger sicher sind.",
+      "at": "2026-12-07T20:46:14+00:00"
+    }
   ]
 }

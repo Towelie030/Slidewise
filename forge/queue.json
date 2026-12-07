@@ -720,13 +720,81 @@
   {
     "id": "q_61a76a1d15",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie die Gesichtserkennung am Handy dein Gesicht erkennt und warum ein Foto sie nicht täuscht",
+    "title": "Warum ein Foto dein Handy nicht entsperrt",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy erkennt dich – aber ein Foto von dir nicht. Warum?",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to violet. Centre of the vertical frame: a large isometric smartphone with screen, thin bezel, notch and side buttons, floating slightly above a soft shadow. On its screen a simple light-blue face silhouette (circle head, two eye dots, small nose line) inside a rounded square scan frame. At the start the frame draws itself in over half a second, then a small padlock icon above the phone clicks open with a tiny bounce. Beside the phone a flat isometric framed photo of the same face tilts in and hovers. The camera does a slow push-in toward the phone, small light particles drift upward, and the frame pulses softly in a loop.",
+        "text": "Warum täuscht ein Foto sie nicht?",
+        "weight": 3
+      },
+      {
+        "visual": "Same clean isometric style, 30-degree view, soft shadows, blue-violet gradient background. A large isometric phone top section is shown from the side, tilted so the front is visible. A tiny rectangular projector module on the top bezel glows. In front of it stands a simple geometric head bust (smooth rounded shapes, nose, cheeks, chin) in light grey. From the projector, a cone of small glowing cyan dots fans out and spreads over the face in a regular grid, appearing in waves over about two seconds. The dots are drawn semi-transparent to show they are invisible infrared light. The camera slowly pushes in on the grid, a few dots twinkle, and a faint pulse ring travels outward from the projector every second.",
+        "text": "Tausende unsichtbare Infrarotpunkte",
+        "weight": 4
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. On the phone top bezel, next to the projector, a second small module with a round lens glows orange: the infrared camera. The grey bust head stays in the middle with the cyan dot grid on its face. Thin orange dashed lines run from several dots back to the camera lens, travelling like little pulses from the face to the lens, repeating every second. A small isometric eye icon floats above the lens to show it is looking. The camera pans slowly from the projector to the camera lens. Dots glimmer softly and a gentle glow breathes around the lens.",
+        "text": "Die Kamera sieht das Muster",
+        "weight": 3
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. Dramatic zoom-in on the face from the side. The cyan dots first appear as a perfectly even grid floating in front of the face. Then they drop onto the surface: on the nose the dots bunch up and shift forward in a small ridge, on the flat cheek they stay evenly spaced, in the eye socket they sink back. Each shifting dot leaves a thin fading trail so the movement is visible, taking about two seconds. Two small isometric arrow markers label nothing but point at nose and cheek, pulsing. At the end the camera pulls back a little while the dots keep subtly shimmering.",
+        "text": "Nase ≠ Wange",
+        "weight": 3
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. The dots lift off the bust and rearrange into a floating isometric relief map of the face: a bumpy mesh surface made of small tiles, with colours from warm orange for the nearest parts, like the nose tip, to cool blue for the far parts, like the cheeks edges. The mesh builds tile by tile from the centre outward over about two seconds, rising like a small landscape. The grey bust fades to a faint outline underneath. The camera makes a slow orbit by a few degrees so the depth is clearly visible, and soft particles float around the relief.",
+        "text": "Eine 3D-Tiefenkarte",
+        "weight": 3
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. On the left the colourful depth relief floats. In the middle an isometric glass cube labelled only with a simple brain-like network icon (connected nodes in three layers) lights up, nodes pulsing one after another from left to right. On the right, a stack of small isometric number tiles with abstract bars and dots emerges from the cube and lines up in a tidy row, like measurements: distances, curves, proportions drawn as small line gauges. A thin glowing arrow conveys the flow from relief to cube to tiles. The camera slowly pans right following the flow, with small light pulses running along the arrow.",
+        "text": "KI macht daraus Zahlen",
+        "weight": 3
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. On the left the row of number tiles from the previous step slides in. On the right sits a sturdy isometric safe-like chip block, a square microchip with a padlock on top, glowing green at the edges, containing a second row of tiles, your saved model. Both rows slide toward each other over a balance-like comparison bar in the centre; matching tiles click together one by one with small green sparks. After about three seconds the bar turns fully green and the padlock on the chip pops open with a bounce. A small cloud icon in the corner is crossed out in grey to show nothing leaves the phone. The camera pushes in slowly on the chip.",
+        "text": "Vergleich im geschützten Chip",
+        "weight": 4
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. A flat isometric printed photo of a face, a thin rectangular card with a rounded frame, stands upright in front of the phone where the head was. The cyan dot grid fans out from the projector and lands on the photo in a perfectly even, undisturbed grid; no dot shifts at the nose or cheek. Beside the photo, the depth relief forms again, but this time it is a completely flat, single-coloured plate with no bumps. A side view then shows the photo as a very thin sheet next to the bumpy bust. The comparison bar on the right turns red and the padlock stays closed with a small shake. The camera does a slow push-in on the flat plate.",
+        "text": "Foto = flach, keine Tiefe",
+        "weight": 4
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. Two isometric phones side by side on a tidy platform. The left phone has a lens cluster with the projector and infrared camera, a small shield icon in green above it. The right phone has only a single simple camera lens, with a thin, slightly cracked shield icon in amber above it. A flat photo card slides toward each phone: at the left phone it bounces off against an invisible barrier with a small red flash, at the right phone it gets close and the shield flickers. The camera pans from left to right and back. Gentle floating particles keep the scene moving, and the shields pulse softly.",
+        "text": "Nur mit Tiefensensor wirklich sicher",
+        "weight": 3
+      },
+      {
+        "visual": "Same isometric style, 30-degree view, soft shadows, blue-violet gradient. Final calm scene: the large isometric phone floats in the centre with the face silhouette in the scan frame on its screen, now glowing green with a check mark. Around it, the small elements from the video orbit slowly in a ring: the dot grid, the depth relief, the number tiles, the chip with the padlock, each as a small icon-sized isometric object. A question mark made of soft geometric blocks rises above the phone and pulses gently. The camera does a slow pull-out while the orbiting objects loop smoothly and the gradient background shifts slightly in hue.",
+        "text": "Vertraust du deinem Handy?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Dein Handy erkennt dein Gesicht in Sekundenbruchteilen – aber auf ein Foto fällt es nicht rein. Warum? Zuerst leuchtet ein kleiner Projektor tausende unsichtbare Infrarotpunkte auf dein Gesicht. Eine Infrarotkamera sieht, wie dieses Punktmuster verzerrt wird. An der Nase rücken die Punkte anders als an der Wange. So entsteht eine Tiefenkarte, ein dreidimensionales Relief deines Gesichts. Daraus rechnet eine KI Zahlen: Abstände, Formen, Proportionen. Die werden mit deinem gespeicherten Modell verglichen, und das liegt verschlüsselt in einem geschützten Chip im Handy. Ein Foto dagegen ist flach. Keine Tiefe, also keine passende Karte. Aber Vorsicht: Das gilt nur für Handys mit Tiefensensor. Eine einfache Kamera-Entsperrung ist deutlich leichter zu überlisten. Würdest du deinem Handy dein Gesicht anvertrauen?",
+    "created": "2026-12-07T19:44:02+00:00",
+    "updated": "2026-12-07T20:46:14+00:00",
+    "prewrite": true,
+    "outro": "Als Nächstes: Wie dein Fingerabdruck-Sensor unter dem Display funktioniert.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_d1fe502127",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie der Fingerabdruck-Sensor unter dem Handy-Display funktioniert",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T19:44:02+00:00",
-    "updated": "2026-12-07T19:44:02+00:00"
+    "created": "2026-12-07T20:46:14+00:00",
+    "updated": "2026-12-07T20:46:14+00:00"
   }
 ]
