@@ -443,15 +443,15 @@
     ],
     "voiceover": "Dein Finger tippt aufs Glas, und das Handy weiß auf den Millimeter genau, wo. Wie geht das? Unter dem Glas liegt ein feines Gitter aus durchsichtigen Leiterbahnen, Zeilen und Spalten, übereinander. An jeder Kreuzung baut sich ein winziges elektrisches Feld auf. Kommt dein Finger näher, zieht er einen Teil davon ab, denn dein Körper leitet Strom. An genau dieser Kreuzung ändert sich dann die Messung. Ein Chip prüft alle Kreuzungen, Zeile für Zeile, immer wieder, ganz schnell. Und weil auch die Nachbarpunkte ein bisschen reagieren, rechnet er die Stelle dazwischen aus, genauer als das Gitter selbst. Bei zwei Fingern läuft das gleichzeitig, so klappt Zoomen. Und Handschuhe? Die isolieren, deshalb tut sich nichts. Dann geht die Position an die App, und die reagiert. Hättest du gedacht, dass dein Körper dabei Teil der Schaltung ist?",
     "created": "2026-12-07T08:37:06+00:00",
-    "updated": "2026-12-07T15:50:27+00:00",
+    "updated": "2026-12-07T16:01:50+00:00",
     "outro": "Als Nächstes: Wie dein Handy erkennt, wann du es drehst. Folge mir!",
     "auto": true,
     "teaser_done": true,
     "handoff": "T4",
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-07T15:50:27+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-07T16:01:50+00:00"
     }
   },
   {
