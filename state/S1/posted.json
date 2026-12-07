@@ -40,5 +40,13 @@
   "status": "SEND_TO_USER_INBOX",
   "fail_reason": "",
   "at": "2026-12-07T08:48:30+00:00"
+ },
+ {
+  "id": "120_mind_tricks_v3_06",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7716505462887204886",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "at": "2026-12-07T10:23:07+00:00"
  }
 ]
