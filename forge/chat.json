@@ -26,5 +26,12 @@
       "text": "Ich habe ein Skript zu kapazitiven Touchscreens geschrieben: wie das Display erkennt, wo der Finger es berührt.",
       "at": "2026-12-07T01:46:48+00:00"
     }
+  ],
+  "q_f87945f712": [
+    {
+      "role": "ai",
+      "text": "Ich habe ein Skript zu GPS gebaut: Wie dein Handy seinen Standort per Zeitmessung und Satelliten berechnet, mit Kugel-Schnittlogik in isometrischem Stil.",
+      "at": "2026-12-07T02:28:03+00:00"
+    }
   ]
 }

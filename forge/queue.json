@@ -54,5 +54,55 @@
       "at": "2026-12-07T02:07:45+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_cbb8cd5215.mp4"
+  },
+  {
+    "id": "q_f87945f712",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie GPS dich findet",
+    "status": "review",
+    "invented": true,
+    "hook": "Wie weiß dein Handy, wo du gerade stehst?",
+    "scenes": [
+      {
+        "visual": "Isometric island-like platform in soft blue gradient. A tidy white satellite cube with solar panel wings sits high in the upper frame and slowly drifts. Thin dotted light beams pulse downward from it toward a small smartphone model standing on the ground at the bottom. Soft shadows under all objects, smooth gradient background from deep teal to pale sky.",
+        "text": "Dein Handy weiß wo du bist",
+        "weight": 2
+      },
+      {
+        "visual": "Upper frame shows a small clock icon on a satellite cube, with a glowing pulse ring expanding outward. Below, the phone model receives the pulse, and a short double-headed arrow appears between them labelled by motion only, not text. Arrow length animates to show travel time. Colours: teal beams, warm amber clock face, soft shadows, gradient background.",
+        "text": "Signal mit Uhrzeit",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene with the phone at center. A translucent sphere grows around it, its surface marked with a faint grid. The sphere represents the possible distance from one satellite. Smooth expansion animation, soft shadows, sphere in pale teal with transparency, gradient background shifting from navy to light blue.",
+        "text": "Entfernung = Kugel",
+        "weight": 3
+      },
+      {
+        "visual": "Two translucent spheres from two satellites now intersect, forming a glowing circle ring around the phone. The ring pulses softly. Satellite cubes sit at the top corners of the frame. Colours: teal and amber overlapping regions, soft shadows, smooth gradient background, tidy geometric composition for vertical frame.",
+        "text": "Zwei Satelliten, ein Kreis",
+        "weight": 3
+      },
+      {
+        "visual": "A third sphere slides in and cuts the ring, leaving two glowing points. A fourth satellite cube appears at the top and its clock icon flickers to align with the phone clock, which snaps into sync. Only one point remains, highlighted with a bright amber pin on a tiny isometric map tile. Soft shadows, gradient background.",
+        "text": "Vierter Satellit korrigiert",
+        "weight": 4
+      },
+      {
+        "visual": "The isometric map tile with the amber pin zooms gently toward the center of the frame. The phone model rests beside it, screen showing a simple location dot. Satellite cubes fade to light outlines at the top. Warm amber and teal palette, soft shadows, smooth gradient background from teal to pale cream.",
+        "text": "Ein Punkt: du",
+        "weight": 2
+      },
+      {
+        "visual": "Calm closing composition: the phone and map pin float centrally while a faint question-mark shaped glow hovers above them in pale amber. Satellite beams fade out softly. Clean isometric shapes, soft shadows, smooth gradient background from navy to teal, minimal empty space for vertical framing.",
+        "text": "Hättest du das gedacht?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Dein Handy kennt deinen Standort auf wenige Meter genau. Der Trick: Satelliten im All senden ständig ihre Uhrzeit. Dein Handy misst, wie lange jedes Signal unterwegs war. Mal Lichtgeschwindigkeit ergibt daraus eine Entfernung. Ein Satellit heißt: Du liegst irgendwo auf einer Kugel. Mit mehreren Satelliten schneiden sich diese Kugeln, bis nur noch ein Punkt bleibt: du. Ein weiterer Satellit korrigiert die Uhr im Handy. Hättest du gedacht, dass dein Standort aus Zeitmessung entsteht?",
+    "created": "2026-12-07T02:27:46+00:00",
+    "updated": "2026-12-07T02:28:03+00:00",
+    "outro": "Als Nächstes zeige ich, wie dein WLAN Daten durch die Luft schickt.",
+    "auto": true
   }
 ]
