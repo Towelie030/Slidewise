@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "shared": {
+    "background": "rgb(255,246,224)",
+    "range": [
+      0,
+      null
+    ],
+    "size": {
+      "x": 900,
+      "y": 900
+    },
+    "audioOffset": 0
+  },
+  "preview": {
+    "fps": 30,
+    "resolutionScale": 1
+  },
+  "rendering": {
+    "fps": 30,
+    "resolutionScale": 1,
+    "colorSpace": "srgb",
+    "exporter": {
+      "name": "@motion-canvas/ffmpeg",
+      "options": {
+        "fastStart": true,
+        "includeAudio": false,
+        "faststart": true
+      }
+    }
+  }
+}

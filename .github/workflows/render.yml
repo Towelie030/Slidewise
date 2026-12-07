@@ -67,6 +67,7 @@ jobs:
           pip install -q requests soundfile numpy manim
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4"
+          (cd planner/motioncanvas && npm ci --no-audit --no-fund && npx playwright install chromium --with-deps)
           cd planner/hyperframes && npm ci --no-audit --no-fund && npx --no-install hyperframes browser ensure
       - name: Git-Identität
         run: |

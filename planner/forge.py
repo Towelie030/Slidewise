@@ -54,7 +54,7 @@ SCHEMA = {
         "title": {"type": "string"},
         "hook": {"type": "string"},
         "scenes": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["visual", "text", "motion", "fx", "trans", "weight", "physics", "chart", "solid"],
+            "type": "object", "additionalProperties": False, "required": ["visual", "text", "motion", "fx", "trans", "weight", "physics", "chart", "solid", "flow"],
             "properties": {
                 "visual": {"type": "string"}, "text": {"type": "string"},
                 "motion": {"type": "string", "enum": ["push_in", "pull_out", "pan_left", "pan_right", "drift_up", "drift_down"]},
@@ -62,6 +62,8 @@ SCHEMA = {
                 "trans": {"type": "string", "enum": ["fade", "flash", "wipe", "zoom"]},
                 "weight": {"type": "integer"},
                 "physics": {"type": "string", "enum": ["none", "pile", "bounce", "rain"]},
+                "flow": {"type": "object", "additionalProperties": False, "required": ["title", "steps"],
+                         "properties": {"title": {"type": "string"}, "steps": {"type": "array", "items": {"type": "string"}}}},
                 "solid": {"type": "object", "additionalProperties": False, "required": ["shape", "motion", "colors"],
                           "properties": {"shape": {"type": "string", "enum": ["none", "cube", "sphere", "torus", "cone", "cylinder"]},
                                          "motion": {"type": "string", "enum": ["spin", "tumble", "orbit", "bounce"]},
@@ -101,6 +103,9 @@ Rules:
   "solid" = optional 3D cartoon object card (Blender, slow to render): shape none (default), else cube/sphere/torus/cone/cylinder as a
     simple symbol for the scene; motion spin/tumble (one object), orbit/bounce (three objects); colors = up to 3 hex colours of the
     project palette. Never together with "chart" in the same scene. Use in at most 1 scene per video.
+  "flow" = optional animated process diagram (Motion Canvas): boxes with arrows appear one after another. title max 4 words,
+    steps = 2-5 very short labels (max 3 words each) in order, e.g. how something works step by step. Empty steps = none (default).
+    Never together with "chart" or "solid" in the same scene. Use in at most 1 scene per video.
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
 - Voiceover: natural spoken English, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
 - End with a question to the viewer and a short call to follow.
@@ -328,7 +333,7 @@ def main():
             "title": data["title"].strip() or item.get("title") or "Untitled",
             "hook": data["hook"].strip(),
             "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "motion": s["motion"], "fx": s["fx"],
-                        "trans": s["trans"], "physics": s.get("physics", "none"), "chart": s.get("chart") or {"kind": "none"}, "solid": s.get("solid") or {"shape": "none"}, "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
+                        "trans": s["trans"], "physics": s.get("physics", "none"), "chart": s.get("chart") or {"kind": "none"}, "solid": s.get("solid") or {"shape": "none"}, "flow": s.get("flow") or {"title": "", "steps": []}, "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "status": "review", "auto": True, "updated": now(),
         })

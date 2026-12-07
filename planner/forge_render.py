@@ -129,6 +129,10 @@ def render_one(item, proj):
         if ch.get("kind") not in (None, "", "none") and ch.get("values"):
             import forge_manim
             if forge_manim.render(ch, JOB / f"card{i}.mp4"): card = f"card{i}.mp4"
+        fl = s.get("flow") or {}
+        if not card and len(fl.get("steps") or []) >= 2:
+            import forge_mcanvas
+            if forge_mcanvas.render(fl, JOB / f"card{i}.mp4"): card = f"card{i}.mp4"
         so = s.get("solid") or {}
         if not card and so.get("shape") not in (None, "", "none"):
             import forge_blender
