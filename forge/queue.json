@@ -469,7 +469,7 @@
     "id": "q_0931b33c89",
     "project": "p_mxcd0b6g55nt",
     "title": "Woher weiß dein Handy, wie du es hältst?",
-    "status": "approved",
+    "status": "done",
     "teaser": true,
     "hook": "Dein Handy dreht den Bildschirm von allein. Aber woher weiß es das?",
     "scenes": [
@@ -531,15 +531,23 @@
     ],
     "voiceover": "Du drehst dein Handy, und der Bildschirm dreht einfach mit. Woher weiß es das? Es spürt, wo unten ist. Im Chip sitzt ein winziger Beschleunigungssensor: eine kleine Masse an Federn. Die Schwerkraft zieht an ihr, sie verschiebt sich ein Stück. Dadurch ändert sich der Abstand zu festen Platten, und daraus entsteht ein elektrisches Signal. Das geht in drei Richtungen gleichzeitig. Hältst du das Handy aufrecht, zieht die Schwerkraft entlang der langen Seite. Drehst du es, wandert der Zug auf die andere Achse. Die Software merkt: Unten ist jetzt woanders. Damit nichts flackert, wartet sie kurz ab. Liegt das Handy flach, zieht die Schwerkraft durchs Display, also dreht sich nichts. Spiele nutzen zusätzlich ein Gyroskop für die Drehung selbst. Nutzt du die Drehsperre eigentlich oft?",
     "created": "2026-12-07T11:10:28+00:00",
-    "updated": "2026-12-07T17:05:36+00:00",
+    "updated": "2026-12-07T17:05:43+00:00",
     "outro": "Als Nächstes: Wie dein Handy dein Gesicht dreidimensional erkennt.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-07T17:05:36+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-07T17:05:43+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/woher-wei-dein-handy-wie-du-es-haltst_q_0931b33c89.mp4",
+    "handoff": "S4",
+    "posted": {
+      "acc": "S4",
+      "label": "S4",
+      "at": "2026-12-07T17:05:43+00:00",
+      "auto": true
     }
   },
   {
