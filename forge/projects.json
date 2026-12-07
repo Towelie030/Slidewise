@@ -13,17 +13,17 @@
       "yt": "",
       "ig": ""
     },
-    "lang": "English",
+    "lang": "Deutsch",
     "created": "2026-12-06T21:34:30.808Z",
     "product": "",
     "auto": true,
     "watermark": {
       "file": "forge/watermarks/p_mxcd0b6g55nt.png",
-      "pos": "tl",
+      "pos": "bl",
       "claim": true,
       "claim_text": ""
     },
-    "updated": "2026-12-07T02:16:18.452Z",
+    "updated": "2026-12-07T02:26:42.594Z",
     "times": [],
     "bot_on": false,
     "gen_req": {
@@ -37,6 +37,7 @@
     },
     "style_wish": "",
     "look": "isometric",
-    "preview_req": null
+    "preview_req": null,
+    "voice": "m"
   }
 ]
