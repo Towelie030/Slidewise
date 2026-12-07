@@ -1,38 +1,50 @@
 {
- "updated": "2026-12-07T15:08:51+00:00",
+ "updated": "2026-12-07T20:59:23+00:00",
  "error": null,
  "profile": {
-  "open_id": "-000yi0Gk8KfZF3ccf5QyCamlfel336rqaMm",
-  "username": "techhow_",
-  "video_count": 1,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=34f5ad1a&x-expires=1796828400&x-signature=jUr2v3EBoBOQ3k0iT7t%2FBcu%2BzBQ%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=d162d4d0&x-expires=1796846400&x-signature=g9J9hGKKQ9X94fG5GtBrROagAJs%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "TechHow_",
   "follower_count": 0,
-  "following_count": 0,
-  "likes_count": 0
+  "following_count": 1,
+  "likes_count": 0,
+  "open_id": "-000yi0Gk8KfZF3ccf5QyCamlfel336rqaMm",
+  "username": "techhow_",
+  "video_count": 2
  },
  "history": [
   {
    "date": "2026-12-07",
    "followers": 0,
    "likes": 0,
-   "videos": 1,
-   "following": 0,
+   "videos": 2,
+   "following": 1,
    "views": 0
   }
  ],
  "videos": [
   {
-   "id": "7716414425137286439",
-   "share_url": "https://www.tiktok.com/@techhow_/video/7716414425137286439?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "create_time": 1796617814,
-   "like_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0fWoHfEs5jZBI2EXDFWA4QDg9M7KGtCfbLIch~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_9c82d929&x-expires=1796760000&x-signature=ML4cMFqURi6NCfejAylUnGzK0RE%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7716601467766967585&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
+   "create_time": 1796661293,
+   "id": "7716601467766967585",
    "share_count": 0,
-   "title": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
-   "video_description": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
-   "view_count": 0,
+   "title": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
+   "video_description": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
    "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oogiZbXvoXBExBzQiANBraWxI1I0KlEvbAYJg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_24a0c828&x-expires=1796742000&x-signature=awUFMjX4ur7lO5JTgjSCpg6mm7w%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716414425137286439"
+   "like_count": 0,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7716601467766967585?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "view_count": 0
+  },
+  {
+   "comment_count": 0,
+   "create_time": 1796617814,
+   "id": "7716414425137286439",
+   "share_count": 0,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7716414425137286439?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oogiZbXvoXBExBzQiANBraWxI1I0KlEvbAYJg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_171b1ec9&x-expires=1796760000&x-signature=iZ8CgrmuTA6XB1phd7mT4gbEPMo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7716414425137286439&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
+   "like_count": 0,
+   "video_description": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
+   "view_count": 0
   }
  ],
  "matches": {},
