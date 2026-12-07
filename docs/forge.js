@@ -116,9 +116,10 @@ function fDashView() {
 const fAsset = q => { try { return decodeURIComponent((q.video_url || "").split("/").pop()) || `forge_${q.id}.mp4`; } catch { return `forge_${q.id}.mp4`; } };
 const fCaption = q => `${q.title || ""}${q.hook ? "\n\n" + q.hook : ""}\n\n#fyp #foryou #viral #trending`.trim();   // nur für spätere Plattformen, TikTok-Videos bekommen keine Caption
 const fHanded = q => !!(q.status === "done" && q.posted);   // Autoforge endet bei der Übergabe an Slidewise (Queue des Accounts)
+const fArchived = q => !!(q.posted && typeof ST !== "undefined" && ST.paths?.has(`docs/${q.posted.acc}/posts/${q.id}/archived.flag`));   // archivierte Videos nur unter Content > Archiv
 const fSent = q => !!(q.status === "done" && q.posted && typeof ST !== "undefined" && (ST.posted?.[q.posted.acc] || []).some(e => e.id === q.id && e.status !== "FAILED" && !String(e.status || "").startsWith("PROCESSING")));
 function fPostedView() {
-  const list = FG.queue.filter(fHanded).sort((a, b) => (b.posted?.at || "").localeCompare(a.posted?.at || ""));
+  const list = FG.queue.filter(q => fHanded(q) && !fArchived(q)).sort((a, b) => (b.posted?.at || "").localeCompare(a.posted?.at || ""));
   return `<div class="hero"><div><h1>Posted</h1><p>Videos, die Autoforge an Slidewise übergeben hat. Gepostet wird dort, zu den Zeiten des Accounts. Status siehst du in Slidewise.</p></div></div>
   <div class="section-h"><h2>Übergeben</h2><span class="count">${list.length}</span></div>
   ${list.length ? `<div class="fvids">${list.map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch nichts übergeben. Sobald ein Video per Post-Button (oder automatisch) in die Queue eines Accounts gelegt wurde, liegt es hier.</div>`}`;
@@ -351,6 +352,7 @@ function fPlayModal(id) {
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(q.title || "Video")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
       <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p>
+      ${fHanded(q) ? `<div class="section-h" style="margin-top:14px"><h2>Caption &amp; Hashtags</h2><span class="spacer"></span><button class="btn sm" data-f="vcopy" data-id="${esc(q.id)}">${icon("check")}Kopieren</button></div><textarea readonly rows="5" style="width:100%">${esc(fCaption(q))}</textarea><p class="hint" style="margin:6px 0 0">TikTok nimmt bei Video-Entwürfen keine Caption an. Hier kopieren und in der App einfügen.</p>` : ""}
       ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">${fSent(q) ? "Gesendet bei" : "Übergeben an"} ${esc(q.posted.label || q.posted.acc)}</span>${fSent(q) ? `<button class="btn" data-f="vrepost" data-id="${esc(q.id)}">${icon("refresh")}Nochmal posten</button>` : ""}` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
   $("#modal").classList.add("on"); const vp = $("#modal video.fplayer"); if (vp && q.video_url) vp.addEventListener("error", () => fBlobPlay(q, vp), {once: true});
 }
