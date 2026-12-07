@@ -864,12 +864,17 @@
     ],
     "voiceover": "Dein Handy erkennt dich durch den Bildschirm hindurch. Wie geht das? Unter dem Display sitzt ein kleiner Sensor. Es gibt zwei Techniken: Licht oder Schall. Bei der optischen leuchtet das Display deinen Finger an. Die Rillen deiner Haut berühren das Glas, die Täler dazwischen nicht, und deshalb reflektieren sie das Licht unterschiedlich. Durch winzige Lücken zwischen den Pixeln fällt es auf den Sensor, und der macht daraus ein Bild. Die Ultraschall-Variante schickt stattdessen Schallimpulse los und misst die Echos. So entsteht sogar ein Höhenprofil deines Fingers. Danach speichert das Handy kein Foto, sondern einen Code aus Merkmalen, geschützt in einem sicheren Chip. Beim Entsperren wird dein Finger neu gescannt und mit diesem Code verglichen. Passt er, geht das Handy auf. Nur Wasser, Kratzer oder eine schlechte Folie können stören. Welche Technik steckt wohl in deinem Handy?",
     "created": "2026-12-07T20:46:14+00:00",
-    "updated": "2026-12-07T21:52:18+00:00",
+    "updated": "2026-12-07T22:28:28+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Wie dich dein Handy per Gesichtserkennung im Dunkeln erkennt.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-07T22:28:28+00:00"
+    }
   },
   {
     "id": "q_64c41f2ad3",
