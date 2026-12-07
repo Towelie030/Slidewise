@@ -138,5 +138,12 @@
       "text": "Ich habe ein Erklärvideo über optische und Ultraschall-Sensoren unter dem Display geschrieben, mit klarer Abfolge von Problem über Funktionsweise bis zum Abgleich.",
       "at": "2026-12-07T21:52:18+00:00"
     }
+  ],
+  "q_64c41f2ad3": [
+    {
+      "role": "ai",
+      "text": "Ich habe die Gesichtserkennung per Infrarot-Punktmuster in zehn Schritten erklärt, vom dunklen Zimmer bis zum Foto-Trick, der nicht klappt.",
+      "at": "2026-12-07T22:56:00+00:00"
+    }
   ]
 }

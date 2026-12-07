@@ -887,13 +887,81 @@
   {
     "id": "q_64c41f2ad3",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie die Gesichtserkennung am Handy funktioniert, auch im Dunkeln",
+    "title": "Gesichtserkennung im Dunkeln: So geht's",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy erkennt dich im Stockdunkeln. Wie geht das?",
+    "scenes": [
+      {
+        "visual": "Isometrische Ansicht eines dunklen Schlafzimmers in tiefem Blau-Violett-Verlauf: ein Bett als Quader, ein Nachttisch, darauf ein schlankes Smartphone mit Display, Rahmen und seitlichen Tasten, leicht schräg gestellt. Eine geometrische Personen-Silhouette im Bett setzt sich auf und hebt das Handy vor ihr Gesicht. Das Display leuchtet weich auf, ein kleines Schloss-Symbol springt auf und öffnet sich mit einem Klick. Die Kamera schiebt langsam auf das Handy zu. Kleine helle Staubpartikel schweben im Raum, ein sanfter Lichtkegel pulsiert vom Display. Am Ende zoomt die Kamera auf das offene Schloss.",
+        "text": "Entsperrt – im Dunkeln?",
+        "weight": 3
+      },
+      {
+        "visual": "Zweigeteilte isometrische Szene auf weichem Verlaufshintergrund: links eine helle Plattform mit gelber Sonne als Kugel und einer Kamera aus Würfel und Zylinder, aus der ein klares Bild als kleines Rechteck mit Gesichts-Symbol entsteht. Rechts eine dunkle Plattform, dieselbe Kamera, aber das Bildrechteck bleibt schwarz und flackert. Die Sonne links pulsiert sanft, rechts erlischt ein Mond-Symbol langsam. Die Kamera fährt leicht von links nach rechts. Kleine Lichtstrahlen-Linien wandern links in die Linse, rechts kommen keine an. Ein Fragezeichen aus Geometrie wippt über der dunklen Seite.",
+        "text": "Normale Kameras brauchen Licht",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrischer Querschnitt der oberen Handykante, stark vergrößert: drei saubere Bauteile als Blöcke nebeneinander, beschriftet nur durch Symbole. Links ein Strahler-Block, in der Mitte ein Punktraster-Projektor mit kleinem Gitter-Symbol, rechts eine Kamera mit Linse. Zuerst blinkt der linke Block auf und sendet unsichtbare Wellen als zarte, blasse rote Ringe, die sich in Halbkreisen ausbreiten. Ein kleines Auge-Symbol daneben wird durchgestrichen, weil man das Licht nicht sieht. Langsamer Push-in, Glühen an den Bauteilen pulsiert, feine Partikel driften durch den Verlauf.",
+        "text": "Unsichtbares Infrarotlicht",
+        "weight": 4
+      },
+      {
+        "visual": "Eine Büste in Personen-Silhouette aus glatten geometrischen Formen (Kopf als Kugel, Hals, Schultern) steht isometrisch auf einer Plattform, links davor das Handy auf einem Ständer. Aus dem Projektorblock des Handys fächert sich ein Kegel aus Tausenden kleinen leuchtenden Punkten auf. Die Punkte erscheinen zunächst nur wenige, dann rasch immer mehr, und legen sich wie ein feines Netz über Gesicht und Schultern. Die Punkte glimmen leicht rosa-orange, einzelne funkeln. Die Kamera umkreist die Szene minimal um ein paar Grad, die Punkte bleiben auf der Haut fixiert und schimmern.",
+        "text": "Tausende Punkte aufs Gesicht",
+        "weight": 4
+      },
+      {
+        "visual": "Große Nahaufnahme isometrisch auf den Gesichtsbereich der Büste: eine Nase als kleine Pyramide, Wangen, Stirn, Kinn als flache Formen. Ein Punktraster liegt darüber. Zuerst ist das Raster auf einer ebenen Platte daneben völlig gleichmäßig. Dann wandert es aufs Gesicht: an der Nase rücken die Punkte auseinander und verschieben sich, an Wangen und Augenhöhlen werden die Abstände enger oder weiter. Hell hervorgehobene Pfeile zeigen die Verschiebung einzelner Punkte. Langsamer Zoom auf die Nasenspitze, kleine Lichtpulse laufen über das Raster.",
+        "text": "Jede Form verzerrt das Muster",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrisch links die Infrarot-Kamera des Handys als Zylinderlinse, die das verzerrte Punktmuster einfängt. Daneben auf einer schwebenden quadratischen Fläche entsteht ein Bild: erst das Punktmuster als Foto, dann verwandelt es sich in eine farbige Tiefenkarte, in der nahe Stellen wie die Nase warm orange, ferne wie die Ohren kühl blau erscheinen. Der Übergang läuft als wandernde Welle von links nach rechts. Hinten ein sanfter Verlauf, leichte Parallaxe zwischen Vorder- und Hintergrund, kleine Lichtpunkte steigen auf.",
+        "text": "Daraus wird eine Tiefenkarte",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrische Chip-Landschaft: ein glatter quadratischer Prozessor-Block mit feinen Leiterbahnen auf einer Platine. Von links gleitet die farbige Tiefenkarte hinein. Im Chip bildet sich ein Netz aus Knoten-Kugeln in drei Schichten, verbunden durch Linien. Lichtpulse wandern von Schicht zu Schicht. Rechts kommt ein kurzer Zahlenstreifen als Reihe kleiner leuchtender Balken heraus, unterschiedlich hoch, wie ein Fingerabdruck aus Zahlen. Die Kamera schiebt langsam heran, die Knoten blinken nacheinander auf, am Ende pulsiert der Balkenstreifen einmal hell.",
+        "text": "Das Gesicht wird zu Zahlen",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrisch: ein kleiner Tresor-Würfel mit abgerundeten Kanten sitzt in der Mitte eines stilisierten Handy-Innenlebens aus Platinen-Plattform. Im Tresor liegt ein gespeicherter Balkenstreifen. Von links kommt der neue Balkenstreifen und wird darübergelegt. Beide Streifen passen fast deckungsgleich, ein grünes Häkchen leuchtet auf, der Tresor öffnet sich einen Spalt und das Schloss-Symbol springt auf. Ein durchgestrichener Wolken-Pfeil daneben zeigt: Nichts verlässt das Gerät. Sanfte Kamerafahrt rundherum, grüne Lichtringe breiten sich aus.",
+        "text": "Vergleich im Tresor-Chip",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrische Szene: links eine Hand-lose Szene ohne Körperteile, stattdessen ein aufgestelltes Foto-Rechteck mit Gesichts-Symbol auf einem Ständer vor dem Handy. Das Punktraster trifft das Foto und liegt überall gleichmäßig, ohne Verschiebung. Die Tiefenkarte daneben zeigt eine einzige flache, einfarbige Fläche. Ein rotes Kreuz erscheint, das Schloss wackelt und bleibt zu. Daneben zum Vergleich die Büste mit bunter Tiefenkarte und grünem Häkchen. Die Kamera pendelt langsam zwischen beiden, kleine Funken am roten Kreuz.",
+        "text": "Ein Foto hat keine Tiefe",
+        "weight": 4
+      },
+      {
+        "visual": "Rückblick als ruhige isometrische Übersicht: auf einer langen Plattform stehen nacheinander die Stationen als kleine Icons: Strahler, Punktprojektor, Infrarot-Kamera, Tiefenkarte, Chip, Tresor mit offenem Schloss. Ein leuchtender Lichtpunkt läuft von links nach rechts durch alle Stationen und aktiviert sie nacheinander. Am Ende steht das Handy groß im Vordergrund mit geöffnetem Schloss. Dunkelblauer Verlauf, der sich langsam zu Warmviolett aufhellt. Die Kamera zieht langsam heraus, kleine Sterne-Partikel treiben nach oben, ein Fragezeichen-Symbol schwebt ins Bild.",
+        "text": "Welches Gerät nutzt du?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Du greifst im Dunkeln zum Handy, und es entsperrt sich sofort. Wie geht das, wenn man kaum etwas sieht? Eine normale Kamera braucht Licht, ohne Licht bleibt das Bild schwarz. Also arbeitet dein Handy mit Infrarotlicht. Das siehst du nicht, aber der Sensor schon. Zuerst leuchtet ein kleiner Strahler dein Gesicht an. Dann wirft ein Projektor Tausende winzige Punkte darauf. Und jetzt kommt der Trick: Deine Nase steht vor, deine Augen liegen tiefer. Deshalb rutschen die Punkte an jeder Stelle ein kleines Stück anders. Eine Infrarotkamera fotografiert dieses verzerrte Muster, und daraus rechnet das Handy eine Tiefenkarte. Die wird in Zahlen übersetzt, und diese Zahlen vergleicht ein gesicherter Chip mit denen, die er von dir gespeichert hat. Passt es, geht das Schloss auf. Und ein Foto von dir? Das ist flach, also gibt es keine Tiefe, und das Handy bleibt zu. Spannend, oder? Welches Entsperren nutzt du am liebsten: Gesicht oder Fingerabdruck?",
+    "created": "2026-12-07T21:52:18+00:00",
+    "updated": "2026-12-07T22:56:00+00:00",
+    "prewrite": true,
+    "outro": "Wie ein Fingerabdrucksensor dich erkennt, zeige ich dir im nächsten Video!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_ea52788f84",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie funktioniert der Fingerabdrucksensor im Handy?",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T21:52:18+00:00",
-    "updated": "2026-12-07T21:52:18+00:00"
+    "created": "2026-12-07T22:56:00+00:00",
+    "updated": "2026-12-07T22:56:00+00:00"
   }
 ]
