@@ -945,12 +945,17 @@
     ],
     "voiceover": "Du greifst im Dunkeln zum Handy, und es entsperrt sich sofort. Wie geht das, wenn man kaum etwas sieht? Eine normale Kamera braucht Licht, ohne Licht bleibt das Bild schwarz. Also arbeitet dein Handy mit Infrarotlicht. Das siehst du nicht, aber der Sensor schon. Zuerst leuchtet ein kleiner Strahler dein Gesicht an. Dann wirft ein Projektor Tausende winzige Punkte darauf. Und jetzt kommt der Trick: Deine Nase steht vor, deine Augen liegen tiefer. Deshalb rutschen die Punkte an jeder Stelle ein kleines Stück anders. Eine Infrarotkamera fotografiert dieses verzerrte Muster, und daraus rechnet das Handy eine Tiefenkarte. Die wird in Zahlen übersetzt, und diese Zahlen vergleicht ein gesicherter Chip mit denen, die er von dir gespeichert hat. Passt es, geht das Schloss auf. Und ein Foto von dir? Das ist flach, also gibt es keine Tiefe, und das Handy bleibt zu. Spannend, oder? Welches Entsperren nutzt du am liebsten: Gesicht oder Fingerabdruck?",
     "created": "2026-12-07T21:52:18+00:00",
-    "updated": "2026-12-07T22:56:00+00:00",
+    "updated": "2026-12-07T23:28:37+00:00",
     "prewrite": true,
     "outro": "Wie ein Fingerabdrucksensor dich erkennt, zeige ich dir im nächsten Video!",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-07T23:28:37+00:00"
+    }
   },
   {
     "id": "q_ea52788f84",
