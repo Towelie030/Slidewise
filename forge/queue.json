@@ -3,7 +3,7 @@
     "id": "q_cbb8cd5215",
     "project": "p_mxcd0b6g55nt",
     "title": "How Your Screen Knows Where You Touch",
-    "status": "review",
+    "status": "approved",
     "invented": true,
     "hook": "Your phone has no buttons, yet it knows exactly where you tap.",
     "scenes": [
@@ -45,7 +45,8 @@
     ],
     "voiceover": "Your phone screen has no buttons, yet it knows exactly where you tap. Behind the glass is a hidden grid of thin wires, rows running one way and columns the other. Where two wires cross, they form a tiny capacitor, a small store of electric charge. When your finger comes close, your body draws away a little of that charge. The controller scans the grid many times a second, measures the tiny drops, and finds the spot with the biggest change. That spot becomes your touch. Follow for more tech explained simply. Which everyday gadget should I break down next?",
     "created": "2026-12-07T01:46:34+00:00",
-    "updated": "2026-12-07T01:46:48+00:00",
-    "auto": true
+    "updated": "2026-12-07T01:54:05.974Z",
+    "auto": true,
+    "handoff": ""
   }
 ]
