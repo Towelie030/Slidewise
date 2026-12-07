@@ -468,14 +468,85 @@
   {
     "id": "q_0931b33c89",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie der Lagesensor im Handy erkennt, dass du es drehst, und den Bildschirm automatisch dreht",
+    "title": "Woher weiß dein Handy, wie du es hältst?",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy dreht den Bildschirm von allein. Aber woher weiß es das?",
+    "scenes": [
+      {
+        "visual": "Clean isometric view at 30 degrees on a smooth blue-to-violet gradient background. In the center stands a tidy geometric smartphone with a rounded body, thin bezel, dark glass screen and a small camera dot, standing upright on a soft floating tile with a gentle soft shadow. The screen shows a simple landscape picture: a sun above two green hills. In the first second the phone stands still, then it rotates smoothly by ninety degrees on the tile, and the picture on the screen turns with it and settles into a wide format. A glowing question mark made of simple geometric shapes pulses above the phone. Slow camera push-in, small light particles drift upward in the background, the tile gently bobs.",
+        "text": "Woher weiß dein Handy das?",
+        "weight": 2
+      },
+      {
+        "visual": "Same isometric look and gradient background. The phone now floats in the middle, slightly tilted, semi-transparent like glass. A big, clean arrow in warm orange moves slowly from the top of the frame down through the phone toward the floor tile and pulses, labeled only by its shape. Small round pebble shapes on the tile roll toward the arrow direction to show that everything is pulled down. A small blue planet sphere sits low in the background, with faint curved lines pointing toward it. The camera slowly pushes in on the arrow as it passes through the phone. Soft glowing particles fall downward along the arrow and the shadow beneath the phone pulses softly.",
+        "text": "Es spürt, wo unten ist",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric cutaway: the phone opens like a model, its back panel lifts off and floats to the side, revealing a tiny circuit board with a small black square chip in the middle. The camera zooms dramatically into the chip, whose top lifts away like a lid. Inside, a small cube-shaped mass in teal hangs in the middle of a frame, held by four zigzag springs attached to the frame walls. The cube wobbles gently on its springs, with a soft shadow on the chip floor. Thin glowing guide lines connect the chip to the board in the background. Smooth gradient background in deep blue, tiny sparkles float around the chip.",
+        "text": "Winzige Masse an Federn",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric close-up of the sensor interior on a smooth blue gradient. The teal cube hangs on its springs with comb-like fixed plates in gray on both sides, each with a narrow gap between the plate fingers and the cube. An orange gravity arrow slides in from above and pulls the cube slightly downward. The springs on top stretch, the springs on the bottom compress, and the gap on one side visibly narrows while the other widens. Glowing yellow electric lines between the plates brighten on the narrow side and dim on the wide one. A small wave line leaves the chip toward the board, drawn as a pulsing zigzag pulse. Slow camera orbit of a few degrees.",
+        "text": "Abstand ändert sich, Signal entsteht",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric view on a gradient background. The phone floats in the middle, semi-transparent, with three long thin axis lines crossing at its center: a red one along the short side (left-right), a green one along the long side (up-down), a blue one pointing straight out of the screen (front-back). Each axis ends in a small cone arrowhead. Three small cube sensor icons appear one after another at the axis tips, each lighting up with a short pulse. A small gravity arrow in orange hangs beside the phone. The phone slowly rocks a few degrees and the axes rock with it, while soft particles circle the axes. Camera slowly pushes in toward the crossing point.",
+        "text": "Drei Richtungen gleichzeitig",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric scene: the phone stands upright, portrait, on a tile. Beside it on the right stands a tidy bar chart with three bars in red, green and blue on a floating base plate. A big orange gravity arrow points down along the long side of the phone. The green bar rises tall while the red and blue bars stay very short. The phone displays a simple screen with a vertical list of three colored rows. Subtle glow runs along the green axis line of the phone like a flowing current, and the green bar pulses softly. Camera makes a slow parallax slide, with the chart in front and the phone behind it. Soft shadows beneath all objects, light particles drift.",
+        "text": "Aufrecht: Zug entlang der langen Seite",
+        "weight": 3
+      },
+      {
+        "visual": "Same isometric scene with phone and bar chart. The phone now tilts and rotates smoothly ninety degrees on its tile, from portrait to landscape, over about three seconds. Gravity arrow stays fixed pointing down. As the phone turns, the green bar shrinks down step by step while the red bar grows tall at the same pace, and the blue bar stays short. A curved arrow made of small dots circles around the phone to show the turn. At the end, the red bar glows briefly and the phone's screen shows a wide picture in landscape. Slow camera push-in toward the chart and phone, soft shadows follow the movement, little sparkles pop at the moment the bars swap.",
+        "text": "Gedreht: Der Zug wandert auf die andere Achse",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene of a small processor chip in the center on a floating tile, with data lines running in from the left carrying small glowing cubes in red and green. The chip compares them: a simple balance scale made of geometric shapes sits above the chip, one pan with a red cube, the other with a green cube. When red becomes heavier, the scale tips and a green checkmark symbol made of shapes lights up. Then a small hourglass beside the chip fills with sand slowly, showing a short waiting time. Only after the hourglass runs out does a mini phone icon on the right turn by ninety degrees. Camera slowly pans from left to right following the data flow, soft particles.",
+        "text": "Software vergleicht und wartet kurz",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric view on a smooth gradient. A phone lies flat on a wooden-toned geometric table tile, screen facing up, with a soft shadow beneath it. A large orange gravity arrow points straight down onto the screen and through the phone into the table. Next to it the bar chart returns: the blue bar is tall, while the red and green bars are almost flat. A small hand-free rotating arrow icon above the phone tries to turn a few degrees left and right, but a small gray lock symbol made of shapes stops it and it settles back. The camera slowly rises to a higher top-down angle, the blue bar pulses softly and dust-like sparkles float.",
+        "text": "Flach auf dem Tisch? Keine Drehung",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene: the phone floats upright in the middle holding a simple game screen, a small race car on a track. Beside the phone a new tiny gyroscope model appears: a golden disc inside two nested rings, spinning smoothly with a soft glow, mounted on a small base tile. When the phone tilts left and right in smooth swings, circular arrows in yellow follow the rotation and the race car on the screen steers the same way. The accelerometer cube from before sits smaller in the corner pulsing gently, as a team partner. Camera slow orbit around both objects, speed lines and soft particles flow around the spinning disc.",
+        "text": "Gyroskop misst die Drehung selbst",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric closing scene on a smooth blue-violet gradient. The phone stands in the center on its tile, and a tidy geometric toggle switch with a small rotation-arrow icon floats beside it, sliding from off (gray) to on (green) and back in a slow loop. Above the phone a soft glowing question mark made of geometric shapes pulses. Around the scene, the small icons from the video orbit slowly: the teal sensor cube, the orange gravity arrow, the three axis lines and the spinning gyroscope disc. Camera slowly pulls back to a wider view while all elements keep floating gently, with soft shadows and light particles.",
+        "text": "Nutzt du die Drehsperre?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Du drehst dein Handy, und der Bildschirm dreht einfach mit. Woher weiß es das? Es spürt, wo unten ist. Im Chip sitzt ein winziger Beschleunigungssensor: eine kleine Masse an Federn. Die Schwerkraft zieht an ihr, sie verschiebt sich ein Stück. Dadurch ändert sich der Abstand zu festen Platten, und daraus entsteht ein elektrisches Signal. Das geht in drei Richtungen gleichzeitig. Hältst du das Handy aufrecht, zieht die Schwerkraft entlang der langen Seite. Drehst du es, wandert der Zug auf die andere Achse. Die Software merkt: Unten ist jetzt woanders. Damit nichts flackert, wartet sie kurz ab. Liegt das Handy flach, zieht die Schwerkraft durchs Display, also dreht sich nichts. Spiele nutzen zusätzlich ein Gyroskop für die Drehung selbst. Nutzt du die Drehsperre eigentlich oft?",
+    "created": "2026-12-07T11:10:28+00:00",
+    "updated": "2026-12-07T16:13:35+00:00",
+    "outro": "Als Nächstes: Wie dein Handy dein Gesicht dreidimensional erkennt.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_b556aa5444",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie die Gesichtsentsperrung am Handy dein Gesicht dreidimensional erkennt",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T11:10:28+00:00",
-    "updated": "2026-12-07T16:12:23.474Z",
-    "go": true
+    "created": "2026-12-07T16:13:35+00:00",
+    "updated": "2026-12-07T16:13:35+00:00"
   }
 ]

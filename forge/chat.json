@@ -103,5 +103,12 @@
       "text": "Ich habe erklärt, wie ein kapazitiver Touchscreen mit Gitter, Feldänderung und Mittelpunktberechnung deine Fingerposition findet, und das Ganze in zehn Szenen im isometrischen Look umgesetzt.",
       "at": "2026-12-07T11:10:28+00:00"
     }
+  ],
+  "q_0931b33c89": [
+    {
+      "role": "ai",
+      "text": "Ich habe erklärt, wie der Beschleunigungssensor die Richtung der Schwerkraft misst und die Software daraus die Bildschirmdrehung ableitet, mit Gyroskop als Zusatz.",
+      "at": "2026-12-07T16:13:35+00:00"
+    }
   ]
 }
