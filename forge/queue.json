@@ -142,5 +142,83 @@
       "label": "T4",
       "at": "2026-12-07T04:38:24.251Z"
     }
+  },
+  {
+    "id": "q_d651f49d41",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie dein Handy per GPS weiß, wo du bist",
+    "status": "review",
+    "invented": true,
+    "hook": "Dein Handy weiß genau, wo du bist – und funkt dafür nichts.",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view with a smooth deep-blue to teal gradient background. In the center stands a small square isometric platform with soft shadow, and on it a smartphone with a dark screen, a thin bezel and a side button, shown completely and in believable proportions. Slow push-in on the phone. A small pulsing ring of soft light expands from the phone every second, then fades out. Above the phone a glowing question-mark shape made of simple geometric blocks floats and gently bobs up and down. After about two seconds the screen lights up with a simplified map: pale green blocks, grey roads, and a blue dot that pulses. Tiny light particles drift slowly upward in the background.",
+        "text": "Woher weiß dein Handy das?",
+        "weight": 2
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth deep-blue to violet gradient background. The camera pulls back and tilts up from the platform and the phone, which shrinks to a tiny block at the bottom of the frame. Above it a large, softly shaded isometric globe appears, with simple geometric continents in muted green. Around the globe, about eight small isometric satellites glide on thin, faint orbit rings, each with two blue rectangular solar panels and a gold cube body. They move slowly in different directions at different angles. A subtle dotted vertical line connects the phone far below to the globe, to show the huge height. Small star dots twinkle in the gradient.",
+        "text": "Rund 30 Satelliten kreisen über uns",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth dark-blue to cyan gradient background. A single isometric satellite sits large in the center foreground, with gold cube body and two blue solar panels, with soft shadow below on a hazy gradient. The camera does a slow push-in, then a dramatic zoom onto a small transparent window in the body showing a round clock with a simple face and a ticking second hand that moves precisely. Three small icon cards pop out of the satellite one after another in a row: a clock symbol, a location pin symbol, and a wave symbol. Thin concentric broadcast rings emanate from the satellite toward the lower frame, pulsing steadily.",
+        "text": "Jeder Satellit hat eine Atomuhr",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth teal to indigo gradient background. A satellite at the top left of the frame sends a stream of small glowing cube-shaped data packets diagonally along the isometric axis down toward a phone on a platform at the bottom right. Each packet carries a tiny clock icon and a tiny pin icon. The packets move at a constant fast speed, leaving a thin light trail. A simple linear ruler of light marks the path. Midway the camera pans along the path, with parallax of faint clouds in the background layer and the globe curve below. A small stopwatch icon starts at the satellite and stops when the packets reach the phone. Soft glow pulses at both ends.",
+        "text": "Funksignale mit Lichtgeschwindigkeit",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth indigo to blue gradient background. A large phone stands in the center on a platform, its screen showing two simplified clock faces side by side: the left one marked with a small satellite icon, the right one with a phone icon. Their hands show slightly different times. A thin glowing bar grows between them, representing the tiny time gap, and fills up smoothly. From the bar a dotted line extends upward to a satellite, lengthening in proportion to the bar. A small calculator-like panel made of tidy geometric blocks flips open beside the phone, and a distance ruler segment glows. Gentle pulses run along the bar to keep it alive. Camera does a slow orbit of a few degrees.",
+        "text": "Laufzeit mal Tempo = Entfernung",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth blue to purple gradient background. A single satellite floats at the top of the frame, and a translucent isometric sphere shell expands from it in soft light-blue, then settles at a fixed radius. Where the shell touches the ground plane it forms a bright circular ring, drawn as a clean ellipse in isometric projection. A small phone icon with a pulsing glow sits somewhere on that ring, and a pointer made of small arrows wanders along the ring to show that the phone could be at any spot on it. The camera slowly pushes in toward the ring. Faint particles run along the ring in a loop.",
+        "text": "Ein Satellit: irgendwo auf diesem Kreis",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth purple to teal gradient background. Over the ground plane three satellites at different heights each project a translucent sphere shell downward, in coral, light blue and mint, that touch the ground as rings. First one ring is shown, then the second overlaps it and two bright intersection points glow, then the third ring appears and passes through exactly one point, which flashes white and gains a small pin. The other intersection point fades away. A steady push-in zooms on the bright meeting point, with a small ripple pulse. Light particles circle softly around the pin. The sequence takes about eight seconds and each ring appears with a gentle ease-in.",
+        "text": "Drei Kreise treffen sich an einem Punkt",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth navy to blue gradient background. In the center a phone sits on a platform, its internal clock shown as a simple cheap-looking clock with a wobbling second hand and a slightly wavering outline. Four satellites float around above it, three in cool colors and a fourth in warm gold that glows and moves into the frame last. Thin dotted lines connect each satellite to the phone. When the fourth line connects, the wobbly clock steadies, its outline becomes crisp, and a small green check shape pulses on its face. The three rings that were previously slightly misaligned snap together into a precise single point under the phone. Slow camera orbit and particle glints.",
+        "text": "Der vierte Satellit korrigiert die Uhr",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth teal to deep blue gradient background. A very large phone fills most of the vertical frame, shown completely with bezel, side buttons and rounded corners. The screen shows a simplified isometric-looking city map: light green park blocks, grey road lines, a blue route line, and a pulsing blue dot with a faint accuracy circle that shrinks and tightens as the sequence runs. Small satellite icons appear at the top edge of the screen, with a bar indicator that fills as signals lock in. The blue dot glides slowly along the route while the map scrolls under it. A soft glow pulses around the phone edge, and a slow push-in finishes on the dot.",
+        "text": "Blauer Punkt = dein Standort",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration in 30-degree isometric view, smooth indigo to teal gradient background. On the left a tiny isometric clock sits on a block with a small marker showing one millionth of a second, drawn as a single thin sliver of a pie slice that lights up. A glowing signal beam runs from the clock to the right and unrolls a long ruler of light made of tidy block segments, ending at a small pin on the ground with a ring around it marking about three hundred meters. A little isometric street scene with houses and a road sits under the ruler, and the pin jumps across several houses when the sliver appears. The camera pans along the ruler with parallax. Gentle pulses run along the beam.",
+        "text": "Eine Millionstel Sekunde = 300 Meter",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Dein Handy weiß genau, wo du bist – und funkt dafür kein einziges Wort. Wie geht das? Hoch über uns kreisen rund dreißig GPS-Satelliten. Jeder hat eine Atomuhr an Bord und sendet ständig zwei Dinge: die genaue Uhrzeit und seine eigene Position. Das Signal rast mit Lichtgeschwindigkeit zu dir. Dein Handy vergleicht dann: Wann wurde das gesendet, und wann kam es an? Aus dem winzigen Zeitunterschied rechnet es die Entfernung aus. Ein Satellit heißt: Du bist irgendwo auf einem Kreis. Mit zwei Satelliten gibt es zwei Schnittpunkte, mit dreien nur noch einen. Und der vierte? Der korrigiert die ungenaue Uhr in deinem Handy. Das ist wichtig, denn schon eine Millionstel Sekunde Fehler macht etwa dreihundert Meter aus. Genau deshalb braucht es so präzise Uhren im Weltall. Hättest du gedacht, dass dein Navi eigentlich eine Stoppuhr ist?",
+    "created": "2026-12-07T04:49:03+00:00",
+    "updated": "2026-12-07T04:49:39+00:00",
+    "outro": "Als Nächstes: Warum dein Handy beim Bezahlen nur ein Stück Plastik braucht.",
+    "auto": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_8f59ad194d",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie kontaktloses Bezahlen per NFC funktioniert, obwohl die Karte keine Batterie hat",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-07T04:49:39+00:00",
+    "updated": "2026-12-07T04:49:39+00:00"
   }
 ]
