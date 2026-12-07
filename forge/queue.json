@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "id": "q_cbb8cd5215",
+    "project": "p_mxcd0b6g55nt",
+    "title": "How Your Screen Knows Where You Touch",
+    "status": "review",
+    "invented": true,
+    "hook": "Your phone has no buttons, yet it knows exactly where you tap.",
+    "scenes": [
+      {
+        "visual": "A clean isometric smartphone sits centered on a soft blue-to-teal gradient background, its glass face glowing faintly. The phone slowly rotates into a 30-degree isometric view and the glass becomes semi-transparent, revealing a light outline of the screen layers. Soft shadows fall beneath the device. Calm, minimal composition for a vertical frame.",
+        "text": "Your screen has no buttons",
+        "weight": 2
+      },
+      {
+        "visual": "Inside the transparent glass, a grid of thin glowing copper-colored lines appears. Horizontal rows run one way and vertical columns run the other, forming a tidy square mesh across the whole display. The lines animate in one after another from the corners toward the center, drawn as neat geometric paths. Soft shadows under the layers keep depth. Colors: teal grid lines on a deep blue gradient.",
+        "text": "A hidden grid of wires",
+        "weight": 2
+      },
+      {
+        "visual": "Zoom into one crossing point where a row line meets a column line. Two small flat plates form a tiny capacitor, drawn as isometric blocks with a soft glow between them. Little dots of electric charge slide onto the plates and settle in place, pulsing gently. Surrounding grid lines fade slightly to focus the eye. Colors: warm amber charge dots on cool blue plates.",
+        "text": "Each crossing stores charge",
+        "weight": 3
+      },
+      {
+        "visual": "A simple isometric finger shape glides down from the top of the frame toward the glass above one grid crossing. As it nears, a few charge dots drift away from the plates and flow toward the finger, leaving the plates slightly dimmer. Faint curved field lines bend around the finger. The change is shown as the amber glow shrinking at that single crossing. Colors: amber, teal, soft gray shadow.",
+        "text": "Your finger draws off charge",
+        "weight": 3
+      },
+      {
+        "visual": "The controller, a neat isometric chip block at the edge of the frame, sends a bright scanning pulse along each row, then each column, one line at a time. Small measurement bars rise above every crossing, forming a smooth grid-shaped chart. Most bars are even, while one cluster dips noticeably under the finger. Colors: white chart bars, teal scanning light, amber highlight on the dip.",
+        "text": "The chip scans the whole grid",
+        "weight": 3
+      },
+      {
+        "visual": "The dipped region on the grid is converted into a single bright target marker that lands on one exact point of the screen. The marker pulses once, then a small rounded app icon below it responds with a gentle lift and a soft shadow. The grid fades back into the glass. Composition kept centered for a vertical frame. Colors: bright cyan marker, white app icon, deep blue background.",
+        "text": "The biggest dip becomes your touch",
+        "weight": 2
+      },
+      {
+        "visual": "The full isometric phone returns in the center with the grid softly glowing beneath the glass. A small question mark icon floats above the screen, then a simple tap indicator appears at a corner and ripples outward. The gradient background brightens slightly for a clean finish. Colors: teal, deep blue, warm amber accent.",
+        "text": "Which gadget should I explain next?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Your phone screen has no buttons, yet it knows exactly where you tap. Behind the glass is a hidden grid of thin wires, rows running one way and columns the other. Where two wires cross, they form a tiny capacitor, a small store of electric charge. When your finger comes close, your body draws away a little of that charge. The controller scans the grid many times a second, measures the tiny drops, and finds the spot with the biggest change. That spot becomes your touch. Follow for more tech explained simply. Which everyday gadget should I break down next?",
+    "created": "2026-12-07T01:46:34+00:00",
+    "updated": "2026-12-07T01:46:48+00:00",
+    "auto": true
+  }
+]
