@@ -55,55 +55,5 @@
       "at": "2026-12-07T02:39:49+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_f87945f712.mp4"
-  },
-  {
-    "id": "q_6dfb89fb49",
-    "project": "p_mxcd0b6g55nt",
-    "title": "So erkennt dein Display deinen Finger",
-    "status": "idea",
-    "invented": true,
-    "hook": "Unter deinem Display stecken Tausende unsichtbare Leiterbahnen.",
-    "scenes": [
-      {
-        "visual": "Vertical 9:16 frame on a smooth gradient background shifting from deep indigo at the top to teal at the bottom. Centre foreground: a tidy isometric smartphone slab in matte white with a glossy dark glass top, drawn at a 30-degree angle, with a soft shadow beneath it on the gradient. The glass starts fully opaque. Over about two seconds a slow push-in moves the camera closer. Then a faint grid of thin cyan lines fades in just below the glass surface, first as dotted outlines, then solid, spanning the whole screen width. Small glowing dots appear at each grid crossing and pulse gently. Soft particles drift upward around the phone at low opacity. In the background, large translucent geometric shapes such as circles and rounded squares float slowly for parallax depth. The phone sits in the middle third, leaving the top and bottom clear for text.",
-        "text": "Unsichtbares Gitter",
-        "weight": 2
-      },
-      {
-        "visual": "Exploded isometric view of the phone stack, separated vertically. At the top, the glass cover in light transparent blue. Below it, a layer of thin horizontal cyan bars (rows), then a thin white insulating sheet, then a layer of vertical violet bars (columns), and at the bottom the display panel in dark grey. The layers slide apart one by one from top to bottom over about three seconds, leaving gaps with soft shadows. Rows and columns are clean rectangular strips that run across the layers and form a visible lattice when aligned. A small white pointer arrow highlights the row layer first, then the column layer. Tiny light sparkles travel along each bar. The camera makes a gentle 30-degree rotation to reveal depth. The background gradient stays indigo to teal with faint floating squares for depth.",
-        "text": "Zeilen und Spalten",
-        "weight": 3
-      },
-      {
-        "visual": "The lattice is seen from above in isometric view, a square grid of cyan horizontal rows and violet vertical columns across the centre of the frame. A bright teal light pulse enters at the left end of the first row and travels across it in about one second, leaving a glowing trail. Then the next row lights up in sequence, and the columns each get a faint voltage glow in turn, creating a wave that sweeps down through the grid. Small rounded battery-like icons sit at the edges of the rows and emit the pulses as short glowing capsule shapes. Between pulses the grid settles into an even soft glow. The camera slowly pushes in toward the grid centre. Tiny spark particles drift along the lines. The top and bottom areas stay empty for captions.",
-        "text": "Strom fließt im Raster",
-        "weight": 3
-      },
-      {
-        "visual": "Close isometric view on a single crossing point of a row and a column, drawn as a larger glowing node in the middle of the frame. A stylised fingertip made of a smooth rounded geometric shape in a warm skin tone descends from above at a 30-degree angle and hovers just above the node. As it touches, a small sphere of light is pulled out of the node and flows into the finger shape as a glowing particle stream. The node brightness visibly dims, its glow shrinking from bright teal to a dim tone, while neighbouring nodes stay bright, showing the change is local. A small ring ripple expands across the glass surface. Soft shadow under the finger. Background gradient indigo to teal. The camera gently orbits to keep the crossing centred.",
-        "text": "Finger zieht Ladung ab",
-        "weight": 4
-      },
-      {
-        "visual": "A tidy isometric microchip, a dark grey rounded cube with small golden pin strips on its sides, sits at the bottom left of the frame, connected by thin cyan wires to the edge of the grid. A thin measurement beam sweeps across the grid row by row from the chip. Above the grid, a row of small vertical bar charts rises from each crossing point: most bars are equal height in teal, and the bar at the touched crossing drops to a shorter bar in orange. The bars appear in a staggered wave, lifting over about two seconds. Tiny data dots travel along the wires toward the chip, and the chip glows subtly each time it reads a crossing. The camera pans slightly from left to right across the grid. The background gradient stays smooth. The chart and grid sit in the middle third.",
-        "text": "Chip misst jeden Punkt",
-        "weight": 4
-      },
-      {
-        "visual": "Overhead isometric heat map: the grid of crossings becomes a field of coloured tiles. Most tiles are bright teal, while a cluster of neighbouring tiles at the touched spot turns soft orange, forming a round blob. A small white crosshair appears and locks onto the centre of the orange cluster with a little snap animation. Then a pulsing circular ring expands from the crosshair in a slow loop. A small 3D pin shape rises from the grid at that spot and casts a soft shadow. Faint lines connect the crosshair to the chip below, and a small data pulse travels back along them. The camera zooms slightly toward the blob and tilts 30 degrees. Background gradient indigo to teal, with translucent circles drifting slowly for depth. Keep space at the top for text.",
-        "text": "Position berechnet",
-        "weight": 3
-      },
-      {
-        "visual": "Split composition with two halves. The left half shows a finger tile on the grid triggering a strong orange blob with a clear pin marker. The right half shows a plain plastic stylus shape in light grey touching the glass; it draws no current, so its contact tile stays unlit and no blob forms, shown as a dull grey tile with a small crossed-out icon. A thin vertical glowing line separates the halves. The finger blob appears first, then the stylus half fades in and stays dark. Beside the stylus, a soft grey glove icon appears and makes the glow of nearby tiles weaker, drawn as a faded circle. Soft shadows, isometric depth, and a slow camera push-in. The gradient background stays calm, with the top and bottom areas clear for text.",
-        "text": "Warum Stift versagt",
-        "weight": 3
-      }
-    ],
-    "voiceover": "Unter deinem Display stecken Tausende unsichtbare Leiterbahnen. Sie liegen in Zeilen und Spalten übereinander, und durch jede Zeile fließt eine kleine elektrische Spannung. Dein Finger ist leitfähig und zieht an einer Kreuzung ein wenig Ladung ab. Dort sinkt die Spannung minimal. Ein Chip misst Tausende solcher Punkte, viele Male pro Sekunde. Aus dem Muster berechnet er, wo genau dein Finger liegt. Ein Plastikstift zieht keine Ladung ab, deshalb reagiert das Display nicht. Warum reagiert dein Display manchmal nicht, wenn du Handschuhe trägst?",
-    "created": "2026-12-07T03:15:45+00:00",
-    "updated": "2026-12-07T03:24:26.699Z",
-    "outro": "Als Nächstes: Warum dein Akku nach ein paar Jahren schwächer wird.",
-    "auto": true
   }
 ]
