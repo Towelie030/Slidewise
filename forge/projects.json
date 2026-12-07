@@ -9,7 +9,7 @@
     "color": "#3d7bf0",
     "active": false,
     "accounts": {
-      "tt": "",
+      "tt": "S4",
       "yt": "",
       "ig": ""
     },
@@ -21,9 +21,9 @@
       "file": "forge/watermarks/p_mxcd0b6g55nt.png",
       "pos": "bl",
       "claim": true,
-      "claim_text": ""
+      "claim_text": "@techhow_"
     },
-    "updated": "2026-12-07T03:34:16.102Z",
+    "updated": "2026-12-07T04:00:40.463Z",
     "times": [],
     "bot_on": false,
     "gen_req": {
