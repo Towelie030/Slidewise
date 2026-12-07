@@ -79,11 +79,11 @@ function forgeView() {
   document.title = "Autoforge";
   const tab = (v, t, n) => `<button data-f="view" data-v="${v}" class="${FG.view === v ? "on" : ""}">${t}${n ? ` <em>${n}</em>` : ""}</button>`;
   const open = FG.queue.filter(q => q.status === "review").length;
-  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("activity", "Activity")}${tab("settings", "Settings")}</div></div>`;
+  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("posted", "Posted")}${tab("activity", "Activity")}${tab("settings", "Settings")}</div></div>`;
   if (FG.error) return head + `<div class="setup"><h1>Autoforge konnte nicht laden</h1><p class="lead">${esc(FG.error)}</p><button class="btn" data-f="reload">${icon("refresh")}Nochmal</button></div>`;
   if (!FG.loaded) return head + `<div class="grid" style="margin-top:24px">${"<div class='skel'></div>".repeat(3)}</div>`;
   setTimeout(fBell);
-  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "activity" ? fActivityView() : FG.view === "settings" ? fSettingsView() : fDashView());
+  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "posted" ? fPostedView() : FG.view === "activity" ? fActivityView() : FG.view === "settings" ? fSettingsView() : fDashView());
 }
 
 function fLimitBar() {
@@ -94,7 +94,7 @@ function fDashView() {
   const active = FG.projects.filter(p => p.bot_on);
   const cnt = s => FG.queue.filter(q => q.status === s).length;
   const inQueue = FG.queue.filter(q => !["done", "rejected"].includes(q.status)).length;
-  const done = FG.queue.filter(q => q.status === "done").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+  const done = FG.queue.filter(q => q.status === "done" && !fSent(q)).sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
   const work = FG.queue.filter(q => ["idea", "script", "approved"].includes(q.status)).sort((a, b) => (fProgress(b)?.pct || 0) - (fProgress(a)?.pct || 0));
   return `
   <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `Bot läuft in ${active.length} ${active.length === 1 ? "Project" : "Projects"}. Alles stoppt im Review, bis du approvest.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
@@ -111,6 +111,15 @@ function fDashView() {
   ${done.length ? `<div class="fvids">${done.slice(0, 12).map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch keine fertigen Videos. Sobald Autoforge rendert, siehst du sie hier als Vorschau.</div>`}
   <div class="section-h"><h2>Wartet auf dich</h2><span class="count">${cnt("review")}</span><span class="spacer"></span><button class="btn sm ghost" data-f="view" data-v="queue">Zur Queue</button></div>
   <div class="panel">${FG.queue.filter(q => q.status === "review").slice(0, 5).map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
+}
+const fAsset = q => { try { return decodeURIComponent((q.video_url || "").split("/").pop()) || `forge_${q.id}.mp4`; } catch { return `forge_${q.id}.mp4`; } };
+const fCaption = q => `${q.title || ""}${q.hook ? "\n\n" + q.hook : ""}\n\n#fyp #foryou #viral #trending`.trim();
+const fSent = q => !!(q.status === "done" && q.posted && typeof ST !== "undefined" && (ST.posted?.[q.posted.acc] || []).some(e => e.id === q.id && e.status !== "FAILED" && !String(e.status || "").startsWith("PROCESSING")));
+function fPostedView() {
+  const list = FG.queue.filter(fSent).sort((a, b) => (b.posted?.at || "").localeCompare(a.posted?.at || ""));
+  return `<div class="hero"><div><h1>Posted</h1><p>Videos, die schon in der TikTok-Inbox gelandet sind. Du kannst sie hier erneut posten.</p></div></div>
+  <div class="section-h"><h2>Gepostet</h2><span class="count">${list.length}</span></div>
+  ${list.length ? `<div class="fvids">${list.map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch nichts gepostet. Sobald ein Video in der TikTok-Inbox angekommen ist, liegt es hier.</div>`}`;
 }
 function fVidCard(q) {
   const p = fProj(q.project);
@@ -322,13 +331,22 @@ function fScriptModal(id) {
 const fSceneRow = (s, i, ro) => `<div class="fscene"><span class="fscene-n">${i + 1}</span><input class="input" name="sv" placeholder="Was man sieht" value="${esc(s.visual || "")}" ${ro ? "readonly" : ""}><input class="input" name="st" placeholder="Text im Bild" value="${esc(s.text || "")}" ${ro ? "readonly" : ""}>${ro ? "" : `<button type="button" class="btn icon ghost" data-f="delscene" title="Szene entfernen">${icon("x")}</button>`}</div>`;
 function fVoLen() { const t = $("#fScriptForm [name=voiceover]")?.value || "", w = t.trim() ? t.trim().split(/\s+/).length : 0, el = $("#fVoLen"); if (el) el.textContent = w ? `${w} Wörter · etwa ${Math.round(w / 2.5)} Sekunden gesprochen` : ""; }
 
+async function fBlobPlay(q, vp) {   // Fallback, wenn der Direkt-Link nicht abspielt: Datei über die GitHub-API laden
+  try {
+    const rel = await gh(`${R()}/releases/tags/videos`), a = (rel.assets || []).find(x => x.name === fAsset(q));
+    if (!a) throw new Error("Datei nicht im Release gefunden");
+    const r = await fetch(`https://api.github.com${R()}/releases/assets/${a.id}`, {headers: {"Accept": "application/octet-stream", "Authorization": "Bearer " + SET.token}});
+    if (!r.ok) throw new Error("Download " + r.status);
+    vp.src = URL.createObjectURL(await r.blob()); vp.play().catch(() => {});
+  } catch (err) { toast("Video lässt sich nicht laden: " + err.message, true); }
+}
 function fPlayModal(id) {
   const q = fItem(id); if (!q) return; const p = fProj(q.project);
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(q.title || "Video")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
       <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p>
-      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">In der Queue von ${esc(q.posted.label || q.posted.acc)}</span>` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
-  $("#modal").classList.add("on");
+      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">${fSent(q) ? "Gepostet bei" : "In der Queue von"} ${esc(q.posted.label || q.posted.acc)}</span>${fSent(q) ? `<button class="btn" data-f="vrepost" data-id="${esc(q.id)}">${icon("refresh")}Nochmal posten</button>` : ""}` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn" data-f="vcopy" data-id="${esc(q.id)}" title="TikTok übernimmt bei Videos keine Caption. Hier kopieren und in der App einfügen.">Caption kopieren</button><button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
+  $("#modal").classList.add("on"); const vp = $("#modal video.fplayer"); if (vp && q.video_url) vp.addEventListener("error", () => fBlobPlay(q, vp), {once: true});
 }
 
 function fLimitModal(step, val) {
@@ -411,18 +429,29 @@ document.addEventListener("click", e => {
     if (!/^S\d+$/.test(acc)) { toast("Dieses Project hat keinen verbundenen TikTok-Account.", true); return; }
     if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("check") + `Sicher? In Queue von ${esc(lab)}`; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("check") + "Post"; }, 4000); return; }
     return busy(el, async () => {
-      const asset = `forge_${id}.mp4`, url = `https://github.com/${SET.owner}/${SET.repo}/releases/download/videos/${asset}`, d = `docs/${acc}/posts/${id}`;
+      const asset = fAsset(q), url = q.video_url, d = `docs/${acc}/posts/${id}`;
       const files = [{path: `${d}/video.mp4.json`, b64: textToB64(JSON.stringify({url, asset, type: "video/mp4"}))},
                      {path: `${d}/text.txt`, b64: textToB64(`${q.title || ""}\n\n${q.hook || ""}`.trim() + "\n")}];
       q.posted = {acc, label: lab, at: fNow()}; q.handoff = acc; q.updated = fNow();
       await forgeSave(["queue"], `Post: ${q.title} → ${acc}`, files); toast(`In der Queue von ${lab}. Slidewise lädt zu den Zeiten des Accounts hoch.`); closeModal(); render();
     });
   }
+  if (f === "vcopy") { const q = fItem(id); if (!q) return; navigator.clipboard.writeText(fCaption(q)).then(() => toast("Caption und Hashtags kopiert. In TikTok einfügen."), () => toast("Kopieren nicht möglich.", true)); return; }
+  if (f === "vrepost") {   // erneut posten: Eintrag aus posted.json nehmen, dann geht es zum nächsten Zeitpunkt wieder raus
+    const q = fItem(id), acc = q?.posted?.acc; if (!q || !/^S\d+$/.test(acc || "")) return;
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.textContent = "Sicher? Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("refresh") + "Nochmal posten"; }, 4000); return; }
+    return busy(el, async () => {
+      ST.posted[acc] = (ST.posted[acc] || []).filter(e => e.id !== id);
+      q.posted = {acc, label: q.posted.label, at: fNow()}; q.updated = fNow();
+      await forgeSave(["queue"], `Nochmal posten: ${q.title} → ${acc}`, [{path: `state/${D(acc)}/posted.json`, b64: textToB64(JSON.stringify(ST.posted[acc], null, 1) + "\n")}]);
+      toast(`Wieder in der Queue von ${q.posted.label || acc}. Es geht zum nächsten Zeitpunkt raus.`); closeModal(); render();
+    });
+  }
   if (f === "vdel") {   // fertiges Video löschen: Datei im Release, ggf. Post-Ordner im Account und der Eintrag
     if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + "Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Video löschen"; }, 3000); return; }
     return busy(el, async () => {
       const q = fItem(id); if (!q) return;
-      try { const rel = await gh(`${R()}/releases/tags/videos`), a = (rel.assets || []).find(x => x.name === `forge_${id}.mp4`); if (a) await gh(`${R()}/releases/assets/${a.id}`, {method: "DELETE"}); }
+      try { const rel = await gh(`${R()}/releases/tags/videos`), a = (rel.assets || []).find(x => x.name === fAsset(q)); if (a) await gh(`${R()}/releases/assets/${a.id}`, {method: "DELETE"}); }
       catch (err) { if (err.status !== 404) throw err; }
       let files = [];
       const hacc = q.posted?.acc || q.handoff || ""; if (/^S\d+$/.test(hacc)) { try { files = (await gh(`${R()}/contents/docs/${hacc}/posts/${id}?ref=${ST.branch}`)).map(x => ({path: x.path, del: true})); } catch (err) { if (err.status !== 404) throw err; } }

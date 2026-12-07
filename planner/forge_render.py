@@ -5,6 +5,7 @@ Ablauf pro Idea: Voiceover (ElevenLabs) -> Animation (Claude Code schreibt die H
 des Accounts als Entwurf in die TikTok-Inbox legt. Status danach: "done".
 Fortschritt steht in item.render {stage, pct, at, error} und wird zwischendurch committed (Anzeige in der Steuerzentrale).
 Ad-Modus kommt mit V1.30 und wird hier übersprungen."""
+import unicodedata
 import json
 import os
 import re
@@ -132,7 +133,8 @@ def render_one(item, proj):
 def publish(item, proj, mp4):
     """Release-Datei hochladen. Der Post-Button in der Oberfläche legt das Video in die Account-Queue (Slidewise lädt es dann hoch)."""
     iid, acc = item["id"], (proj.get("accounts") or {}).get("tt") or ""
-    asset = f"forge_{iid}.mp4"
+    slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", item.get("title") or "").encode("ascii", "ignore").decode().lower()).strip("-")[:40].strip("-")
+    asset = f"{slug}_{iid}.mp4" if slug else f"forge_{iid}.mp4"
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     url = f"https://github.com/{repo}/releases/download/videos/{asset}" if repo else str(mp4)
     if os.environ.get("CI"):

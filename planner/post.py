@@ -46,7 +46,8 @@ def view_scores(account, sets):
 
 
 def is_ok(p):
-    return p.get("status") != "FAILED"
+    # Nur was TikTok wirklich angenommen hat zählt; PROCESSING_* (hängt) gilt als nicht gesendet und wird neu versucht
+    return p.get("status") != "FAILED" and not str(p.get("status", "")).startswith("PROCESSING")
 
 
 def due(cfg, posted, now):
@@ -158,7 +159,7 @@ def post_one(account, cfg, accounts):
     else:
         pid = send_photos(token, s, urls, cfg)
     status, reason = "PROCESSING", ""
-    for _ in range(30):
+    for _ in range(60 if s.get("video") else 30):   # Videos brauchen länger (bis ca. 10 Min.)
         time.sleep(10)
         st = api("/post/publish/status/fetch/", token, {"publish_id": pid})
         status, reason = st.get("status", "?"), st.get("fail_reason", "")
@@ -210,7 +211,10 @@ def finish(account, posted, s, runde, pid, status, reason):
     save_posted(account, posted)
     if status == "FAILED":
         raise RuntimeError(f"TikTok hat {s['id']} abgelehnt: {reason}. Wird beim nächsten Lauf erneut versucht.")
-    print(f"[{account}] Entwurf gesendet ({status}). In der TikTok-App die Inbox öffnen, Sound wählen, posten.")
+    if status not in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+        raise RuntimeError(f"TikTok hat {s['id']} noch nicht in die Inbox gelegt (Status {status}). Es gilt nicht als gesendet und wird beim nächsten Lauf erneut versucht.")
+    print(f"[{account}] Entwurf gesendet ({status}). In der TikTok-App die Inbox öffnen, Sound wählen, posten."
+          + (" Caption und Hashtags übernimmt TikTok bei Videos nicht: bitte in der App einfügen (Kopieren-Button in Autoforge)." if s.get("video") else ""))
     return True
 
 
