@@ -144,7 +144,8 @@ const fProgBar = q => { const g = fProgress(q); if (!g) return "";
 /* Sperre: pro Project nur ein Video gleichzeitig (Script schreiben, Jetzt erstellen, Render). Gibt den Grund zurück oder "". */
 function fLock(pid) {
   const p = fProj(pid); if (!p) return "";
-  if (p.gen_req && fWaitingGen(p)) return "Ein Video wird gerade erstellt";
+  /* Anfrage zählt nur, solange noch kein Script dazu da ist (sonst bliebe Approve bis zu 5 Min. nach dem Script gesperrt) */
+  if (p.gen_req && fWaitingGen(p) && !FG.queue.some(x => x.project === pid && (Date.parse(x.updated || x.created || "") || 0) >= Date.parse(p.gen_req.at))) return "Ein Video wird gerade erstellt";
   const q = FG.queue.find(x => x.project === pid && ((x.status === "idea" && x.go && !x.hook) || (x.status === "approved" && !x.video_url && (x.render || {}).stage !== "error")));
   return q ? (q.status === "approved" ? "Ein Video wird gerade gerendert" : "Ein Script wird gerade geschrieben") : "";
 }
