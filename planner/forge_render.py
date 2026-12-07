@@ -142,6 +142,11 @@ def publish(item, proj, mp4):
         if subprocess.run(["gh", "release", "view", "videos"], capture_output=True).returncode != 0:
             sh("gh", "release", "create", "videos", "--title", "Slidewise Videos", "--notes", "Ablage für Videos. Nicht löschen.", "--latest=false")
         sh("gh", "release", "upload", "videos", f"/tmp/{asset}", "--clobber")
+    try:   # Vorschaubild für die Oberfläche (Kachel/Poster), liegt in docs/ → GitHub Pages
+        th = REPO / "docs" / "forge-thumbs"; th.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(th / f"{iid}.jpg")], check=True)
+    except Exception as e:
+        print(f"[{iid}] Vorschaubild: {e}", flush=True)
     handoff = ""   # Übergabe an die Account-Queue passiert erst per Post-Button in der Oberfläche
     return url, handoff
 

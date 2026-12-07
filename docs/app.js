@@ -452,6 +452,11 @@ function dashView() {
 }
 const ACC_COLORS = {S1: "#ff9e85", S2: "#00d2ef", S3: "#e63322", S4: "#7cd66b", S5: "#ffc83d", S6: "#b07cff", S7: "#ff6bb5", S8: "#3d9bff", S9: "#2fc4a5", S10: "#ff8a3d"};
 const accColor = a => (PLAT === "ig" ? ["#f58529","#dd2a7b","#8134af","#515bd4","#feda77","#ff6b9a","#b07cff","#3d9bff","#2fc4a5","#ff8a3d"] : PLAT === "yt" ? ["#ff3d3d","#ffb02e","#ff6b9a","#b07cff","#3d9bff","#2fc4a5","#7cd66b","#ff8a3d","#00d2ef","#ffc83d"] : Object.values(ACC_COLORS))[ACCOUNTS.indexOf(a)] || "var(--accent)";
+const fqOf = id => { const m = /q_[0-9a-f]{6,}/.exec(id || ""); return m ? m[0] : ""; };   // Forge-Queue-ID aus Post-Ordnernamen
+const fqItem = id => { try { const k = fqOf(id); return k && typeof FG !== "undefined" ? (FG.queue || []).find(x => x.id === k) : null; } catch { return null; } };
+const postName = p => { const q = fqItem(p.id); return q?.title || p.id.replace(/\.[^.]+$/, ""); };
+const vidUrl = p => fqItem(p.id)?.video_url || p.video;
+const vidThumb = p => { const k = fqOf(p.id); return k ? `forge-thumbs/${k}.jpg` : ""; };
 function greeting() { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend"; }
 
 function accCard(a, s) {
@@ -465,7 +470,7 @@ function accCard(a, s) {
     <div class="prog"><div class="row"><span>${icon("play")}Aufrufe heute</span><b>${tv.today == null ? "–" : fmt(tv.today)}</b></div><div class="bar vbar"><div style="width:${vpct}%"></div></div><small class="phint">${esc(vhint)}</small></div>
     ${goalMini(a)}
     <div class="times">${s.hours.map(h => `<span class="time${s.nextH === h || (s.nextH === h + 24) ? " next" : ""}">${String(h).padStart(2, "0")}:00</span>`).join("") || `<span class="time">keine Uhrzeit</span>`}</div>
-    <div class="meta"><div><small>Als Nächstes</small><span title="${esc(s.next?.id || "")}">${esc(s.next ? s.next.id.replace(/\.[^.]+$/, "") : "–")}</span></div><div><small>Letzter Entwurf</small><span>${esc(last)}</span></div></div>
+    <div class="meta"><div><small>Als Nächstes</small><span title="${esc(s.next?.id || "")}">${esc(s.next ? postName(s.next) : "–")}</span></div><div><small>Letzter Entwurf</small><span>${esc(last)}</span></div></div>
     <div class="acc-f">
       ${s.connected ? `<button class="btn sm" data-a="send" data-acc="${a}" ${s.ready.length ? "" : "disabled"}>${icon("send")}Jetzt senden</button>
         <button class="btn sm" data-a="rapid" data-acc="${a}" ${s.ready.length ? "" : "disabled"} title="Mehrere Entwürfe am Stück">${icon("spark")}Rapid Fire</button>` : `<button class="btn sm accent" data-a="connect" data-acc="${a}">${icon("link")}Verbinden</button>`}
@@ -502,7 +507,7 @@ function closeDrawer() { ST.open = null; $("#drawer").classList.remove("on"); $(
 function renderDrawer() {
   const a = ST.open, s = accState(a);
   $("#drawer").innerHTML = `
-    <div class="drawer-h">${avatar(a, true)}<div class="t" style="flex:1;min-width:0"><b>${nameHtml(a)}</b><span>${s.connected ? "Mit ${PN()} verbunden" : "Noch nicht mit ${PN()} verbunden"} · ${s.ready.length} Posts</span></div>
+    <div class="drawer-h">${avatar(a, true)}<div class="t" style="flex:1;min-width:0"><b>${nameHtml(a)}</b><span>${s.connected ? `Mit ${PN()} verbunden` : `Noch nicht mit ${PN()} verbunden`} · ${s.ready.length} Posts</span></div>
       <button class="btn icon ghost" data-a="close" title="Schließen">${icon("x")}</button></div>
     <div class="tabs"><button class="tab ${ST.tab === "posts" ? "on" : ""}" data-a="tab" data-tab="posts">Posts</button><button class="tab ${ST.tab === "settings" ? "on" : ""}" data-a="tab" data-tab="settings">Einstellungen</button></div>
     <div class="drawer-b">${ST.tab === "posts" ? postsTab(a, s) : settingsTab(a, s)}</div>`;
@@ -784,7 +789,7 @@ function postTile(p, i, s) {
   const paused = (s.c.batches || {})[themeOf(p.id)]?.pausiert || hiddenThemes().has(themeOf(p.id)) || (activeGroup(s.c) && !(activeGroup(s.c).batches || []).includes(themeOf(p.id)));
   const st = paused ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#cfcbe0">Pausiert</span>` : p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
   const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
-  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img}">${p.video ? `<video src="${esc(p.video)}#t=0.5" muted playsinline preload="metadata"></video><div class="vbadge">${icon("play")}Video</div>` : ""}${st ? `<div class="st">${st}</div>` : ""}
+  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img || (p.video && vidThumb(p) ? `background-image:url('${vidThumb(p)}')` : "")}">${p.video ? `<video src="${esc(vidUrl(p))}#t=0.5" poster="${esc(vidThumb(p))}" muted playsinline preload="metadata"></video><div class="vbadge">${icon("play")}Video</div>` : ""}${st ? `<div class="st">${st}</div>` : ""}
     ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
     ${p.lib ? `<span class="libtag" title="Aus der Bibliothek über die Gruppe">Gruppe</span>` : `<button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button>`}</div>
     <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
@@ -805,7 +810,7 @@ function settingsTab(a, s) {
   return `<form class="form" id="setForm">
     <div class="card togg"><div><b>Account aktiv</b><span>Wenn aus, sendet der Planer für diesen Account nichts.</span></div><label class="switch"><input type="checkbox" name="enabled" ${c.enabled ? "checked" : ""}><span></span></label></div>
     <div class="card">
-      <div class="togg"><div><b>TikTok-Verbindung</b><span>${s.connected ? "Verbunden. Neu verbinden, falls du das Konto wechseln willst." : "Melde dich einmal mit dem ${PN()}-Konto für diesen Account an."}</span></div>
+      <div class="togg"><div><b>TikTok-Verbindung</b><span>${s.connected ? "Verbunden. Neu verbinden, falls du das Konto wechseln willst." : `Melde dich einmal mit dem ${PN()}-Konto für diesen Account an.`}</span></div>
       <button type="button" class="btn sm ${s.connected ? "" : "accent"}" data-a="connect" data-acc="${a}">${icon("link")}${s.connected ? "Neu verbinden" : "Verbinden"}</button></div></div>
     <div class="field"><label>Name</label><input class="input" name="name" value="${esc(c.name || "")}" placeholder="z. B. Satisfying, Kurzgeschichten, Hauptaccount"><div class="hint">Nur für dich, damit du die Accounts auseinanderhältst.</div></div>
     <div class="field"><label>Uhrzeiten <span id="hcount" style="font-weight:500;color:var(--muted)"></span></label>
@@ -845,7 +850,7 @@ async function openEdit(id) {
   if (ST.paths.has(p.txt)) { try { const f = await gh(`${R()}/contents/${p.txt.split("/").map(encodeURIComponent).join("/")}?ref=${ST.branch}`); sha = f.sha; const lines = b64ToText(f.content).replace(/^﻿/, "").replace(/\s+$/, "").split("\n"); title = lines[0] || ""; desc = lines.slice(1).join("\n").trim(); } catch {} }
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(p.id.replace(/\.[^.]+$/, ""))}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">
-      <div class="strip">${p.video ? `<video src="${esc(p.video)}" controls playsinline preload="metadata" style="max-height:420px;border-radius:12px"></video>` : p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>${p.video && PLAT === "tt" ? `<div class="hint">TikTok nimmt bei Video-Entwürfen keine Caption an. Die Caption hier ist deine Vorlage, du fügst sie in der App ein.</div>` : ""}
+      <div class="strip">${p.video ? `<video src="${esc(vidUrl(p))}" poster="${esc(vidThumb(p))}" controls playsinline preload="metadata" style="max-height:420px;border-radius:12px" onerror="vFallback(this)" data-pid="${esc(p.id)}"></video>` : p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>${p.video && PLAT === "tt" ? `<div class="hint">TikTok nimmt bei Video-Entwürfen keine Caption an. Die Caption hier ist deine Vorlage, du fügst sie in der App ein.</div>` : ""}
       <div class="field"><label>Titel / Hook</label><input class="input" id="eTitle" value="${esc(title)}" maxlength="90" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}"></div>
       <div class="field"><label>Beschreibung mit Hashtags</label><textarea class="textarea" id="eDesc" style="min-height:120px" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}">${esc(desc)}</textarea>
         <div class="hint">${ST.paths.has(p.txt) ? "Beide Felder leeren und speichern, damit der Planer die Caption neu schreibt." : "Noch keine Caption. Der Planer schreibt sie automatisch, oder du trägst hier selbst eine ein."}</div></div>

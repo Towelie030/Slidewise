@@ -50,6 +50,9 @@ def resolve(lang, voice):
     return "eleven", (v or {}).get("vid") or "21m00Tcm4TlvDq8ikWAM"
 
 
+TEMPO = 1.08   # Sprechtempo +8 % (Tonhöhe bleibt), Wortzeiten werden mit skaliert
+
+
 def _eleven(text, voice):
     """ElevenLabs mit Zeitstempeln pro Zeichen; liefert (Audio float32 @24k, Zeichen-Tokens)."""
     import base64
@@ -72,9 +75,9 @@ def _eleven(text, voice):
     if r.status_code != 200: raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:200]}")
     j = r.json(); mp3 = base64.b64decode(j["audio_base64"])
     al = j.get("normalized_alignment") or j.get("alignment") or {}
-    toks = [{"text": c, "start": s0, "end": e0} for c, s0, e0 in
+    toks = [{"text": c, "start": s0 / TEMPO, "end": e0 / TEMPO} for c, s0, e0 in
             zip(al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])) if c.strip()]
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "s16le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-filter:a", f"atempo={TEMPO}", "-f", "s16le", "-ac", "1", "-ar", str(SR), "pipe:1"],
                          input=mp3, capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0, toks
 

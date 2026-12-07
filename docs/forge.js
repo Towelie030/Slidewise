@@ -123,7 +123,7 @@ function fPostedView() {
 }
 function fVidCard(q) {
   const p = fProj(q.project);
-  return `<button class="fvid" data-f="play" data-id="${esc(q.id)}">${q.video_url ? `<video src="${esc(q.video_url)}#t=0.5" muted preload="metadata" playsinline></video>` : `<div class="fvid-ph">${icon("play")}</div>`}
+  return `<button class="fvid" data-f="play" data-id="${esc(q.id)}">${q.video_url ? `<video src="${esc(q.video_url)}#t=0.5" poster="forge-thumbs/${esc(q.id)}.jpg" muted preload="metadata" playsinline></video>` : `<div class="fvid-ph">${icon("play")}</div>`}
     <span class="fvid-play">${icon("play")}</span><span class="fvid-t"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "–")}</span></span></button>`;
 }
 /* Fortschritt bis Review: Stufen + Schätzung fürs Schreiben (~2 Min.) */
@@ -331,6 +331,9 @@ function fScriptModal(id) {
 const fSceneRow = (s, i, ro) => `<div class="fscene"><span class="fscene-n">${i + 1}</span><input class="input" name="sv" placeholder="Was man sieht" value="${esc(s.visual || "")}" ${ro ? "readonly" : ""}><input class="input" name="st" placeholder="Text im Bild" value="${esc(s.text || "")}" ${ro ? "readonly" : ""}>${ro ? "" : `<button type="button" class="btn icon ghost" data-f="delscene" title="Szene entfernen">${icon("x")}</button>`}</div>`;
 function fVoLen() { const t = $("#fScriptForm [name=voiceover]")?.value || "", w = t.trim() ? t.trim().split(/\s+/).length : 0, el = $("#fVoLen"); if (el) el.textContent = w ? `${w} Wörter · etwa ${Math.round(w / 2.5)} Sekunden gesprochen` : ""; }
 
+function vFallback(vp) {   // Account-Fenster: Direkt-Link spielt nicht → Datei über GitHub-API laden
+  if (vp.dataset.fb) return; vp.dataset.fb = 1; const q = fqItem(vp.dataset.pid); if (q) fBlobPlay(q, vp);
+}
 async function fBlobPlay(q, vp) {   // Fallback, wenn der Direkt-Link nicht abspielt: Datei über die GitHub-API laden
   try {
     const rel = await gh(`${R()}/releases/tags/videos`), a = (rel.assets || []).find(x => x.name === fAsset(q));
