@@ -316,7 +316,7 @@ def main():
             "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "outro": (data.get("outro") or "").strip(),
-            "status": "review", "auto": True, "updated": now(),
+            "status": "approved" if pr.get("auto_approve") else "review", "auto": True, "updated": now(),
         })
         titles.append(item["title"])
         nt = (data.get("next_topic") or "").strip()

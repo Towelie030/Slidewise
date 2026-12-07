@@ -113,7 +113,7 @@ def render_one(item, proj):
     claim = (wm.get("claim_text") or "") if wm.get("claim", True) else ""
     shutil.copy(forge_hf.gsap_file(), JOB / "gsap.min.js")
     shutil.copy(forge_hf.matter_file(), JOB / "matter.min.js")
-    props = {"color": proj.get("color") or "#3d7bf0", "duration": total, "voice": "voice.wav",
+    props = {"title": item.get("title") or "", "color": proj.get("color") or "#3d7bf0", "duration": total, "voice": "voice.wav",
              "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words, "lang": lang,
              "outro": {"start": outro_at, "dur": round(total - outro_at, 3), "text": outro_txt} if outro_at else None}
     for f in ("hyperframes.json", "meta.json"): shutil.copy(HFD / f, JOB / f)
@@ -144,10 +144,15 @@ def publish(item, proj, mp4):
         sh("gh", "release", "upload", "videos", f"/tmp/{asset}", "--clobber")
     try:   # Vorschaubild für die Oberfläche (Kachel/Poster), liegt in docs/ → GitHub Pages
         th = REPO / "docs" / "forge-thumbs"; th.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(th / f"{iid}.jpg")], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.05", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(th / f"{iid}.jpg")], check=True)
     except Exception as e:
         print(f"[{iid}] Vorschaubild: {e}", flush=True)
-    handoff = ""   # Übergabe an die Account-Queue passiert erst per Post-Button in der Oberfläche
+    handoff = ""   # Übergabe an die Account-Queue: per Post-Button in der Oberfläche, oder automatisch bei Projects ohne Approval
+    if proj.get("auto_approve") and re.fullmatch(r"S\d+", acc):
+        d = REPO / "docs" / acc / "posts" / iid; d.mkdir(parents=True, exist_ok=True)
+        (d / "video.mp4.json").write_text(json.dumps({"url": url, "asset": asset, "type": "video/mp4"}), encoding="utf-8")
+        (d / "text.txt").write_text(f"{item.get('title') or ''}\n\n{item.get('hook') or ''}".strip() + "\n", encoding="utf-8")
+        handoff = acc
     return url, handoff
 
 
@@ -168,7 +173,9 @@ def main():
             url, handoff = publish(item, proj, mp4)
             def done(it):
                 it["video_url"] = url; it["status"] = "done"; it["render"] = {"stage": "done", "pct": 100, "at": now()}
-                if handoff: it["handoff"] = handoff
+                if handoff:
+                    it["handoff"] = handoff
+                    it["posted"] = {"acc": handoff, "label": handoff, "at": now(), "auto": True}
             save_item(item["id"], done, f"Video fertig: {item.get('title', '')}")
         except Exception as e:
             fail(item["id"], str(e))

@@ -94,7 +94,7 @@ function fDashView() {
   const active = FG.projects.filter(p => p.bot_on);
   const cnt = s => FG.queue.filter(q => q.status === s).length;
   const inQueue = FG.queue.filter(q => !["done", "rejected"].includes(q.status)).length;
-  const done = FG.queue.filter(q => q.status === "done" && !fSent(q)).sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+  const done = FG.queue.filter(q => q.status === "done" && !fHanded(q)).sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
   const work = FG.queue.filter(q => ["idea", "script", "approved"].includes(q.status)).sort((a, b) => (fProgress(b)?.pct || 0) - (fProgress(a)?.pct || 0));
   return `
   <div class="hero"><div><h1>${greeting()}</h1><p>${active.length ? `Bot läuft in ${active.length} ${active.length === 1 ? "Project" : "Projects"}. Alles stoppt im Review, bis du approvest.` : "Noch kein Project. Leg unter Projects dein erstes an."}</p></div>
@@ -114,12 +114,13 @@ function fDashView() {
 }
 const fAsset = q => { try { return decodeURIComponent((q.video_url || "").split("/").pop()) || `forge_${q.id}.mp4`; } catch { return `forge_${q.id}.mp4`; } };
 const fCaption = q => `${q.title || ""}${q.hook ? "\n\n" + q.hook : ""}\n\n#fyp #foryou #viral #trending`.trim();   // nur für spätere Plattformen, TikTok-Videos bekommen keine Caption
+const fHanded = q => !!(q.status === "done" && q.posted);   // Autoforge endet bei der Übergabe an Slidewise (Queue des Accounts)
 const fSent = q => !!(q.status === "done" && q.posted && typeof ST !== "undefined" && (ST.posted?.[q.posted.acc] || []).some(e => e.id === q.id && e.status !== "FAILED" && !String(e.status || "").startsWith("PROCESSING")));
 function fPostedView() {
-  const list = FG.queue.filter(fSent).sort((a, b) => (b.posted?.at || "").localeCompare(a.posted?.at || ""));
-  return `<div class="hero"><div><h1>Posted</h1><p>Videos, die schon in der TikTok-Inbox gelandet sind. Du kannst sie hier erneut posten.</p></div></div>
-  <div class="section-h"><h2>Gepostet</h2><span class="count">${list.length}</span></div>
-  ${list.length ? `<div class="fvids">${list.map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch nichts gepostet. Sobald ein Video in der TikTok-Inbox angekommen ist, liegt es hier.</div>`}`;
+  const list = FG.queue.filter(fHanded).sort((a, b) => (b.posted?.at || "").localeCompare(a.posted?.at || ""));
+  return `<div class="hero"><div><h1>Posted</h1><p>Videos, die Autoforge an Slidewise übergeben hat. Gepostet wird dort, zu den Zeiten des Accounts. Status siehst du in Slidewise.</p></div></div>
+  <div class="section-h"><h2>Übergeben</h2><span class="count">${list.length}</span></div>
+  ${list.length ? `<div class="fvids">${list.map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch nichts übergeben. Sobald ein Video per Post-Button (oder automatisch) in die Queue eines Accounts gelegt wurde, liegt es hier.</div>`}`;
 }
 function fVidCard(q) {
   const p = fProj(q.project);
@@ -177,6 +178,10 @@ function fRow(q) {
 }
 
 const fCount = (pid, st) => FG.queue.filter(q => q.project === pid && q.status === st).length;
+function fTimeRows(p) {   // gleiche Zeiten zu einer Zeile mit Anzahl zusammenfassen
+  const c = {}; (p.times || []).filter(fValidT).forEach(x => c[x] = (c[x] || 0) + 1);
+  return Object.keys(c).sort().map(x => fTimeRow(x, c[x])).join("");
+}
 const fValidT = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 function fTimeChips(p) {
   const t = (p.times || []).filter(fValidT).slice().sort(), c = {};
@@ -212,7 +217,7 @@ const U2 = k => /^S\d+$/.test(k) ? "T" + k.slice(1) : k;
 
 function fQueueView(reviewOnly) {
   const order = Object.keys(FSTAT), f = reviewOnly ? "review" : FG.filter;
-  const inQ = FG.queue.filter(q => !fSent(q));   // schon gepostete Videos liegen im Tab Posted, nicht mehr in der Queue
+  const inQ = FG.queue.filter(q => !fHanded(q));   // übergebene Videos liegen im Tab Posted, nicht mehr in der Queue
   const list = inQ.filter(q => f === "all" ? q.status !== "rejected" : q.status === f)
     .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || (b.updated || "").localeCompare(a.updated || ""));
   const chip = (k, t) => `<button data-f="filter" data-k="${k}" class="${f === k ? "on" : ""}">${t} <em>${k === "all" ? inQ.filter(q => q.status !== "rejected").length : inQ.filter(q => q.status === k).length}</em></button>`;
@@ -271,10 +276,11 @@ function fProjectModal(id) {
           <div class="hint" id="fLookDesc">${esc((FG.looks || []).find(l => l.id === (p.look || "flat-motion"))?.desc || "")}</div>
           ${id ? "" : `<div class="hint">Die Vorschau gibt es, sobald das Project gespeichert ist.</div>`}
           <div id="fLookPrev" data-p="${esc(id || "")}">${id ? fLookPrevHtml(id) : ""}</div></div></div>
-      <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
-          <div id="fTimes">${(p.times || []).filter(fValidT).sort().map(fTimeRow).join("")}</div>
+      <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, Anzahl Videos pro Zeit)</span></label>
+          <div id="fTimes">${fTimeRows(p)}</div>
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
-          <div class="hint">z. B. dreimal 08:00 oder 10:00, 12:00, 14:00. Zu jeder Zeit nimmt der Bot die älteste Idea von dir, sonst erfindet Claude selbst eine. Ohne Zeiten startest du Videos per Button.</div></div>
+          <div class="hint">z. B. 08:00 mit 3 Videos: der Bot schreibt sie nacheinander, gerendert wird ebenfalls eins nach dem anderen. Pro Video nimmt er die älteste Idea von dir, sonst erfindet Claude selbst eine. Ohne Zeiten startest du Videos per Button.</div>
+          <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" name="auto_approve" ${p.auto_approve ? "checked" : ""}><span><b>Ohne Approval</b> <span class="hint">(Test-Phase vorbei: Videos werden ohne Review gerendert und direkt an Slidewise übergeben, sie landen im Tab Posted)</span></span></label></div>
         <div class="field"><label>Farbe</label><div class="fcolors">${FCOLORS.map(c => `<label><input type="radio" name="color" value="${c}" ${p.color === c ? "checked" : ""}><i style="background:${c}"></i></label>`).join("")}</div></div></div>
       <div class="row2"><div class="field"><label>Stimme <span class="hint">(▶ zum Anhören)</span></label><div id="fVoiceBox" data-sel="${esc(p.voice_id || "")}" data-old="${esc(p.voice || "")}">${fVoiceHtml(p.lang, p.voice_id, p.voice)}</div></div>
         <div class="field"><label>Sprache</label><div class="seg" id="fLang"><button type="button" data-l="English" class="${!/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">English</button><button type="button" data-l="Deutsch" class="${/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">Deutsch</button></div>
@@ -290,7 +296,7 @@ function fProjectModal(id) {
     </form></div>`;
   $("#modal").classList.add("on"); fModeSync();
 }
-const fTimeRow = t => `<div class="ftrow"><input class="input" type="time" name="tm" value="${esc(t || "")}" required><button type="button" class="btn icon ghost" data-f="deltime" title="Entfernen">${icon("x")}</button></div>`;
+const fTimeRow = (t, n) => `<div class="ftrow"><input class="input" type="time" name="tm" value="${esc(t || "")}" required><label class="hint" style="display:flex;align-items:center;gap:4px;white-space:nowrap">Videos<input class="input" type="number" name="tn" min="1" max="8" value="${n || 1}" style="width:64px"></label><button type="button" class="btn icon ghost" data-f="deltime" title="Entfernen">${icon("x")}</button></div>`;
 function fModeSync() { const ad = $("#fMode .on")?.dataset.m === "ad"; document.querySelectorAll("#fProjForm .fad-hide").forEach(x => x.style.display = ad ? "none" : ""); document.querySelectorAll("#fProjForm .fad-only").forEach(x => x.style.display = ad ? "" : "none"); fWmPreview(); }
 
 function fIdeaModal(pid) {
@@ -346,7 +352,7 @@ function fPlayModal(id) {
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(q.title || "Video")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
       <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p>
-      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">${fSent(q) ? "Gepostet bei" : "In der Queue von"} ${esc(q.posted.label || q.posted.acc)}</span>${fSent(q) ? `<button class="btn" data-f="vrepost" data-id="${esc(q.id)}">${icon("refresh")}Nochmal posten</button>` : ""}` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
+      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">${fSent(q) ? "Gesendet bei" : "Übergeben an"} ${esc(q.posted.label || q.posted.acc)}</span>${fSent(q) ? `<button class="btn" data-f="vrepost" data-id="${esc(q.id)}">${icon("refresh")}Nochmal posten</button>` : ""}` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
   $("#modal").classList.add("on"); const vp = $("#modal video.fplayer"); if (vp && q.video_url) vp.addEventListener("error", () => fBlobPlay(q, vp), {once: true});
 }
 
@@ -509,9 +515,9 @@ document.addEventListener("submit", async e => {
     if (form.id === "fProjForm") {
       const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
       const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: (id && fProj(id)?.look_locked) ? fProj(id).look : String(fd.get("look") || fProj(id)?.look || "flat-motion"), style: "",
-        times: fd.getAll("tm").map(x => String(x)).filter(fValidT).sort().slice(0, 12), color: fd.get("color") || FCOLORS[0],
+        times: fd.getAll("tm").flatMap((x, i) => Array(Math.max(1, Math.min(8, parseInt(fd.getAll("tn")[i]) || 1))).fill(String(x))).filter(fValidT).sort().slice(0, 24), color: fd.get("color") || FCOLORS[0],
         accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: $("#fLang .on")?.dataset.l || "English", voice: ($("#fVoiceBox [name=vid]:checked")?.dataset.g) || "f", voice_id: $("#fVoiceBox [name=vid]:checked")?.value || "",
-        product: String(fd.get("product") || "").trim()};
+        product: String(fd.get("product") || "").trim(), auto_approve: !!fd.get("auto_approve")};
       if (!id) data.bot_on = false; if (!data.times.length) data.bot_on = false;
       const pid = id || fid("p_"), W = FG.wmEdit, extra = [];
       if (W.newFile) { const ext = (W.newFile.name.match(/\.(png|jpe?g|webp|svg)$/i)?.[1] || "png").toLowerCase(); W.file = `forge/watermarks/${pid}.${ext}`; extra.push({path: W.file, b64: await readFile(W.newFile)}); FG.wmLocal[pid] = W.url; }
