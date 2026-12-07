@@ -125,7 +125,10 @@ function fProgress(q) {
     if (p?.mode === "ad") return {pct: 0, label: "bis fertig", txt: "Ad-Rendering kommt mit V1.30", note: "Ad-Rendering kommt mit V1.30"};
     if (r.stage === "error") return {pct: 0, label: "bis fertig", txt: r.error || "Fehler", error: r.error || "Render fehlgeschlagen"};
     const names = {voice: "Stimme wird erzeugt", animation: "Claude Code baut die Animation", video: "Animation wird gerendert", upload: "Video wird abgelegt"};
-    return {pct: r.pct || 3, label: "bis fertig", txt: names[r.stage] || "Wartet auf den Render-Lauf (startet nach dem Approve, dauert einige Minuten)"};
+    /* Stufen dauern unterschiedlich lang: innerhalb der Stufe nach Zeit weiterlaufen (Animation ~10 Min., Video ~4 Min.), nie über die nächste Stufe */
+    const span = {animation: [35, 64, 600], video: [65, 93, 240]}[r.stage], el = Math.max(0, (Date.now() - (Date.parse(r.at || "") || Date.now())) / 1000);
+    const pct = span ? Math.round(span[0] + Math.min(1, el / span[2]) * (span[1] - span[0])) : (r.pct || 3);
+    return {pct, label: "bis fertig", txt: names[r.stage] || "Wartet auf den Render-Lauf (startet nach dem Approve, dauert einige Minuten)"};
   }
   if (!["idea", "script"].includes(q.status)) return null;
   if (q.status === "script") return {pct: 90, label: lab, txt: "Script fertig, bereit fürs Review"};
