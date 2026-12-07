@@ -5,184 +5,112 @@
  },
  "voices": [
   {
-   "id": "el_rachel_en",
-   "vid": "21m00Tcm4TlvDq8ikWAM",
-   "label": "Rachel",
-   "lang": "en",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "calm, clear narrator"
-  },
-  {
-   "id": "el_sarah_en",
-   "vid": "EXAVITQu4vr4xnSDxMaL",
-   "label": "Sarah",
-   "lang": "en",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "soft, friendly"
-  },
-  {
-   "id": "el_alice_en",
-   "vid": "Xb7hH8MSUJpSbSDYk0k2",
-   "label": "Alice",
-   "lang": "en",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "British, confident"
-  },
-  {
-   "id": "el_matilda_en",
-   "vid": "XrExE9yKIg1WjnnlVkGX",
-   "label": "Matilda",
-   "lang": "en",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "warm, upbeat"
-  },
-  {
-   "id": "el_jessica_en",
-   "vid": "cgSgspJ2msm6clMCkdW9",
-   "label": "Jessica",
-   "lang": "en",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "young, expressive"
-  },
-  {
-   "id": "el_adam_en",
-   "vid": "pNInz6obpgDQGcFmaJgB",
-   "label": "Adam",
+   "id": "el_helmut_en",
+   "vid": "g1jpii0iyvtRs8fqXsd1",
+   "label": "Helmut",
    "lang": "en",
    "engine": "eleven",
    "gender": "m",
-   "note": "deep, authoritative"
+   "note": "German epic trailer voice"
   },
   {
-   "id": "el_josh_en",
-   "vid": "TxGEqnHWrfWFTfGW9XjX",
-   "label": "Josh",
+   "id": "el_lucius_en",
+   "vid": "ekJ0doQ5Wa25P7W5HCj7",
+   "label": "Lucius",
    "lang": "en",
    "engine": "eleven",
    "gender": "m",
-   "note": "young, energetic"
+   "note": "engaging and dramatic"
   },
   {
-   "id": "el_daniel_en",
-   "vid": "onwK4e9ZLuTAKqWW03F9",
-   "label": "Daniel",
+   "id": "el_christian_en",
+   "vid": "Zk6PNhET4ocTIpiuaraU",
+   "label": "Christian",
    "lang": "en",
    "engine": "eleven",
    "gender": "m",
-   "note": "British, news-anchor"
+   "note": "nice and educational"
   },
   {
-   "id": "el_brian_en",
-   "vid": "nPczCjzI2devNBz1zQrb",
-   "label": "Brian",
+   "id": "el_achmed_en",
+   "vid": "wDMPiTMVb5DVgOhn33JP",
+   "label": "Achmed Mag Mett",
    "lang": "en",
    "engine": "eleven",
    "gender": "m",
-   "note": "deep, resonant"
+   "note": "velvet close-up"
   },
   {
-   "id": "el_charlie_en",
-   "vid": "IKne3meq5aSn9XLyUdCD",
-   "label": "Charlie",
+   "id": "el_bob_en",
+   "vid": "7117nLVxWojWGtjKLEHz",
+   "label": "Bob",
    "lang": "en",
    "engine": "eleven",
    "gender": "m",
-   "note": "casual, Australian"
+   "note": "deep trailer and commercial"
   },
   {
-   "id": "el_rachel_de",
-   "vid": "21m00Tcm4TlvDq8ikWAM",
-   "label": "Rachel",
-   "lang": "de",
+   "id": "el_lola_en",
+   "vid": "Ny7r2ffG0v2p3DYyFvhb",
+   "label": "Lola",
+   "lang": "en",
    "engine": "eleven",
    "gender": "f",
-   "note": "calm, clear narrator"
+   "note": "immersive storytelling"
   },
   {
-   "id": "el_sarah_de",
-   "vid": "EXAVITQu4vr4xnSDxMaL",
-   "label": "Sarah",
-   "lang": "de",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "soft, friendly"
-  },
-  {
-   "id": "el_alice_de",
-   "vid": "Xb7hH8MSUJpSbSDYk0k2",
-   "label": "Alice",
-   "lang": "de",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "British, confident"
-  },
-  {
-   "id": "el_matilda_de",
-   "vid": "XrExE9yKIg1WjnnlVkGX",
-   "label": "Matilda",
-   "lang": "de",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "warm, upbeat"
-  },
-  {
-   "id": "el_jessica_de",
-   "vid": "cgSgspJ2msm6clMCkdW9",
-   "label": "Jessica",
-   "lang": "de",
-   "engine": "eleven",
-   "gender": "f",
-   "note": "young, expressive"
-  },
-  {
-   "id": "el_adam_de",
-   "vid": "pNInz6obpgDQGcFmaJgB",
-   "label": "Adam",
+   "id": "el_helmut_de",
+   "vid": "g1jpii0iyvtRs8fqXsd1",
+   "label": "Helmut",
    "lang": "de",
    "engine": "eleven",
    "gender": "m",
-   "note": "deep, authoritative"
+   "note": "German epic trailer voice"
   },
   {
-   "id": "el_josh_de",
-   "vid": "TxGEqnHWrfWFTfGW9XjX",
-   "label": "Josh",
+   "id": "el_lucius_de",
+   "vid": "ekJ0doQ5Wa25P7W5HCj7",
+   "label": "Lucius",
    "lang": "de",
    "engine": "eleven",
    "gender": "m",
-   "note": "young, energetic"
+   "note": "engaging and dramatic"
   },
   {
-   "id": "el_daniel_de",
-   "vid": "onwK4e9ZLuTAKqWW03F9",
-   "label": "Daniel",
+   "id": "el_christian_de",
+   "vid": "Zk6PNhET4ocTIpiuaraU",
+   "label": "Christian",
    "lang": "de",
    "engine": "eleven",
    "gender": "m",
-   "note": "British, news-anchor"
+   "note": "nice and educational"
   },
   {
-   "id": "el_brian_de",
-   "vid": "nPczCjzI2devNBz1zQrb",
-   "label": "Brian",
+   "id": "el_achmed_de",
+   "vid": "wDMPiTMVb5DVgOhn33JP",
+   "label": "Achmed Mag Mett",
    "lang": "de",
    "engine": "eleven",
    "gender": "m",
-   "note": "deep, resonant"
+   "note": "velvet close-up"
   },
   {
-   "id": "el_charlie_de",
-   "vid": "IKne3meq5aSn9XLyUdCD",
-   "label": "Charlie",
+   "id": "el_bob_de",
+   "vid": "7117nLVxWojWGtjKLEHz",
+   "label": "Bob",
    "lang": "de",
    "engine": "eleven",
    "gender": "m",
-   "note": "casual, Australian"
+   "note": "deep trailer and commercial"
+  },
+  {
+   "id": "el_lola_de",
+   "vid": "Ny7r2ffG0v2p3DYyFvhb",
+   "label": "Lola",
+   "lang": "de",
+   "engine": "eleven",
+   "gender": "f",
+   "note": "immersive storytelling"
   }
  ]
 }

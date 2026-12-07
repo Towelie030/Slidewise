@@ -39,12 +39,13 @@ Sense and realism (most important):
 - The animation MUST make sense: every object, movement and transition exists to explain what the voiceover says at that moment (use plan.words timing to sync key events with the spoken words). Nothing decorative without meaning.
 - Anatomy: never draw a body part alone. A finger always belongs to a complete, well-proportioned hand (palm, five fingers, thumb, wrist) attached to an arm or character; build hands as clean SVG with proper joints, not blobs or sausages. If you cannot draw a hand convincingly, use a simple pointer/ripple/glow marker instead of a hand.
 - Devices: when the scene is about a phone/screen/app, draw the whole device with a large, readable display showing the relevant simplified UI, and zoom to it while it is explained; cut away to diagrams or close-ups in other scenes so it is not on screen all the time.
+- LAYERING (z-order, strict): give every object an explicit z-index and keep this stack in every scene: background < devices/props/diagrams < characters and hands < foreground accents < subtitles < watermark < cover overlay. A hand or arm is ALWAYS in front of the thing it touches or holds (a finger tip may overlap a screen, never disappear behind its bezel). Build a hand as ONE <g> with parts in fixed back-to-front order (arm/wrist, palm, fingers, thumb on top), one consistent skin colour with a single outline, no gaps, no cut-off or doubled parts, no part drawn outside its group; animate the group as a whole (translate/rotate the group, only fingertips bend slightly). Never let two objects fight for the same z-index or cross through each other by accident.
 - Follow the scene order and the scene "visual" description faithfully; keep the story logical and the transitions motivated.
 
 Process:
 1. Write index.html.
 2. Run `npx --no-install hyperframes check .` and fix every error.
-3. Run `npx --no-install hyperframes snapshot . --frames 8 -o snaps`, open the PNGs with the Read tool and judge them: overlaps, text outside safe area, empty frames, look mismatch, boring scenes.
+3. Run `npx --no-install hyperframes snapshot . --frames 8 -o snaps`, open the PNGs with the Read tool and judge them: wrong layering (hand/finger/device z-order, missing or doubled body parts, objects cut off), overlaps, text outside safe area, empty frames, look mismatch, boring scenes.
 4. Fix what you found ONCE, re-check quickly, then stop. Do not render the video, do not touch other files.
 Finish with one line: DONE or a short note of what is still weak."""
 

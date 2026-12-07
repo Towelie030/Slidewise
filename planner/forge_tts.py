@@ -30,7 +30,7 @@ def _align(text, toks):
     return out if i >= len(toks) - 2 else None
 
 
-VOICES = {("en", "f"): "el_rachel_en", ("en", "m"): "el_adam_en", ("de", "f"): "el_rachel_de", ("de", "m"): "el_adam_de"}
+VOICES = {("en", "f"): "el_lola_en", ("en", "m"): "el_lucius_en", ("de", "f"): "el_lola_de", ("de", "m"): "el_lucius_de"}
 
 
 def catalog():
@@ -47,7 +47,7 @@ def resolve(lang, voice):
     cat = catalog()
     v = cat.get(voice)
     if not (v and v["lang"] == lang): v = cat.get(VOICES.get((lang, "m" if voice == "m" else "f")) or VOICES[("en", "f")])
-    return "eleven", (v or {}).get("vid") or "21m00Tcm4TlvDq8ikWAM"
+    return "eleven", (v or {}).get("vid") or "ekJ0doQ5Wa25P7W5HCj7"
 
 
 TEMPO = 1.08   # Sprechtempo +8 % (Tonhöhe bleibt), Wortzeiten werden mit skaliert
