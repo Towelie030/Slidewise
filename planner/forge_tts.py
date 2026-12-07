@@ -30,11 +30,15 @@ def _align(text, toks):
     return out if i >= len(toks) - 2 else None
 
 
-def synth(text, wav_path, voice="af_heart"):
+VOICES = {("en", "f"): "af_heart", ("en", "m"): "am_michael",
+          ("de", "f"): "de-DE-KatjaNeural", ("de", "m"): "de-DE-ConradNeural"}
+_PIPE = {}
+
+
+def _kokoro(text, voice):
     import numpy as np
-    import soundfile as sf
     from kokoro import KPipeline
-    pipe = KPipeline(lang_code="a")
+    pipe = _PIPE.setdefault("a", KPipeline(lang_code="a"))
     audio, toks, offset = [], [], 0.0
     for r in pipe(text, voice=voice, speed=1.0, split_pattern=r"\n+"):
         a = r.audio.numpy() if hasattr(r.audio, "numpy") else np.asarray(r.audio)
@@ -44,5 +48,51 @@ def synth(text, wav_path, voice="af_heart"):
             toks.append({"text": str(tk.text), "start": offset + s, "end": offset + e})
         audio.append(a); offset += len(a) / SR
     if not audio: raise RuntimeError("Kokoro lieferte kein Audio")
-    sf.write(str(wav_path), np.concatenate(audio), SR)
-    return offset, (_align(text, toks) or _spread(text.split(), offset))
+    return np.concatenate(audio), toks
+
+
+def _edge(text, voice):
+    """Deutsche Stimme: Microsoft Edge TTS (kostenlos, kein Key), liefert Wortzeiten."""
+    import asyncio
+    import subprocess
+    import numpy as np
+    import edge_tts
+
+    async def go():
+        mp3, toks = bytearray(), []
+        com = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+        async for ch in com.stream():
+            if ch["type"] == "audio": mp3.extend(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                s = ch["offset"] / 1e7; toks.append({"text": ch["text"], "start": s, "end": s + ch["duration"] / 1e7})
+        return bytes(mp3), toks
+    mp3, toks = asyncio.run(go())
+    if not mp3: raise RuntimeError("Edge TTS lieferte kein Audio")
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "s16le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+                         input=mp3, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0, toks
+
+
+def speak(text, lang="en", gender="f"):
+    """Spricht den Text. lang en/de, gender f/m. Gibt (Audio float32 @24k, Wörter [{w,start,end}]) zurück."""
+    voice = VOICES.get((lang, gender)) or VOICES[("en", "f")]
+    audio, toks = (_edge if lang == "de" else _kokoro)(text, voice)
+    dur = len(audio) / SR
+    return audio, (_align(text, toks) or _spread(text.split(), dur))
+
+
+def synth(text, wav_path, lang="en", gender="f", outro="", gap=0.55):
+    """Voiceover + optional Outro-Satz (nach einer kurzen Pause, mit eigenem Übergang im Bild).
+    Gibt zurück: (Dauer Hauptteil, Dauer gesamt, Wörter inkl. Outro, Startzeit Outro oder None)."""
+    import numpy as np
+    import soundfile as sf
+    a, words = speak(text, lang, gender)
+    main = len(a) / SR
+    start = None
+    if outro.strip():
+        b, w2 = speak(outro.strip(), lang, gender)
+        start = round(main + gap, 3)
+        a = np.concatenate([a, np.zeros(int(gap * SR), dtype=a.dtype), b])
+        words = words + [{"w": x["w"], "start": round(x["start"] + start, 3), "end": round(x["end"] + start, 3)} for x in w2]
+    sf.write(str(wav_path), a, SR)
+    return main, len(a) / SR, words, start

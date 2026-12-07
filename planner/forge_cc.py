@@ -18,7 +18,7 @@ BRIEF = """You are the animation director and motion designer for ONE short vert
 Write the complete HyperFrames composition into ./index.html in this folder. It must look like a hand-made motion-graphics piece, not a slideshow.
 
 Inputs (already in this folder):
-- plan.json: look (name + description, keep it in EVERY scene), brand colour, total duration, scenes [{start, dur, text, visual, weight}], words [{w,start,end}] (voiceover timing), watermark {text, logo}.
+- plan.json: look (name + description, keep it in EVERY scene), brand colour, total duration, scenes [{start, dur, visual, weight}], words [{w,start,end}] (timing of EVERY spoken word, outro included), watermark {text, logo}, lang, outro {start, dur, text} (the closing line, spoken after the story).
 - voice.wav: the voiceover (already measured; scenes are timed to it). Include it as the <audio> element.
 - gsap.min.js, matter.min.js (local, load with relative <script src>), optional logo.png.
 - reference.html: a WORKING example of the file format (data-composition-id root, .clip elements with data-start / data-duration / data-track-index, paused GSAP timeline registered as window.__timelines["main"]). Follow its structure and rules exactly; do not copy its visuals.
@@ -27,8 +27,9 @@ Creative rules:
 - No photos and no external images or fonts: build everything with HTML, CSS, inline SVG and GSAP (matter.js allowed for physics). Use system fonts only.
 - Each scene's "visual" describes what the viewer should SEE; turn it into real animated objects (shapes, icons, diagrams, charts, characters made of SVG) that move with purpose: draw-on strokes, morphing, staggered entrances, counters, parallax layers, easing with overshoot, camera moves.
 - One consistent look from the plan across all scenes; continuous background that fills the whole frame; transitions between scenes via shared elements or wipes instead of hard cuts.
-- Scene "text" is large, readable on a phone, kept inside safe margins (60px sides, 250px top, 400px bottom for the TikTok UI). Add word-by-word subtitles from plan.words at the bottom area (above 400px margin).
-- Watermark small and calm in the top-left corner (logo + text from plan), about 55% opacity.
+- SUBTITLES: exactly ONE text layer for speech: word-by-word subtitles built from plan.words (current word highlighted), large, readable, kept inside safe margins (60px sides, 250px top, 400px bottom for the TikTok UI) in the lower-middle area. Do NOT show a second caption, keyword or headline that repeats or paraphrases the spoken words; the scenes are pure visuals (labels inside a diagram are fine only when the picture needs them). The subtitle language is plan.lang words as given.
+- OUTRO (plan.outro, required): when the story ends at outro.start, do a clean, designed transition into a closing card that invites the viewer to follow for more. Choose it to fit the look: the scene elements wipe/morph/collapse away, the brand colour floods in, then logo or @name pops large with an animated Follow button (plus icon, tap/pulse), a subtle arrow or hand pointing to it, small decorative motion. Never a hard cut, never a static card. The outro line is only spoken and subtitled (via plan.words), do not print it as an extra caption. Keep the Follow button label in plan.lang ("Follow" / "Folgen"). The closing card lasts until the end of the video.
+- Watermark small and calm in the BOTTOM-LEFT corner (logo + text from plan), left 44px, about 150px above the bottom edge, about 55% opacity; it stays visible through the outro.
 - Everything deterministic (seeded randomness only), no Date.now / Math.random, no network.
 - Must contain animation in EVERY second; nothing static for more than ~1 s.
 
@@ -54,8 +55,8 @@ def compose(job, props, look):
     job = Path(job)
     plan = {"look": {"name": look.get("name", ""), "description": look.get("prompt", "")}, "color": props["color"],
             "duration": props["duration"], "voice": props["voice"], "watermark": props["watermark"],
-            "scenes": [{k: s.get(k) for k in ("start", "dur", "text", "visual", "weight")} for s in props["scenes"]],
-            "words": props.get("words") or []}
+            "scenes": [{k: s.get(k) for k in ("start", "dur", "visual", "weight")} for s in props["scenes"]],
+            "words": props.get("words") or [], "lang": "German" if props.get("lang") == "de" else "English", "outro": props.get("outro")}
     (job / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     ref = {"color": props["color"], "duration": min(props["duration"], 6.0), "voice": props["voice"], "watermark": props["watermark"],
            "scenes": [{"text": "Example", "image": "", "start": 0, "dur": 3, "motion": "push_in", "fx": "pop", "trans": "fade"},

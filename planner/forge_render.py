@@ -22,6 +22,8 @@ HFD = Path(__file__).resolve().parent / "hyperframes"
 JOB = HFD / "job"
 MAX_PER_RUN = int(os.environ.get("RENDER_MAX", "2"))
 FPS = 30
+OUTRO_DEFAULT = {"en": "That was just the start. Follow along to see what comes next.",
+                 "de": "Das war erst der Anfang. Folge mir, um mehr zu sehen."}
 
 
 def now():
@@ -83,16 +85,20 @@ def render_one(item, proj):
     vo = (item.get("voiceover") or " ".join(s.get("text", "") for s in scenes)).strip()
     if not scenes or not vo: raise RuntimeError("Script ist leer")
 
+    lang = "de" if str(proj.get("lang", "")).lower().startswith(("de", "ger")) else "en"
+    gender = "m" if proj.get("voice") == "m" else "f"
+    outro_txt = (item.get("outro") or "").strip() or OUTRO_DEFAULT[lang]
     progress(iid, "voice", 10)
     if os.environ.get("RENDER_FAKE_TTS"):
         from forge_tts import _spread
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=200:duration=12", str(JOB / "voice.wav")], check=True)
-        dur, words = 12.0, _spread(vo.split(), 12.0)
+        main, dur, outro_at = 12.0, 12.0, None
+        words = _spread(vo.split(), 12.0)
     else:
         from forge_tts import synth
-        dur, words = synth(vo, JOB / "voice.wav")
+        main, dur, words, outro_at = synth(vo, JOB / "voice.wav", lang, gender, outro_txt)
     total = round(dur + 0.8, 3)
-    tm = timing(scenes, total)
+    tm = timing(scenes, outro_at or round(main + 0.8, 3))
 
     from forge import look_of
     lk = look_of(proj)
@@ -107,7 +113,8 @@ def render_one(item, proj):
     shutil.copy(forge_hf.gsap_file(), JOB / "gsap.min.js")
     shutil.copy(forge_hf.matter_file(), JOB / "matter.min.js")
     props = {"color": proj.get("color") or "#3d7bf0", "duration": total, "voice": "voice.wav",
-             "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words}
+             "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words, "lang": lang,
+             "outro": {"start": outro_at, "dur": round(total - outro_at, 3), "text": outro_txt} if outro_at else None}
     for f in ("hyperframes.json", "meta.json"): shutil.copy(HFD / f, JOB / f)
 
     progress(iid, "animation", 35)

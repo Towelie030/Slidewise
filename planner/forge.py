@@ -47,7 +47,7 @@ def write(name, data):
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["kind", "question", "reply", "title", "hook", "scenes", "voiceover"],
+    "required": ["kind", "question", "reply", "title", "hook", "scenes", "voiceover", "outro"],
     "properties": {
         "kind": {"type": "string", "enum": ["script", "question"]},
         "question": {"type": "string"},
@@ -60,13 +60,14 @@ SCHEMA = {
                 "visual": {"type": "string"}, "text": {"type": "string"},
                 "weight": {"type": "integer"}}}},
         "voiceover": {"type": "string"},
+        "outro": {"type": "string"},
         "style": {"type": "string"},
     },
 }
 
 RULES = """You write scripts for short faceless vertical videos (TikTok, YouTube Shorts, Instagram Reels).
 Rules:
-- Everything in the script (title, hook, on-screen text, voiceover) is in ENGLISH.
+- Everything in the script (title, hook, on-screen text, voiceover, outro) is in {LANG}.
 - The visual look is fixed per project, kept for every video. The prompt gives "Art style (locked)": use exactly that look in every
   scene's "visual" and copy it unchanged into "style". For a typography look the visuals are only abstract gradient backgrounds; the on-screen text carries the story.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
@@ -79,8 +80,9 @@ Rules:
     no text inside the visual (the on-screen text is separate).
   "text" = short on-screen text (max ~6 words, may be empty).
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
-- Voiceover: natural spoken English, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
-- End with a question to the viewer and a short call to follow.
+- Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
+- End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
+- "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition.
 - No invented facts or numbers. If the topic needs current facts you cannot know, keep it general or ask.
 - Ad mode: tell a short story, mention the product naturally in context, build up to presenting the product at the end.
 Ask a question (kind="question") ONLY when something essential is missing or ambiguous (e.g. ad mode without a
@@ -106,7 +108,7 @@ def build_prompt(project, item, chat, titles=()):
         lines += ["", "Ideas that already exist (do NOT repeat or closely resemble them): " + " | ".join(titles[-40:])]
     if item.get("hook") or item.get("scenes") or item.get("voiceover"):
         lines += ["", "Current script (revise it according to the owner's latest message):",
-                  json.dumps({k: item.get(k) for k in ("title", "hook", "scenes", "voiceover")}, ensure_ascii=False)]
+                  json.dumps({k: item.get(k) for k in ("title", "hook", "scenes", "voiceover", "outro")}, ensure_ascii=False)]
     if chat:
         lines += ["", "Conversation with the owner so far (oldest first):"]
         lines += [f"{'Owner' if m['role'] == 'user' else 'You'}: {m['text']}" for m in chat[-12:]]
@@ -119,7 +121,7 @@ def ask_claude(project, item, chat, titles=(), retry=True):
     resp = client.messages.create(
         model=MODEL,
         max_tokens=16000,
-        system=RULES,
+        system=RULES.replace("{LANG}", "GERMAN" if str(project.get("lang", "")).lower().startswith(("de", "ger")) else "ENGLISH"),
         output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
         messages=[{"role": "user", "content": build_prompt(project, item, chat, titles)}],
     )
@@ -307,6 +309,7 @@ def main():
             "hook": data["hook"].strip(),
             "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
+            "outro": (data.get("outro") or "").strip(),
             "status": "review", "auto": True, "updated": now(),
         })
         titles.append(item["title"])

@@ -249,6 +249,9 @@ function fProjectModal(id) {
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
           <div class="hint">z. B. dreimal 08:00 oder 10:00, 12:00, 14:00. Zu jeder Zeit nimmt der Bot die älteste Idea von dir, sonst erfindet Claude selbst eine. Ohne Zeiten startest du Videos per Button.</div></div>
         <div class="field"><label>Farbe</label><div class="fcolors">${FCOLORS.map(c => `<label><input type="radio" name="color" value="${c}" ${p.color === c ? "checked" : ""}><i style="background:${c}"></i></label>`).join("")}</div></div></div>
+      <div class="row2"><div class="field"><label>Stimme</label><div class="seg" id="fVoice"><button type="button" data-v="f" class="${p.voice !== "m" ? "on" : ""}">Weiblich</button><button type="button" data-v="m" class="${p.voice === "m" ? "on" : ""}">Männlich</button></div></div>
+        <div class="field"><label>Sprache</label><div class="seg" id="fLang"><button type="button" data-l="English" class="${!/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">English</button><button type="button" data-l="Deutsch" class="${/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">Deutsch</button></div>
+          <div class="hint">Gilt für Script, Stimme und Untertitel dieses Projects.</div></div></div>
       <div class="field fad-only"><label>Produkt</label><input class="input" name="product" value="${esc(p.product || "")}" placeholder="z. B. Magnetic phone holder"><div class="hint">Wofür die Ad-Stories werben. Kann auch später rein.</div></div>
       <div class="field"><label>Verknüpfte Accounts <span class="hint">(geht auch später über „+ Account“)</span></label><div class="row3">
         <div><span class="hint">TikTok</span>${fPicker("tt", p.accounts?.tt)}</div>
@@ -382,6 +385,10 @@ document.addEventListener("click", e => {
     });
   }
 });
+document.addEventListener("click", e => {   // Stimme / Sprache im Project-Fenster
+  const b = e.target.closest("#fVoice button, #fLang button"); if (!b) return;
+  b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+});
 document.addEventListener("click", e => {   // Mode-Umschalter im Project-Fenster
   const b = e.target.closest("#fMode button"); if (!b) return;
   document.querySelectorAll("#fMode button").forEach(x => x.classList.toggle("on", x === b)); fModeSync();
@@ -397,7 +404,7 @@ document.addEventListener("submit", async e => {
       const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
       const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: (id && fProj(id)?.look_locked) ? fProj(id).look : String(fd.get("look") || fProj(id)?.look || "flat-motion"), style: "",
         times: fd.getAll("tm").map(x => String(x)).filter(fValidT).sort().slice(0, 12), color: fd.get("color") || FCOLORS[0],
-        accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: "English",
+        accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: $("#fLang .on")?.dataset.l || "English", voice: $("#fVoice .on")?.dataset.v || "f",
         product: String(fd.get("product") || "").trim()};
       if (!id) data.bot_on = false; if (!data.times.length) data.bot_on = false;
       const pid = id || fid("p_"), W = FG.wmEdit, extra = [];
@@ -482,7 +489,7 @@ function fAddAccModal(pid) {
 /* Wasserzeichen: Logo per Drag & Drop, @-Name automatisch dazu, Position frei wählbar */
 /* V1.12: feste Stelle, keine Auswahl mehr. Oben links am Rand (3,5 % vom linken, 4,5 % vom oberen Rand), klein, ca. 55 % deckend.
    Logo-Höhe ≈ 2,6 % der Bildhöhe, @name ≈ 1,9 %. Ohne Logo steht nur der @name da. Gilt für alle Videos gleich. */
-const FWM_POS = "tl";
+const FWM_POS = "bl";
 function fClaim(p) {
   const k = ["tt", "yt", "ig"].find(x => p?.accounts?.[x]); if (!k) return "";
   const a = fAcc(k, p.accounts[k]); return a.user ? "@" + a.user : a.name ? "@" + a.name.replace(/\s+/g, "").toLowerCase() : "";
@@ -501,7 +508,7 @@ function fWmEditor(p, id) {
         ${src ? `<img src="${esc(src)}" alt="">` : icon("upload")}<span>${src ? "Neues Bild hierher ziehen oder klicken" : "Logo hierher ziehen oder klicken (PNG mit transparentem Hintergrund ist ideal)"}</span></label>
       ${src ? `<button type="button" class="btn sm ghost danger" data-f="wmdel">${icon("trash")}Entfernen</button>` : ""}
       <label class="fcheck"><input type="checkbox" id="fWmClaim" ${W.claim ? "checked" : ""}> ${W.file || W.url ? "@-Name zusätzlich zum Logo" : "@-Name als Wasserzeichen"} <span class="hint" id="fWmClaimTxt" style="margin:0"></span></label>
-      <div class="hint">Sitzt immer klein und fast unsichtbar oben links am Rand, bei allen Videos gleich. Ohne Logo steht nur der @name da.</div>
+      <div class="hint">Sitzt immer klein und fast unsichtbar unten links am Rand, bei allen Videos gleich. Ohne Logo steht nur der @name da.</div>
     </div>
     <div class="fwm-prev" id="fWmPrev"></div></div></div>`;
 }

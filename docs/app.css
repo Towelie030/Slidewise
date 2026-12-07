@@ -978,7 +978,7 @@ body.forge .stat.feature::after{background:radial-gradient(circle,rgba(255,176,3
 .ftrow .input{flex:1}
 .fgen-idea{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px}
 .fwm-prev{container-type:size;width:150px}
-.fwm-mark{left:3.5%;top:4.5%;align-items:flex-start;opacity:.55;gap:.6cqh;max-width:60%}
+.fwm-mark{left:3.5%;top:auto;bottom:8%;align-items:flex-start;opacity:.55;gap:.6cqh;max-width:60%}
 .fwm-mark img{max-height:2.6cqh;filter:none}
 .fwm-mark span{font-size:1.9cqh;text-shadow:0 0 .6cqh rgba(0,0,0,.5)}
 @media (max-width:520px){.fprojs{grid-template-columns:1fr}.fproj-stats{grid-template-columns:repeat(2,1fr)}}

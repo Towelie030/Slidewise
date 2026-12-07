@@ -204,7 +204,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
  font:800 78px/1.15 Inter,Arial,sans-serif;text-shadow:0 4px 24px rgba(0,0,0,.85)}}
 .sw{{display:inline-block;margin:0 6px;color:#fff;-webkit-text-stroke:3px rgba(0,0,0,.35);paint-order:stroke fill}}
 #prog{{height:10px;background:rgba(255,255,255,.85);transform-origin:left center;opacity:.8}}
-#wm{{width:auto;height:auto;left:44px;top:52px;display:flex;align-items:center;gap:12px;opacity:.55}}
+#wm{{width:auto;height:auto;left:44px;top:auto;bottom:150px;display:flex;align-items:center;gap:12px;opacity:.55}}
 #wm img{{height:50px;width:auto}}
 #wm span{{font:700 34px Inter,Arial,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
 </style></head><body>
