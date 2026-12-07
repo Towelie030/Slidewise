@@ -62,6 +62,8 @@ def _entries(posts: Path):
         if entry.name.startswith("."):
             continue
         if entry.is_dir():
+            if (entry / "archived.flag").exists():   # archiviert: wird nicht gepostet
+                continue
             imgs = sorted([p for p in entry.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".webp")],
                           key=lambda p: p.name.lower())[:35]
             txt = entry / "text.txt"

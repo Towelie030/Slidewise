@@ -110,7 +110,13 @@ function relTime(iso) {
   return rtf.format(Math.round(s / 86400), "day");
 }
 
-function postsFor(acc) {
+/* Videos laufen in einem eigenen Vorgang ("Videos an TikTok übergeben"), Slides im bisherigen ("TikTok Entwurf hochladen") */
+async function dispatchSend(acc, inputs) {
+  const ps = postsFor(acc), vids = ps.some(p => p.video), photos = ps.some(p => !p.video) || ps.length === 0 || !!ST.cfg[acc]?.gruppe || !!ST.cfg[acc]?.direkt;
+  if (vids) await dispatch("post_video.yml", {account: inputs.account, dry_run: inputs.dry_run, anzahl: inputs.anzahl || "1"});
+  if (photos || !vids) await dispatch("post.yml", inputs);
+}
+function postsFor(acc, arch = false) {
   const pre = `docs/${D(acc)}/posts/`, top = new Map();
   for (const t of ST.tree) {
     if (!t.path.startsWith(pre)) continue;
@@ -127,6 +133,7 @@ function postsFor(acc) {
       const ready = files.filter(f => READY.test(f)).map(f => pre + name + "/" + f);
       const pend = files.filter(f => PENDING.test(f)), vj = files.find(f => /^video(\.\w+)\.json$/i.test(f));
       if (!ready.length && !pend.length && !vj) continue;
+      if (files.includes("archived.flag") !== arch) continue;   // archiviert: nur im Archiv sichtbar, wird nicht gepostet
       const video = !ready.length && vj ? `https://github.com/${SET.owner}/${SET.repo}/releases/download/videos/${pre.split("/")[1]}_${name}${vj.match(/^video(\.\w+)\.json$/i)[1]}` : null;
       out.push({id: name, dir: true, images: ready, video, pending: pend.length > 0, txt: pre + name + "/text.txt", all: files.map(f => pre + name + "/" + f)});
     } else if (READY.test(name) || PENDING.test(name)) {
@@ -523,7 +530,7 @@ function uploadBox() {
 function postsTab(a, s) {
   return `${uploadBox()}
     <div class="toolbar"><h3>Reihenfolge</h3><span class="muted">${s.ready.length ? `Runde ${s.runde} · ${s.doneCount} von ${s.ready.length} gesendet` : "Noch keine Posts"}</span>
-      ${s.posts.length ? `<span class="spacer"></span><button class="btn sm ghost danger" data-a="delall">${icon("trash")}Alle löschen</button>` : ""}</div>
+      ${s.posts.length ? `<span class="spacer"></span><button class="btn sm ghost" data-a="archall">${icon("layers")}Alle archivieren</button><button class="btn sm ghost danger" data-a="delall">${icon("trash")}Alle löschen</button>` : ""}</div>
     <div class="posts">${s.posts.map((p, i) => postTile(p, i, s)).join("") || `<div class="empty" style="grid-column:1/-1">Lade oben die ersten Bilder hoch.</div>`}</div>`;
 }
 function queueView() {
@@ -692,10 +699,17 @@ function contentView() {
     <div class="cwide">${batchesOf(LIB, true).length ? batchesTab(LIB, s) : `<div class="panel empty">Noch keine Batches in der Bibliothek. Lade unten welche hoch${old.length ? " oder hol deine bisherigen Batches aus den Accounts (ganz unten)" : ""}.</div>`}</div>
     <div class="section-h"><h2>Neue Batches hochladen</h2><span class="count">in die Bibliothek</span></div>
     <div class="cup" id="cUp">${ST.open ? `<div class="hint">Upload ist gerade im Account-Fenster offen.</div>` : uploadBox()}</div>
+    ${archiveSection()}
     ${old.length ? `<details class="ghid" style="margin-top:22px" ${old.length ? "open" : ""}><summary>Batches direkt in den Accounts (${old.reduce((t, [, l]) => t + l.length, 0)})</summary>
       <div class="hint" style="margin:8px 0">Diese Batches liegen noch fest in einem Account und posten nur dort. In die Bibliothek holen, um sie über Gruppen zu verteilen.</div>
       ${old.map(([a, l]) => l.map(b => `<div class="prow">${avatar(a)}<span class="othumbs">${b.posts.slice(0, 3).map(p => `<i style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : ""}"></i>`).join("")}</span><b>${esc(b.key)}</b><span>${b.posts.length} Posts</span><span class="spacer"></span>
         <button class="btn sm" data-a="tolib" data-acc="${a}" data-k="${esc(b.key)}">In die Bibliothek</button></div>`).join("")).join("")}</details>` : ""}`;
+}
+function archiveSection() {
+  const list = ACCOUNTS.flatMap(a => postsFor(a, true).map(p => ({a, p})));
+  return `<div class="section-h"><h2>Archiv</h2><span class="count">${list.length}</span><span class="muted" style="font-size:13px">Archivierte Clips werden nicht gepostet. Zurückholen oder endgültig löschen.</span></div>
+    ${list.length ? `<div class="panel">${list.map(({a, p}) => `<div class="prow">${avatar(a)}<span class="othumbs"><i style="${p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : p.video && vidThumb(p) ? `background-image:url('${vidThumb(p)}')` : ""}"></i></span><b>${esc(p.id)}</b><span>${esc(nameText(a))}${p.video ? " · Video" : ""}</span><span class="spacer"></span>
+      <button class="btn sm" data-a="unarch" data-acc="${a}" data-id="${esc(p.id)}">${icon("refresh")}Zurückholen</button><button class="btn sm ghost danger" data-a="archdel" data-acc="${a}" data-id="${esc(p.id)}">${icon("trash")}Löschen</button></div>`).join("")}</div>` : `<div class="panel empty">Noch nichts archiviert. Im Post-Fenster eines Clips auf „Archivieren“ klicken.</div>`}`;
 }
 function planCard(a) {   // Account mit seiner Reihenfolge: Gruppe + einzelne Batches, von oben nach unten
   const c = ST.cfg[a], items = planItems(c), n = libFor(a).length, th = allThemes();
@@ -854,7 +868,7 @@ async function openEdit(id) {
       ${p.video && PLAT === "tt" ? "" : `<div class="field"><label>Titel / Hook</label><input class="input" id="eTitle" value="${esc(title)}" maxlength="90" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}"></div>
       <div class="field"><label>Beschreibung mit Hashtags</label><textarea class="textarea" id="eDesc" style="min-height:120px" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}">${esc(desc)}</textarea>
         <div class="hint">${ST.paths.has(p.txt) ? "Beide Felder leeren und speichern, damit der Planer die Caption neu schreibt." : "Noch keine Caption. Der Planer schreibt sie automatisch, oder du trägst hier selbst eine ein."}</div></div>`}
-      <div class="mf"><button class="btn danger" data-a="del" data-id="${esc(p.id)}">${icon("trash")}Post löschen</button>
+      <div class="mf"><span style="display:flex;gap:8px"><button class="btn danger" data-a="del" data-id="${esc(p.id)}">${icon("trash")}Post löschen</button>${p.dir ? `<button class="btn" data-a="arch" data-id="${esc(p.id)}">${icon("layers")}Archivieren</button>` : ""}</span>
         <div style="display:flex;gap:8px"><button class="btn" data-a="mclose">Abbrechen</button>${p.video && PLAT === "tt" ? "" : `<button class="btn accent" data-a="savecap" data-id="${esc(p.id)}">${icon("check")}Speichern</button>`}</div></div>
     </div></div>`;
   $("#modal").classList.add("on");
@@ -1086,6 +1100,27 @@ document.addEventListener("click", async e => {
     if (DR.queue.length < 2) DR.mode = "single";
     const qq = $("#queue"); qq.innerHTML = queueView(); qq.classList.toggle("on", DR.queue.length > 0); return;
   }
+  if (a === "arch") return busy(el, async () => {
+    const p = postsFor(ST.open).find(x => x.id === el.dataset.id); if (!p) return;
+    await commit([{path: p.txt.replace(/text\.txt$/, "archived.flag"), b64: textToB64("archived\n")}], `Steuerzentrale: ${p.id} archiviert`);
+    closeModal(); toast("Archiviert. Du findest den Clip im Content unter Archiv."); await load(true);
+  });
+  if (a === "archall") return busy(el, async () => {
+    const files = postsFor(ST.open).filter(p => p.dir && !p.lib).map(p => ({path: p.txt.replace(/text\.txt$/, "archived.flag"), b64: textToB64("archived\n")}));
+    if (!files.length) throw new Error("Nichts zum Archivieren.");
+    await commit(files, `Steuerzentrale: alle Posts von ${ST.open} archiviert`); toast(`${files.length} Posts archiviert.`); await load(true);
+  });
+  if (a === "unarch") return busy(el, async () => {
+    const p = postsFor(el.dataset.acc, true).find(x => x.id === el.dataset.id); if (!p) return;
+    await commit([{path: p.txt.replace(/text\.txt$/, "archived.flag"), del: true}], `Steuerzentrale: ${p.id} wiederhergestellt`); toast("Wiederhergestellt."); await load(true);
+  });
+  if (a === "archdel") {
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + "Wirklich löschen?"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Löschen"; }, 3000); return; }
+    return busy(el, async () => {
+      const p = postsFor(el.dataset.acc, true).find(x => x.id === el.dataset.id); if (!p) return;
+      await commit(p.all.filter(x => ST.paths.has(x)).map(path => ({path, del: true})), `Steuerzentrale: ${p.id} gelöscht`); toast("Endgültig gelöscht."); await load(true);
+    });
+  }
   if (a === "tdel") {
     if (!el.classList.contains("sure")) { el.classList.add("sure"); el.title = "Nochmal klicken zum Löschen"; setTimeout(() => el.classList.remove("sure"), 3000); return; }
     return busy(el, async () => {
@@ -1112,9 +1147,9 @@ document.addEventListener("click", async e => {
   if (a === "edit") return openEdit(el.dataset.id);
   if (a === "mclose") return closeModal();
   if (a === "rapid") return rapidModal(acc);
-  if (a === "rapidgo") { const n = +el.dataset.n; return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: "", anzahl: String(n)}); closeModal(); toast(`${acc}: ${n} ${n === 1 ? "Entwurf wird" : "Entwürfe werden"} gesendet. Dauert etwa ${n * 1}–${n * 2} Minuten.`); setTimeout(() => load(true), 5000); }); }
+  if (a === "rapidgo") { const n = +el.dataset.n; return busy(el, async () => { await dispatchSend(acc, {account: acc, dry_run: "false", theme: "", anzahl: String(n)}); closeModal(); toast(`${acc}: ${n} ${n === 1 ? "Entwurf wird" : "Entwürfe werden"} gesendet. Dauert etwa ${n * 1}–${n * 2} Minuten.`); setTimeout(() => load(true), 5000); }); }
   if (a === "activate") return busy(el, async () => { ST.cfg[acc].enabled = true; try { await saveCfg(`${acc} aktiviert`); } catch (e) { ST.cfg[acc].enabled = false; throw e; } toast(`${acc} ist jetzt aktiv.`); render(); });
-  if (a === "send") return busy(el, async () => { await dispatch("post.yml", {account: acc, dry_run: "false", theme: ""}); toast(`${acc}: Entwurf wird gesendet. In 1–2 Minuten in der TikTok-Inbox.`); setTimeout(() => load(true), 4000); });
+  if (a === "send") return busy(el, async () => { await dispatchSend(acc, {account: acc, dry_run: "false", theme: ""}); toast(`${acc}: Entwurf wird gesendet. In 1–2 Minuten in der TikTok-Inbox.`); setTimeout(() => load(true), 4000); });
   if (a === "connect") return startConnect(acc);
   if (a === "savecap") return busy(el, async () => {
     const p = postsFor(ST.open).find(x => x.id === el.dataset.id), t = $("#eTitle").value.trim(), d = $("#eDesc").value.trim();

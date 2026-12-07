@@ -1,0 +1,58 @@
+name: Videos an TikTok übergeben
+
+# Eigener Vorgang nur für Videos (Autoforge). Slides laufen getrennt in "TikTok Entwurf hochladen".
+# Videos gehen ohne Caption und ohne Hashtags in die TikTok-Inbox (die Schnittstelle nimmt bei Video-Entwürfen keine an).
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Account sofort bedienen, z. B. S4 (leer = nur was laut Zeitplan fällig ist)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Probelauf (nichts hochladen)"
+        type: boolean
+        default: false
+      anzahl:
+        description: "So viele Videos am Stück (1-5, nur zusammen mit Account)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slidewise-video-post-${{ inputs.account || 'plan' }}
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r planner/requirements.txt
+      - name: Fällige Videos übergeben
+        working-directory: planner
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          GH_TOKEN: ${{ github.token }}
+          MODE: video
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          ACCOUNT: ${{ inputs.account }}
+          ANZAHL: ${{ inputs.anzahl }}
+        run: python post.py
+      - name: Fortschritt speichern
+        if: always()
+        run: |
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
+          git add -A state/ docs/
+          git diff --cached --quiet || (git commit -m "Planer: Video-Fortschritt [skip ci]" && (git push || (git pull --rebase -X theirs -q && git push)))

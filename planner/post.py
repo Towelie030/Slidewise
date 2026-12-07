@@ -19,6 +19,7 @@ from insights import LIB, theme_of, active_group, direct_share, finalize_caption
 TZ = ZoneInfo(timezone_name())
 DRY = "--dry-run" in sys.argv or os.environ.get("DRY_RUN") == "1"
 FORCE_ACCOUNT = os.environ.get("ACCOUNT", "").strip()
+VIDEO_MODE = os.environ.get("MODE", "").strip() == "video"   # eigener Vorgang für Videos (post_video.yml); sonst nur Slides
 ONLY_THEME = os.environ.get("THEME", "").strip()   # optional: nur Posts, deren Name das enthält
 try:
     COUNT = max(1, min(5, int(os.environ.get("ANZAHL", "1") or 1)))
@@ -45,12 +46,17 @@ def view_scores(account, sets):
     return post_scores(match_videos(sets, videos)) or None
 
 
+def is_video_entry(p):
+    return bool(p.get("video"))
+
+
 def is_ok(p):
     # Nur was TikTok wirklich angenommen hat zählt; PROCESSING_* (hängt) gilt als nicht gesendet und wird neu versucht
     return p.get("status") != "FAILED" and not str(p.get("status", "")).startswith("PROCESSING")
 
 
 def due(cfg, posted, now):
+    posted = [p for p in posted if is_video_entry(p) == VIDEO_MODE]   # Slides und Videos zählen ihre Zeit-Slots getrennt
     """Fällig nur zur eingestellten Uhrzeit: die letzte vergangene Uhrzeit von heute, höchstens 3 Stunden her
     (GitHub startet Zeitplan-Läufe oft verspätet), und seit dieser Uhrzeit noch kein geplanter Post.
     Verpasste frühere Uhrzeiten werden NICHT nachgeholt. Manuelle Sends (Jetzt senden, Rapid Fire) zählen nicht."""
@@ -115,7 +121,9 @@ def library_sets(account, cfg, accounts, groups):
 
 def post_one(account, cfg, accounts):
     groups = load_groups()
-    sets = load_sets(account, cfg) + library_sets(account, cfg, accounts, groups)
+    if VIDEO_MODE:
+        return post_one_video(account, cfg)
+    sets = [s for s in load_sets(account, cfg) if not s.get("video")] + library_sets(account, cfg, accounts, groups)
     posted = load_posted(account)
     cfg = {**cfg, "batches": {**_config().get(LIB, {}).get("batches", {}), **cfg.get("batches", {})}}
     wanted = plan_order([s for s in sets if not ONLY_THEME or ONLY_THEME.lower() in s["id"].lower()], cfg, groups=groups)
@@ -123,8 +131,9 @@ def post_one(account, cfg, accounts):
         print(f"[{account}] Keine aktiven Posts (Ordner docs/{account}/posts/ leer, alle Batches pausiert/ausgeblendet "
               f"oder die Gruppe enthält keine Batches dieses Accounts).")
         return
-    runde = max([p.get("runde", 1) for p in posted if is_ok(p)] or [1])
-    done = {p["id"] for p in posted if is_ok(p) and p.get("runde", 1) == runde}
+    photo = [p for p in posted if not is_video_entry(p)]   # Runden zählen nur Slides
+    runde = max([p.get("runde", 1) for p in photo if is_ok(p)] or [1])
+    done = {p["id"] for p in photo if is_ok(p) and p.get("runde", 1) == runde}
     todo = [s for s in wanted if s["id"] not in done]
     if not todo:
         if not cfg.get("rotation", True):
@@ -155,7 +164,7 @@ def post_one(account, cfg, accounts):
         return
     token = fresh_access_token(account)
     if s.get("video"):
-        pid = send_video(token, s["video"])
+        pid = send_video(token, s["video"], s["id"])
     else:
         pid = send_photos(token, s, urls, cfg)
     status, reason = "PROCESSING", ""
@@ -166,6 +175,56 @@ def post_one(account, cfg, accounts):
         if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
             break
     return finish(account, posted, s, runde, pid, status, reason)
+
+
+def post_one_video(account, cfg):
+    """Eigener Vorgang für Videos: das nächste noch nicht gesendete Video der Account-Queue, ohne Caption und Hashtags.
+    Keine Rotation: ein Video geht nur einmal raus (neu senden = im Posted-Tab von Autoforge erneut übergeben)."""
+    posted = load_posted(account)
+    sent = {p["id"] for p in posted if is_ok(p)}   # auch ältere Einträge ohne Video-Markierung
+    todo = sorted((s for s in load_sets(account, cfg) if s.get("video") and s["id"] not in sent),
+                  key=lambda s: (s["video"].get("at", ""), s["id"]))
+    if ONLY_THEME:
+        todo = [s for s in todo if ONLY_THEME.lower() in s["id"].lower()]
+    if not todo:
+        print(f"[{account}] Keine Videos in der Queue.")
+        return False
+    s = todo[0]
+    print(f"[{account}] Video {s['id']}, danach noch {len(todo) - 1} in der Queue. Ohne Caption.")
+    if DRY:
+        print(f"[{account}] Probelauf ok, nichts hochgeladen.")
+        return False
+    token = fresh_access_token(account)
+    pid = send_video(token, s["video"], s["id"])
+    status, reason = "PROCESSING", ""
+    for _ in range(60):
+        time.sleep(10)
+        st = api("/post/publish/status/fetch/", token, {"publish_id": pid})
+        status, reason = st.get("status", "?"), st.get("fail_reason", "")
+        if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
+            break
+    return finish(account, posted, s, 1, pid, status, reason)
+
+
+def find_asset(video, vid):
+    """Datei im Release "videos" suchen: erst die gespeicherte URL, sonst per Release-Liste (z. B. nach Umbenennung/Neu-Rendern)."""
+    r = requests.get(video["url"], timeout=300)
+    if r.status_code != 404:
+        r.raise_for_status()
+        return r.content
+    repo, tok = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", "")
+    if repo and tok:
+        h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+        rel = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/videos", headers=h, timeout=60)
+        if rel.ok:
+            for a in rel.json().get("assets", []):
+                if vid and (a["name"].endswith(f"_{vid}.mp4") or a["name"] == f"forge_{vid}.mp4"):
+                    d = requests.get(a["url"], headers={**h, "Accept": "application/octet-stream"}, timeout=300)
+                    d.raise_for_status()
+                    print(f"Video unter neuem Namen gefunden: {a['name']}")
+                    return d.content
+    raise RuntimeError(f"Videodatei {video.get('asset', video['url'])} liegt nicht (mehr) im Release „videos“. "
+                       "In Autoforge neu rendern oder das Video im Posted-Tab erneut übergeben.")
 
 
 def send_photos(token, s, urls, cfg):
@@ -179,12 +238,10 @@ def send_photos(token, s, urls, cfg):
     return data["publish_id"]
 
 
-def send_video(token, video):
+def send_video(token, video, vid=""):
     """Video als Entwurf in die TikTok-Inbox (FILE_UPLOAD). Die Datei liegt als Release-Datei auf GitHub.
     Hinweis: Über die Inbox-Schnittstelle lässt sich keine Caption mitgeben, die schreibst du in der App."""
-    r = requests.get(video["url"], timeout=300)
-    r.raise_for_status()
-    blob = r.content
+    blob = find_asset(video, vid)
     size = len(blob)
     if size <= 64 * 1024 * 1024:
         chunk, count = size, 1
@@ -207,7 +264,7 @@ def send_video(token, video):
 
 def finish(account, posted, s, runde, pid, status, reason):
     posted.append({"id": s["id"], "runde": runde, "publish_id": pid, "status": status, "fail_reason": reason,
-                   **({"manuell": True} if FORCE_ACCOUNT else {}), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                   **({"manuell": True} if FORCE_ACCOUNT else {}), **({"video": True} if s.get("video") else {}), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     save_posted(account, posted)
     if status == "FAILED":
         raise RuntimeError(f"TikTok hat {s['id']} abgelehnt: {reason}. Wird beim nächsten Lauf erneut versucht.")

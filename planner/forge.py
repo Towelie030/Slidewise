@@ -270,6 +270,7 @@ def main():
         item = pick_item(p["id"], queue, chats, taken | inflight)
         if item:
             taken.add(item["id"])
+            item["prewrite"] = True
             todo.append((item, None))
 
     # 1b) Look-Vorschau ("Vorschau erzeugen")
@@ -302,6 +303,7 @@ def main():
             else:
                 runs["reqs"].append(mark)
             runs_changed = True
+        autoflow = bool(mark) or bool(item.get("teaser")) or bool(item.get("invented")) or bool(item.get("autoflow")) or bool(item.pop("prewrite", False))
         invented = bool(item.get("invented")) and not item.get("title")
         chat = chats.get(item["id"], []) if invented else chats.setdefault(item["id"], [])
         try:
@@ -331,8 +333,10 @@ def main():
             "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "outro": (data.get("outro") or "").strip(),
-            "status": "approved" if pr.get("auto_approve") else "review", "auto": True, "updated": now(),
+            "status": "approved" if (pr.get("auto_approve") or autoflow) else "review", "auto": True, "updated": now(),
         })
+        if autoflow:
+            item["autoflow"] = True   # vom Bot angestoßen (Zeit-Slot, Jetzt erstellen, Folgethema): kein Approve, läuft bis zur Übergabe durch
         titles.append(item["title"])
         nt = (data.get("next_topic") or "").strip()
         if nt and not item.get("teaser_done"):   # im Outro angekündigtes Thema: wird das nächste Video

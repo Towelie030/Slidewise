@@ -148,10 +148,9 @@ def publish(item, proj, mp4):
     except Exception as e:
         print(f"[{iid}] Vorschaubild: {e}", flush=True)
     handoff = ""   # Übergabe an die Account-Queue: per Post-Button in der Oberfläche, oder automatisch bei Projects ohne Approval
-    if proj.get("auto_approve") and re.fullmatch(r"S\d+", acc):
+    if (proj.get("auto_approve") or item.get("autoflow")) and re.fullmatch(r"S\d+", acc):
         d = REPO / "docs" / acc / "posts" / iid; d.mkdir(parents=True, exist_ok=True)
-        (d / "video.mp4.json").write_text(json.dumps({"url": url, "asset": asset, "type": "video/mp4"}), encoding="utf-8")
-        (d / "text.txt").write_text(f"{item.get('title') or ''}\n\n{item.get('hook') or ''}".strip() + "\n", encoding="utf-8")
+        (d / "video.mp4.json").write_text(json.dumps({"url": url, "asset": asset, "type": "video/mp4", "at": now()}), encoding="utf-8")   # keine Caption bei Videos
         handoff = acc
     return url, handoff
 
