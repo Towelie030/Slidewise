@@ -101,14 +101,14 @@
     ],
     "voiceover": "Dein Handy kennt deinen Standort auf wenige Meter genau. Der Trick: Satelliten im All senden ständig ihre Uhrzeit. Dein Handy misst, wie lange jedes Signal unterwegs war. Mal Lichtgeschwindigkeit ergibt daraus eine Entfernung. Ein Satellit heißt: Du liegst irgendwo auf einer Kugel. Mit mehreren Satelliten schneiden sich diese Kugeln, bis nur noch ein Punkt bleibt: du. Ein weiterer Satellit korrigiert die Uhr im Handy. Hättest du gedacht, dass dein Standort aus Zeitmessung entsteht?",
     "created": "2026-12-07T02:27:46+00:00",
-    "updated": "2026-12-07T02:31:41+00:00",
+    "updated": "2026-12-07T02:37:54+00:00",
     "outro": "Als Nächstes zeige ich, wie dein WLAN Daten durch die Luft schickt.",
     "auto": true,
     "handoff": "",
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-07T02:31:41+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-07T02:37:54+00:00"
     }
   }
 ]
