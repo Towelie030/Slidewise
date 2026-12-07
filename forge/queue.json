@@ -204,15 +204,15 @@
     ],
     "voiceover": "Dein Handy weiß genau, wo du bist – und funkt dafür kein einziges Wort. Wie geht das? Hoch über uns kreisen rund dreißig GPS-Satelliten. Jeder hat eine Atomuhr an Bord und sendet ständig zwei Dinge: die genaue Uhrzeit und seine eigene Position. Das Signal rast mit Lichtgeschwindigkeit zu dir. Dein Handy vergleicht dann: Wann wurde das gesendet, und wann kam es an? Aus dem winzigen Zeitunterschied rechnet es die Entfernung aus. Ein Satellit heißt: Du bist irgendwo auf einem Kreis. Mit zwei Satelliten gibt es zwei Schnittpunkte, mit dreien nur noch einen. Und der vierte? Der korrigiert die ungenaue Uhr in deinem Handy. Das ist wichtig, denn schon eine Millionstel Sekunde Fehler macht etwa dreihundert Meter aus. Genau deshalb braucht es so präzise Uhren im Weltall. Hättest du gedacht, dass dein Navi eigentlich eine Stoppuhr ist?",
     "created": "2026-12-07T04:49:03+00:00",
-    "updated": "2026-12-07T05:27:01+00:00",
+    "updated": "2026-12-07T05:27:07+00:00",
     "outro": "Als Nächstes: Warum dein Handy beim Bezahlen nur ein Stück Plastik braucht.",
     "auto": true,
     "teaser_done": true,
     "handoff": "S4",
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-07T05:27:01+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-07T05:27:07+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/wie-dein-handy-per-gps-wei-wo-du-bist_q_d651f49d41.mp4",
     "posted": {
