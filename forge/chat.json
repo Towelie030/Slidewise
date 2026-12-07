@@ -96,5 +96,12 @@
       "text": "Ich habe das Video als Schritt-für-Schritt-Erklärung gebaut: Satelliten senden Zeit und Position, das Handy hört nur zu und rechnet die Entfernung aus der Verspätung.",
       "at": "2026-12-07T08:37:06+00:00"
     }
+  ],
+  "q_7754b1881f": [
+    {
+      "role": "ai",
+      "text": "Ich habe erklärt, wie ein kapazitiver Touchscreen mit Gitter, Feldänderung und Mittelpunktberechnung deine Fingerposition findet, und das Ganze in zehn Szenen im isometrischen Look umgesetzt.",
+      "at": "2026-12-07T11:10:28+00:00"
+    }
   ]
 }

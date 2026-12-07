@@ -366,13 +366,79 @@
   {
     "id": "q_7754b1881f",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie ein Touchscreen erkennt, wo genau du das Display mit dem Finger berührst",
+    "title": "So weiß dein Touchscreen, wo du tippst",
+    "status": "review",
+    "teaser": true,
+    "hook": "Dein Handy weiß auf den Millimeter, wo dein Finger ist. Wie?",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. A smartphone lies flat in the centre of the vertical frame, drawn complete with rounded body, dark bezel, side buttons and a bright screen showing a simple grid of colourful app tiles. From the lower right, a whole hand with five fingers, palm and wrist, attached to a simplified arm silhouette, glides in with the index finger extended. Over about two seconds it slowly lowers toward one app tile. Just before contact, a soft ring pulse glows on the glass under the fingertip. Slow camera push-in toward the fingertip. Small light particles drift in the background, and the phone casts a gentle soft shadow on the gradient floor.",
+        "text": "Woher weiß das Handy, wo du tippst?",
+        "weight": 2
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. The smartphone from the previous scene lifts apart into an exploded view, its layers floating upward with small gaps between them. From top to bottom: a transparent glass cover with a light sheen, a thin glass layer with a fine grid of pale lines, and the colourful display layer, then the dark phone body. The layers glide up one after another over about three seconds, and each is highlighted with a soft glow when it appears. The camera tilts slightly and slowly orbits to show the stack. The grid layer pulses in warm orange as the key layer. Subtle sparkles drift between the layers.",
+        "text": "Unter dem Glas: ein Gitter",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. Close-up of the grid layer. Horizontal translucent orange strips (rows) lie on one level, and vertical translucent cyan strips (columns) lie on a level just above them, crossing at right angles and forming a tidy lattice of about six by ten crossings. The rows draw in one by one from the left over two seconds, then the columns drop in from above. At every crossing a tiny glowing blue sphere fades in, with faint curved field lines arching between the orange and cyan strip, gently pulsing in unison like breathing. The camera pushes slowly toward the crossings, with soft light particles floating over the lattice.",
+        "text": "Zeilen und Spalten, übereinander",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. Zoom on one single crossing of the orange row and cyan column, drawn large, with the glowing field lines arching upward above the glass as a small dome. From above, a smooth rounded fingertip, part of a complete hand and arm silhouette, descends slowly into the frame. As it approaches over about three seconds, a part of the field lines bends away from the crossing and flows into the finger as small yellow dots travelling along the lines. The dome shrinks and dims, the glow at the crossing weakens. A small simple gauge beside it drops its needle slightly. Slow dramatic zoom on the contact area.",
+        "text": "Der Finger zieht Feld ab",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. The full lattice is shown again, wide, with all crossings as small blue spheres of equal brightness. At the lattice edge sits a flat geometric chip block labelled by a simple processor icon, connected by thin glowing traces to every row and column. A bright scan beam sweeps across the lattice row by row, from the back row to the front, over about three seconds, making each crossing flash briefly as it is measured, and small data packets run along the traces to the chip. When the beam passes one crossing near the middle, its sphere stays dim and turns orange. The chip pulses once. Camera slowly pans along the sweep.",
+        "text": "Ein Chip prüft jede Kreuzung",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. Top-down isometric view of the lattice as a field of small square tiles, drawn as a height map: each tile is a short column whose height shows the signal change. Directly under the fingertip position the central column rises tallest in orange. The four neighbouring columns rise to medium height in yellow, and farther ones barely rise in pale blue. Over about three seconds a small bright crosshair marker appears and slides from the tallest column toward the side where the neighbours are higher, settling at a point between crossings. A thin dotted circle contracts around it. Gentle camera drift and glow pulses.",
+        "text": "Nachbarn verraten die genaue Stelle",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. Wide view of the phone screen with the lattice shown as a faint overlay. The sweep beam loops continuously and quickly, drawn as a bright line running back and forth, leaving a short fading trail. A whole hand and arm silhouette moves its index finger in a slow curve across the glass. A small glowing marker follows the fingertip, leaving a smooth luminous trail that shows the path. A small circular clock icon in the corner spins fast to suggest many scans per second. Camera slowly pulls back and follows the stroke, with soft particles in motion.",
+        "text": "Das passiert ständig, blitzschnell",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. A smartphone with a simple picture of a mountain on its screen. Two complete hands with arm silhouettes come in from left and right, each with thumb and index finger extended, touching the glass at two points. Two separate glowing markers appear in different colours, orange and cyan, each with its own height-map bump under the fingertips on a small inset diagram beside the phone. Over about three seconds the fingers move apart in a pinch-zoom, and the picture on the screen smoothly grows larger while both markers track independently. Slow camera push-in, soft glow pulses.",
+        "text": "Zwei Finger, zwei Punkte",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. Three small phones stand side by side on a floor platform, each paired with a different touching object. Left: a hand silhouette with a thick winter glove, shown as a rounded mitten form with a wrap of insulating layers. Middle: a plain wooden pencil tip. Right: a bare hand. Over about four seconds, the bare hand's phone lights up with a glowing green marker at the touch point. The glove and the pencil phones show the field dome staying unchanged, and a small red cross icon appears above each. Small yellow dots flow only into the bare finger. The camera slowly pans left to right across the three setups.",
+        "text": "Handschuh isoliert: nichts passiert",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. A large, complete smartphone in the centre of the frame, its screen showing a simple music player with a big round play button, a progress bar and a song cover. A hand with arm silhouette taps the play button. At the touch point a pulse ring spreads out. A glowing path then runs from the touch point through the grid layer to the chip, and from the chip as a small coordinate marker pair into the phone body, and back up to the screen. Over about four seconds the play button changes into a pause symbol and the progress bar starts to fill. Slow push-in, particles pulse softly. Finally the camera eases back to show the whole phone.",
+        "text": "Koordinaten raus, App reagiert",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Dein Finger tippt aufs Glas, und das Handy weiß auf den Millimeter genau, wo. Wie geht das? Unter dem Glas liegt ein feines Gitter aus durchsichtigen Leiterbahnen, Zeilen und Spalten, übereinander. An jeder Kreuzung baut sich ein winziges elektrisches Feld auf. Kommt dein Finger näher, zieht er einen Teil davon ab, denn dein Körper leitet Strom. An genau dieser Kreuzung ändert sich dann die Messung. Ein Chip prüft alle Kreuzungen, Zeile für Zeile, immer wieder, ganz schnell. Und weil auch die Nachbarpunkte ein bisschen reagieren, rechnet er die Stelle dazwischen aus, genauer als das Gitter selbst. Bei zwei Fingern läuft das gleichzeitig, so klappt Zoomen. Und Handschuhe? Die isolieren, deshalb tut sich nichts. Dann geht die Position an die App, und die reagiert. Hättest du gedacht, dass dein Körper dabei Teil der Schaltung ist?",
+    "created": "2026-12-07T08:37:06+00:00",
+    "updated": "2026-12-07T11:10:28+00:00",
+    "outro": "Als Nächstes: Wie dein Handy erkennt, wann du es drehst. Folge mir!",
+    "auto": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_0931b33c89",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie der Lagesensor im Handy erkennt, dass du es drehst, und den Bildschirm automatisch dreht",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T08:37:06+00:00",
-    "updated": "2026-12-07T08:37:06+00:00"
+    "created": "2026-12-07T11:10:28+00:00",
+    "updated": "2026-12-07T11:10:28+00:00"
   }
 ]
