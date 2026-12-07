@@ -308,7 +308,7 @@
     "id": "q_14ee0b2316",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie GPS dein Handy findet, ohne dass es sendet",
-    "status": "review",
+    "status": "approved",
     "teaser": true,
     "hook": "Dein Handy kennt deinen Standort – und sendet nichts ins All.",
     "scenes": [
@@ -370,10 +370,11 @@
     ],
     "voiceover": "Dein Handy weiß auf wenige Meter genau, wo du bist – und schickt dafür kein einziges Signal an einen Satelliten. Wie geht das? Hoch über dir kreisen, rund zwanzigtausend Kilometer entfernt, die GPS-Satelliten. Jeder sendet ständig dieselbe Nachricht: Wer bin ich, wo bin ich, und wie spät ist es genau? An Bord tickt dafür eine Atomuhr. Dein Handy hört dabei nur zu. Das Signal braucht eine winzige Zeit bis zu dir, und je weiter ein Satellit weg ist, desto später kommt es an. Aus dieser Verspätung rechnet dein Handy die Entfernung aus, denn Funk fliegt mit Lichtgeschwindigkeit. Eine Entfernung allein ergibt aber nur eine Kugel um den Satelliten. Mit drei Satelliten schneiden sich die Kugeln in einem Punkt – und das bist du. Nur ist die Uhr im Handy längst nicht so genau. Schon eine Millionstel Sekunde Fehler sind rund dreihundert Meter. Darum nimmt das Handy einen vierten Satelliten und rechnet den Uhrenfehler heraus. Und weil dein Handy nur empfängt, können Millionen Geräte gleichzeitig mithören, wie bei einem Radio. Hättest du gedacht, dass dein Handy gar nichts ins All schickt?",
     "created": "2026-12-07T06:49:39+00:00",
-    "updated": "2026-12-07T08:37:06+00:00",
+    "updated": "2026-12-07T15:05:04.246Z",
     "outro": "Als Nächstes: Wie dein Handy per Fingertipp weiß, wo du das Display berührst.",
     "auto": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "handoff": "T4"
   },
   {
     "id": "q_7754b1881f",
