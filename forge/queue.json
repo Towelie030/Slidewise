@@ -531,15 +531,15 @@
     ],
     "voiceover": "Du drehst dein Handy, und der Bildschirm dreht einfach mit. Woher weiß es das? Es spürt, wo unten ist. Im Chip sitzt ein winziger Beschleunigungssensor: eine kleine Masse an Federn. Die Schwerkraft zieht an ihr, sie verschiebt sich ein Stück. Dadurch ändert sich der Abstand zu festen Platten, und daraus entsteht ein elektrisches Signal. Das geht in drei Richtungen gleichzeitig. Hältst du das Handy aufrecht, zieht die Schwerkraft entlang der langen Seite. Drehst du es, wandert der Zug auf die andere Achse. Die Software merkt: Unten ist jetzt woanders. Damit nichts flackert, wartet sie kurz ab. Liegt das Handy flach, zieht die Schwerkraft durchs Display, also dreht sich nichts. Spiele nutzen zusätzlich ein Gyroskop für die Drehung selbst. Nutzt du die Drehsperre eigentlich oft?",
     "created": "2026-12-07T11:10:28+00:00",
-    "updated": "2026-12-07T16:49:58+00:00",
+    "updated": "2026-12-07T17:03:22+00:00",
     "outro": "Als Nächstes: Wie dein Handy dein Gesicht dreidimensional erkennt.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-07T16:49:58+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-07T17:03:22+00:00"
     }
   },
   {
