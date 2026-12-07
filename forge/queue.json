@@ -102,7 +102,7 @@
     ],
     "voiceover": "Unter deinem Display stecken Tausende unsichtbare Leiterbahnen. Sie liegen in Zeilen und Spalten übereinander, und durch jede Zeile fließt eine kleine elektrische Spannung. Dein Finger ist leitfähig und zieht an einer Kreuzung ein wenig Ladung ab. Dort sinkt die Spannung minimal. Ein Chip misst Tausende solcher Punkte, viele Male pro Sekunde. Aus dem Muster berechnet er, wo genau dein Finger liegt. Ein Plastikstift zieht keine Ladung ab, deshalb reagiert das Display nicht. Warum reagiert dein Display manchmal nicht, wenn du Handschuhe trägst?",
     "created": "2026-12-07T03:15:45+00:00",
-    "updated": "2026-12-07T03:22:21.305Z",
+    "updated": "2026-12-07T03:22:48+00:00",
     "outro": "Als Nächstes: Warum dein Akku nach ein paar Jahren schwächer wird.",
     "auto": true
   }

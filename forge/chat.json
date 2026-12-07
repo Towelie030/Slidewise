@@ -49,6 +49,12 @@
       "role": "user",
       "text": "stop",
       "at": "2026-12-07T03:22:21.305Z"
+    },
+    {
+      "role": "ai",
+      "text": "Meinst du „stop“ als Abbruch und ich höre hier auf, oder soll ich am Skript etwas ändern?",
+      "question": true,
+      "at": "2026-12-07T03:22:48+00:00"
     }
   ]
 }
