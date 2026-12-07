@@ -802,7 +802,7 @@
     "id": "q_d1fe502127",
     "project": "p_mxcd0b6g55nt",
     "title": "Fingerabdruck-Sensor unter dem Display erklärt",
-    "status": "approved",
+    "status": "done",
     "teaser": true,
     "hook": "Dein Handy sieht durch das Display hindurch. Aber wie?",
     "scenes": [
@@ -864,16 +864,24 @@
     ],
     "voiceover": "Dein Handy erkennt dich durch den Bildschirm hindurch. Wie geht das? Unter dem Display sitzt ein kleiner Sensor. Es gibt zwei Techniken: Licht oder Schall. Bei der optischen leuchtet das Display deinen Finger an. Die Rillen deiner Haut berühren das Glas, die Täler dazwischen nicht, und deshalb reflektieren sie das Licht unterschiedlich. Durch winzige Lücken zwischen den Pixeln fällt es auf den Sensor, und der macht daraus ein Bild. Die Ultraschall-Variante schickt stattdessen Schallimpulse los und misst die Echos. So entsteht sogar ein Höhenprofil deines Fingers. Danach speichert das Handy kein Foto, sondern einen Code aus Merkmalen, geschützt in einem sicheren Chip. Beim Entsperren wird dein Finger neu gescannt und mit diesem Code verglichen. Passt er, geht das Handy auf. Nur Wasser, Kratzer oder eine schlechte Folie können stören. Welche Technik steckt wohl in deinem Handy?",
     "created": "2026-12-07T20:46:14+00:00",
-    "updated": "2026-12-07T22:44:01+00:00",
+    "updated": "2026-12-07T22:44:06+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Wie dich dein Handy per Gesichtserkennung im Dunkeln erkennt.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-07T22:44:01+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-07T22:44:06+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/fingerabdruck-sensor-unter-dem-display-e_q_d1fe502127.mp4",
+    "handoff": "S4",
+    "posted": {
+      "acc": "S4",
+      "label": "S4",
+      "at": "2026-12-07T22:44:06+00:00",
+      "auto": true
     }
   },
   {
