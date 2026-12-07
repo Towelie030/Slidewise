@@ -47,7 +47,7 @@ def write(name, data):
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["kind", "question", "reply", "title", "hook", "scenes", "voiceover", "outro"],
+    "required": ["kind", "question", "reply", "title", "hook", "scenes", "voiceover", "outro", "next_topic"],
     "properties": {
         "kind": {"type": "string", "enum": ["script", "question"]},
         "question": {"type": "string"},
@@ -61,6 +61,7 @@ SCHEMA = {
                 "weight": {"type": "integer"}}}},
         "voiceover": {"type": "string"},
         "outro": {"type": "string"},
+        "next_topic": {"type": "string"},
         "style": {"type": "string"},
     },
 }
@@ -86,7 +87,8 @@ Rules:
 - NATURAL FLOW: scenes should feel like one coherent story with logical order and motivated transitions (what appears in one scene continues or answers the previous one), not a list of unrelated clips.
 - Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 30-50 seconds unless told otherwise. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff. Write exactly as a real person talks: contractions, varied sentence length, occasional rhetorical question, commas and dashes for natural pauses, no stiff or written-style phrases, no abbreviations or symbols (write numbers and units as words).
 - End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
-- "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition.
+- "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition. The outro must tease exactly the topic you put into "next_topic".
+- "next_topic" = the concrete idea of the NEXT video of this project (one short sentence, {LANG}, same niche, not a repeat of existing ideas). It is saved and will really be produced next, so the tease in the outro is a promise.
 - No invented facts or numbers. If the topic needs current facts you cannot know, keep it general or ask.
 - Ad mode: tell a short story, mention the product naturally in context, build up to presenting the product at the end.
 Ask a question (kind="question") ONLY when something essential is missing or ambiguous (e.g. ad mode without a
@@ -214,7 +216,7 @@ def due_slots(project, now, fired):
 
 def pick_item(pid, queue, chats, taken):
     """Die älteste manuell eingetragene Idea ohne offene Rückfrage, sonst None (dann erfindet Claude eine)."""
-    for q in sorted(queue, key=lambda x: x.get("created", "")):
+    for q in sorted(queue, key=lambda x: (not x.get("teaser"), x.get("created", ""))):   # angekündigte Themen zuerst
         if (q.get("project") == pid and q.get("status") == "idea" and not q.get("hold") and q["id"] not in taken
                 and not has_question(q, chats.get(q["id"], [])) and not (q.get("hook") or q.get("scenes"))):
             return q
@@ -317,6 +319,12 @@ def main():
             "status": "review", "auto": True, "updated": now(),
         })
         titles.append(item["title"])
+        nt = (data.get("next_topic") or "").strip()
+        if nt and not item.get("teaser_done"):   # im Outro angekündigtes Thema: wird das nächste Video
+            item["teaser_done"] = True
+            queue.append({"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
+                          "teaser": True, "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()})
+            titles.append(nt)
         chat.append({"role": "ai", "text": data["reply"].strip() or "Script ist fertig und liegt im Review.", "at": now()})
         print(f"{item['title']}: Script geschrieben ({cost:.3f} $)")
 

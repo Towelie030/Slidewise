@@ -214,7 +214,7 @@ def finish(account, posted, s, runde, pid, status, reason):
     if status not in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
         raise RuntimeError(f"TikTok hat {s['id']} noch nicht in die Inbox gelegt (Status {status}). Es gilt nicht als gesendet und wird beim nächsten Lauf erneut versucht.")
     print(f"[{account}] Entwurf gesendet ({status}). In der TikTok-App die Inbox öffnen, Sound wählen, posten."
-          + (" Caption und Hashtags übernimmt TikTok bei Videos nicht: bitte in der App einfügen (Kopieren-Button in Autoforge)." if s.get("video") else ""))
+          )
     return True
 
 
