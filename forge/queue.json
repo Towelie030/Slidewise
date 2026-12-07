@@ -295,13 +295,84 @@
   {
     "id": "q_14ee0b2316",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie GPS im Smartphone deinen Standort bestimmt, obwohl das Handy nichts an die Satelliten sendet",
+    "title": "Wie GPS dein Handy findet, ohne dass es sendet",
+    "status": "review",
+    "teaser": true,
+    "hook": "Dein Handy kennt deinen Standort – und sendet nichts ins All.",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Ein dunkelblau-violetter Farbverlauf füllt das Hochformat. Im Vordergrund steht mittig ein vollständiges isometrisches Smartphone (Display, Rahmen, seitliche Tasten) auf einer kleinen hellen Platte, auf dem Display ein simpler Kartenausschnitt mit pulsierendem blauen Standortpunkt. Aus dem Punkt wächst ein Pfeil-Symbol nach oben, wird nach einer Sekunde von einem roten Verbotskreis mit Querbalken überdeckt und verblasst. Im Hintergrund oben schweben drei kleine geometrische Satelliten mit blauen Solarpanels in sanftem Auf und Ab. Kleine Lichtpartikel treiben langsam nach oben. Die Kamera schiebt sich langsam auf das Display zu, die Satelliten gleiten leicht per Parallaxe nach unten. Am Ende pulsiert der Standortpunkt zweimal.",
+        "text": "Kein Signal nach oben?",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Eine große, schlichte isometrische Erdkugel aus türkisen und blauen geometrischen Flächen steht mittig auf einer runden Platte. Um sie ziehen drei geneigte, dünne weiße Orbitringe. Auf den Ringen wandern acht kleine Satelliten aus Würfelkörper und zwei Solarpanels langsam im Kreis, jeweils mit weichem Schatten auf der Platte. Ein dünner gestrichelter Maßpfeil zwischen Erdoberfläche und einem Satelliten wächst von unten nach oben und zeigt die große Höhe an, dazu leuchtet ein kleines Uhr-Symbol, dessen Zeiger sich zweimal dreht. Die Kamera zoomt zunächst leicht heraus, dann eine langsame Kreisbewegung um die Erde. Funkelnde Sterne im Verlauf-Hintergrund pulsieren sanft.",
+        "text": "Rund 20.000 Kilometer hoch",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Ein einzelner Satellit in Großaufnahme schwebt im oberen Bildteil, würfelförmiger Körper, zwei große blaue Solarflügel, kleine Antennenschüssel nach unten gerichtet. Von der Schüssel laufen konzentrische hellblaue Ringe nach unten wie ein Radiosignal und weiten sich über die ganze Breite. Auf den Ringen reisen drei kleine Datenpäckchen als abgerundete Kacheln mit Symbolen: ein Satelliten-Icon (Wer bin ich), ein Standort-Pin (Wo bin ich), eine Uhr (Wie spät). Die Päckchen erscheinen nacheinander im Abstand von etwa einer Sekunde, leuchten kurz auf und wandern in Richtung Erde. Die Kamera schiebt sich langsam von unten heran, die Ringe pulsieren rhythmisch.",
+        "text": "Immer dieselbe Nachricht",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Geteilter Aufbau im Hochformat: oben der Satellit, aufgeschnitten, sodass im Inneren eine kleine gold-weiße Atomuhr als zylindrisches Gehäuse mit Ziffernblatt und winzigen kreisenden Atompunkten sichtbar ist, ein Lichtpuls tickt gleichmäßig. Darunter, im unteren Teil, steht ein isometrisches Smartphone auf einer Platte, daneben eine Hand-lose Ohrmuschel-Form ist verboten; stattdessen ein kleines Antennensymbol auf dem Handy. Pfeile laufen nur von oben nach unten zum Handy, die Pfeilspitzen enden am Handy, es gibt keine Gegenpfeile. Am Handy leuchtet ein grünes Empfangs-Icon in Form von drei Bögen, die nach innen zeigen. Sanfte Pulse laufen entlang der Pfeile, die Kamera fährt langsam vom Satelliten zum Handy herunter.",
+        "text": "Das Handy hört nur zu",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Auf einer Platte unten rechts steht ein kleines Smartphone. Oben links schwebt ein naher Satellit, oben rechts ein weiter entfernter, deutlich kleiner dargestellt. Von beiden laufen gleichzeitig startende Lichtpulse als leuchtende Kugeln entlang dünner gestrichelter Bahnen zum Handy. Die Kugel vom nahen Satelliten kommt zuerst an und löst am Handy einen grünen Ring aus, die andere trifft deutlich später ein und löst einen orangen Ring aus. Neben jedem Satelliten läuft eine kleine Stoppuhr, die beim Eintreffen stehen bleibt; die Uhr des fernen Satelliten zeigt eine längere Zeit. Die Kamera schwenkt leicht mit den Pulsen mit, kleine Glanzpartikel folgen den Kugeln.",
+        "text": "Weiter weg = später da",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Ein Satellit oben, ein Smartphone unten auf einer Platte, dazwischen ein leuchtender Blitz-Puls, der in einer Linie läuft. Neben dem Puls erscheint ein Maßband aus kleinen Segmenten, das sich Segment für Segment zwischen Satellit und Handy füllt, während die Stoppuhr am Handy hochzählt. Gleichzeitig entsteht um den Satelliten eine halbtransparente Kugel, die sich ausdehnt, bis ihre Oberfläche genau das Handy berührt. Das Handy zeigt ein kleines Rechen-Icon aus Plus, Mal und Gleichheitszeichen-Formen, ohne Buchstaben. Der Puls bewegt sich im Zeitlupen-Look, am Ende rastet die Kugel mit einem kleinen Leuchtimpuls ein. Die Kamera fährt langsam seitlich entlang der Linie.",
+        "text": "Zeit mal Lichtgeschwindigkeit = Abstand",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Im Zentrum eine isometrische Erdplatte mit einem kleinen Pin-Punkt. Drei Satelliten schweben dreieckig verteilt darüber. Schritt eins: Um Satellit eins wächst eine durchscheinende blaue Kugel, die die Platte als großer Kreis schneidet. Schritt zwei: Eine grüne Kugel um Satellit zwei entsteht, die Schnittfläche der beiden wird zu zwei leuchtenden Punkten. Schritt drei: Eine orange Kugel um Satellit drei schneidet genau einen der beiden Punkte, dieser pulsiert hell, der andere blendet aus. Die Kamera dreht sich langsam um 30 Grad um die Szene und zoomt am Ende dramatisch auf den Treffpunkt, an dem ein Standortpin einrastet.",
+        "text": "Drei Kugeln, ein Treffpunkt",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Im Vordergrund steht ein Smartphone neben einer einfachen Uhr, die als einfaches Quarz-Zifferblatt mit Zahnrad-Icon dargestellt ist, leicht rot glimmend. Daneben eine goldene Atomuhr des Satelliten, die präzise taktet. Zwischen beiden Uhren öffnet sich ein winziger roter Spalt, der als Zeitdifferenz-Balken aufleuchtet. Darunter erscheint ein Kartenausschnitt: Der blaue Standortpunkt springt dadurch zuerst um mehrere Gebäudeblöcke zur Seite, dargestellt durch drei kleine Würfelhäuser, und ein gestrichelter Pfeil zeigt die Verschiebung. Kleine Warnimpulse flackern rot. Die Kamera schiebt von den Uhren auf den springenden Punkt, die Häuser wackeln leicht.",
+        "text": "Kleiner Uhrfehler, große Abweichung",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Dieselbe Platte mit drei Satelliten und drei sich schneidenden Kugeln, die jedoch leicht daneben liegen und kein sauberes Schnittbild ergeben, zu sehen als kleine Lücke in Rot. Dann gleitet ein vierter Satellit in Gold von oben ins Bild, eine vierte Kugel wächst und bildet sofort einen Widerspruch, der sich nur an einer Stelle lösen lässt. Das Handy-Symbol auf der Platte dreht ein kleines Zahnrad, und alle vier Kugeln schieben sich zurecht, bis sie sich gemeinsam in einem Punkt treffen. Die rote Lücke wird grün. Ein Häkchen-Symbol leuchtet über dem Handy, die Kamera macht eine ruhige Kreisfahrt und endet nah am Treffpunkt.",
+        "text": "Der vierte Satellit korrigiert",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Ein großer Satellit sendet weiche, breite Lichtringe nach unten über eine isometrische Stadtplatte mit vielen kleinen Würfelhäusern, Straßenbändern und einem Park. Auf der Platte stehen etwa zwölf kleine Smartphones, ein Navigationsauto-Würfel und eine Smartwatch aus Rechtecken. Alle leuchten nacheinander grün auf, sobald der Ring sie erreicht, und zeigen jeweils einen Standortpunkt. Von keinem Gerät geht ein Pfeil nach oben, die Ringe laufen nur nach unten. Ein symbolisches Radio-Icon schwebt neben dem Satelliten als Vergleich. Die Kamera fährt in einer weiten Parallaxe über die Stadt, kleine Lichtpartikel gleiten über die Straßen.",
+        "text": "Wie Radio: alle hören mit",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background. Ein einzelnes Smartphone steht groß mittig auf einer sauberen Platte, das Display zeigt eine Karte mit leuchtendem Standortpunkt. Über dem Handy schweben drei Fragezeichen-Symbole in sanften Kreisbewegungen, darüber ein Satellit, der ruhig Wellen sendet. Daneben erscheinen zwei Antwortkarten als abgerundete Kacheln: links ein Icon von Handy mit Sendepfeil nach oben, rechts Handy mit Empfangsbögen. Die rechte Karte pulsiert leicht heller. Die Kamera zieht langsam zurück, der Farbverlauf wechselt sanft von Violett zu Blau, funkelnde Partikel treiben nach oben.",
+        "text": "Wusstest du das?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Dein Handy weiß auf wenige Meter genau, wo du bist – und schickt dafür kein einziges Signal an einen Satelliten. Wie geht das? Hoch über dir kreisen, rund zwanzigtausend Kilometer entfernt, die GPS-Satelliten. Jeder sendet ständig dieselbe Nachricht: Wer bin ich, wo bin ich, und wie spät ist es genau? An Bord tickt dafür eine Atomuhr. Dein Handy hört dabei nur zu. Das Signal braucht eine winzige Zeit bis zu dir, und je weiter ein Satellit weg ist, desto später kommt es an. Aus dieser Verspätung rechnet dein Handy die Entfernung aus, denn Funk fliegt mit Lichtgeschwindigkeit. Eine Entfernung allein ergibt aber nur eine Kugel um den Satelliten. Mit drei Satelliten schneiden sich die Kugeln in einem Punkt – und das bist du. Nur ist die Uhr im Handy längst nicht so genau. Schon eine Millionstel Sekunde Fehler sind rund dreihundert Meter. Darum nimmt das Handy einen vierten Satelliten und rechnet den Uhrenfehler heraus. Und weil dein Handy nur empfängt, können Millionen Geräte gleichzeitig mithören, wie bei einem Radio. Hättest du gedacht, dass dein Handy gar nichts ins All schickt?",
+    "created": "2026-12-07T06:49:39+00:00",
+    "updated": "2026-12-07T08:37:06+00:00",
+    "outro": "Als Nächstes: Wie dein Handy per Fingertipp weiß, wo du das Display berührst.",
+    "auto": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_7754b1881f",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie ein Touchscreen erkennt, wo genau du das Display mit dem Finger berührst",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T06:49:39+00:00",
-    "updated": "2026-12-07T06:49:39+00:00"
+    "created": "2026-12-07T08:37:06+00:00",
+    "updated": "2026-12-07T08:37:06+00:00"
   }
 ]

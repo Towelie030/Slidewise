@@ -89,5 +89,12 @@
       "text": "Ich habe NFC über Induktion, Spule, Lastmodulation und Einmalcode erklärt, ohne genaue Betragsgrenzen zu nennen, weil die je nach Land verschieden sind.",
       "at": "2026-12-07T06:49:39+00:00"
     }
+  ],
+  "q_14ee0b2316": [
+    {
+      "role": "ai",
+      "text": "Ich habe das Video als Schritt-für-Schritt-Erklärung gebaut: Satelliten senden Zeit und Position, das Handy hört nur zu und rechnet die Entfernung aus der Verspätung.",
+      "at": "2026-12-07T08:37:06+00:00"
+    }
   ]
 }
