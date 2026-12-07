@@ -296,6 +296,12 @@ function fPlayModal(id) {
   $("#modal").classList.add("on");
 }
 
+function fConfirm(title, text, hint, btnHtml) {
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${title}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb"><p style="margin:0 0 6px">${text}</p><p class="hint" style="margin:0 0 14px">${hint}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button>${btnHtml}</div></div></div>`;
+  $("#modal").classList.add("on");
+}
 function fLimitModal(step, val) {
   const cur = FG.settings.daily_limit;
   $("#modal").innerHTML = step === 2
@@ -341,7 +347,8 @@ document.addEventListener("click", e => {
     try { await forgeSave(["settings"], `Daily Limit ${old} → ${v} $`); } catch (err) { FG.settings.daily_limit = old; throw err; }
     closeModal(); toast(`Daily Limit ist jetzt ${fMoney(v)} pro Tag.`); render();
   });
-  if (f === "approve") return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Wird jetzt gerendert und geht danach in die Queue von ${fHandoff(fItem(id))}.` : "Approved. Wird jetzt gerendert. Verknüpf noch einen TikTok-Account, damit es danach in dessen Queue geht.");
+  if (f === "approve") { const q = fItem(id); return fConfirm("Video jetzt rendern?", `<b>${esc(q?.title || "")}</b> wird freigegeben und als Video gebaut.`, "Claude Code schreibt die Animation (Abo-Limit, im Notfall API-Key). Dauert einige Minuten. Bitte nicht mehrere Videos hintereinander freigeben.", `<button class="btn accent" data-f="approvequick" data-id="${esc(id)}">${icon("check")}Ja, freigeben</button>`); }
+  if (f === "approvequick") { closeModal(); return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Wird jetzt gerendert und geht danach in die Queue von ${fHandoff(fItem(id))}.` : "Approved. Wird jetzt gerendert. Verknüpf noch einen TikTok-Account, damit es danach in dessen Queue geht."); }
   if (f === "reject") return fSetStatus(id, "rejected", el, "Rejected.");
   if (f === "toreview") return fSetStatus(id, "review", el, "Liegt jetzt im Review.");
   if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
@@ -407,7 +414,8 @@ document.addEventListener("submit", async e => {
       Object.assign(q, {title: String(fd.get("title") ?? q.title).trim(), hook: String(fd.get("hook") ?? "").trim(), voiceover: String(fd.get("voiceover") ?? "").trim(),
         scenes: sv.map((v, i) => ({visual: v.trim(), text: (stx[i] || "").trim()})).filter(s => s.visual || s.text), updated: fNow()});
       if (q.status === "idea" && (q.hook || q.scenes.length || q.voiceover)) q.status = "script";
-      if (go === "review") q.status = "review"; if (go === "approve") { q.status = "approved"; q.handoff = fHandoff(q) || ""; }
+      if (go === "approve") return fConfirm("Video jetzt rendern?", `<b>${esc(q.title)}</b> wird freigegeben und als Video gebaut.`, "Claude Code schreibt die Animation (Abo-Limit, im Notfall API-Key). Dauert einige Minuten. Bitte nicht mehrere Videos hintereinander freigeben.", `<button class="btn accent" data-f="approvego" data-id="${esc(q.id)}">${icon("check")}Ja, freigeben</button>`);
+      if (go === "review") q.status = "review";
       await forgeSave(["queue"], `Script „${q.title}“${go !== "save" ? " → " + q.status : ""}`);
       toast(go === "approve" ? "Approved." : go === "review" ? "Liegt jetzt im Review." : "Script gespeichert."); closeModal(); render();
     }
@@ -602,7 +610,11 @@ document.addEventListener("click", e => {
   if (f === "deltime") return el.closest(".ftrow").remove();
   if (f === "rerender") { const q = fItem(el.dataset.id); if (!q) return; const old = q.render; delete q.render; q.updated = fNow();
     return busy(el, async () => { try { await forgeSave(["queue"], `Neu rendern: ${q.title}`); } catch (err) { q.render = old; throw err; } toast("Rendern startet neu."); render(); }); }
-  if (f === "go") { const q = fItem(el.dataset.id); if (!q) return; q.go = true; q.updated = fNow();
+  if (f === "go") { const q = fItem(el.dataset.id); if (!q) return;
+    return fConfirm("Script jetzt schreiben?", `Claude schreibt das Script für <b>${esc(q.title || "diese Idea")}</b>.`, "Dauert 1–2 Minuten und zählt ins Daily Limit. Das Ergebnis landet im Review.", `<button class="btn accent" data-f="gogo" data-id="${esc(q.id)}">${icon("check")}Ja, schreiben</button>`); }
+  if (f === "approvego") return busy(el, async () => { const q = fItem(el.dataset.id); if (!q) return; q.status = "approved"; q.handoff = fHandoff(q) || ""; q.updated = fNow();
+    await forgeSave(["queue"], `Script „${q.title}“ → approved`); toast("Approved. Das Video wird gerendert."); closeModal(); render(); });
+  if (f === "gogo") { const q = fItem(el.dataset.id); if (!q) return; closeModal(); q.go = true; q.updated = fNow();
     return busy(el, async () => { try { await forgeSave(["queue"], `Schreiben: ${q.title}`); } catch (err) { delete q.go; throw err; } toast("Claude schreibt das Script, dauert etwa 1–2 Minuten."); render(); forgeSoon(); }); }
   if (f === "gennow") return fGenModal(el.dataset.p);
   if (f === "gengo") return fGenGo(el);
