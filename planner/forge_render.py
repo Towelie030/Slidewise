@@ -1,6 +1,6 @@
 """Autoforge RENDER: macht aus einer approved Idea ein fertiges 1080x1920-Video (Content-Modus).
 
-Ablauf pro Idea: Voiceover (Kokoro) -> Bilder (kostenlos, mit Ersatz-Hintergrund) -> Animation (HyperFrames)
+Ablauf pro Idea: Voiceover (Kokoro) -> Animation (Claude Code schreibt die HyperFrames-Komposition)-> Video (HyperFrames)
 -> Release-Datei "videos" -> Post-Ordner im TikTok-Account (docs/S<n>/posts/<id>/), den Slidewise zu den Zeiten
 des Accounts als Entwurf in die TikTok-Inbox legt. Status danach: "done".
 Fortschritt steht in item.render {stage, pct, at, error} und wird zwischendurch committed (Anzeige in der Steuerzentrale).
@@ -11,12 +11,8 @@ import re
 import shutil
 import subprocess
 import sys
-import time
-import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
-
-import requests
 
 import forge_hf
 
@@ -26,7 +22,6 @@ HFD = Path(__file__).resolve().parent / "hyperframes"
 JOB = HFD / "job"
 MAX_PER_RUN = int(os.environ.get("RENDER_MAX", "2"))
 FPS = 30
-OFFLINE = os.environ.get("RENDER_OFFLINE") == "1"      # Test: keine Bilder aus dem Netz
 
 
 def now():
@@ -70,21 +65,6 @@ def fail(item_id, text):
     save_item(item_id, lambda it: it.__setitem__("render", {"stage": "error", "pct": 0, "at": now(), "error": text[:300]}), "Render-Fehler")
 
 
-def fetch_image(visual, style, dest, seed):
-    """Kostenloses Bild-Modell (Pollinations, kein Key). Gibt es nichts, bleibt der fließende Verlauf."""
-    if OFFLINE: return False
-    prompt = f"{visual}. Art style (same in every image): {style}. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
-    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) + f"?width=1080&height=1920&nologo=true&seed={seed}&model=flux"
-    for i in range(3):
-        try:
-            r = requests.get(url, timeout=120)
-            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 20000:
-                dest.write_bytes(r.content); return True
-        except requests.RequestException: pass
-        time.sleep(4 * (i + 1))
-    return False
-
-
 def timing(scenes, total):
     """Szenen teilen sich die Gesamtdauer: nach Gewicht aus dem Script (weight 1-5), sonst nach Textlänge."""
     w = [float(s.get("weight") or 0) * 10 or (max(8, len(s.get("text", ""))) + 18) for s in scenes]
@@ -114,30 +94,10 @@ def render_one(item, proj):
     total = round(dur + 0.8, 3)
     tm = timing(scenes, total)
 
-    progress(iid, "images", 30)
     from forge import look_of
-    lk = look_of(proj); style = lk["prompt"]; text_only = lk.get("text_only")
-    sc = []
-    for i, s in enumerate(scenes):
-        img = f"s{i}.jpg"
-        ok = False if text_only else fetch_image(s.get("visual", ""), style, JOB / img, sum(map(ord, iid)) % 1000 + i)
-        card = ""
-        ch = s.get("chart") or {}
-        if ch.get("kind") not in (None, "", "none") and ch.get("values"):
-            import forge_manim
-            if forge_manim.render(ch, JOB / f"card{i}.mp4"): card = f"card{i}.mp4"
-        fl = s.get("flow") or {}
-        if not card and len(fl.get("steps") or []) >= 2:
-            import forge_mcanvas
-            if forge_mcanvas.render(fl, JOB / f"card{i}.mp4"): card = f"card{i}.mp4"
-        so = s.get("solid") or {}
-        if not card and so.get("shape") not in (None, "", "none"):
-            import forge_blender
-            secs = min(4.0, max(2.0, tm[i][1] - 0.4))
-            if forge_blender.render(so, JOB / f"card{i}.mp4", secs): card = f"card{i}.mp4"
-        sc.append({"card": card, "text": s.get("text", ""), "image": img if ok else "", "start": tm[i][0], "dur": tm[i][1],
-                   "motion": s.get("motion"), "fx": s.get("fx"), "trans": s.get("trans"), "physics": s.get("physics")})
-        progress(iid, "images", 30 + int(20 * (i + 1) / len(scenes)))
+    lk = look_of(proj)
+    sc = [{"text": s.get("text", ""), "visual": s.get("visual", ""), "weight": s.get("weight"), "start": tm[i][0], "dur": tm[i][1]}
+          for i, s in enumerate(scenes)]
 
     wm = proj.get("watermark") or {}
     logo = ""
@@ -148,10 +108,14 @@ def render_one(item, proj):
     shutil.copy(forge_hf.matter_file(), JOB / "matter.min.js")
     props = {"color": proj.get("color") or "#3d7bf0", "duration": total, "voice": "voice.wav",
              "watermark": {"text": claim or ("" if logo else proj.get("name", "")), "logo": logo}, "scenes": sc, "words": words}
-    forge_hf.build(props, JOB)
     for f in ("hyperframes.json", "meta.json"): shutil.copy(HFD / f, JOB / f)
 
-    progress(iid, "video", 55)
+    progress(iid, "animation", 35)
+    import forge_cc
+    note = forge_cc.compose(JOB, props, lk)
+    print(f"[{iid}] Claude Code: {note}", flush=True)
+
+    progress(iid, "video", 65)
     out = HFD / "out" / f"{iid}.mp4"
     out.parent.mkdir(exist_ok=True)
     forge_hf.render(JOB, out)

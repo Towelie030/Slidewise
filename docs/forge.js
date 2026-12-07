@@ -124,7 +124,7 @@ function fProgress(q) {
     const p = fProj(q.project), r = q.render || {};
     if (p?.mode === "ad") return {pct: 0, label: "bis fertig", txt: "Ad-Rendering kommt mit V1.30", note: "Ad-Rendering kommt mit V1.30"};
     if (r.stage === "error") return {pct: 0, label: "bis fertig", txt: r.error || "Fehler", error: r.error || "Render fehlgeschlagen"};
-    const names = {voice: "Stimme wird erzeugt", images: "Bilder werden erzeugt", video: "Animation wird gerendert", upload: "Video wird abgelegt"};
+    const names = {voice: "Stimme wird erzeugt", animation: "Claude Code baut die Animation", video: "Animation wird gerendert", upload: "Video wird abgelegt"};
     return {pct: r.pct || 3, label: "bis fertig", txt: names[r.stage] || "Wartet auf den Render-Lauf (startet nach dem Approve, dauert einige Minuten)"};
   }
   if (!["idea", "script"].includes(q.status)) return null;

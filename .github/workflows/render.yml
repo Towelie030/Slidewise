@@ -1,6 +1,6 @@
 name: Autoforge RENDER
 
-# Rendert approved Ideas zu fertigen Videos (Content-Modus): Kokoro-Voiceover, Bilder, HyperFrames-Animation.
+# Rendert approved Ideas zu fertigen Videos (Content-Modus): Kokoro-Voiceover, Claude-Code-Animation, HyperFrames-Render.
 # Läuft nach jedem Approve (Änderung an forge/queue.json) und alle 30 Minuten als Sicherheitsnetz.
 on:
   push:
@@ -45,15 +45,6 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.chk.outputs.n != '0'
         with:
-          python-version: "3.13"
-      - name: Blender (bpy) in eigener Umgebung
-        if: steps.chk.outputs.n != '0'
-        run: |
-          python -m venv /tmp/bv && /tmp/bv/bin/pip install -q bpy
-          echo "BLENDER_PY=/tmp/bv/bin/python" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
-        if: steps.chk.outputs.n != '0'
-        with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         if: steps.chk.outputs.n != '0'
@@ -63,11 +54,11 @@ jobs:
         if: steps.chk.outputs.n != '0'
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q espeak-ng ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libcairo2-dev libpango1.0-dev pkg-config libxi6 libxxf86vm1 libsm6 libgl1 libxrender1
-          pip install -q requests soundfile numpy manim
+          sudo apt-get install -y -q espeak-ng ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libcairo2-dev libpango1.0-dev pkg-config
+          pip install -q requests soundfile numpy
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4"
-          (cd planner/motioncanvas && npm ci --no-audit --no-fund && npx playwright install chromium --with-deps)
+          npm install -g @anthropic-ai/claude-code
           cd planner/hyperframes && npm ci --no-audit --no-fund && npx --no-install hyperframes browser ensure
       - name: Git-Identität
         run: |
@@ -78,6 +69,8 @@ jobs:
         working-directory: planner
         env:
           ITEM: ${{ github.event.inputs.item }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python forge_render.py
       - name: Sicherheitsnetz speichern
         if: always() && steps.chk.outputs.n != '0'

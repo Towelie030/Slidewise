@@ -55,24 +55,10 @@ SCHEMA = {
         "title": {"type": "string"},
         "hook": {"type": "string"},
         "scenes": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["visual", "text", "motion", "fx", "trans", "weight", "physics", "chart", "solid", "flow"],
+            "type": "object", "additionalProperties": False, "required": ["visual", "text", "weight"],
             "properties": {
                 "visual": {"type": "string"}, "text": {"type": "string"},
-                "motion": {"type": "string", "enum": ["push_in", "pull_out", "pan_left", "pan_right", "drift_up", "drift_down"]},
-                "fx": {"type": "string", "enum": ["pop", "slide", "stamp", "rise", "split"]},
-                "trans": {"type": "string", "enum": ["fade", "flash", "wipe", "zoom"]},
-                "weight": {"type": "integer"},
-                "physics": {"type": "string", "enum": ["none", "pile", "bounce", "rain"]},
-                "flow": {"type": "object", "additionalProperties": False, "required": ["title", "steps"],
-                         "properties": {"title": {"type": "string"}, "steps": {"type": "array", "items": {"type": "string"}}}},
-                "solid": {"type": "object", "additionalProperties": False, "required": ["shape", "motion", "colors"],
-                          "properties": {"shape": {"type": "string", "enum": ["none", "cube", "sphere", "torus", "cone", "cylinder"]},
-                                         "motion": {"type": "string", "enum": ["spin", "tumble", "orbit", "bounce"]},
-                                         "colors": {"type": "array", "items": {"type": "string"}}}},
-                "chart": {"type": "object", "additionalProperties": False, "required": ["kind", "title", "labels", "values"],
-                          "properties": {"kind": {"type": "string", "enum": ["none", "bars", "line", "counter"]}, "title": {"type": "string"},
-                                         "labels": {"type": "array", "items": {"type": "string"}},
-                                         "values": {"type": "array", "items": {"type": "number"}}}}}}},
+                "weight": {"type": "integer"}}}},
         "voiceover": {"type": "string"},
         "style": {"type": "string"},
     },
@@ -87,24 +73,11 @@ Rules:
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
 - 5 to 8 scenes. Plan the whole video first: hook, build-up with one new idea per scene, payoff, closing question.
   Each scene has:
-  "visual" = a detailed image prompt (60-100 words): subject, setting, composition for a vertical frame, lighting, colours,
-    camera angle, art style. Keep ONE consistent art style and colour palette across all scenes. No text or letters in the image.
+  "visual" = what the viewer SEES in this scene, 40-80 words, written for a motion designer who builds it from code (shapes,
+    SVG icons, diagrams, charts, simple characters, typography) and animates it: name the objects, how they move and change over
+    the scene, composition for a vertical frame, colours. Stay inside the locked look in every scene. No photos, no real people,
+    no text inside the visual (the on-screen text is separate).
   "text" = short on-screen text (max ~6 words, may be empty).
-  "motion" = camera move on the image: push_in (reveal/focus), pull_out (context), pan_left/pan_right (comparison),
-    drift_up/drift_down (calm). Vary it, never the same twice in a row.
-  "fx" = text effect: pop (energy), slide (steps), stamp (key fact or number), rise (calm explanation), split (contrast).
-  "trans" = transition into the scene: fade (smooth), flash (surprise), wipe (next step), zoom (big reveal).
-  "physics" = optional cartoon physics overlay (falling, bouncing objects): none (default, most scenes), pile (things stack up,
-    amounts, collecting), bounce (energy, joy, surprise), rain (flood, abundance, chaos). Use in at most 2 scenes per video.
-  "chart" = optional animated data card (Manim): kind none (default), bars (compare 2-6 values), line (growth over 3-6 steps),
-    counter (one big number, labels[0] = unit). title max 4 words, labels short (max 8 chars each, same count as values).
-    ONLY with real, well-known numbers you are sure about; never invent data. Use in at most 2 scenes per video.
-  "solid" = optional 3D cartoon object card (Blender, slow to render): shape none (default), else cube/sphere/torus/cone/cylinder as a
-    simple symbol for the scene; motion spin/tumble (one object), orbit/bounce (three objects); colors = up to 3 hex colours of the
-    project palette. Never together with "chart" in the same scene. Use in at most 1 scene per video.
-  "flow" = optional animated process diagram (Motion Canvas): boxes with arrows appear one after another. title max 4 words,
-    steps = 2-5 very short labels (max 3 words each) in order, e.g. how something works step by step. Empty steps = none (default).
-    Never together with "chart" or "solid" in the same scene. Use in at most 1 scene per video.
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
 - Voiceover: natural spoken English, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
 - End with a question to the viewer and a short call to follow.
