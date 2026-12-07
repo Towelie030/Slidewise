@@ -95,7 +95,12 @@
     "sprache": "Englisch",
     "hashtags": [],
     "default_title": "",
-    "default_description": ""
+    "default_description": "",
+    "zeiten_auto": false,
+    "gewinner_zuerst": true,
+    "follow_cta": true,
+    "viral_hashtags": true,
+    "follower_ziel": 1000
   },
   "S5": {
     "name": "",
