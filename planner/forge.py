@@ -15,6 +15,7 @@ Alle Kosten zählen ins Daily Limit (forge/settings.json → spent).
 import json, re
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -171,11 +172,37 @@ STYLE_SCHEMA = {
         "properties": {"name": {"type": "string"}, "style": {"type": "string"},
                        "colors": {"type": "array", "items": {"type": "string"}}}}}}}
 
+PREVIEW_SCENE = ("a small town street at dusk: a person walking a dog, a big tree, a parked car, a house with lit windows, a bicycle, "
+                 "a street lamp, a coffee cup and a laptop on a bench, a bird, clouds and a moon")
+
+
+def style_previews(opts, bg=""):
+    """Je Vorschlag ein Beispielbild derselben Standard-Szene im Style (kostenloses Bildmodell). Als kleine data-URI, sonst leer."""
+    import base64, io, urllib.parse
+    from concurrent.futures import ThreadPoolExecutor
+    import requests
+    from PIL import Image
+    def one(o):
+        prompt = f"{PREVIEW_SCENE}. Art style: {o['style']}. 2D comic book illustration, flat 2D, not 3D, not photo-realistic. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
+        url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) + "?width=720&height=1280&nologo=true&seed=7&model=flux"
+        for i in range(3):
+            try:
+                r = requests.get(url, timeout=120)
+                if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 10000:
+                    im = Image.open(io.BytesIO(r.content)).convert("RGB"); im.thumbnail((360, 640))
+                    b = io.BytesIO(); im.save(b, "JPEG", quality=76)
+                    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+            except Exception: pass
+            time.sleep(4 * (i + 1))
+        return ""
+    with ThreadPoolExecutor(3) as ex: return list(ex.map(one, opts))
+
+
 STYLE_RULES = """You are an art director for short faceless vertical cartoon videos. Propose exactly THREE clearly different
-cartoon styles for the project below. Each must suit its topic and audience and work for every video of the project.
+2D COMIC styles (flat 2D comic / cartoon illustration only, never 3D, clay, render or photo look) for the project below. Each must suit its topic and audience and work for every video of the project.
 For each: "name" = 2-3 words, English; "style" = 30-45 words, English, usable directly as an image-generation style phrase:
-look (flat vector, chunky 3D clay, retro comic, paper-cut, doodle ...), line work, shading, character/object design, mood,
-background treatment; "colors" = exactly 3 hex colours (#rrggbb) of the palette. No text or letters in the images."""
+look (all 2D comic: bold-ink comic, flat vector comic, retro pop-art halftone, doodle comic ...), line work, shading, character/object design, mood,
+background treatment (the background colour/mood is part of the template and carries through every video; honour the user's wish if given); "colors" = exactly 3 hex colours (#rrggbb) of the palette. No text or letters in the images."""
 
 
 def propose_styles(project, titles):
@@ -183,6 +210,8 @@ def propose_styles(project, titles):
     lines = [f"Project: {project.get('name', '')}", f"Mode: {project.get('mode', 'content')}", f"Niche / topic: {project.get('niche') or '-'}",
              f"Product: {project.get('product') or '-'}", f"Current style: {project.get('style') or 'none'}",
              "Existing ideas: " + (" | ".join(titles[-15:]) or "none yet")]
+    if (project.get("style_wish") or (project.get("style_req") or {}).get("wish") or "").strip():
+        lines.append("User wish for the look (must be respected): " + (project.get("style_req") or {}).get("wish", project.get("style_wish", "")).strip()[:300])
     cost, data, why = 0.0, None, ""
     ask = "\n".join(lines) + '\n\nReply with ONLY a JSON object, no markdown: {"options":[{"name":"...","style":"...","colors":["#rrggbb","#rrggbb","#rrggbb"]}, x3]}'
     for attempt in range(3):   # ohne striktes Schema (das lieferte abgeschnittene Antworten), bis zu 3 Versuche
@@ -294,6 +323,10 @@ def main():
                 write("styles.json", styles)
                 continue
             spent[today] = round(spent.get(today, 0) + cost, 4)
+            try:
+                for o, im in zip(opts, style_previews(opts)): o["img"] = im
+            except Exception as e:
+                print(f"Vorschaubilder fehlgeschlagen: {e}")
             styles.setdefault(p["id"], {})["options"] = opts
             styles[p["id"]]["req"] = p["style_req"]["id"]; styles[p["id"]].pop("error", None)
             write("styles.json", styles)

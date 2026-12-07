@@ -73,7 +73,7 @@ def fail(item_id, text):
 def fetch_image(visual, style, dest, seed):
     """Kostenloses Bild-Modell (Pollinations, kein Key). Gibt es nichts, bleibt der fließende Verlauf."""
     if OFFLINE: return False
-    prompt = f"{visual}. Art style (same in every image): {style}. Cartoon, not photo-realistic. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
+    prompt = f"{visual}. Art style (same in every image): {style}. 2D comic book illustration, flat 2D, not 3D, not photo-realistic. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
     url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) + f"?width=1080&height=1920&nologo=true&seed={seed}&model=flux"
     for i in range(3):
         try:

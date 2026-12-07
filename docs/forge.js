@@ -619,23 +619,25 @@ function fGenModal(pid) {
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-f="gengo" data-p="${esc(pid)}">${icon("check")}Ja, erstellen</button></div></div></div>`;
   $("#modal").classList.add("on");
 }
-const fStyleWaiting = p => p.style_req && Date.now() - new Date(p.style_req.at).getTime() < 6 * 60 * 1000 && FG.styles?.[p.id]?.req !== p.style_req.id;
+const fStyleWaiting = p => p.style_req && Date.now() - new Date(p.style_req.at).getTime() < 8 * 60 * 1000 && FG.styles?.[p.id]?.req !== p.style_req.id;
 function fStyleModal(pid) {
   const p = fProj(pid); if (!p) return; FG.styleOpen = pid; const S = FG.styles?.[pid] || {}, opts = p.style_req && S.req === p.style_req.id ? (S.options || []) : [], wait = fStyleWaiting(p);
-  const cards = opts.map((o, i) => `<div class="fsty ${p.style === o.style ? "on" : ""}"><div class="fsty-c">${(o.colors || []).map(c => `<i style="background:${esc(c)}"></i>`).join("")}</div>
-      <b>${esc(o.name)}</b><p>${esc(o.style)}</p><button class="btn ${p.style === o.style ? "" : "accent"} sm" data-f="stypick" data-p="${esc(pid)}" data-i="${i}">${icon("check")}${p.style === o.style ? "Gewählt" : "Das nehme ich"}</button></div>`).join("");
+  const cards = opts.map((o, i) => `<div class="fsty ${p.style === o.style ? "on" : ""}">${o.img ? `<img class="fsty-i" src="${esc(o.img)}" alt="">` : ""}<div class="fsty-c">${(o.colors || []).map(c => `<i style="background:${esc(c)}"></i>`).join("")}</div>
+      <b>${esc(o.name)}</b><p>${o.img ? "" : esc(o.style)}</p><button class="btn ${p.style === o.style ? "" : "accent"} sm" data-f="stypick" data-p="${esc(pid)}" data-i="${i}">${icon("check")}${p.style === o.style ? "Gewählt" : "Das nehme ich"}</button></div>`).join("");
   $("#modal").innerHTML = `<div class="box wide" id="fStyleBox"><div class="mh"><b>Cartoon-Style für „${esc(p.name)}“</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">${p.style ? `<p style="margin:0 0 10px"><span class="hint">Aktuell:</span> ${esc(p.style_name ? p.style_name + ": " : "")}${esc(p.style)}</p>` : `<p class="hint" style="margin:0 0 10px">Noch kein Style gewählt. Mit einem festen Style weiß Claude genau, wie jedes Video aussehen soll.</p>`}
       ${wait ? `<div class="empty">Claude überlegt sich drei Designs … das dauert etwa eine Minute.</div>` : S.error && S.req === p.style_req?.id ? `<div class="empty" style="color:#ff8a8a">Hat nicht geklappt: ${esc(S.error)}. Du kannst es nochmal versuchen.</div>` : cards ? `<div class="fsty-g">${cards}</div>` : ""}
-      <p class="hint" style="margin:12px 0">Claude nutzt Name, Thema, Produkt und deine bisherigen Ideas. Kostet etwa 0,01 $.</p>
+      <div class="field" style="margin-top:12px"><label>Dein Wunsch (optional)</label><input class="input" id="fStyleWish" maxlength="300" value="${esc(p.style_wish || "")}" placeholder="z. B. dunkler Hintergrund, Neon-Akzente, ruhig und edel"></div>
+      <p class="hint" style="margin:12px 0">Die Beispielbilder zeigen überall dieselbe Szene, damit du die Looks vergleichen kannst. Claude nutzt Name, Thema, Produkt und deine bisherigen Ideas. Kostet etwa 0,01 $.</p>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Schließen</button><button class="btn ${cards || wait ? "" : "accent"}" data-f="styreq" data-p="${esc(pid)}" ${wait ? "disabled" : ""}>${icon("spark")}${cards ? "Neue Vorschläge" : "Drei Designs vorschlagen"}</button></div></div></div>`;
   $("#modal").classList.add("on");
 }
 function fStyleReq(btn) {
   const p = fProj(btn.dataset.p); if (!p) return;
   return busy(btn, async () => {
-    const old = p.style_req; p.style_req = {id: fid("s_"), at: fNow()}; p.updated = fNow();
-    try { await forgeSave(["projects"], `Style-Vorschläge: ${p.name}`); } catch (err) { p.style_req = old; throw err; }
+    const old = p.style_req, oldW = p.style_wish, wish = ($("#fStyleWish")?.value || "").trim().slice(0, 300);
+    p.style_wish = wish; p.style_req = {id: fid("s_"), at: fNow(), wish}; p.updated = fNow();
+    try { await forgeSave(["projects"], `Style-Vorschläge: ${p.name}`); } catch (err) { p.style_req = old; p.style_wish = oldW; throw err; }
     fStyleModal(p.id); forgeSoon();
   });
 }

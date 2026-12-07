@@ -995,3 +995,5 @@ body.forge .stat.feature::after{background:radial-gradient(circle,rgba(255,176,3
 .fsty.on{border-color:var(--accent)}
 .fsty p{margin:0;font-size:13px;line-height:1.45;color:var(--muted);flex:1}
 .fsty-c{display:flex;gap:6px}.fsty-c i{width:34px;height:34px;border-radius:50%;border:3px solid #1d1530}
+
+.fsty-i{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#111}
