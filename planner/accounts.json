@@ -83,7 +83,7 @@
   },
   "S4": {
     "name": "",
-    "enabled": false,
+    "enabled": true,
     "post_times": [
       10,
       14,
