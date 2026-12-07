@@ -1,4 +1,9 @@
 {
-  "updated": "2026-12-06T23:31:29+00:00",
-  "problems": []
+  "updated": "2026-12-07T00:03:38+00:00",
+  "problems": [
+    {
+      "type": "error",
+      "text": "Style-Vorschläge für „TechHow“: Unterminated string starting at: line 1 column 48 (char 47)"
+    }
+  ]
 }
