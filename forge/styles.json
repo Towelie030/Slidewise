@@ -1,6 +1,36 @@
 {
   "p_mxcd0b6g55nt": {
     "style": "Clean flat vector cartoon with bold outlines, bright teal and orange palette on dark navy background, friendly rounded shapes, soft shadows, playful educational mood.",
-    "at": "2026-12-06T23:31:54+00:00"
+    "at": "2026-12-06T23:31:54+00:00",
+    "options": [
+      {
+        "name": "Chunky Clay Explainers",
+        "style": "Chunky 3D clay render style, soft matte plasticine characters with rounded thick forms, gentle studio lighting and soft ambient occlusion shadows, simple round-faced characters and objects, pastel-toned warm mood, clean seamless gradient backdrop with subtle floor shadow, no text, no letters.",
+        "colors": [
+          "#ff7a59",
+          "#ffd166",
+          "#2a9d8f"
+        ]
+      },
+      {
+        "name": "Retro Comic Blueprint",
+        "style": "Vintage comic book style with thick ink contour lines, halftone dot shading and crosshatching, mid-century retro character design with exaggerated expressions, cream paper texture, panel-like framing and speed-line accents, faint blueprint grid in backgrounds, warm nostalgic mood, no text or letters.",
+        "colors": [
+          "#f4e9d8",
+          "#1d3557",
+          "#e63946"
+        ]
+      },
+      {
+        "name": "Layered Paper Cutout",
+        "style": "Layered paper-cut collage style, shapes cut from textured cardstock with visible soft drop shadows between stacked layers, minimal friendly figures without outlines, gentle depth created by overlapping paper planes, calm tactile mood, flat backgrounds with subtle paper grain, no text or letters.",
+        "colors": [
+          "#2b4c7e",
+          "#f2c14e",
+          "#e76f51"
+        ]
+      }
+    ],
+    "req": "s_mxcijjx38xp8"
   }
 }
