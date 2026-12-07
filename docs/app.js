@@ -792,7 +792,7 @@ function postTile(p, i, s) {
   return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img || (p.video && vidThumb(p) ? `background-image:url('${vidThumb(p)}')` : "")}">${p.video ? `<video src="${esc(vidUrl(p))}#t=0.5" poster="${esc(vidThumb(p))}" muted playsinline preload="metadata"></video><div class="vbadge">${icon("play")}Video</div>` : ""}${st ? `<div class="st">${st}</div>` : ""}
     ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
     ${p.lib ? `<span class="libtag" title="Aus der Bibliothek über die Gruppe">Gruppe</span>` : `<button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button>`}</div>
-    <div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div></div>`;
+    ${p.video ? "" : `<div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div>`}</div>`;
 }
 const capCache = {};
 async function loadCaptions(a, s) {
@@ -850,12 +850,12 @@ async function openEdit(id) {
   if (ST.paths.has(p.txt)) { try { const f = await gh(`${R()}/contents/${p.txt.split("/").map(encodeURIComponent).join("/")}?ref=${ST.branch}`); sha = f.sha; const lines = b64ToText(f.content).replace(/^﻿/, "").replace(/\s+$/, "").split("\n"); title = lines[0] || ""; desc = lines.slice(1).join("\n").trim(); } catch {} }
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(p.id.replace(/\.[^.]+$/, ""))}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">
-      <div class="strip">${p.video ? `<video src="${esc(vidUrl(p))}" poster="${esc(vidThumb(p))}" controls playsinline preload="metadata" style="max-height:420px;border-radius:12px" onerror="vFallback(this)" data-pid="${esc(p.id)}"></video>` : p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>${p.video && PLAT === "tt" ? `<div class="hint">TikTok nimmt bei Video-Entwürfen keine Caption an. Die Caption hier ist deine Vorlage, du fügst sie in der App ein.</div>` : ""}
-      <div class="field"><label>Titel / Hook</label><input class="input" id="eTitle" value="${esc(title)}" maxlength="90" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}"></div>
+      <div class="strip">${p.video ? `<video src="${esc(vidUrl(p))}" poster="${esc(vidThumb(p))}" controls playsinline preload="metadata" style="max-height:420px;border-radius:12px" onerror="vFallback(this)" data-pid="${esc(p.id)}"></video>` : p.images.map(i => `<img src="${rawUrl(i, ST.shas[i])}" alt="">`).join("") || '<div class="empty">Bild wird gerade vorbereitet …</div>'}</div>${p.video && PLAT === "tt" ? `<div class="hint">TikTok nimmt bei Video-Entwürfen keine Caption an. Die schreibst du in der TikTok-App.</div>` : ""}
+      ${p.video && PLAT === "tt" ? "" : `<div class="field"><label>Titel / Hook</label><input class="input" id="eTitle" value="${esc(title)}" maxlength="90" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}"></div>
       <div class="field"><label>Beschreibung mit Hashtags</label><textarea class="textarea" id="eDesc" style="min-height:120px" placeholder="${ST.paths.has(p.txt) ? "" : "leer lassen = automatisch"}">${esc(desc)}</textarea>
-        <div class="hint">${ST.paths.has(p.txt) ? "Beide Felder leeren und speichern, damit der Planer die Caption neu schreibt." : "Noch keine Caption. Der Planer schreibt sie automatisch, oder du trägst hier selbst eine ein."}</div></div>
+        <div class="hint">${ST.paths.has(p.txt) ? "Beide Felder leeren und speichern, damit der Planer die Caption neu schreibt." : "Noch keine Caption. Der Planer schreibt sie automatisch, oder du trägst hier selbst eine ein."}</div></div>`}
       <div class="mf"><button class="btn danger" data-a="del" data-id="${esc(p.id)}">${icon("trash")}Post löschen</button>
-        <div style="display:flex;gap:8px"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-a="savecap" data-id="${esc(p.id)}">${icon("check")}Speichern</button></div></div>
+        <div style="display:flex;gap:8px"><button class="btn" data-a="mclose">Abbrechen</button>${p.video && PLAT === "tt" ? "" : `<button class="btn accent" data-a="savecap" data-id="${esc(p.id)}">${icon("check")}Speichern</button>`}</div></div>
     </div></div>`;
   $("#modal").classList.add("on");
 }

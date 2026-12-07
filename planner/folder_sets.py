@@ -78,7 +78,7 @@ def fill_captions(account: str, docs: Path, cfg: dict) -> bool:
     posts = docs / account / "posts"
     if not posts.exists():
         return False
-    missing = [(entry.name, txt) for entry, imgs, txt in _entries(posts) if not txt.exists()]
+    missing = [(entry.name, txt) for entry, imgs, txt in _entries(posts) if not txt.exists() and not (video_of(entry) and not imgs)]   # Video-Posts: keine Caption (TikTok-Inbox nimmt keine an)
     return fill_missing(missing, cfg) > 0
 
 

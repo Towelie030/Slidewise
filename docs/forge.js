@@ -79,11 +79,11 @@ function forgeView() {
   document.title = "Autoforge";
   const tab = (v, t, n) => `<button data-f="view" data-v="${v}" class="${FG.view === v ? "on" : ""}">${t}${n ? ` <em>${n}</em>` : ""}</button>`;
   const open = FG.queue.filter(q => q.status === "review").length;
-  const head = `<div class="fhead"><div class="fnav">${tab("activity", "Activity")}${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("posted", "Posted")}${tab("settings", "Settings")}</div></div>`;
+  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("posted", "Posted")}${tab("settings", "Settings")}</div></div>`;
   if (FG.error) return head + `<div class="setup"><h1>Autoforge konnte nicht laden</h1><p class="lead">${esc(FG.error)}</p><button class="btn" data-f="reload">${icon("refresh")}Nochmal</button></div>`;
   if (!FG.loaded) return head + `<div class="grid" style="margin-top:24px">${"<div class='skel'></div>".repeat(3)}</div>`;
   setTimeout(fBell);
-  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "posted" ? fPostedView() : FG.view === "activity" ? fActivityView() : FG.view === "settings" ? fSettingsView() : fDashView());
+  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "posted" ? fPostedView() : FG.view === "settings" ? fSettingsView() : fDashView());
 }
 
 function fLimitBar() {
@@ -110,7 +110,8 @@ function fDashView() {
   <div class="section-h"><h2>Fertige Videos</h2><span class="count">${done.length}</span></div>
   ${done.length ? `<div class="fvids">${done.slice(0, 12).map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch keine fertigen Videos. Sobald Autoforge rendert, siehst du sie hier als Vorschau.</div>`}
   <div class="section-h"><h2>Wartet auf dich</h2><span class="count">${cnt("review")}</span><span class="spacer"></span><button class="btn sm ghost" data-f="view" data-v="queue">Zur Queue</button></div>
-  <div class="panel">${FG.queue.filter(q => q.status === "review").slice(0, 5).map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
+  <div class="panel">${FG.queue.filter(q => q.status === "review").slice(0, 5).map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>
+  ${fActivityView()}`;
 }
 const fAsset = q => { try { return decodeURIComponent((q.video_url || "").split("/").pop()) || `forge_${q.id}.mp4`; } catch { return `forge_${q.id}.mp4`; } };
 const fCaption = q => `${q.title || ""}${q.hook ? "\n\n" + q.hook : ""}\n\n#fyp #foryou #viral #trending`.trim();   // nur für spätere Plattformen, TikTok-Videos bekommen keine Caption
@@ -229,15 +230,13 @@ function fQueueView(reviewOnly) {
     <div class="panel" style="margin-top:14px">${list.map(fRow).join("") || `<div class="empty">${FG.projects.length ? "Hier ist gerade nichts." : "Leg zuerst ein Project an, dann kannst du Ideas sammeln."}</div>`}</div>`;
 }
 
-/* Activity: genau wie im Slidewise-Dashboard, die Workflow-Läufe von GitHub Actions (runRow aus app.js) */
+/* Activity: unten im Dashboard, genau wie im Slidewise-Dashboard (Workflow-Läufe von GitHub Actions, runRow aus app.js) */
 function fActivityView() {
   if (FG.act === undefined) {
     FG.act = null;
-    gh(`${R()}/actions/runs?per_page=30`).then(r => { FG.act = r.workflow_runs || []; FG.actErr = ""; if (FG.view === "activity") render(); }).catch(err => { FG.act = []; FG.actErr = err.message; if (FG.view === "activity") render(); });
+    gh(`${R()}/actions/runs?per_page=30`).then(r => { FG.act = r.workflow_runs || []; FG.actErr = ""; if (FG.view === "dash") render(); }).catch(err => { FG.act = []; FG.actErr = err.message; if (FG.view === "dash") render(); });
   }
-  return `<div class="hero"><div><h1>Activity</h1><p>Alles, was in Autoforge passiert ist: Scripts, Renderings, Uploads. Fehlgeschlagene Läufe öffnest du für die Details.</p></div><div class="spacer"></div>
-    <button class="btn" data-f="actreload">${icon("refresh")}Aktualisieren</button></div>
-  <div class="section-h"><h2>Aktivität</h2><span class="spacer"></span><a class="btn sm ghost" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/actions" target="_blank" rel="noopener">Alle auf GitHub ${icon("ext")}</a></div>
+  return `<div class="section-h"><h2>Aktivität</h2><span class="spacer"></span><button class="btn sm ghost" data-f="actreload">${icon("refresh")}Aktualisieren</button><a class="btn sm ghost" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/actions" target="_blank" rel="noopener">Alle auf GitHub ${icon("ext")}</a></div>
   <div class="panel">${FG.act === null ? `<div class="empty">Lade …</div>` : FG.act.length ? FG.act.map(runRow).join("") : `<div class="empty">${FG.actErr ? esc(FG.actErr) : "Noch keine Läufe."}</div>`}</div>`;
 }
 function fSettingsView() {

@@ -106,7 +106,7 @@ def build_prompt(project, item, chat, titles=()):
         f"Art style (locked): {p.get('style')}",
         f"Product: {p.get('product') or '-'}" if p.get("mode") == "ad" else "",
         "",
-        f"Idea: {item['title']}" if item.get("title") else
+        (f"Idea: {item['title']}" + ("\nThis idea was announced in the previous video and queued automatically: do not ask a question, make reasonable assumptions and write the script." if item.get("teaser") else "")) if item.get("title") else
         "Idea: none given. Invent ONE fresh, specific idea that fits the niche, style and product. Do not ask a question, "
         "make reasonable assumptions and write the script.",
     ]
@@ -256,6 +256,21 @@ def main():
             else:
                 taken.add(item["id"])
             todo.append((item, mark))
+
+    # 2b) Offene Ideas (z. B. angekündigte Folgethemen von gestern) automatisch weiterschreiben, sobald das Project frei ist:
+    #     höchstens so viele wie Zeit-Slots geplant sind, immer nur eine pro Lauf und Project (strikt nacheinander)
+    inflight = {t[0]["id"] for t in todo}
+    for p in projects.values():
+        if not (p.get("bot_on") and p.get("times")) or any(i["project"] == p["id"] for i, _ in todo):
+            continue
+        mine = [q for q in queue if q.get("project") == p["id"]]
+        busy = [q for q in mine if q.get("status") in ("script", "review") or (q.get("status") == "approved" and not q.get("video_url"))]
+        if len(busy) >= len(p["times"]) or any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine):
+            continue
+        item = pick_item(p["id"], queue, chats, taken | inflight)
+        if item:
+            taken.add(item["id"])
+            todo.append((item, None))
 
     # 1b) Look-Vorschau ("Vorschau erzeugen")
     settings_changed = False
