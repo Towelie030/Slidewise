@@ -380,7 +380,7 @@
     "id": "q_7754b1881f",
     "project": "p_mxcd0b6g55nt",
     "title": "So weiß dein Touchscreen, wo du tippst",
-    "status": "review",
+    "status": "approved",
     "teaser": true,
     "hook": "Dein Handy weiß auf den Millimeter, wo dein Finger ist. Wie?",
     "scenes": [
@@ -437,10 +437,11 @@
     ],
     "voiceover": "Dein Finger tippt aufs Glas, und das Handy weiß auf den Millimeter genau, wo. Wie geht das? Unter dem Glas liegt ein feines Gitter aus durchsichtigen Leiterbahnen, Zeilen und Spalten, übereinander. An jeder Kreuzung baut sich ein winziges elektrisches Feld auf. Kommt dein Finger näher, zieht er einen Teil davon ab, denn dein Körper leitet Strom. An genau dieser Kreuzung ändert sich dann die Messung. Ein Chip prüft alle Kreuzungen, Zeile für Zeile, immer wieder, ganz schnell. Und weil auch die Nachbarpunkte ein bisschen reagieren, rechnet er die Stelle dazwischen aus, genauer als das Gitter selbst. Bei zwei Fingern läuft das gleichzeitig, so klappt Zoomen. Und Handschuhe? Die isolieren, deshalb tut sich nichts. Dann geht die Position an die App, und die reagiert. Hättest du gedacht, dass dein Körper dabei Teil der Schaltung ist?",
     "created": "2026-12-07T08:37:06+00:00",
-    "updated": "2026-12-07T11:10:28+00:00",
+    "updated": "2026-12-07T15:15:45.966Z",
     "outro": "Als Nächstes: Wie dein Handy erkennt, wann du es drehst. Folge mir!",
     "auto": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "handoff": "T4"
   },
   {
     "id": "q_0931b33c89",
