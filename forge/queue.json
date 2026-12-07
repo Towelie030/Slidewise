@@ -697,16 +697,16 @@
     ],
     "voiceover": "Dein Handy erkennt deinen Finger, und zwar durchs Display hindurch. Wie geht das? Unter dem Glas sitzt ein Sensor, der im Grunde ein winziges Foto von deiner Haut macht. Du legst den Finger auf, und das Display leuchtet an dieser Stelle hell auf. Die Erhebungen deiner Fingerlinien werfen das Licht anders zurück als die Täler dazwischen. Es wandert durch winzige Lücken zum Sensor, und dort entsteht ein Bild. Manche Handys nutzen stattdessen Ultraschall. Das Echo der Schallwellen verrät die Form der Linien, sogar dreidimensional. Dann sucht die Software markante Punkte, etwa wo sich eine Linie teilt oder endet. Daraus wird ein Zahlenmuster, kein Foto. Das liegt verschlüsselt in einem abgeschotteten Chipbereich. Passt dein Finger genug dazu, entsperrt das Handy. Wie oft entsperrst du dein Handy am Tag mit dem Finger?",
     "created": "2026-12-07T18:13:33+00:00",
-    "updated": "2026-12-07T20:22:38+00:00",
+    "updated": "2026-12-07T20:37:03+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Wie funktioniert Gesichtserkennung am Handy? Folge mir, dann siehst du es!",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-07T20:22:38+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-07T20:37:03+00:00"
     }
   },
   {
