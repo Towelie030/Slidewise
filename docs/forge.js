@@ -581,6 +581,8 @@ async function forgePoll() {   // jede Minute leise nachsehen, auch während Sli
       if (changed) { FG.queue = q.filter(x => !FG.deleted.has(x.id)); FG.chat = c; FG.status = st; if (s) FG.settings = {...FORGE_DEFAULT_SETTINGS, ...s};
         if (FORGE && !$("#modal.on")) render(); else if (FORGE && FG.chatOpen && $("#modal.on .fchat")) fChatModal(FG.chatOpen); }
     }
+    const sty = await forgeRead(FORGE_FILES.styles, {});   // Look-Vorschauen
+    if (JSON.stringify(sty) !== JSON.stringify(FG.styles)) { FG.styles = sty; fStyleNotify(); const lp = document.getElementById("fLookPrev"); if (lp) lp.innerHTML = fLookPrevHtml(lp.dataset.p); }
     fBell(); fCheckNew();
   } catch {}
 }
