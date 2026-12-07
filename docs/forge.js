@@ -37,10 +37,20 @@ async function forgeLoad() {
     const [p, q, s, c, st, sty] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null), forgeRead(FORGE_FILES.chat, {}), forgeRead(FORGE_FILES.status, {}), forgeRead(FORGE_FILES.styles, {})]);
     FG.projects = Array.isArray(p) ? p : []; FG.queue = Array.isArray(q) ? q : [];
     FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.styles = sty || {}; FG.loaded = true;
-    forgeSecrets(); forgeAccounts();
+    forgeSecrets(); forgeAccounts(); fStyleNotify();
   } catch (e) { FG.error = e.message || String(e); }
   FG.loading = false; if (FORGE) render();
   if (document.getElementById("fStyleBox")) { const pid = FG.styleOpen; if (pid) fStyleModal(pid); }
+}
+function fStyleNotify() {   // Bescheid, sobald Claude die Style-Vorschläge fertig hat (Toast + Browser-Hinweis)
+  const first = !FG.styleSeen; FG.styleSeen = FG.styleSeen || new Set();
+  for (const p of FG.projects) {
+    const r = p.style_req?.id, S = FG.styles?.[p.id]; if (!r || S?.req !== r || FG.styleSeen.has(r)) continue;
+    FG.styleSeen.add(r); if (first) continue;
+    const ok = !S.error, msg = ok ? `Style-Vorschläge für „${p.name}“ sind fertig.` : `Style-Vorschläge für „${p.name}“ hat nicht geklappt.`;
+    toast(msg, !ok);
+    try { if (window.Notification && Notification.permission === "granted") new Notification("Slidewise", {body: msg}); } catch (e) {}
+  }
 }
 async function forgeSecrets() {   // nur die Namen; GitHub gibt Werte nie heraus. Braucht Token-Recht "Secrets: read".
   try { FG.secrets = new Set(((await gh(`${R()}/actions/secrets?per_page=100`)).secrets || []).map(s => s.name)); }
@@ -635,6 +645,7 @@ function fStyleModal(pid) {
 function fStyleReq(btn) {
   const p = fProj(btn.dataset.p); if (!p) return;
   return busy(btn, async () => {
+    try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
     const old = p.style_req, oldW = p.style_wish, wish = ($("#fStyleWish")?.value || "").trim().slice(0, 300);
     p.style_wish = wish; p.style_req = {id: fid("s_"), at: fNow(), wish}; p.updated = fNow();
     try { await forgeSave(["projects"], `Style-Vorschläge: ${p.name}`); } catch (err) { p.style_req = old; p.style_wish = oldW; throw err; }
