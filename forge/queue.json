@@ -70,7 +70,7 @@
     "id": "q_3cf901d97e",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie Kopfhörer Lärm einfach wegzaubern",
-    "status": "review",
+    "status": "approved",
     "invented": true,
     "hook": "Kopfhörer löschen Lärm mit noch mehr Lärm. Wie bitte?",
     "scenes": [
@@ -127,8 +127,9 @@
     ],
     "voiceover": "Du setzt Kopfhörer auf, drückst einen Knopf – und der Flugzeuglärm ist weg. Magie? Nein, Physik. Schall ist eine Welle aus Druckschwankungen in der Luft. Winzige Mikrofone außen an der Hörmuschel hören den Lärm mit. Ein Chip dreht diese Welle blitzschnell um: Wo der Lärm einen Berg hat, macht er ein Tal. Der Lautsprecher spielt das ab, beide Wellen treffen sich an deinem Ohr – und heben sich auf. Das nennt man destruktive Interferenz. Am besten klappt das bei gleichmäßigem, tiefem Brummen, etwa von Triebwerken oder Zugmotoren. Ein plötzliches Klatschen ist zu schnell, da kommt der Chip kaum hinterher. Dafür schlucken die Polster hohe Töne, und Mikrofone im Inneren regeln nach. Also: Das ist keine Stille, das ist Gegenlärm. Welches Geräusch würdest du am liebsten wegschalten?",
     "created": "2026-12-07T04:25:02+00:00",
-    "updated": "2026-12-07T04:25:36+00:00",
+    "updated": "2026-12-07T04:26:31.287Z",
     "outro": "Als Nächstes: Wie dein Handy ohne Kabel Strom tankt.",
-    "auto": true
+    "auto": true,
+    "handoff": "T4"
   }
 ]
