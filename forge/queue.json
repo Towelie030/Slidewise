@@ -214,5 +214,17 @@
       "pct": 35,
       "at": "2026-12-07T04:52:08+00:00"
     }
+  },
+  {
+    "id": "q_8f59ad194d",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie kontaktloses Bezahlen per NFC funktioniert, obwohl die Karte keine Batterie hat",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-07T04:49:39+00:00",
+    "updated": "2026-12-07T04:49:39+00:00"
   }
 ]
