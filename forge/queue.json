@@ -59,7 +59,7 @@
     "id": "q_f87945f712",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie GPS dich findet",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Wie weiß dein Handy, wo du gerade stehst?",
     "scenes": [
@@ -101,14 +101,15 @@
     ],
     "voiceover": "Dein Handy kennt deinen Standort auf wenige Meter genau. Der Trick: Satelliten im All senden ständig ihre Uhrzeit. Dein Handy misst, wie lange jedes Signal unterwegs war. Mal Lichtgeschwindigkeit ergibt daraus eine Entfernung. Ein Satellit heißt: Du liegst irgendwo auf einer Kugel. Mit mehreren Satelliten schneiden sich diese Kugeln, bis nur noch ein Punkt bleibt: du. Ein weiterer Satellit korrigiert die Uhr im Handy. Hättest du gedacht, dass dein Standort aus Zeitmessung entsteht?",
     "created": "2026-12-07T02:27:46+00:00",
-    "updated": "2026-12-07T02:39:45+00:00",
+    "updated": "2026-12-07T02:39:49+00:00",
     "outro": "Als Nächstes zeige ich, wie dein WLAN Daten durch die Luft schickt.",
     "auto": true,
     "handoff": "",
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-07T02:39:45+00:00"
-    }
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-07T02:39:49+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_f87945f712.mp4"
   }
 ]
