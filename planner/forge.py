@@ -141,7 +141,7 @@ def build_prompt(project, item, chat, titles=()):
     return "\n".join(x for x in lines if x is not None)
 
 
-def ask_claude(project, item, chat, titles=()):
+def ask_claude(project, item, chat, titles=(), retry=True):
     import anthropic
     client = anthropic.Anthropic()
     resp = client.messages.create(
@@ -154,7 +154,13 @@ def ask_claude(project, item, chat, titles=()):
     cost = resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
     if resp.stop_reason == "refusal":
         raise RuntimeError("Claude hat abgelehnt")
-    data = json.loads(next(b.text for b in resp.content if b.type == "text"))
+    try:
+        data = json.loads("".join(b.text for b in resp.content if b.type == "text"))
+    except ValueError:
+        if retry:   # abgeschnittene Antwort: einmal wiederholen
+            d2, c2 = ask_claude(project, item, chat, titles, retry=False)
+            return d2, cost + c2
+        raise RuntimeError(f"unvollständige Antwort (stop={resp.stop_reason})")
     return data, cost
 
 
@@ -177,12 +183,22 @@ def propose_styles(project, titles):
     lines = [f"Project: {project.get('name', '')}", f"Mode: {project.get('mode', 'content')}", f"Niche / topic: {project.get('niche') or '-'}",
              f"Product: {project.get('product') or '-'}", f"Current style: {project.get('style') or 'none'}",
              "Existing ideas: " + (" | ".join(titles[-15:]) or "none yet")]
-    resp = anthropic.Anthropic().messages.create(
-        model=MODEL, max_tokens=2000, system=STYLE_RULES,
-        output_config={"format": {"type": "json_schema", "schema": STYLE_SCHEMA}},
-        messages=[{"role": "user", "content": "\n".join(lines)}])
-    cost = resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
-    data = json.loads(next(b.text for b in resp.content if b.type == "text"))
+    cost, data, why = 0.0, None, ""
+    for attempt in range(2):   # Antwort kam schon abgeschnitten an: einmal wiederholen
+        resp = anthropic.Anthropic().messages.create(
+            model=MODEL, max_tokens=4000, system=STYLE_RULES,
+            output_config={"format": {"type": "json_schema", "schema": STYLE_SCHEMA}},
+            messages=[{"role": "user", "content": "\n".join(lines)}])
+        cost += resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
+        txt = "".join(b.text for b in resp.content if b.type == "text")
+        try:
+            data = json.loads(txt)
+            if data.get("options"): break
+            why = "leere Antwort"
+        except ValueError:
+            why = f"unvollständige Antwort (stop={resp.stop_reason}, {len(txt)} Zeichen)"
+    if not data or not data.get("options"):
+        raise RuntimeError(why or "keine Antwort")
     opts = [{"name": o["name"].strip()[:40], "style": o["style"].strip()[:500],
              "colors": [c for c in o["colors"] if isinstance(c, str) and len(c) == 7 and c.startswith("#")][:3]} for o in data["options"]][:3]
     return opts, cost
