@@ -50,15 +50,20 @@
     ],
     "voiceover": "Dein Finger ist ein Stromleiter, und dein Handy weiß das ganz genau. Unter dem Glas liegt ein feines Gitter aus durchsichtigen Leiterbahnen, in Zeilen und Spalten. An jeder Kreuzung speichert ein kleiner Kondensator eine Ladung. Kommt dein Finger nah, fließt ein Teil dieser Ladung in deinen Körper ab. Der Controller misst diese Veränderung an jedem einzelnen Punkt. Die stärkste Veränderung zeigt, wo du berührst, und die Position wird genau berechnet. Weil jeder Punkt einzeln gemessen wird, funktionieren auch zwei Finger gleichzeitig. Das Gitter wird ständig neu gescannt. Wusstest du, dass dein Finger Teil eines Stromkreises ist?",
     "created": "2026-12-07T03:34:48+00:00",
-    "updated": "2026-12-07T03:47:11+00:00",
+    "updated": "2026-12-07T04:09:03.468Z",
     "outro": "Nächste Folge: Warum Wassertropfen dein Display durcheinanderbringen können.",
     "auto": true,
-    "handoff": "",
+    "handoff": "S4",
     "render": {
       "stage": "done",
       "pct": 100,
       "at": "2026-12-07T03:47:11+00:00"
     },
-    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_64c4ecd3e5.mp4"
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/forge_q_64c4ecd3e5.mp4",
+    "posted": {
+      "acc": "S4",
+      "label": "T4",
+      "at": "2026-12-07T04:09:03.468Z"
+    }
   }
 ]
