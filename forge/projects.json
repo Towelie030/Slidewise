@@ -23,8 +23,11 @@
       "claim": true,
       "claim_text": "@techhow_"
     },
-    "updated": "2026-12-07T04:48:43.430Z",
-    "times": [],
+    "updated": "2026-12-07T05:17:55.725Z",
+    "times": [
+      "10:00",
+      "12:00"
+    ],
     "bot_on": false,
     "gen_req": {
       "id": "g_mxcsipieyal2",
