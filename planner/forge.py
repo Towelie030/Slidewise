@@ -12,7 +12,7 @@ Sonst werden Hook, Szenen, Voiceover gefüllt und der Status ist "review": hier 
 Erledigte Slots/Anfragen stehen in forge/runs.json (projects.json wird vom Planer nie geschrieben).
 Alle Kosten zählen ins Daily Limit (forge/settings.json → spent).
 """
-import json
+import json, re
 import os
 import sys
 from datetime import datetime, timedelta, timezone
@@ -184,19 +184,21 @@ def propose_styles(project, titles):
              f"Product: {project.get('product') or '-'}", f"Current style: {project.get('style') or 'none'}",
              "Existing ideas: " + (" | ".join(titles[-15:]) or "none yet")]
     cost, data, why = 0.0, None, ""
-    for attempt in range(2):   # Antwort kam schon abgeschnitten an: einmal wiederholen
+    ask = "\n".join(lines) + '\n\nReply with ONLY a JSON object, no markdown: {"options":[{"name":"...","style":"...","colors":["#rrggbb","#rrggbb","#rrggbb"]}, x3]}'
+    for attempt in range(3):   # ohne striktes Schema (das lieferte abgeschnittene Antworten), bis zu 3 Versuche
         resp = anthropic.Anthropic().messages.create(
             model=MODEL, max_tokens=4000, system=STYLE_RULES,
-            output_config={"format": {"type": "json_schema", "schema": STYLE_SCHEMA}},
-            messages=[{"role": "user", "content": "\n".join(lines)}])
+            messages=[{"role": "user", "content": ask}])
         cost += resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
         txt = "".join(b.text for b in resp.content if b.type == "text")
+        m = re.search(r"\{.*\}", txt, re.S)
         try:
-            data = json.loads(txt)
-            if data.get("options"): break
-            why = "leere Antwort"
+            data = json.loads(m.group(0)) if m else None
+            if data and data.get("options"): break
+            why = f"leere Antwort (stop={resp.stop_reason}, {len(txt)} Zeichen)"
         except ValueError:
-            why = f"unvollständige Antwort (stop={resp.stop_reason}, {len(txt)} Zeichen)"
+            why = f"unlesbare Antwort (stop={resp.stop_reason}, {len(txt)} Zeichen)"
+        data = None
     if not data or not data.get("options"):
         raise RuntimeError(why or "keine Antwort")
     opts = [{"name": o["name"].strip()[:40], "style": o["style"].strip()[:500],
@@ -287,10 +289,13 @@ def main():
                 opts, cost = propose_styles(p, titles0)
             except Exception as e:
                 status["problems"].append({"type": "error", "text": f"Style-Vorschläge für „{p.get('name')}“: {e}"[:300]})
+                styles.setdefault(p["id"], {})["req"] = p["style_req"]["id"]   # Anfrage abschließen (kein Dauer-Retry)
+                styles[p["id"]]["error"] = str(e)[:200]; styles[p["id"]].pop("options", None)
+                write("styles.json", styles)
                 continue
             spent[today] = round(spent.get(today, 0) + cost, 4)
             styles.setdefault(p["id"], {})["options"] = opts
-            styles[p["id"]]["req"] = p["style_req"]["id"]
+            styles[p["id"]]["req"] = p["style_req"]["id"]; styles[p["id"]].pop("error", None)
             write("styles.json", styles)
             settings_changed = True
             print(f"{p.get('name')}: 3 Style-Vorschläge ({cost:.3f} $)")
