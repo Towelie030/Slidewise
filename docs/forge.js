@@ -229,8 +229,8 @@ function fProjectModal(id) {
         <div class="field"><label>Mode</label><div class="seg" id="fMode"><button type="button" data-m="content" class="${p.mode !== "ad" ? "on" : ""}">Content</button><button type="button" data-m="ad" class="${p.mode === "ad" ? "on" : ""}">Ad</button></div>
           <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
       <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
-        <div class="field"><label>Animations-Look</label><select class="input" name="look" id="fLookSel">${(FG.looks || []).map(l => `<option value="${esc(l.id)}" ${(p.look || "flat-motion") === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
-          ${id ? `<button type="button" class="btn sm" style="margin-top:6px" data-f="lookprev" data-p="${esc(id)}">${icon("spark")}Vorschau erzeugen</button>` : `<div class="hint">Die Vorschau gibt es, sobald das Project gespeichert ist.</div>`}
+        <div class="field"><label>Animations-Look ${p.look_locked ? "🔒" : ""}</label><select class="input" name="look" id="fLookSel" ${p.look_locked || fLookBusy(p) ? "disabled" : ""}>${(FG.looks || []).map(l => `<option value="${esc(l.id)}" ${(p.look || "flat-motion") === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
+          ${id ? "" : `<div class="hint">Die Vorschau gibt es, sobald das Project gespeichert ist.</div>`}
           <div id="fLookPrev" data-p="${esc(id || "")}">${id ? fLookPrevHtml(id) : ""}</div></div></div>
       <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
           <div id="fTimes">${(p.times || []).filter(fValidT).sort().map(fTimeRow).join("")}</div>
@@ -382,7 +382,7 @@ document.addEventListener("submit", async e => {
   await busy(btn, async () => {
     if (form.id === "fProjForm") {
       const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
-      const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: String(fd.get("look") || "flat-motion"), style: "",
+      const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: (id && fProj(id)?.look_locked) ? fProj(id).look : String(fd.get("look") || fProj(id)?.look || "flat-motion"), style: "",
         times: fd.getAll("tm").map(x => String(x)).filter(fValidT).sort().slice(0, 12), color: fd.get("color") || FCOLORS[0],
         accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: "English",
         product: String(fd.get("product") || "").trim()};
@@ -607,6 +607,10 @@ document.addEventListener("click", e => {
   if (f === "gennow") return fGenModal(el.dataset.p);
   if (f === "gengo") return fGenGo(el);
   if (f === "lookprev") return fLookPrev(el);
+  if (f === "lookok") return fLookDecide(el, true);
+  if (f === "lookno") return fLookDecide(el, false);
+  if (f === "lookunlock") return fLookUnlock(el.dataset.p, +el.dataset.s || 1);
+  if (f === "lookunlockgo") return fLookUnlockGo(el);
   if (f === "wmdel") { const W = FG.wmEdit; W.file = ""; W.newFile = null; W.url = null; const host = $("#fWmDrop").closest(".field"); host.outerHTML = fWmEditor({}, $("#fProjForm").dataset.id); return fWmPreview(); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) forgePoll(); });
@@ -631,24 +635,59 @@ function fGenModal(pid) {
   $("#modal").classList.add("on");
 }
 const fLookWaiting = p => p.preview_req && Date.now() - new Date(p.preview_req.at).getTime() < 8 * 60 * 1000 && FG.styles?.[p.id]?.preview_req !== p.preview_req.id;
+const fLookBusy = p => !!p.preview_req && !p.look_locked && (fLookWaiting(p) || (FG.styles?.[p.id]?.preview_req === p.preview_req.id && !FG.styles[p.id].error));   // Vorschau läuft oder liegt zur Entscheidung vor
 function fLookPrevHtml(pid) {
   const p = fProj(pid), S = FG.styles?.[pid] || {}; if (!p) return "";
-  if (fLookWaiting(p)) return `<div class="hint" style="margin-top:8px">Vorschau wird erzeugt … etwa 1 Minute. Du bekommst einen Hinweis.</div>`;
-  if (S.preview_req && S.preview_req === p.preview_req?.id) {
-    if (S.error) return `<div class="hint" style="margin-top:8px;color:#ff8a8a">${esc(S.error)}</div>`;
-    const lk = (FG.looks || []).find(l => l.id === S.look);
-    return `<div class="fsty" style="margin-top:8px;max-width:210px"><img class="fsty-i" src="${esc(S.img)}" alt=""><b>${esc(lk?.name || S.look)}</b></div>`;
+  const lkName = id => (FG.looks || []).find(l => l.id === id)?.name || id;
+  if (p.look_locked) return `<div class="hint" style="margin-top:8px">🔒 Gewählter Look: <b>${esc(lkName(p.look))}</b>. Gilt für alle Videos.</div>
+    <button type="button" class="btn sm" style="margin-top:6px" data-f="lookunlock" data-p="${esc(pid)}" data-s="1">Look entsperren …</button>`;
+  const btn = `<button type="button" class="btn sm" style="margin-top:6px" data-f="lookprev" data-p="${esc(pid)}" ${fLookBusy(p) ? "disabled" : ""}>${icon("spark")}Vorschau erzeugen</button>`;
+  if (!p.preview_req) return btn;
+  if (fLookWaiting(p)) return btn + `<div class="hint" style="margin-top:8px">Vorschau wird erzeugt … etwa 1 Minute. Du bekommst einen Hinweis.</div>`;
+  if (S.preview_req === p.preview_req.id) {
+    if (S.error) return `<div class="hint" style="margin:8px 0;color:#ff8a8a">${esc(S.error)}</div><button type="button" class="btn sm" data-f="lookno" data-p="${esc(pid)}">Nochmal versuchen</button>`;
+    return btn + `<div class="fsty" style="margin-top:8px;max-width:210px"><img class="fsty-i" src="${esc(S.img)}" alt=""><b>${esc(lkName(S.look))}</b>
+      <div style="display:flex;gap:6px"><button type="button" class="btn accent sm" data-f="lookok" data-p="${esc(pid)}">${icon("check")}Nehmen</button><button type="button" class="btn sm" data-f="lookno" data-p="${esc(pid)}">Ablehnen</button></div></div>`;
   }
-  return "";
+  return btn + `<div class="hint" style="margin-top:8px">Die Vorschau hängt noch. Sie erscheint hier, sobald sie fertig ist.</div>`;
+}
+function fLookDecide(btn, ok) {
+  const p = fProj(btn.dataset.p); if (!p) return;
+  return busy(btn, async () => {
+    const old = [p.preview_req, p.look, p.look_locked], S = FG.styles?.[p.id] || {};
+    if (ok) { p.look = S.look || p.look; p.look_locked = true; } else p.preview_req = null;
+    p.updated = fNow();
+    try { await forgeSave(["projects"], `${ok ? "Look gewählt" : "Look abgelehnt"}: ${p.name}`); } catch (err) { [p.preview_req, p.look, p.look_locked] = old; throw err; }
+    toast(ok ? "Look ist gewählt und gesperrt." : "Abgelehnt. Du kannst eine neue Vorschau erzeugen.");
+    const lp = $("#fLookPrev"); if (lp) lp.innerHTML = fLookPrevHtml(p.id); const sel = $("#fLookSel"); if (sel) { sel.disabled = !!p.look_locked; sel.value = p.look || "flat-motion"; }
+  });
+}
+function fLookUnlock(pid, step) {
+  const p = fProj(pid); if (!p) return;
+  $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Look entsperren (${step}/2)</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
+    <div class="mb"><p style="margin:0 0 6px">${step === 1 ? `Soll der Look von <b>${esc(p.name)}</b> wirklich wieder geändert werden können?` : `Letzte Bestätigung: Bereits fertige Videos bleiben, neue Videos bekommen dann den nächsten Look.`}</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" data-a="mclose">Abbrechen</button>${step === 1
+        ? `<button class="btn accent" data-f="lookunlock" data-p="${esc(pid)}" data-s="2">Weiter</button>`
+        : `<button class="btn danger" data-f="lookunlockgo" data-p="${esc(pid)}">${icon("check")}Ja, entsperren</button>`}</div></div></div>`;
+  $("#modal").classList.add("on");
+}
+function fLookUnlockGo(btn) {
+  const p = fProj(btn.dataset.p); if (!p) return;
+  return busy(btn, async () => {
+    const old = [p.look_locked, p.preview_req]; p.look_locked = false; p.preview_req = null; p.updated = fNow();
+    try { await forgeSave(["projects"], `Look entsperrt: ${p.name}`); } catch (err) { [p.look_locked, p.preview_req] = old; throw err; }
+    toast("Look ist entsperrt."); closeModal(); render();
+  });
 }
 function fLookPrev(btn) {
   const p = fProj(btn.dataset.p); if (!p) return;
+  if (fLookBusy(p) || p.look_locked) return;
   const look = $("#fLookSel")?.value || p.look || "flat-motion";
   return busy(btn, async () => {
     try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
     const old = [p.preview_req, p.look]; p.look = look; p.preview_req = {id: fid("s_"), at: fNow(), look}; p.updated = fNow();
     try { await forgeSave(["projects"], `Look-Vorschau: ${p.name}, ${look}`); } catch (err) { [p.preview_req, p.look] = old; throw err; }
-    const lp = $("#fLookPrev"); if (lp) lp.innerHTML = fLookPrevHtml(p.id); forgeSoon();
+    const lp = $("#fLookPrev"); if (lp) lp.innerHTML = fLookPrevHtml(p.id); const sel = $("#fLookSel"); if (sel) sel.disabled = true; forgeSoon();
   });
 }
 const fWaitingGen = p => p.gen_req && Date.now() - new Date(p.gen_req.at).getTime() < 5 * 60 * 1000;
