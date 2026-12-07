@@ -224,13 +224,84 @@
   {
     "id": "q_8f59ad194d",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie kontaktloses Bezahlen per NFC funktioniert, obwohl die Karte keine Batterie hat",
+    "title": "Bezahlen ohne Batterie: So funktioniert NFC",
+    "status": "review",
+    "teaser": true,
+    "hook": "Deine Karte hat keine Batterie – und bezahlt trotzdem. Wie?",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. A white card terminal with a dark screen and a small green light sits on a pale counter in the lower middle. A rounded bank card in teal hovers above it, bobbing gently. Beside the card a small battery icon with a red cross pulses in and out. The camera starts wide, then slowly pushes in on the card. At the end the card descends to a few centimeters above the terminal and the green light blinks once. Soft shadow under the card shrinks as it lowers. Tiny sparkles drift in the background.",
+        "text": "Keine Batterie?",
+        "weight": 2
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. The bank card is shown as a cutaway block: the top plastic layer lifts away and floats up, revealing the inside. A thin copper-colored coil of rectangular loops runs along the card edge, drawn as a flat spiral band. A tiny square gold chip sits in the middle, connected to the coil ends by two short lines. The camera slowly orbits a little and pushes in on the chip. The coil glows softly one loop after another, and the chip pulses faintly gray, clearly without power. Small dust particles float around.",
+        "text": "Im Rand steckt eine Spule",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. The terminal is shown as a cutaway block with a flat copper coil inside its top surface. The coil lights up orange, and concentric translucent ring-shaped field lines rise from it and spread upward like soft rounded arches. They expand outward in slow pulses, swelling and shrinking rhythmically. The bank card hovers above, still dark. Arrows beside the field lines flip direction every second to show that the field alternates. The camera pans slowly from the terminal coil up to the card. Light particles ride along the field lines.",
+        "text": "Das Terminal funkt ein Magnetfeld",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. The card now sits inside the field lines, shown as a cutaway with its copper coil. The field lines pass through the loops of the card coil. Small glowing yellow dots, representing electric current, start to circulate around the loops, first sparse, then dense. They stream into the gold chip, which switches from gray to bright yellow with a soft glow ring. A small lightning bolt icon pops above the chip. The camera pushes in slowly on the chip lighting up. A thin side-by-side ghost of a wireless charger pad appears briefly in the background and fades out.",
+        "text": "Das Feld erzeugt Strom",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. In the center a smooth sine wave floats as a glowing ribbon over an isometric grid floor, oscillating quickly. A ticking stopwatch-shaped dial on the left spins fast with a blur of tick marks. On the right a stack of many tiny identical wave cycles multiplies and flows toward the viewer, showing millions of cycles per second. Small coil icons at both ends of the wave pulse in sync with it. The camera slowly pulls back. Gentle light particles move along the ribbon from left to right.",
+        "text": "13,56 Megahertz",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. The terminal sits on the counter with field arches above it. A ruler with simple tick marks stands beside it showing a few centimeters. The card starts close and the chip glows bright yellow. Then the card slowly lifts away along the ruler; the field arches become fainter and thinner, the chip glow dims to gray, and the green terminal light goes out. The card returns down and everything relights. The camera holds a medium side view with a slight push-in. Soft shadow of the card moves on the counter.",
+        "text": "Nur wenige Zentimeter",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. Both coils face each other, the terminal coil below in orange and the card coil above in teal, with field arches between them. The chip toggles a small switch icon on and off in a pattern of short and long blinks. Each blink makes the card coil flash and creates a tiny ripple in the field arches that travels down to the terminal coil. At the terminal a small sensor symbol reads the ripple pattern and turns it into a row of small squares, a binary bit strip, marching to a mini screen. The camera slowly pans between card and terminal, and the ripples are repeated rhythmically.",
+        "text": "Antwort durch Belastung des Felds",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. A cutaway of the chip becomes a small steel safe at the center with a key symbol locked inside. A one-time code, drawn as a small stack of colorful tiles with glyph shapes, is produced by a little gear mechanism inside the safe and slides out through a slot toward the terminal. The key symbol never leaves the safe, shown by a dashed line from the key that stops at the safe wall with a lock icon. The camera pushes in slowly on the slot, with a soft glow on the safe door and drifting particles.",
+        "text": "Der Schlüssel bleibt im Chip",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. Three payment moments are lined up diagonally along the isometric floor as three terminals, each receiving a different colored code tile: blue, pink, green. A small counter with a flipping number sits on the card and increases by one at each step. A shadowy hooded silhouette of a generic thief figure, simplified geometric, holds a copy of the blue tile in front of the third terminal. The terminal rejects it with a red cross and a small shake. The camera pans along the line from left to right, ending with a slow push-in on the red cross. Gentle particles glow around each tile.",
+        "text": "Jeder Code gilt nur einmal",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. A smartphone with a visible rounded screen, bezel and side buttons stands upright on the isometric floor, showing a simple wallet app with a card graphic and a checkmark. It hovers toward the terminal. Between them the same field arches pulse. From the phone a stand-in token, a small tile labeled with dots instead of digits, replaces the real card number, which stays locked in a small safe icon on the phone screen. The camera does a slow orbit, ending on the terminal's green light blinking and a checkmark popping up.",
+        "text": "Beim Handy ersetzt ein Token die Kartennummer",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth blue-to-violet gradient background. The full scene recaps in one composition: the terminal with field arches, the card with its copper coil and glowing chip, and the code tile sliding between them. The card gently bobs. A large floating question mark made of soft geometric blocks rises above the scene and rotates slowly. Around it several small icons appear one by one in a circle: a GPS pin, a lock, a camera lens, a Wi-Fi symbol, representing possible next topics. The camera slowly pulls back as the background gradient shifts to a lighter shade, with gentle sparkles in the air.",
+        "text": "Was soll ich dir erklären?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Deine Bankkarte hat keine Batterie – und bezahlt trotzdem. Wie geht das? Der Trick steckt im Kartenrand: eine hauchdünne Kupferspule. Auch das Terminal hat eine Spule, und die erzeugt ein magnetisches Wechselfeld. Kommt die Karte näher, wird in ihrer Spule Strom induziert – genau wie beim kabellosen Laden. Das reicht, um den Chip kurz aufzuwecken. Das Feld schwingt mit dreizehn Komma fünf sechs Megahertz, reicht aber nur wenige Zentimeter weit. Zum Antworten belastet der Chip seine Spule im Takt der Daten, und das Terminal spürt dieses Muster. Dein Geheimschlüssel verlässt den Chip nie. Er schickt nur einen Einmalcode, der für genau diese Zahlung gilt. Abgefangen bringt er nichts. Und beim Handy steht sogar nur ein Ersatzwert statt deiner Kartennummer. Verrückt, oder? Welche Alltagstechnik soll ich dir als Nächstes erklären?",
+    "created": "2026-12-07T04:49:39+00:00",
+    "updated": "2026-12-07T06:49:39+00:00",
+    "outro": "Als Nächstes: Wie GPS dich findet, ohne dass dein Handy etwas nach oben sendet.",
+    "auto": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_14ee0b2316",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie GPS im Smartphone deinen Standort bestimmt, obwohl das Handy nichts an die Satelliten sendet",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-07T04:49:39+00:00",
-    "updated": "2026-12-07T04:49:39+00:00"
+    "created": "2026-12-07T06:49:39+00:00",
+    "updated": "2026-12-07T06:49:39+00:00"
   }
 ]
