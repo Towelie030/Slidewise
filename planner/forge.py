@@ -72,15 +72,15 @@ Rules:
   scene's "visual" and copy it unchanged into "style". For a typography look the visuals are only abstract gradient backgrounds; the on-screen text carries the story.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
-- 5 to 8 scenes. Plan the whole video first: hook, build-up with one new idea per scene, payoff, closing question.
+- 6 to 9 scenes. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
   Each scene has:
-  "visual" = what the viewer SEES in this scene, 40-80 words, written for a motion designer who builds it from code (shapes,
+  "visual" = what the viewer SEES in this scene, 90-150 words, in detail: the objects and their exact arrangement (foreground, middle, background), colours, sizes, the sequence of movements with rough timing (what appears first, what follows, what changes at the end), camera move (push-in, pan, parallax), and secondary motion (particles, glow, pulses, small loops) that keeps every second alive; written for a motion designer who builds it from code (shapes,
     SVG icons, diagrams, charts, simple characters, typography) and animates it: name the objects, how they move and change over
     the scene, composition for a vertical frame, colours. Stay inside the locked look in every scene. No photos, no real people,
     no text inside the visual (the on-screen text is separate).
   "text" = short on-screen text (max ~6 words, may be empty).
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
-- Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 20-40 seconds unless told otherwise.
+- Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 30-50 seconds unless told otherwise. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff.
 - End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
 - "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition.
 - No invented facts or numbers. If the topic needs current facts you cannot know, keep it general or ask.

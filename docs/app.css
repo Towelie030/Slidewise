@@ -997,3 +997,9 @@ body.forge .stat.feature::after{background:radial-gradient(circle,rgba(255,176,3
 .fsty-c{display:flex;gap:6px}.fsty-c i{width:34px;height:34px;border-radius:50%;border:3px solid #1d1530}
 
 .fsty-i{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#111}
+
+.fvoices{display:flex;flex-direction:column;gap:4px;max-height:210px;overflow:auto;padding:2px}
+.fv{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;background:var(--chip);cursor:pointer;border:2px solid transparent}
+.fv:has(input:checked){border-color:var(--accent,#3d7bf0);background:var(--card)}
+.fv input{display:none}.fvn{font-weight:600;font-size:13px;min-width:92px}.fvn i{font-style:normal;color:var(--muted)}
+.fvd{flex:1;font-size:12px;color:var(--muted)}

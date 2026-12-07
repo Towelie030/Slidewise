@@ -249,7 +249,7 @@ function fProjectModal(id) {
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
           <div class="hint">z. B. dreimal 08:00 oder 10:00, 12:00, 14:00. Zu jeder Zeit nimmt der Bot die älteste Idea von dir, sonst erfindet Claude selbst eine. Ohne Zeiten startest du Videos per Button.</div></div>
         <div class="field"><label>Farbe</label><div class="fcolors">${FCOLORS.map(c => `<label><input type="radio" name="color" value="${c}" ${p.color === c ? "checked" : ""}><i style="background:${c}"></i></label>`).join("")}</div></div></div>
-      <div class="row2"><div class="field"><label>Stimme</label><div class="seg" id="fVoice"><button type="button" data-v="f" class="${p.voice !== "m" ? "on" : ""}">Weiblich</button><button type="button" data-v="m" class="${p.voice === "m" ? "on" : ""}">Männlich</button></div></div>
+      <div class="row2"><div class="field"><label>Stimme <span class="hint">(▶ zum Anhören)</span></label><div id="fVoiceBox" data-sel="${esc(p.voice_id || "")}" data-old="${esc(p.voice || "")}">${fVoiceHtml(p.lang, p.voice_id, p.voice)}</div></div>
         <div class="field"><label>Sprache</label><div class="seg" id="fLang"><button type="button" data-l="English" class="${!/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">English</button><button type="button" data-l="Deutsch" class="${/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">Deutsch</button></div>
           <div class="hint">Gilt für Script, Stimme und Untertitel dieses Projects.</div></div></div>
       <div class="field fad-only"><label>Produkt</label><input class="input" name="product" value="${esc(p.product || "")}" placeholder="z. B. Magnetic phone holder"><div class="hint">Wofür die Ad-Stories werben. Kann auch später rein.</div></div>
@@ -385,9 +385,26 @@ document.addEventListener("click", e => {
     });
   }
 });
-document.addEventListener("click", e => {   // Stimme / Sprache im Project-Fenster
-  const b = e.target.closest("#fVoice button, #fLang button"); if (!b) return;
+
+const FV = {list: null, audio: null};   // Stimmen-Katalog (voices.json) und laufende Hörprobe
+fetch("voices.json", {cache: "no-store"}).then(r => r.json()).then(j => { FV.list = j.voices; const bx = $("#fVoiceBox"); if (bx) bx.innerHTML = fVoiceHtml($("#fLang .on")?.dataset.l, bx.dataset.sel, bx.dataset.old); }).catch(() => {});
+function fVoiceHtml(lang, sel, old) {
+  if (!FV.list) return '<div class="hint">Stimmen werden geladen …</div>';
+  const l = /^(de|ger)/i.test(lang || "") ? "de" : "en", list = FV.list.filter(v => v.lang === l);
+  const cur = list.some(v => v.id === sel) ? sel : (list.find(v => v.gender === (old === "m" ? "m" : "f")) || list[0]).id;
+  return `<div class="fvoices">${list.map(v => `<label class="fv"><input type="radio" name="vid" value="${esc(v.id)}" data-g="${v.gender}" ${v.id === cur ? "checked" : ""}><span class="fvn">${esc(v.label)} <i>${v.gender === "m" ? "♂" : "♀"}</i></span><span class="fvd">${esc(v.note || "")}</span><button type="button" class="btn sm" data-vplay="${esc(v.id)}" title="Anhören">▶</button></label>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {   // Sprache im Project-Fenster
+  const b = e.target.closest("#fLang button"); if (!b) return;
   b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  const bx = $("#fVoiceBox"); if (bx) bx.innerHTML = fVoiceHtml($("#fLang .on")?.dataset.l, "", bx.dataset.old);
+});
+document.addEventListener("click", e => {   // Hörprobe abspielen
+  const b = e.target.closest("[data-vplay]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  if (FV.audio) { FV.audio.pause(); FV.audio = null; }
+  const a = new Audio(`voices/${b.dataset.vplay}.mp3`); FV.audio = a;
+  a.onerror = () => toast("Hörprobe noch nicht vorhanden. Sie wird nach dem ersten Lauf von „Voice samples“ ergänzt.", true);
+  a.play().catch(() => {});
 });
 document.addEventListener("click", e => {   // Mode-Umschalter im Project-Fenster
   const b = e.target.closest("#fMode button"); if (!b) return;
@@ -404,7 +421,7 @@ document.addEventListener("submit", async e => {
       const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
       const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: (id && fProj(id)?.look_locked) ? fProj(id).look : String(fd.get("look") || fProj(id)?.look || "flat-motion"), style: "",
         times: fd.getAll("tm").map(x => String(x)).filter(fValidT).sort().slice(0, 12), color: fd.get("color") || FCOLORS[0],
-        accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: $("#fLang .on")?.dataset.l || "English", voice: $("#fVoice .on")?.dataset.v || "f",
+        accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: $("#fLang .on")?.dataset.l || "English", voice: ($("#fVoiceBox [name=vid]:checked")?.dataset.g) || "f", voice_id: $("#fVoiceBox [name=vid]:checked")?.value || "",
         product: String(fd.get("product") || "").trim()};
       if (!id) data.bot_on = false; if (!data.times.length) data.bot_on = false;
       const pid = id || fid("p_"), W = FG.wmEdit, extra = [];

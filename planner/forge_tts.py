@@ -35,6 +35,23 @@ VOICES = {("en", "f"): "af_heart", ("en", "m"): "am_michael",
 _PIPE = {}
 
 
+def catalog():
+    """Stimmen-Katalog (docs/voices.json, derselbe wie in der Oberfläche): {id: {engine, lang, ...}}."""
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parent.parent / "docs" / "voices.json"
+    try: return {v["id"]: v for v in json.loads(f.read_text(encoding="utf-8"))["voices"]}
+    except Exception: return {}
+
+
+def resolve(lang, voice):
+    """voice = Stimmen-ID aus dem Katalog oder 'f'/'m' (alt). Gibt (Engine, Stimmenname) zurück."""
+    v = catalog().get(voice)
+    if v and v["lang"] == lang: return v["engine"], v["id"]
+    name = VOICES.get((lang, "m" if voice == "m" else "f")) or VOICES[("en", "f")]
+    return ("edge" if lang == "de" or "Neural" in name else "kokoro"), name
+
+
 def _kokoro(text, voice):
     import numpy as np
     from kokoro import KPipeline
@@ -74,9 +91,9 @@ def _edge(text, voice):
 
 
 def speak(text, lang="en", gender="f"):
-    """Spricht den Text. lang en/de, gender f/m. Gibt (Audio float32 @24k, Wörter [{w,start,end}]) zurück."""
-    voice = VOICES.get((lang, gender)) or VOICES[("en", "f")]
-    audio, toks = (_edge if lang == "de" else _kokoro)(text, voice)
+    """Spricht den Text. lang en/de, gender = Stimmen-ID oder f/m. Gibt (Audio float32 @24k, Wörter [{w,start,end}]) zurück."""
+    engine, voice = resolve(lang, gender)
+    audio, toks = (_edge if engine == "edge" else _kokoro)(text, voice)
     dur = len(audio) / SR
     return audio, (_align(text, toks) or _spread(text.split(), dur))
 

@@ -1,0 +1,44 @@
+name: Voice samples
+
+# Erzeugt die Hörproben für die Stimmenauswahl (docs/voices/*.mp3). Läuft, wenn docs/voices.json sich ändert.
+on:
+  push:
+    paths:
+      - "docs/voices.json"
+      - "planner/voice_samples.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voices
+  cancel-in-progress: false
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Werkzeuge installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q requests soundfile numpy edge-tts
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4"
+      - name: Proben erzeugen
+        working-directory: planner
+        run: python voice_samples.py
+      - name: Speichern
+        run: |
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
+          git add -A docs/voices
+          git diff --cached --quiet || git commit -m "Voice samples [skip ci]"
+          git pull --rebase -q -X theirs || true
+          git push || true

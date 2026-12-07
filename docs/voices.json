@@ -1,0 +1,160 @@
+{
+ "samples": {
+  "en": "Did you know your phone screen can feel your finger? Here is how it works, in just a few seconds.",
+  "de": "Wusstest du, dass dein Handy-Display deinen Finger spüren kann? So funktioniert es, in nur wenigen Sekunden."
+ },
+ "voices": [
+  {
+   "id": "en-US-AvaMultilingualNeural",
+   "label": "Ava",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "f",
+   "note": "warm, very natural"
+  },
+  {
+   "id": "en-US-EmmaMultilingualNeural",
+   "label": "Emma",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "f",
+   "note": "friendly, clear"
+  },
+  {
+   "id": "en-US-JennyNeural",
+   "label": "Jenny",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "f",
+   "note": "calm narrator"
+  },
+  {
+   "id": "en-US-AriaNeural",
+   "label": "Aria",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "f",
+   "note": "lively, expressive"
+  },
+  {
+   "id": "en-GB-SoniaNeural",
+   "label": "Sonia (UK)",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "f",
+   "note": "British, polished"
+  },
+  {
+   "id": "af_heart",
+   "label": "Heart",
+   "lang": "en",
+   "engine": "kokoro",
+   "gender": "f",
+   "note": "soft, current default"
+  },
+  {
+   "id": "af_bella",
+   "label": "Bella",
+   "lang": "en",
+   "engine": "kokoro",
+   "gender": "f",
+   "note": "bright"
+  },
+  {
+   "id": "en-US-AndrewMultilingualNeural",
+   "label": "Andrew",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "m",
+   "note": "warm, confident"
+  },
+  {
+   "id": "en-US-BrianMultilingualNeural",
+   "label": "Brian",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "m",
+   "note": "smooth narrator"
+  },
+  {
+   "id": "en-US-GuyNeural",
+   "label": "Guy",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "m",
+   "note": "deep, steady"
+  },
+  {
+   "id": "en-GB-RyanNeural",
+   "label": "Ryan (UK)",
+   "lang": "en",
+   "engine": "edge",
+   "gender": "m",
+   "note": "British, crisp"
+  },
+  {
+   "id": "am_michael",
+   "label": "Michael",
+   "lang": "en",
+   "engine": "kokoro",
+   "gender": "m",
+   "note": "current default"
+  },
+  {
+   "id": "bm_george",
+   "label": "George (UK)",
+   "lang": "en",
+   "engine": "kokoro",
+   "gender": "m",
+   "note": "British, calm"
+  },
+  {
+   "id": "de-DE-SeraphinaMultilingualNeural",
+   "label": "Seraphina",
+   "lang": "de",
+   "engine": "edge",
+   "gender": "f",
+   "note": "sehr natürlich"
+  },
+  {
+   "id": "de-DE-KatjaNeural",
+   "label": "Katja",
+   "lang": "de",
+   "engine": "edge",
+   "gender": "f",
+   "note": "klar, Standard"
+  },
+  {
+   "id": "de-DE-AmalaNeural",
+   "label": "Amala",
+   "lang": "de",
+   "engine": "edge",
+   "gender": "f",
+   "note": "weich"
+  },
+  {
+   "id": "de-DE-FlorianMultilingualNeural",
+   "label": "Florian",
+   "lang": "de",
+   "engine": "edge",
+   "gender": "m",
+   "note": "sehr natürlich"
+  },
+  {
+   "id": "de-DE-ConradNeural",
+   "label": "Conrad",
+   "lang": "de",
+   "engine": "edge",
+   "gender": "m",
+   "note": "ruhig, Standard"
+  },
+  {
+   "id": "de-DE-KillianNeural",
+   "label": "Killian",
+   "lang": "de",
+   "engine": "edge",
+   "gender": "m",
+   "note": "jung, kräftig"
+  }
+ ]
+}

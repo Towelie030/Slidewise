@@ -12,7 +12,7 @@ import forge_hf
 
 HFD = Path(__file__).resolve().parent / "hyperframes"
 MODEL = os.environ.get("CC_MODEL", "sonnet")
-MAX_TURNS = os.environ.get("CC_MAX_TURNS", "60")
+MAX_TURNS = os.environ.get("CC_MAX_TURNS", "80")
 
 BRIEF = """You are the animation director and motion designer for ONE short vertical video (1080x1920, 9:16, full frame, no borders or bars).
 Write the complete HyperFrames composition into ./index.html in this folder. It must look like a hand-made motion-graphics piece, not a slideshow.
@@ -32,6 +32,7 @@ Creative rules:
 - Watermark small and calm in the BOTTOM-LEFT corner (logo + text from plan), left 44px, about 150px above the bottom edge, about 55% opacity; it stays visible through the outro.
 - Everything deterministic (seeded randomness only), no Date.now / Math.random, no network.
 - Must contain animation in EVERY second; nothing static for more than ~1 s.
+- Richness: build each scene from 3 depth layers (background shapes drifting slowly, a mid layer with the main actors, foreground accents), add secondary motion (floating particles, glow pulses, subtle wobble loops, drawn-on lines, sparkles on key moments), camera moves per scene (slow push-in, pan, parallax), and animate the main idea step by step exactly as the scene's "visual" describes. Aim for polish: consistent easing (power3/back/elastic where fitting), staggered entrances, overlapping transitions, balanced composition, generous scale of the main subject.
 
 Process:
 1. Write index.html.
