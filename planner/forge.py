@@ -21,8 +21,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent / "forge"
-MODEL = "claude-haiku-5-5"      # günstig: Scripts brauchen kein großes Modell
-PRICE_IN, PRICE_OUT = 1.0 / 1e6, 5.0 / 1e6      # $ pro Token (Claude Haiku 5.5, grob)
+MODEL = "claude-sonnet-5-5"     # stärkeres Modell für Scripts und Szenenplanung (ANTHROPIC_API_KEY)
+PRICE_IN, PRICE_OUT = 3.0 / 1e6, 15.0 / 1e6     # $ pro Token (Claude Sonnet 5.5, grob)
 MAX_PER_RUN = 10
 SLOT_WINDOW = timedelta(minutes=45)   # ein Slot feuert nur kurz nach seiner Zeit, nie nachträglich
 
@@ -80,7 +80,11 @@ Rules:
     no text inside the visual (the on-screen text is separate).
   "text" = short on-screen text (max ~6 words, may be empty).
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
-- Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 30-50 seconds unless told otherwise. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff.
+- ANATOMY AND OBJECTS (strict): never show a body part in isolation. A finger always belongs to a whole, correctly drawn hand (five fingers, thumb, palm, wrist) that is visibly part of an arm or a person-shaped silhouette; describe how the hand moves and what it touches. A floating finger, a sausage-like finger or a disembodied limb is forbidden. Show real objects completely and with believable proportions (a phone has a screen, bezel, buttons).
+- DEVICES AND DISPLAYS: when the topic involves a phone, screen, app or display, show that display large and clearly in the scenes that explain it, with legible, simplified UI content that matches what the voiceover says at that moment. But do not keep the display on screen for the whole video: alternate with cutaway diagrams, cross-sections, close-ups and metaphors so the video stays varied.
+- EXPLAIN PRECISELY: each scene covers exactly one point and the visual shows that point step by step (cause -> effect), never decoration instead of explanation. The visuals must always make sense for what is being said; every moving element has a reason. No random shapes, no unrelated stock imagery.
+- NATURAL FLOW: scenes should feel like one coherent story with logical order and motivated transitions (what appears in one scene continues or answers the previous one), not a list of unrelated clips.
+- Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 30-50 seconds unless told otherwise. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff. Write exactly as a real person talks: contractions, varied sentence length, occasional rhetorical question, commas and dashes for natural pauses, no stiff or written-style phrases, no abbreviations or symbols (write numbers and units as words).
 - End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
 - "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition.
 - No invented facts or numbers. If the topic needs current facts you cannot know, keep it general or ask.

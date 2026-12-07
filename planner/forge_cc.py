@@ -34,6 +34,12 @@ Creative rules:
 - Must contain animation in EVERY second; nothing static for more than ~1 s.
 - Richness: build each scene from 3 depth layers (background shapes drifting slowly, a mid layer with the main actors, foreground accents), add secondary motion (floating particles, glow pulses, subtle wobble loops, drawn-on lines, sparkles on key moments), camera moves per scene (slow push-in, pan, parallax), and animate the main idea step by step exactly as the scene's "visual" describes. Add fine detail everywhere (small props, textures, secondary elements, labels that belong to the picture) so each scene looks dense and premium, and use a punchy zoom-in on a key detail in scenes where it adds drama (optional, not in every scene). Aim for polish: consistent easing (power3/back/elastic where fitting), staggered entrances, overlapping transitions, balanced composition, generous scale of the main subject.
 
+Sense and realism (most important):
+- The animation MUST make sense: every object, movement and transition exists to explain what the voiceover says at that moment (use plan.words timing to sync key events with the spoken words). Nothing decorative without meaning.
+- Anatomy: never draw a body part alone. A finger always belongs to a complete, well-proportioned hand (palm, five fingers, thumb, wrist) attached to an arm or character; build hands as clean SVG with proper joints, not blobs or sausages. If you cannot draw a hand convincingly, use a simple pointer/ripple/glow marker instead of a hand.
+- Devices: when the scene is about a phone/screen/app, draw the whole device with a large, readable display showing the relevant simplified UI, and zoom to it while it is explained; cut away to diagrams or close-ups in other scenes so it is not on screen all the time.
+- Follow the scene order and the scene "visual" description faithfully; keep the story logical and the transitions motivated.
+
 Process:
 1. Write index.html.
 2. Run `npx --no-install hyperframes check .` and fix every error.

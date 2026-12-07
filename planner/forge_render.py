@@ -130,7 +130,7 @@ def render_one(item, proj):
 
 
 def publish(item, proj, mp4):
-    """Release-Datei + Post-Ordner im Account. Das Hochladen zu TikTok übernimmt Slidewise (post.py)."""
+    """Release-Datei hochladen. Der Post-Button in der Oberfläche legt das Video in die Account-Queue (Slidewise lädt es dann hoch)."""
     iid, acc = item["id"], (proj.get("accounts") or {}).get("tt") or ""
     asset = f"forge_{iid}.mp4"
     repo = os.environ.get("GITHUB_REPOSITORY", "")
@@ -140,13 +140,7 @@ def publish(item, proj, mp4):
         if subprocess.run(["gh", "release", "view", "videos"], capture_output=True).returncode != 0:
             sh("gh", "release", "create", "videos", "--title", "Slidewise Videos", "--notes", "Ablage für Videos. Nicht löschen.", "--latest=false")
         sh("gh", "release", "upload", "videos", f"/tmp/{asset}", "--clobber")
-    handoff = ""
-    if re.fullmatch(r"S\d+", acc):
-        d = REPO / "docs" / acc / "posts" / iid
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "video.mp4.json").write_text(json.dumps({"url": url, "asset": asset, "type": "video/mp4", "size": mp4.stat().st_size}), encoding="utf-8")
-        (d / "text.txt").write_text(f"{item.get('title', '')}\n\n{item.get('hook', '')}".strip() + "\n", encoding="utf-8")
-        handoff = acc
+    handoff = ""   # Übergabe an die Account-Queue passiert erst per Post-Button in der Oberfläche
     return url, handoff
 
 

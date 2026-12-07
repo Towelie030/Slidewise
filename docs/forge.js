@@ -163,7 +163,7 @@ function fRow(q) {
     + `<button class="btn sm ghost danger" data-f="qdel" data-id="${esc(q.id)}">${icon("trash")}Löschen</button>`;
   return `<div class="frow"><span class="fdot" style="background:${esc(p?.color || "var(--accent)")}"></span>
     <div class="frow-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "Project gelöscht")} · ${p ? (p.mode === "ad" ? "Ad" : "Content") : ""}${q.hook ? " · " + esc(q.hook.slice(0, 70)) : ""}</span>${fProgBar(q)}</div>
-    ${q.handoff ? `<span class="pill ok" title="Geht nach dem Rendern in die Slidewise-Queue dieses Accounts">→ ${esc(q.handoff)}</span>` : ""}${q.hold ? `<span class="pill mute">Angehalten</span>` : ""}${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
+    ${q.handoff ? `<span class="pill ok" title="Ziel-Account. Nach dem Rendern legst du das Video per Post-Button in dessen Queue">→ ${esc(q.handoff)}</span>` : ""}${q.hold ? `<span class="pill mute">Angehalten</span>` : ""}${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
     <button class="btn icon ghost fchat-i ${fItemQuestion(q.id) ? "hot" : ""}" data-f="chat" data-id="${esc(q.id)}" title="Chat mit Claude zu dieser Idea">${icon("chat")}${(FG.chat[q.id] || []).length ? `<em>${FG.chat[q.id].length}</em>` : ""}</button><div class="frow-a">${acts}${ctl}</div></div>`;
 }
 
@@ -206,7 +206,7 @@ function fQueueView(reviewOnly) {
   const list = FG.queue.filter(q => f === "all" ? q.status !== "rejected" : q.status === f)
     .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || (b.updated || "").localeCompare(a.updated || ""));
   const chip = (k, t) => `<button data-f="filter" data-k="${k}" class="${f === k ? "on" : ""}">${t} <em>${k === "all" ? FG.queue.filter(q => q.status !== "rejected").length : FG.queue.filter(q => q.status === k).length}</em></button>`;
-  if (reviewOnly) return `<div class="hero"><div><h1>Review</h1><p>Hier stoppt alles. Approve schickt das Video in die Slidewise-Queue des verknüpften Accounts, Slidewise lädt zu dessen Zeiten hoch.</p></div><div class="spacer"></div></div>
+  if (reviewOnly) return `<div class="hero"><div><h1>Review</h1><p>Hier stoppt alles. Approve startet das Rendern. Das fertige Video legst du per Post-Button in die Queue des verknüpften Accounts, Slidewise lädt zu dessen Zeiten hoch.</p></div><div class="spacer"></div></div>
     <div class="panel">${list.map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
   return `<div class="hero"><div><h1>Queue</h1><p>Idea → Script → Review → Approved → Done. Nur was du approvest, wird später gerendert und gepostet.</p></div><div class="spacer"></div>
     <button class="btn accent" data-f="idea" ${FG.projects.length ? "" : "disabled title='Zuerst ein Project anlegen'"}>${icon("plus")}Neue Idea</button></div>
@@ -327,7 +327,7 @@ function fPlayModal(id) {
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>${esc(q.title || "Video")}</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
       <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p>
-      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
+      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">In der Queue von ${esc(q.posted.label || q.posted.acc)}</span>` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
   $("#modal").classList.add("on");
 }
 
@@ -406,6 +406,18 @@ document.addEventListener("click", e => {
   if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
   if (f === "addscene") { const box = $("#fScenes"); box.insertAdjacentHTML("beforeend", fSceneRow({}, box.children.length, false)); box.lastElementChild.querySelector("input").focus(); return; }
   if (f === "delscene") { const box = $("#fScenes"); if (box.children.length > 1) el.closest(".fscene").remove(); [...box.children].forEach((r, i) => r.querySelector(".fscene-n").textContent = i + 1); return; }
+  if (f === "vpost") {   // fertiges Video in die Slidewise-Queue des verbundenen Accounts legen (mit Bestätigung)
+    const q = fItem(id), acc = fProj(q?.project)?.accounts?.tt || "", lab = fHandoff(q) || acc;
+    if (!/^S\d+$/.test(acc)) { toast("Dieses Project hat keinen verbundenen TikTok-Account.", true); return; }
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("check") + `Sicher? In Queue von ${esc(lab)}`; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("check") + "Post"; }, 4000); return; }
+    return busy(el, async () => {
+      const asset = `forge_${id}.mp4`, url = `https://github.com/${SET.owner}/${SET.repo}/releases/download/videos/${asset}`, d = `docs/${acc}/posts/${id}`;
+      const files = [{path: `${d}/video.mp4.json`, b64: textToB64(JSON.stringify({url, asset, type: "video/mp4"}))},
+                     {path: `${d}/text.txt`, b64: textToB64(`${q.title || ""}\n\n${q.hook || ""}`.trim() + "\n")}];
+      q.posted = {acc, label: lab, at: fNow()}; q.handoff = acc; q.updated = fNow();
+      await forgeSave(["queue"], `Post: ${q.title} → ${acc}`, files); toast(`In der Queue von ${lab}. Slidewise lädt zu den Zeiten des Accounts hoch.`); closeModal(); render();
+    });
+  }
   if (f === "vdel") {   // fertiges Video löschen: Datei im Release, ggf. Post-Ordner im Account und der Eintrag
     if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + "Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Video löschen"; }, 3000); return; }
     return busy(el, async () => {
@@ -413,7 +425,7 @@ document.addEventListener("click", e => {
       try { const rel = await gh(`${R()}/releases/tags/videos`), a = (rel.assets || []).find(x => x.name === `forge_${id}.mp4`); if (a) await gh(`${R()}/releases/assets/${a.id}`, {method: "DELETE"}); }
       catch (err) { if (err.status !== 404) throw err; }
       let files = [];
-      if (/^S\d+$/.test(q.handoff || "")) { try { files = (await gh(`${R()}/contents/docs/${q.handoff}/posts/${id}?ref=${ST.branch}`)).map(x => ({path: x.path, del: true})); } catch (err) { if (err.status !== 404) throw err; } }
+      const hacc = q.posted?.acc || q.handoff || ""; if (/^S\d+$/.test(hacc)) { try { files = (await gh(`${R()}/contents/docs/${hacc}/posts/${id}?ref=${ST.branch}`)).map(x => ({path: x.path, del: true})); } catch (err) { if (err.status !== 404) throw err; } }
       FG.deleted.add(id); delete FG.chat[id]; FG.queue = FG.queue.filter(x => x.id !== id);
       await forgeSave(["queue"], `Video gelöscht: ${q.title}`, files); toast("Video gelöscht."); closeModal(); render();
     });
@@ -429,6 +441,10 @@ document.addEventListener("click", e => {
   }
 });
 
+function stopSounds() { if (FV.audio) { FV.audio.pause(); FV.audio = null; } document.querySelectorAll("audio,video").forEach(m => { try { m.pause(); } catch {} }); }
+document.addEventListener("click", e => { if (e.target.closest('[data-f="view"],[data-a="view"],[data-a="tab"],[data-a="forge"],[data-a="mclose"],.fnav button,.tabs button')) stopSounds(); }, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopSounds(); });
+window.addEventListener("pagehide", stopSounds);
 const FV = {list: null, audio: null};   // Stimmen-Katalog (voices.json) und laufende Hörprobe
 fetch("voices.json", {cache: "no-store"}).then(r => r.json()).then(j => { FV.list = j.voices; const bx = $("#fVoiceBox"); if (bx) bx.innerHTML = fVoiceHtml($("#fLang .on")?.dataset.l, bx.dataset.sel, bx.dataset.old); }).catch(() => {});
 function fVoiceHtml(lang, sel, old) {

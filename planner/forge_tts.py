@@ -59,9 +59,16 @@ def _eleven(text, voice):
     import requests
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key: raise RuntimeError("ELEVENLABS_API_KEY fehlt (GitHub-Secret setzen)")
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
-                      params={"output_format": "mp3_44100_128"}, headers={"xi-api-key": key},
-                      json={"text": text, "model_id": "eleven_multilingual_v2"}, timeout=180)
+    # Natürlicher: zuerst Eleven v3 (ausdrucksstark), sonst Multilingual v2 mit lockeren Einstellungen (niedrige Stability, mehr Style)
+    tries = [("eleven_v3", {"stability": 0.5, "similarity_boost": 0.8, "style": 0.4, "use_speaker_boost": True}),
+             ("eleven_multilingual_v2", {"stability": 0.32, "similarity_boost": 0.8, "style": 0.45, "use_speaker_boost": True, "speed": 1.0})]
+    r = None
+    for model, vs in tries:
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
+                          params={"output_format": "mp3_44100_128"}, headers={"xi-api-key": key},
+                          json={"text": text, "model_id": model, "voice_settings": vs}, timeout=180)
+        if r.status_code == 200: break
+        print(f"ElevenLabs {model}: {r.status_code} {r.text[:160]}", flush=True)
     if r.status_code != 200: raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:200]}")
     j = r.json(); mp3 = base64.b64decode(j["audio_base64"])
     al = j.get("normalized_alignment") or j.get("alignment") or {}
