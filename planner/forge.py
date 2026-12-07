@@ -305,8 +305,7 @@ def main():
         item.update({
             "title": data["title"].strip() or item.get("title") or "Untitled",
             "hook": data["hook"].strip(),
-            "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "motion": s["motion"], "fx": s["fx"],
-                        "trans": s["trans"], "physics": s.get("physics", "none"), "chart": s.get("chart") or {"kind": "none"}, "solid": s.get("solid") or {"shape": "none"}, "flow": s.get("flow") or {"title": "", "steps": []}, "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
+            "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "weight": max(1, min(5, int(s["weight"] or 3)))} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "status": "review", "auto": True, "updated": now(),
         })
