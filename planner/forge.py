@@ -81,10 +81,8 @@ SCHEMA = {
 RULES = """You write scripts for short faceless vertical videos (TikTok, YouTube Shorts, Instagram Reels).
 Rules:
 - Everything in the script (title, hook, on-screen text, voiceover) is in ENGLISH.
-- ALL visuals are CARTOON / illustrated animation, never photo-realistic. One cartoon style per project, kept for every video.
-  The prompt gives "Art style (locked)": use exactly that style in every scene's "visual" and copy it unchanged into "style".
-  If it says none yet, choose ONE cartoon style that fits the topic and audience (e.g. flat vector, chunky 3D clay toon,
-  retro comic, paper-cut, whiteboard doodle): 20-35 words with look, line work, colour palette, mood. Put it into "style".
+- The visual look is fixed per project, kept for every video. The prompt gives "Art style (locked)": use exactly that look in every
+  scene's "visual" and copy it unchanged into "style". For a typography look the visuals are only abstract gradient backgrounds; the on-screen text carries the story.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
 - 5 to 8 scenes. Plan the whole video first: hook, build-up with one new idea per scene, payoff, closing question.
@@ -124,7 +122,7 @@ def build_prompt(project, item, chat, titles=()):
         f"Project: {p.get('name', '')}",
         f"Mode: {'Ad (TikTok Shop, product story)' if p.get('mode') == 'ad' else 'Content (explainer)'}",
         f"Niche / topic area: {p.get('niche') or '-'}",
-        f"Art style (locked): {p.get('style')}" if p.get("style") else "Art style (locked): none yet - choose one cartoon style for this project",
+        f"Art style (locked): {p.get('style')}",
         f"Product: {p.get('product') or '-'}" if p.get("mode") == "ad" else "",
         "",
         f"Idea: {item['title']}" if item.get("title") else
@@ -165,74 +163,45 @@ def ask_claude(project, item, chat, titles=(), retry=True):
     return data, cost
 
 
-STYLE_SCHEMA = {
-    "type": "object", "additionalProperties": False, "required": ["options"],
-    "properties": {"options": {"type": "array", "items": {
-        "type": "object", "additionalProperties": False, "required": ["name", "style", "colors"],
-        "properties": {"name": {"type": "string"}, "style": {"type": "string"},
-                       "colors": {"type": "array", "items": {"type": "string"}}}}}}}
-
-PREVIEW_SCENE = ("a small town street at dusk: a person walking a dog, a big tree, a parked car, a house with lit windows, a bicycle, "
-                 "a street lamp, a coffee cup and a laptop on a bench, a bird, clouds and a moon")
+def load_looks():
+    try: return json.loads((Path(__file__).resolve().parent.parent / "forge" / "looks.json").read_text(encoding="utf-8"))
+    except Exception: return []
 
 
-def style_previews(opts, bg=""):
-    """Je Vorschlag ein Beispielbild derselben Standard-Szene im Style (kostenloses Bildmodell). Als kleine data-URI, sonst leer."""
+def look_of(project):
+    L = load_looks()
+    return next((x for x in L if x["id"] == project.get("look")), next((x for x in L if x["id"] == "flat-motion"), {"id": "flat-motion", "name": "Flat motion", "prompt": "flat vector motion graphics look, bold simple shapes", "text_only": False}))
+
+
+def look_preview(project, look):
+    """Vorschaubild im Look: Titelkarte aus Projektname + Beschreibung (kostenlos, kein Claude). Als kleine data-URI, sonst leer."""
     import base64, io, urllib.parse
-    from concurrent.futures import ThreadPoolExecutor
     import requests
-    from PIL import Image
-    def one(o):
-        prompt = f"{PREVIEW_SCENE}. Art style: {o['style']}. 2D comic book illustration, flat 2D, not 3D, not photo-realistic. Vertical 9:16, no text, no letters, no watermark, clean, high quality"
-        url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) + "?width=720&height=1280&nologo=true&seed=7&model=flux"
-        for i in range(3):
-            try:
-                r = requests.get(url, timeout=120)
-                if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 10000:
-                    im = Image.open(io.BytesIO(r.content)).convert("RGB"); im.thumbnail((360, 640))
-                    b = io.BytesIO(); im.save(b, "JPEG", quality=76)
-                    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
-            except Exception: pass
-            time.sleep(4 * (i + 1))
-        return ""
-    with ThreadPoolExecutor(3) as ex: return list(ex.map(one, opts))
-
-
-STYLE_RULES = """You are an art director for short faceless vertical cartoon videos. Propose exactly THREE clearly different
-2D COMIC styles (flat 2D comic / cartoon illustration only, never 3D, clay, render or photo look) for the project below. Each must suit its topic and audience and work for every video of the project.
-For each: "name" = 2-3 words, English; "style" = 30-45 words, English, usable directly as an image-generation style phrase:
-look (all 2D comic: bold-ink comic, flat vector comic, retro pop-art halftone, doodle comic ...), line work, shading, character/object design, mood,
-background treatment (the background colour/mood is part of the template and carries through every video; honour the user's wish if given); "colors" = exactly 3 hex colours (#rrggbb) of the palette. No text or letters in the images."""
-
-
-def propose_styles(project, titles):
-    import anthropic
-    lines = [f"Project: {project.get('name', '')}", f"Mode: {project.get('mode', 'content')}", f"Niche / topic: {project.get('niche') or '-'}",
-             f"Product: {project.get('product') or '-'}", f"Current style: {project.get('style') or 'none'}",
-             "Existing ideas: " + (" | ".join(titles[-15:]) or "none yet")]
-    if (project.get("style_wish") or (project.get("style_req") or {}).get("wish") or "").strip():
-        lines.append("User wish for the look (must be respected): " + (project.get("style_req") or {}).get("wish", project.get("style_wish", "")).strip()[:300])
-    cost, data, why = 0.0, None, ""
-    ask = "\n".join(lines) + '\n\nReply with ONLY a JSON object, no markdown: {"options":[{"name":"...","style":"...","colors":["#rrggbb","#rrggbb","#rrggbb"]}, x3]}'
-    for attempt in range(3):   # ohne striktes Schema (das lieferte abgeschnittene Antworten), bis zu 3 Versuche
-        resp = anthropic.Anthropic().messages.create(
-            model=MODEL, max_tokens=4000, system=STYLE_RULES,
-            messages=[{"role": "user", "content": ask}])
-        cost += resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
-        txt = "".join(b.text for b in resp.content if b.type == "text")
-        m = re.search(r"\{.*\}", txt, re.S)
+    from PIL import Image, ImageDraw, ImageFont
+    name, topic = project.get("name", ""), (project.get("niche") or project.get("product") or "").strip()
+    out = io.BytesIO()
+    if look.get("text_only"):
+        im = Image.new("RGB", (720, 1280)); d = ImageDraw.Draw(im)
+        for y in range(1280): d.line([(0, y), (720, y)], fill=(18 + y // 40, 14 + y // 70, 48 + y // 18))
+        try: f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf", 120)
+        except Exception: f = ImageFont.load_default()
+        y = 380
+        for w in (name.upper().split() or ["SLIDEWISE"])[:4]:
+            d.text((360, y), w, font=f, fill=(255, 255, 255), anchor="mm"); y += 150
+        im.thumbnail((360, 640)); im.save(out, "JPEG", quality=80)
+        return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
+    prompt = (f"Opening scene of a short vertical video called \"{name}\"" + (f" about {topic}" if topic else "") + f". Art style: {look['prompt']}. "
+              "Simple eye-catching central subject that fits the topic. Vertical 9:16, no text, no letters, no watermark, clean, high quality")
+    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) + "?width=720&height=1280&nologo=true&seed=7&model=flux"
+    for i in range(3):
         try:
-            data = json.loads(m.group(0)) if m else None
-            if data and data.get("options"): break
-            why = f"leere Antwort (stop={resp.stop_reason}, {len(txt)} Zeichen)"
-        except ValueError:
-            why = f"unlesbare Antwort (stop={resp.stop_reason}, {len(txt)} Zeichen)"
-        data = None
-    if not data or not data.get("options"):
-        raise RuntimeError(why or "keine Antwort")
-    opts = [{"name": o["name"].strip()[:40], "style": o["style"].strip()[:500],
-             "colors": [c for c in o["colors"] if isinstance(c, str) and len(c) == 7 and c.startswith("#")][:3]} for o in data["options"]][:3]
-    return opts, cost
+            r = requests.get(url, timeout=120)
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 10000:
+                im = Image.open(io.BytesIO(r.content)).convert("RGB"); im.thumbnail((360, 640)); im.save(out, "JPEG", quality=76)
+                return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
+        except Exception: pass
+        time.sleep(4 * (i + 1))
+    return ""
 
 
 def needs_work(item, chat):
@@ -275,10 +244,9 @@ def pick_item(pid, queue, chats, taken):
 
 def main():
     projects = {p["id"]: p for p in read("projects.json", [])}
-    styles = read("styles.json", {})   # von Claude gewählter Cartoon-Style pro Project (bleibt für alle Videos)
+    styles = read("styles.json", {})   # Look-Vorschaubilder pro Project
     for p in projects.values():
-        if not (p.get("style") or "").strip() and styles.get(p["id"], {}).get("style"):
-            p["style"] = styles[p["id"]]["style"]
+        p["style"] = look_of(p)["prompt"]   # der gewählte Animations-Look ersetzt den früheren Style
     queue = read("queue.json", [])
     chats = read("chat.json", {})
     settings = {"daily_limit": 5, "spent": {}, **read("settings.json", {})}
@@ -308,34 +276,16 @@ def main():
                 taken.add(item["id"])
             todo.append((item, mark))
 
-    # 1b) Style-Vorschläge ("Designs vorschlagen lassen")
+    # 1b) Look-Vorschau ("Vorschau erzeugen")
     settings_changed = False
-    sreqs = [p for p in projects.values() if (p.get("style_req") or {}).get("id") and styles.get(p["id"], {}).get("req") != p["style_req"]["id"]]
-    if sreqs and os.environ.get("ANTHROPIC_API_KEY", "").strip():
-        titles0 = [q.get("title", "") for q in queue if q.get("title")]
-        for p in sreqs[:3]:
-            try:
-                opts, cost = propose_styles(p, titles0)
-            except Exception as e:
-                status["problems"].append({"type": "error", "text": f"Style-Vorschläge für „{p.get('name')}“: {e}"[:300]})
-                styles.setdefault(p["id"], {})["req"] = p["style_req"]["id"]   # Anfrage abschließen (kein Dauer-Retry)
-                styles[p["id"]]["error"] = str(e)[:200]; styles[p["id"]].pop("options", None)
-                write("styles.json", styles)
-                continue
-            spent[today] = round(spent.get(today, 0) + cost, 4)
-            try:
-                for o, im in zip(opts, style_previews(opts)): o["img"] = im
-            except Exception as e:
-                print(f"Vorschaubilder fehlgeschlagen: {e}")
-            styles.setdefault(p["id"], {})["options"] = opts
-            styles[p["id"]]["req"] = p["style_req"]["id"]; styles[p["id"]].pop("error", None)
-            write("styles.json", styles)
-            settings_changed = True
-            print(f"{p.get('name')}: 3 Style-Vorschläge ({cost:.3f} $)")
-        if settings_changed:
-            write("settings.json", settings)
-    elif sreqs:
-        status["problems"].append({"type": "key", "text": "ANTHROPIC_API_KEY fehlt: Claude kann keine Style-Vorschläge machen."})
+    for p in list(projects.values()):
+        rq = p.get("preview_req") or {}
+        if not rq.get("id") or styles.get(p["id"], {}).get("preview_req") == rq["id"]: continue
+        lk = next((x for x in load_looks() if x["id"] == rq.get("look")), look_of(p))
+        img = look_preview(p, lk)
+        styles[p["id"]] = {"preview_req": rq["id"], "look": lk["id"], "img": img, "error": "" if img else "Bild-Modell hat nicht geantwortet, bitte nochmal versuchen", "at": now()}
+        write("styles.json", styles)
+        print(f"{p.get('name')}: Look-Vorschau {lk['name']} ({'ok' if img else 'leer'})")
 
     if not todo:
         print("Nichts zu tun")
@@ -367,10 +317,6 @@ def main():
         spent[today] = round(spent.get(today, 0) + cost, 4)
         changed = True
         pr = projects[item["project"]]
-        if data.get("style", "").strip() and not (pr.get("style") or "").strip():
-            pr["style"] = data["style"].strip()[:400]
-            styles.setdefault(pr["id"], {}).update({"style": pr["style"], "at": now()})
-            write("styles.json", styles)
         item.pop("go", None)
         if data["kind"] == "question" and data["question"].strip() and not invented:
             chat.append({"role": "ai", "text": data["question"].strip(), "question": True, "at": now()})

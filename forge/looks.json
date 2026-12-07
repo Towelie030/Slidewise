@@ -1,0 +1,56 @@
+[
+ {
+  "id": "paper-cutout",
+  "name": "Paper cutout",
+  "prompt": "layered paper cutout collage animation look, handcrafted construction-paper shapes with soft drop shadows, visible paper texture, flat bright colours",
+  "text_only": false
+ },
+ {
+  "id": "chalkboard",
+  "name": "Chalkboard",
+  "prompt": "white chalk drawings on a dark green-black chalkboard, hand-drawn chalk lines, chalk dust smudges, simple doodle diagrams",
+  "text_only": false
+ },
+ {
+  "id": "claymation",
+  "name": "Claymation",
+  "prompt": "claymation stop-motion look, handmade plasticine clay figures with visible fingerprints, soft studio lighting, miniature set",
+  "text_only": false
+ },
+ {
+  "id": "isometric",
+  "name": "Isometric",
+  "prompt": "clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background",
+  "text_only": false
+ },
+ {
+  "id": "collage",
+  "name": "Collage",
+  "prompt": "mixed-media collage look, torn paper and vintage cutouts, halftone textures, tape and doodle accents, zine style",
+  "text_only": false
+ },
+ {
+  "id": "low-poly",
+  "name": "Low-poly 3D",
+  "prompt": "low-poly 3D render, faceted geometric polygons, flat shaded triangles, soft gradient lighting, minimal scene",
+  "text_only": false
+ },
+ {
+  "id": "anime",
+  "name": "Anime",
+  "prompt": "anime illustration style, clean cel-shaded linework, expressive characters, vibrant colours, dramatic sky background",
+  "text_only": false
+ },
+ {
+  "id": "flat-motion",
+  "name": "Flat motion",
+  "prompt": "flat vector motion graphics look, bold simple shapes, limited vibrant palette, clean minimal 2D, subtle gradients",
+  "text_only": false
+ },
+ {
+  "id": "kinetic-type",
+  "name": "Kinetic type",
+  "prompt": "bold condensed kinetic typography on a smooth dark gradient background, no imagery, words slam in one at a time",
+  "text_only": true
+ }
+]

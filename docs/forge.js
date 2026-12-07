@@ -4,7 +4,7 @@
 "use strict";
 
 const FG = {view: "dash", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
-const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json", styles: "forge/styles.json"};
+const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json", styles: "forge/styles.json", looks: "forge/looks.json"};
 const FORGE_DEFAULT_SETTINGS = {daily_limit: 5, currency: "USD", spent: {}};
 const FSTAT = {   // Reihenfolge = Ablauf
   idea: {label: "Idea", cls: "mute"},
@@ -34,20 +34,20 @@ async function forgeLoad() {
   if (FG.loading) return; FG.loading = true; FG.error = null;
   try {
     const repo = await gh(R()); ST.branch = repo.default_branch;
-    const [p, q, s, c, st, sty] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null), forgeRead(FORGE_FILES.chat, {}), forgeRead(FORGE_FILES.status, {}), forgeRead(FORGE_FILES.styles, {})]);
+    const [p, q, s, c, st, sty, lks] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null), forgeRead(FORGE_FILES.chat, {}), forgeRead(FORGE_FILES.status, {}), forgeRead(FORGE_FILES.styles, {}), forgeRead(FORGE_FILES.looks, [])]);
     FG.projects = Array.isArray(p) ? p : []; FG.queue = Array.isArray(q) ? q : [];
-    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.styles = sty || {}; FG.loaded = true;
+    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.styles = sty || {}; FG.looks = Array.isArray(lks) ? lks : []; FG.loaded = true;
     forgeSecrets(); forgeAccounts(); fStyleNotify();
   } catch (e) { FG.error = e.message || String(e); }
   FG.loading = false; if (FORGE) render();
-  if (document.getElementById("fStyleBox")) { const pid = FG.styleOpen; if (pid) fStyleModal(pid); }
+  const lp = document.getElementById("fLookPrev"); if (lp) lp.innerHTML = fLookPrevHtml(lp.dataset.p);
 }
-function fStyleNotify() {   // Bescheid, sobald Claude die Style-Vorschläge fertig hat (Toast + Browser-Hinweis)
+function fStyleNotify() {   // Bescheid, sobald die Look-Vorschau fertig ist (Toast + Browser-Hinweis)
   const first = !FG.styleSeen; FG.styleSeen = FG.styleSeen || new Set();
   for (const p of FG.projects) {
-    const r = p.style_req?.id, S = FG.styles?.[p.id]; if (!r || S?.req !== r || FG.styleSeen.has(r)) continue;
+    const r = p.preview_req?.id, S = FG.styles?.[p.id]; if (!r || S?.preview_req !== r || FG.styleSeen.has(r)) continue;
     FG.styleSeen.add(r); if (first) continue;
-    const ok = !S.error, msg = ok ? `Style-Vorschläge für „${p.name}“ sind fertig.` : `Style-Vorschläge für „${p.name}“ hat nicht geklappt.`;
+    const ok = !S.error, msg = ok ? `Look-Vorschau für „${p.name}“ ist fertig.` : `Look-Vorschau für „${p.name}“ hat nicht geklappt.`;
     toast(msg, !ok);
     try { if (window.Notification && Notification.permission === "granted") new Notification("Slidewise", {body: msg}); } catch (e) {}
   }
@@ -229,8 +229,9 @@ function fProjectModal(id) {
         <div class="field"><label>Mode</label><div class="seg" id="fMode"><button type="button" data-m="content" class="${p.mode !== "ad" ? "on" : ""}">Content</button><button type="button" data-m="ad" class="${p.mode === "ad" ? "on" : ""}">Ad</button></div>
           <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
       <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
-        <div class="field"><label>Style</label><input class="input" name="style" value="${esc(p.style || "")}" placeholder="${esc(FG.styles?.[id]?.style || "Leer lassen: Claude wählt einen Cartoon-Style passend zum Thema")}">
-          ${id ? `<button type="button" class="btn sm" style="margin-top:6px" data-f="styles" data-p="${esc(id)}">${icon("spark")}Designs vorschlagen lassen</button>` : ""}<div class="hint">${FG.styles?.[id] && !p.style ? "Von Claude gewählt (bleibt für alle Videos): " + esc(FG.styles[id].style) : "Alle Videos sind im Cartoon-Look, ein Style pro Project."}</div></div></div>
+        <div class="field"><label>Animations-Look</label><select class="input" name="look" id="fLookSel">${(FG.looks || []).map(l => `<option value="${esc(l.id)}" ${(p.look || "flat-motion") === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
+          ${id ? `<button type="button" class="btn sm" style="margin-top:6px" data-f="lookprev" data-p="${esc(id)}">${icon("spark")}Vorschau erzeugen</button>` : `<div class="hint">Die Vorschau gibt es, sobald das Project gespeichert ist.</div>`}
+          <div id="fLookPrev" data-p="${esc(id || "")}">${id ? fLookPrevHtml(id) : ""}</div></div></div>
       <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
           <div id="fTimes">${(p.times || []).filter(fValidT).sort().map(fTimeRow).join("")}</div>
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
@@ -381,7 +382,7 @@ document.addEventListener("submit", async e => {
   await busy(btn, async () => {
     if (form.id === "fProjForm") {
       const id = form.dataset.id, mode = $("#fMode .on")?.dataset.m || "content";
-      const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), style: String(fd.get("style")).trim(),
+      const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: String(fd.get("look") || "flat-motion"), style: "",
         times: fd.getAll("tm").map(x => String(x)).filter(fValidT).sort().slice(0, 12), color: fd.get("color") || FCOLORS[0],
         accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: "English",
         product: String(fd.get("product") || "").trim()};
@@ -603,9 +604,7 @@ document.addEventListener("click", e => {
     return busy(el, async () => { try { await forgeSave(["queue"], `Schreiben: ${q.title}`); } catch (err) { delete q.go; throw err; } toast("Claude schreibt das Script, dauert etwa 1–2 Minuten."); render(); forgeSoon(); }); }
   if (f === "gennow") return fGenModal(el.dataset.p);
   if (f === "gengo") return fGenGo(el);
-  if (f === "styles") return fStyleModal(el.dataset.p);
-  if (f === "styreq") return fStyleReq(el);
-  if (f === "stypick") return fStylePick(el);
+  if (f === "lookprev") return fLookPrev(el);
   if (f === "wmdel") { const W = FG.wmEdit; W.file = ""; W.newFile = null; W.url = null; const host = $("#fWmDrop").closest(".field"); host.outerHTML = fWmEditor({}, $("#fProjForm").dataset.id); return fWmPreview(); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) forgePoll(); });
@@ -629,35 +628,25 @@ function fGenModal(pid) {
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" data-f="gengo" data-p="${esc(pid)}">${icon("check")}Ja, erstellen</button></div></div></div>`;
   $("#modal").classList.add("on");
 }
-const fStyleWaiting = p => p.style_req && Date.now() - new Date(p.style_req.at).getTime() < 8 * 60 * 1000 && FG.styles?.[p.id]?.req !== p.style_req.id;
-function fStyleModal(pid) {
-  const p = fProj(pid); if (!p) return; FG.styleOpen = pid; const S = FG.styles?.[pid] || {}, opts = p.style_req && S.req === p.style_req.id ? (S.options || []) : [], wait = fStyleWaiting(p);
-  const cards = opts.map((o, i) => `<div class="fsty ${p.style === o.style ? "on" : ""}">${o.img ? `<img class="fsty-i" src="${esc(o.img)}" alt="">` : ""}<div class="fsty-c">${(o.colors || []).map(c => `<i style="background:${esc(c)}"></i>`).join("")}</div>
-      <b>${esc(o.name)}</b><p>${o.img ? "" : esc(o.style)}</p><button class="btn ${p.style === o.style ? "" : "accent"} sm" data-f="stypick" data-p="${esc(pid)}" data-i="${i}">${icon("check")}${p.style === o.style ? "Gewählt" : "Das nehme ich"}</button></div>`).join("");
-  $("#modal").innerHTML = `<div class="box wide" id="fStyleBox"><div class="mh"><b>Cartoon-Style für „${esc(p.name)}“</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
-    <div class="mb">${p.style ? `<p style="margin:0 0 10px"><span class="hint">Aktuell:</span> ${esc(p.style_name ? p.style_name + ": " : "")}${esc(p.style)}</p>` : `<p class="hint" style="margin:0 0 10px">Noch kein Style gewählt. Mit einem festen Style weiß Claude genau, wie jedes Video aussehen soll.</p>`}
-      ${wait ? `<div class="empty">Claude überlegt sich drei Designs … das dauert etwa eine Minute.</div>` : S.error && S.req === p.style_req?.id ? `<div class="empty" style="color:#ff8a8a">Hat nicht geklappt: ${esc(S.error)}. Du kannst es nochmal versuchen.</div>` : cards ? `<div class="fsty-g">${cards}</div>` : ""}
-      <div class="field" style="margin-top:12px"><label>Dein Wunsch (optional)</label><input class="input" id="fStyleWish" maxlength="300" value="${esc(p.style_wish || "")}" placeholder="z. B. dunkler Hintergrund, Neon-Akzente, ruhig und edel"></div>
-      <p class="hint" style="margin:12px 0">Die Beispielbilder zeigen überall dieselbe Szene, damit du die Looks vergleichen kannst. Claude nutzt Name, Thema, Produkt und deine bisherigen Ideas. Kostet etwa 0,01 $.</p>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="mclose">Schließen</button><button class="btn ${cards || wait ? "" : "accent"}" data-f="styreq" data-p="${esc(pid)}" ${wait ? "disabled" : ""}>${icon("spark")}${cards ? "Neue Vorschläge" : "Drei Designs vorschlagen"}</button></div></div></div>`;
-  $("#modal").classList.add("on");
+const fLookWaiting = p => p.preview_req && Date.now() - new Date(p.preview_req.at).getTime() < 8 * 60 * 1000 && FG.styles?.[p.id]?.preview_req !== p.preview_req.id;
+function fLookPrevHtml(pid) {
+  const p = fProj(pid), S = FG.styles?.[pid] || {}; if (!p) return "";
+  if (fLookWaiting(p)) return `<div class="hint" style="margin-top:8px">Vorschau wird erzeugt … etwa 1 Minute. Du bekommst einen Hinweis.</div>`;
+  if (S.preview_req && S.preview_req === p.preview_req?.id) {
+    if (S.error) return `<div class="hint" style="margin-top:8px;color:#ff8a8a">${esc(S.error)}</div>`;
+    const lk = (FG.looks || []).find(l => l.id === S.look);
+    return `<div class="fsty" style="margin-top:8px;max-width:210px"><img class="fsty-i" src="${esc(S.img)}" alt=""><b>${esc(lk?.name || S.look)}</b></div>`;
+  }
+  return "";
 }
-function fStyleReq(btn) {
+function fLookPrev(btn) {
   const p = fProj(btn.dataset.p); if (!p) return;
+  const look = $("#fLookSel")?.value || p.look || "flat-motion";
   return busy(btn, async () => {
     try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
-    const old = p.style_req, oldW = p.style_wish, wish = ($("#fStyleWish")?.value || "").trim().slice(0, 300);
-    p.style_wish = wish; p.style_req = {id: fid("s_"), at: fNow(), wish}; p.updated = fNow();
-    try { await forgeSave(["projects"], `Style-Vorschläge: ${p.name}`); } catch (err) { p.style_req = old; p.style_wish = oldW; throw err; }
-    fStyleModal(p.id); forgeSoon();
-  });
-}
-function fStylePick(btn) {
-  const p = fProj(btn.dataset.p), o = ((FG.styles?.[p?.id] || {}).options || [])[+btn.dataset.i]; if (!p || !o) return;
-  return busy(btn, async () => {
-    const old = [p.style, p.style_name]; p.style = o.style; p.style_name = o.name; p.updated = fNow();
-    try { await forgeSave(["projects"], `Style gewählt: ${p.name}, ${o.name}`); } catch (err) { [p.style, p.style_name] = old; throw err; }
-    toast(`„${o.name}“ ist jetzt der Style von ${p.name}.`); closeModal(); render();
+    const old = [p.preview_req, p.look]; p.look = look; p.preview_req = {id: fid("s_"), at: fNow(), look}; p.updated = fNow();
+    try { await forgeSave(["projects"], `Look-Vorschau: ${p.name}, ${look}`); } catch (err) { [p.preview_req, p.look] = old; throw err; }
+    const lp = $("#fLookPrev"); if (lp) lp.innerHTML = fLookPrevHtml(p.id); forgeSoon();
   });
 }
 const fWaitingGen = p => p.gen_req && Date.now() - new Date(p.gen_req.at).getTime() < 5 * 60 * 1000;
