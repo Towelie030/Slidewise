@@ -778,16 +778,16 @@
     ],
     "voiceover": "Dein Handy erkennt dein Gesicht in Sekundenbruchteilen – aber auf ein Foto fällt es nicht rein. Warum? Zuerst leuchtet ein kleiner Projektor tausende unsichtbare Infrarotpunkte auf dein Gesicht. Eine Infrarotkamera sieht, wie dieses Punktmuster verzerrt wird. An der Nase rücken die Punkte anders als an der Wange. So entsteht eine Tiefenkarte, ein dreidimensionales Relief deines Gesichts. Daraus rechnet eine KI Zahlen: Abstände, Formen, Proportionen. Die werden mit deinem gespeicherten Modell verglichen, und das liegt verschlüsselt in einem geschützten Chip im Handy. Ein Foto dagegen ist flach. Keine Tiefe, also keine passende Karte. Aber Vorsicht: Das gilt nur für Handys mit Tiefensensor. Eine einfache Kamera-Entsperrung ist deutlich leichter zu überlisten. Würdest du deinem Handy dein Gesicht anvertrauen?",
     "created": "2026-12-07T19:44:02+00:00",
-    "updated": "2026-12-07T21:26:59+00:00",
+    "updated": "2026-12-07T21:38:05+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Wie dein Fingerabdruck-Sensor unter dem Display funktioniert.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-07T21:26:59+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-07T21:38:05+00:00"
     }
   },
   {
