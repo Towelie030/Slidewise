@@ -616,16 +616,16 @@
     ],
     "voiceover": "Dein Handy sieht dein Gesicht nicht als Foto, sondern als kleine Landschaft aus Hügeln und Tälern. Denn ein normales Foto ist flach, und genau das wäre unsicher. Deshalb sitzen oben am Rand gleich mehrere Helfer: ein Punktprojektor, eine Infrarotkamera und ein kleines Infrarotlicht. Der Projektor wirft tausende unsichtbare Punkte auf dein Gesicht. Und jetzt kommt der Trick: Die Punkte verziehen sich. An der Nase rücken sie anders zusammen als an der Wange. Die Infrarotkamera erkennt diese Verzerrung und rechnet daraus eine Tiefenkarte. Und das geht sogar im Dunkeln, weil das Infrarotlicht dein Gesicht sanft anstrahlt. Diese Karte wird zu Zahlen umgerechnet, und die liegen in einem besonders geschützten Bereich im Chip. Beim nächsten Entsperren wird alles neu gescannt und verglichen. Passt es, geht das Handy auf, auch mit Brille oder anderer Frisur. Ein Foto dagegen hat keine Tiefe, und damit hat es keine Chance. Wobei, nicht jedes Handy macht das so aufwendig. Würdest du deinem Handy deine Gesichtsdaten anvertrauen?",
     "created": "2026-12-07T16:13:35+00:00",
-    "updated": "2026-12-07T18:51:05+00:00",
+    "updated": "2026-12-07T18:51:26+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Wie dein Fingerabdruck im Display gelesen wird. Folg mir!",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-07T18:51:05+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-07T18:51:26+00:00"
     }
   },
   {
