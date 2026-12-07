@@ -127,15 +127,20 @@
     ],
     "voiceover": "Du setzt Kopfhörer auf, drückst einen Knopf – und der Flugzeuglärm ist weg. Magie? Nein, Physik. Schall ist eine Welle aus Druckschwankungen in der Luft. Winzige Mikrofone außen an der Hörmuschel hören den Lärm mit. Ein Chip dreht diese Welle blitzschnell um: Wo der Lärm einen Berg hat, macht er ein Tal. Der Lautsprecher spielt das ab, beide Wellen treffen sich an deinem Ohr – und heben sich auf. Das nennt man destruktive Interferenz. Am besten klappt das bei gleichmäßigem, tiefem Brummen, etwa von Triebwerken oder Zugmotoren. Ein plötzliches Klatschen ist zu schnell, da kommt der Chip kaum hinterher. Dafür schlucken die Polster hohe Töne, und Mikrofone im Inneren regeln nach. Also: Das ist keine Stille, das ist Gegenlärm. Welches Geräusch würdest du am liebsten wegschalten?",
     "created": "2026-12-07T04:25:02+00:00",
-    "updated": "2026-12-07T04:36:57+00:00",
+    "updated": "2026-12-07T04:38:24.251Z",
     "outro": "Als Nächstes: Wie dein Handy ohne Kabel Strom tankt.",
     "auto": true,
-    "handoff": "T4",
+    "handoff": "S4",
     "render": {
       "stage": "done",
       "pct": 100,
       "at": "2026-12-07T04:36:57+00:00"
     },
-    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/wie-kopfhorer-larm-einfach-wegzaubern_q_3cf901d97e.mp4"
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/wie-kopfhorer-larm-einfach-wegzaubern_q_3cf901d97e.mp4",
+    "posted": {
+      "acc": "S4",
+      "label": "T4",
+      "at": "2026-12-07T04:38:24.251Z"
+    }
   }
 ]
