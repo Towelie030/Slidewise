@@ -79,11 +79,11 @@ function forgeView() {
   document.title = "Autoforge";
   const tab = (v, t, n) => `<button data-f="view" data-v="${v}" class="${FG.view === v ? "on" : ""}">${t}${n ? ` <em>${n}</em>` : ""}</button>`;
   const open = FG.queue.filter(q => q.status === "review").length;
-  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("settings", "Settings")}</div></div>`;
+  const head = `<div class="fhead"><div class="fnav">${tab("dash", "Dashboard")}${tab("projects", "Projects", FG.projects.length || "")}${tab("review", "Review", open || "")}${tab("queue", "Queue")}${tab("activity", "Activity")}${tab("settings", "Settings")}</div></div>`;
   if (FG.error) return head + `<div class="setup"><h1>Autoforge konnte nicht laden</h1><p class="lead">${esc(FG.error)}</p><button class="btn" data-f="reload">${icon("refresh")}Nochmal</button></div>`;
   if (!FG.loaded) return head + `<div class="grid" style="margin-top:24px">${"<div class='skel'></div>".repeat(3)}</div>`;
   setTimeout(fBell);
-  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "settings" ? fSettingsView() : fDashView());
+  return head + (FG.view === "projects" ? fProjectsView() : FG.view === "review" ? fQueueView(true) : FG.view === "queue" ? fQueueView() : FG.view === "activity" ? fActivityView() : FG.view === "settings" ? fSettingsView() : fDashView());
 }
 
 function fLimitBar() {
@@ -156,10 +156,15 @@ function fRow(q) {
     : q.status === "idea" || q.status === "script" ? `${q.status === "idea" && !q.go && !fItemQuestion(q.id) ? `<button class="btn sm" data-f="go" data-id="${esc(q.id)}"${fLk(q.project)} title="Claude schreibt das Script jetzt, ohne auf den nächsten Zeit-Slot zu warten">${icon("spark")}Schreiben</button>` : ""}<button class="btn sm" data-f="script" data-id="${esc(q.id)}">${icon("layers")}Script</button>${q.status === "script" ? `<button class="btn sm accent" data-f="toreview" data-id="${esc(q.id)}">Zum Review</button>` : ""}`
     : q.status === "done" ? `<button class="btn sm" data-f="play" data-id="${esc(q.id)}">${icon("play")}Ansehen</button>`
     : q.status === "rejected" ? `<button class="btn sm ghost" data-f="revive" data-id="${esc(q.id)}">${icon("refresh")}Zurück zu Idea</button>` : "";
+  const running = q.status === "approved" && !q.video_url && (q.render || {}).stage !== "error";
+  const ctl = (q.status === "idea" || q.status === "script" || running ? (q.hold ? `<button class="btn sm accent" data-f="resume" data-id="${esc(q.id)}">${icon("play")}Fortsetzen</button>` : `<button class="btn sm" data-f="hold" data-id="${esc(q.id)}" title="Bleibt liegen, bis du fortsetzt">Anhalten</button>`) : "")
+    + (running ? `<button class="btn sm" data-f="cancel" data-id="${esc(q.id)}" title="Stoppt das Rendern und legt das Video zurück ins Review">Abbrechen</button>` : "")
+    + (q.status === "approved" && (q.render || {}).stage === "error" ? `<button class="btn sm accent" data-f="restart" data-id="${esc(q.id)}">${icon("refresh")}Neu starten</button>` : "")
+    + `<button class="btn sm ghost danger" data-f="qdel" data-id="${esc(q.id)}">${icon("trash")}Löschen</button>`;
   return `<div class="frow"><span class="fdot" style="background:${esc(p?.color || "var(--accent)")}"></span>
     <div class="frow-t" data-f="script" data-id="${esc(q.id)}"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "Project gelöscht")} · ${p ? (p.mode === "ad" ? "Ad" : "Content") : ""}${q.hook ? " · " + esc(q.hook.slice(0, 70)) : ""}</span>${fProgBar(q)}</div>
-    ${q.handoff ? `<span class="pill ok" title="Geht nach dem Rendern in die Slidewise-Queue dieses Accounts">→ ${esc(q.handoff)}</span>` : ""}${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
-    <button class="btn icon ghost fchat-i ${fItemQuestion(q.id) ? "hot" : ""}" data-f="chat" data-id="${esc(q.id)}" title="Chat mit Claude zu dieser Idea">${icon("chat")}${(FG.chat[q.id] || []).length ? `<em>${FG.chat[q.id].length}</em>` : ""}</button><div class="frow-a">${acts}</div></div>`;
+    ${q.handoff ? `<span class="pill ok" title="Geht nach dem Rendern in die Slidewise-Queue dieses Accounts">→ ${esc(q.handoff)}</span>` : ""}${q.hold ? `<span class="pill mute">Angehalten</span>` : ""}${q.auto ? `<span class="pill acc-c" title="Von Claude geschrieben">AUTO</span>` : ""}${fItemQuestion(q.id) ? `<span class="pill warn"><i></i>Rückfrage</span>` : ""}<span class="pill ${st.cls}">${st.label}</span>
+    <button class="btn icon ghost fchat-i ${fItemQuestion(q.id) ? "hot" : ""}" data-f="chat" data-id="${esc(q.id)}" title="Chat mit Claude zu dieser Idea">${icon("chat")}${(FG.chat[q.id] || []).length ? `<em>${FG.chat[q.id].length}</em>` : ""}</button><div class="frow-a">${acts}${ctl}</div></div>`;
 }
 
 const fCount = (pid, st) => FG.queue.filter(q => q.project === pid && q.status === st).length;
@@ -209,6 +214,20 @@ function fQueueView(reviewOnly) {
     <div class="panel" style="margin-top:14px">${list.map(fRow).join("") || `<div class="empty">${FG.projects.length ? "Hier ist gerade nichts." : "Leg zuerst ein Project an, dann kannst du Ideas sammeln."}</div>`}</div>`;
 }
 
+/* Activity: Verlauf aus den Commits unter forge/ (jede Aktion von Planer und Steuerzentrale ist einer) */
+function fActivityView() {
+  if (FG.act === undefined) {
+    FG.act = null;
+    gh(`${R()}/commits?path=forge&per_page=100&sha=${ST.branch}`).then(c => { FG.act = c.map(x => ({at: x.commit.author.date, msg: x.commit.message.split("\n")[0].replace(/\s*\[skip ci\]/g, "").replace(/^Autoforge:\s*/, "")}))
+      .filter(x => x.msg && !/^Rendern \w+ \d+%$/.test(x.msg) && x.msg !== "AUTO"); if (FG.view === "activity") render(); }).catch(err => { FG.act = []; FG.actErr = err.message; if (FG.view === "activity") render(); });
+  }
+  const kind = m => /fehler|error|abgebrochen/i.test(m) ? ["err", "!"] : /fertig|approved|gewählt/i.test(m) ? ["ok", "✓"] : /angehalten|gelöscht|rejected/i.test(m) ? ["mute", "•"] : ["acc-c", "·"];
+  const when = d => new Date(d).toLocaleString("de-DE", {timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+  const rows = (FG.act || []).map(x => { const [c, i] = kind(x.msg); return `<div class="frow"><span class="pill ${c}" style="min-width:26px;justify-content:center">${i}</span><div class="frow-t"><b>${esc(x.msg)}</b><span>${when(x.at)}</span></div></div>`; }).join("");
+  return `<div class="hero"><div><h1>Activity</h1><p>Alles, was in Autoforge passiert ist: Scripts, Renderings, Freigaben, Abbrüche.</p></div><div class="spacer"></div>
+    <button class="btn" data-f="actreload">${icon("refresh")}Aktualisieren</button></div>
+    <div class="panel">${FG.act === null ? `<div class="empty">Lade …</div>` : rows || `<div class="empty">${FG.actErr ? esc(FG.actErr) : "Noch keine Aktivität."}</div>`}</div>`;
+}
 function fSettingsView() {
   const s = FG.secrets, lim = FG.settings.daily_limit;
   const row = k => {
@@ -241,7 +260,8 @@ function fProjectModal(id) {
         <div class="field"><label>Mode</label><div class="seg" id="fMode"><button type="button" data-m="content" class="${p.mode !== "ad" ? "on" : ""}">Content</button><button type="button" data-m="ad" class="${p.mode === "ad" ? "on" : ""}">Ad</button></div>
           <div class="hint">Content: Erklärvideos für TikTok, YouTube, Instagram. Ad: Produkt-Story, nur TikTok.</div></div></div>
       <div class="row2"><div class="field"><label>Thema / Nische</label><input class="input" name="niche" value="${esc(p.niche || "")}" placeholder="z. B. Tech & AI news"></div>
-        <div class="field"><label>Animations-Look ${p.look_locked ? "🔒" : ""}</label><select class="input" name="look" id="fLookSel" ${p.look_locked || fLookBusy(p) ? "disabled" : ""}>${(FG.looks || []).map(l => `<option value="${esc(l.id)}" ${(p.look || "flat-motion") === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
+        <div class="field"><label>Animations-Look ${p.look_locked ? "🔒" : ""}</label><select class="input" name="look" id="fLookSel" ${p.look_locked || fLookBusy(p) ? "disabled" : ""}>${(FG.looks || []).map(l => `<option value="${esc(l.id)}" title="${esc(l.desc || "")}" ${(p.look || "flat-motion") === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
+          <div class="hint" id="fLookDesc">${esc((FG.looks || []).find(l => l.id === (p.look || "flat-motion"))?.desc || "")}</div>
           ${id ? "" : `<div class="hint">Die Vorschau gibt es, sobald das Project gespeichert ist.</div>`}
           <div id="fLookPrev" data-p="${esc(id || "")}">${id ? fLookPrevHtml(id) : ""}</div></div></div>
       <div class="row2"><div class="field"><label>Zeiten <span class="hint">(Berlin, ein Video pro Eintrag)</span></label>
@@ -328,6 +348,27 @@ function fLimitModal(step, val) {
 
 /* ---------- Aktionen ---------- */
 const fNow = () => new Date().toISOString();
+async function fCancelRuns() {   // laufenden Render-Workflow stoppen (best effort)
+  try {
+    const r = await gh(`${R()}/actions/workflows/render.yml/runs?status=in_progress&per_page=5`);
+    for (const run of r.workflow_runs || []) await gh(`${R()}/actions/runs/${run.id}/cancel`, {method: "POST"}).catch(() => {});
+  } catch (err) { /* ohne Actions-Recht bleibt es beim Statuswechsel */ }
+}
+async function fCtl(f, id, btn) {   // Queue-Steuerung: anhalten, fortsetzen, abbrechen, neu starten
+  const q = fItem(id); if (!q) return; const old = JSON.stringify(q);
+  const ok = await busy(btn, async () => {
+    if (f === "hold") q.hold = true;
+    else if (f === "resume") delete q.hold;
+    else if (f === "cancel") { q.status = "review"; delete q.hold; delete q.render; delete q.handoff; }
+    else { delete q.render; delete q.hold; }
+    q.updated = fNow();
+    if (f === "hold" || f === "cancel") await fCancelRuns();
+    await forgeSave(["queue"], `${q.title} → ${({hold: "angehalten", resume: "fortgesetzt", cancel: "abgebrochen", restart: "neu gestartet"})[f]}`);
+    return true;
+  });
+  if (!ok) { Object.keys(q).forEach(k => delete q[k]); Object.assign(q, JSON.parse(old)); return; }
+  toast(({hold: "Angehalten.", resume: "Läuft weiter.", cancel: "Abgebrochen, liegt wieder im Review.", restart: "Wird neu gestartet."})[f]); render();
+}
 function fHandoff(q) {   // Ziel-Account für die Slidewise-Queue (TikTok); das Hochladen übernimmt Slidewise zu den Zeiten des Accounts
   const acc = fProj(q.project)?.accounts?.tt; return acc ? fAcc("tt", acc).label : "";
 }
@@ -344,6 +385,7 @@ document.addEventListener("click", e => {
   const f = el.dataset.f, id = el.dataset.id;
   if (f === "view") { FG.view = el.dataset.v; render(); window.scrollTo(0, 0); return; }
   if (f === "reload") { FG.loaded = false; FG.secrets = null; render(); return forgeLoad(); }
+  if (f === "actreload") { FG.act = undefined; return render(); }
   if (f === "filter") { FG.filter = el.dataset.k; return render(); }
   if (f === "pedit") return fProjectModal(el.dataset.p);
   if (f === "idea") return fIdeaModal(el.dataset.p);
@@ -358,6 +400,7 @@ document.addEventListener("click", e => {
   });
   if (f === "approve") { const r = fLock(fItem(id)?.project); if (r) return toast(r + ". Bitte warten, bis es fertig ist.", true); }
   if (f === "approve") return fSetStatus(id, "approved", el, fHandoff(fItem(id) || {}) ? `Approved. Wird jetzt gerendert und geht danach in die Queue von ${fHandoff(fItem(id))}.` : "Approved. Wird jetzt gerendert. Verknüpf noch einen TikTok-Account, damit es danach in dessen Queue geht.");
+  if (f === "hold" || f === "resume" || f === "cancel" || f === "restart") return fCtl(f, id, el);
   if (f === "reject") return fSetStatus(id, "rejected", el, "Rejected.");
   if (f === "toreview") return fSetStatus(id, "review", el, "Liegt jetzt im Review.");
   if (f === "revive") return fSetStatus(id, "idea", el, "Wieder bei den Ideas.");
@@ -737,3 +780,8 @@ function fGenGo(btn) {
     closeModal(); toast("Läuft. Claude schreibt das Video, in 1–2 Minuten liegt es im Review."); render(); forgeSoon();
   });
 }
+
+document.addEventListener("change", e => {   // Kurzbeschreibung des gewählten Looks unter dem Dropdown
+  if (e.target.id !== "fLookSel") return;
+  const d = $("#fLookDesc"); if (d) d.textContent = (FG.looks || []).find(l => l.id === e.target.value)?.desc || "";
+});

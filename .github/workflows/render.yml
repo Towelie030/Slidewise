@@ -36,7 +36,7 @@ jobs:
           n=$(python3 - <<'PY'
           import json
           q = json.load(open("forge/queue.json")); p = {x["id"]: x for x in json.load(open("forge/projects.json"))}
-          print(sum(1 for x in q if x.get("status") == "approved" and not x.get("video_url")
+          print(sum(1 for x in q if x.get("status") == "approved" and not x.get("video_url") and not x.get("hold")
                     and (x.get("render") or {}).get("stage") != "error" and p.get(x["project"], {}).get("mode", "content") == "content"))
           PY
           )

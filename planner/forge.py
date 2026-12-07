@@ -72,9 +72,9 @@ Rules:
   scene's "visual" and copy it unchanged into "style". For a typography look the visuals are only abstract gradient backgrounds; the on-screen text carries the story.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
-- 6 to 9 scenes. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
+- 9 to 14 scenes by default (the video should feel rich and detailed); use fewer, down to 5, ONLY when the topic truly cannot carry more. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
   Each scene has:
-  "visual" = what the viewer SEES in this scene, 90-150 words, in detail: the objects and their exact arrangement (foreground, middle, background), colours, sizes, the sequence of movements with rough timing (what appears first, what follows, what changes at the end), camera move (push-in, pan, parallax), and secondary motion (particles, glow, pulses, small loops) that keeps every second alive; written for a motion designer who builds it from code (shapes,
+  "visual" = what the viewer SEES in this scene, 90-150 words, in detail: the objects and their exact arrangement (foreground, middle, background), colours, sizes, the sequence of movements with rough timing (what appears first, what follows, what changes at the end), camera move (slow push-in, pan, parallax; a dramatic zoom-in on a key detail is welcome where it helps, never forced), and secondary motion (particles, glow, pulses, small loops) that keeps every second alive; written for a motion designer who builds it from code (shapes,
     SVG icons, diagrams, charts, simple characters, typography) and animates it: name the objects, how they move and change over
     the scene, composition for a vertical frame, colours. Stay inside the locked look in every scene. No photos, no real people,
     no text inside the visual (the on-screen text is separate).
@@ -181,7 +181,7 @@ def look_preview(project, look):
 
 def needs_work(item, chat):
     """Hans hat im Chat zuletzt geschrieben (Antwort/Korrektur), oder er hat bei der Idea "Schreiben" geklickt."""
-    if item.get("status") not in ("idea", "script", "review"):
+    if item.get("status") not in ("idea", "script", "review") or item.get("hold"):
         return False
     last = chat[-1] if chat else None
     if last and last["role"] == "user":
@@ -211,7 +211,7 @@ def due_slots(project, now, fired):
 def pick_item(pid, queue, chats, taken):
     """Die älteste manuell eingetragene Idea ohne offene Rückfrage, sonst None (dann erfindet Claude eine)."""
     for q in sorted(queue, key=lambda x: x.get("created", "")):
-        if (q.get("project") == pid and q.get("status") == "idea" and q["id"] not in taken
+        if (q.get("project") == pid and q.get("status") == "idea" and not q.get("hold") and q["id"] not in taken
                 and not has_question(q, chats.get(q["id"], [])) and not (q.get("hook") or q.get("scenes"))):
             return q
     return None

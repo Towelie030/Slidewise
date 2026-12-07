@@ -3,54 +3,140 @@
   "id": "paper-cutout",
   "name": "Paper cutout",
   "prompt": "layered paper cutout collage animation look, handcrafted construction-paper shapes with soft drop shadows, visible paper texture, flat bright colours",
-  "text_only": false
+  "text_only": false,
+  "desc": "Ausgeschnittene Papierschichten mit weichen Schatten, wie ein Bastelbuch."
  },
  {
   "id": "chalkboard",
   "name": "Chalkboard",
   "prompt": "white chalk drawings on a dark green-black chalkboard, hand-drawn chalk lines, chalk dust smudges, simple doodle diagrams",
-  "text_only": false
+  "text_only": false,
+  "desc": "Weiße Kreidezeichnungen auf dunkler Tafel, Doodle-Diagramme mit Kreidestaub."
  },
  {
   "id": "claymation",
   "name": "Claymation",
   "prompt": "claymation stop-motion look, handmade plasticine clay figures with visible fingerprints, soft studio lighting, miniature set",
-  "text_only": false
+  "text_only": false,
+  "desc": "Knetfiguren im Stop-Motion-Stil mit Fingerabdrücken und Miniatur-Kulisse."
  },
  {
   "id": "isometric",
   "name": "Isometric",
   "prompt": "clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background",
-  "text_only": false
+  "text_only": false,
+  "desc": "Saubere isometrische Illustrationen, geometrische Objekte, sanfte Verläufe."
  },
  {
   "id": "collage",
   "name": "Collage",
   "prompt": "mixed-media collage look, torn paper and vintage cutouts, halftone textures, tape and doodle accents, zine style",
-  "text_only": false
+  "text_only": false,
+  "desc": "Zine-Collage aus gerissenem Papier, Rasterpunkten, Klebeband und Kritzeln."
  },
  {
   "id": "low-poly",
   "name": "Low-poly 3D",
   "prompt": "low-poly 3D render, faceted geometric polygons, flat shaded triangles, soft gradient lighting, minimal scene",
-  "text_only": false
+  "text_only": false,
+  "desc": "Facettierte 3D-Dreiecke mit weichem Licht, minimalistische Szenen."
  },
  {
   "id": "anime",
   "name": "Anime",
   "prompt": "anime illustration style, clean cel-shaded linework, expressive characters, vibrant colours, dramatic sky background",
-  "text_only": false
+  "text_only": false,
+  "desc": "Anime-Zeichenstil mit klaren Linien, kräftigen Farben und dramatischem Himmel."
  },
  {
   "id": "flat-motion",
   "name": "Flat motion",
   "prompt": "flat vector motion graphics look, bold simple shapes, limited vibrant palette, clean minimal 2D, subtle gradients",
-  "text_only": false
+  "text_only": false,
+  "desc": "Flache Vektorgrafik mit kräftigen Formen und begrenzter, lebendiger Palette."
  },
  {
   "id": "kinetic-type",
   "name": "Kinetic type",
   "prompt": "bold condensed kinetic typography on a smooth dark gradient background, no imagery, words slam in one at a time",
-  "text_only": true
+  "text_only": true,
+  "desc": "Nur Schrift: große Wörter knallen einzeln über einen dunklen Verlauf."
+ },
+ {
+  "id": "neon-noir",
+  "name": "Neon Noir",
+  "prompt": "dark night city at rain, glowing neon tube lights in magenta and cyan, soft bloom, reflections on wet surfaces, silhouettes, fog layers",
+  "text_only": false,
+  "desc": "Dunkle Nacht, Neonröhren in Pink und Cyan, Glow und Nebel."
+ },
+ {
+  "id": "blueprint",
+  "name": "Blueprint",
+  "prompt": "engineering blueprint look, white and light-cyan technical line drawings on deep blue grid paper, dimension lines, annotations, lines draw themselves on",
+  "text_only": false,
+  "desc": "Weiße Linien auf blauem Raster, Maßlinien, Teile zeichnen sich selbst."
+ },
+ {
+  "id": "watercolor",
+  "name": "Watercolor",
+  "prompt": "soft watercolor washes bleeding into each other on textured paper, loose ink outlines, pastel palette, paint splashes and blooms",
+  "text_only": false,
+  "desc": "Fließende Aquarellfarben auf Papier, feine Tuschelinien, Pastelltöne."
+ },
+ {
+  "id": "retro-crt",
+  "name": "Retro CRT",
+  "prompt": "retro CRT terminal look, phosphor green and amber glow on black, scanlines, slight screen curvature and flicker, ASCII and vector wireframes",
+  "text_only": false,
+  "desc": "Alter Röhrenmonitor mit Scanlines, Leuchtschrift und Wireframes."
+ },
+ {
+  "id": "pixel-art",
+  "name": "Pixel art",
+  "prompt": "16-bit pixel art look, limited colour palette, crisp square pixels, sprite characters and tile backgrounds, parallax scrolling layers",
+  "text_only": false,
+  "desc": "Retro-Spielgrafik aus Pixeln, Sprites und scrollende Ebenen."
+ },
+ {
+  "id": "glass",
+  "name": "Glass UI",
+  "prompt": "glassmorphism look, frosted translucent cards with soft borders floating over blurred colourful gradient orbs, subtle light reflections, calm premium feel",
+  "text_only": false,
+  "desc": "Mattglas-Karten vor unscharfen Farbverläufen, ruhig und edel."
+ },
+ {
+  "id": "comic-pop",
+  "name": "Comic pop",
+  "prompt": "pop-art comic look, thick black outlines, halftone dot shading, bold flat colours, action bursts and speech-balloon shapes, panel wipes",
+  "text_only": false,
+  "desc": "Dicke Konturen, Rasterpunkte, Action-Bursts, Panel-Wechsel."
+ },
+ {
+  "id": "ink-sketch",
+  "name": "Ink sketch",
+  "prompt": "hand-drawn black ink sketch on cream paper, cross-hatching, wobbly pen lines drawing on, one single accent colour highlights key parts",
+  "text_only": false,
+  "desc": "Tuschezeichnung mit Schraffur auf Cremepapier, eine Akzentfarbe."
+ },
+ {
+  "id": "vaporwave",
+  "name": "Vaporwave",
+  "prompt": "vaporwave look, pink to cyan gradients, retro grid horizon, big sun disc, floating geometric shapes, chrome accents, dreamy glow",
+  "text_only": false,
+  "desc": "Pink-türkise Verläufe, Gitter-Horizont und große Sonne."
+ },
+ {
+  "id": "swiss",
+  "name": "Swiss minimal",
+  "prompt": "Swiss international style, strict grid, huge bold grotesque typography, lots of whitespace, one signal colour, precise geometric motion",
+  "text_only": false,
+  "desc": "Klares Raster, riesige Schrift, viel Weißraum, eine Signalfarbe."
+ },
+ {
+  "id": "hud",
+  "name": "Sci-fi HUD",
+  "prompt": "futuristic sci-fi HUD interface look, thin glowing cyan lines, circular gauges, scanning sweeps, data readouts, dark translucent panels",
+  "text_only": false,
+  "desc": "Leuchtende Linien, Ringinstrumente und Scans wie im Raumschiff."
  }
 ]

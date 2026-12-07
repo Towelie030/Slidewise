@@ -153,7 +153,7 @@ def publish(item, proj, mp4):
 def main():
     q = load("queue.json", [])
     projects = {p["id"]: p for p in load("projects.json", [])}
-    todo = [x for x in q if x.get("status") == "approved" and not x.get("video_url")
+    todo = [x for x in q if x.get("status") == "approved" and not x.get("video_url") and not x.get("hold")
             and (x.get("render") or {}).get("stage") != "error"
             and (projects.get(x["project"]) or {}).get("mode", "content") == "content"]
     only = os.environ.get("ITEM")
