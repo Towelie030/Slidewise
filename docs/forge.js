@@ -403,7 +403,7 @@ document.addEventListener("click", e => {   // Hörprobe abspielen
   const b = e.target.closest("[data-vplay]"); if (!b) return; e.preventDefault(); e.stopPropagation();
   if (FV.audio) { FV.audio.pause(); FV.audio = null; }
   const a = new Audio(`voices/${b.dataset.vplay}.mp3`); FV.audio = a;
-  a.onerror = () => toast("Hörprobe noch nicht vorhanden. Sie wird nach dem ersten Lauf von „Voice samples“ ergänzt.", true);
+  a.onerror = () => toast("Hörprobe noch nicht vorhanden. Starte einmal auf GitHub unter Actions den Workflow „Voice samples“ (Run workflow), danach sind alle Stimmen hörbar.", true);
   a.play().catch(() => {});
 });
 document.addEventListener("click", e => {   // Mode-Umschalter im Project-Fenster
