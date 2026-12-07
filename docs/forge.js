@@ -212,9 +212,10 @@ const U2 = k => /^S\d+$/.test(k) ? "T" + k.slice(1) : k;
 
 function fQueueView(reviewOnly) {
   const order = Object.keys(FSTAT), f = reviewOnly ? "review" : FG.filter;
-  const list = FG.queue.filter(q => f === "all" ? q.status !== "rejected" : q.status === f)
+  const inQ = FG.queue.filter(q => !fSent(q));   // schon gepostete Videos liegen im Tab Posted, nicht mehr in der Queue
+  const list = inQ.filter(q => f === "all" ? q.status !== "rejected" : q.status === f)
     .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status) || (b.updated || "").localeCompare(a.updated || ""));
-  const chip = (k, t) => `<button data-f="filter" data-k="${k}" class="${f === k ? "on" : ""}">${t} <em>${k === "all" ? FG.queue.filter(q => q.status !== "rejected").length : FG.queue.filter(q => q.status === k).length}</em></button>`;
+  const chip = (k, t) => `<button data-f="filter" data-k="${k}" class="${f === k ? "on" : ""}">${t} <em>${k === "all" ? inQ.filter(q => q.status !== "rejected").length : inQ.filter(q => q.status === k).length}</em></button>`;
   if (reviewOnly) return `<div class="hero"><div><h1>Review</h1><p>Hier stoppt alles. Approve startet das Rendern. Das fertige Video legst du per Post-Button in die Queue des verknüpften Accounts, Slidewise lädt zu dessen Zeiten hoch.</p></div><div class="spacer"></div></div>
     <div class="panel">${list.map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
   return `<div class="hero"><div><h1>Queue</h1><p>Idea → Script → Review → Approved → Done. Nur was du approvest, wird später gerendert und gepostet.</p></div><div class="spacer"></div>
@@ -223,19 +224,16 @@ function fQueueView(reviewOnly) {
     <div class="panel" style="margin-top:14px">${list.map(fRow).join("") || `<div class="empty">${FG.projects.length ? "Hier ist gerade nichts." : "Leg zuerst ein Project an, dann kannst du Ideas sammeln."}</div>`}</div>`;
 }
 
-/* Activity: Verlauf aus den Commits unter forge/ (jede Aktion von Planer und Steuerzentrale ist einer) */
+/* Activity: genau wie im Slidewise-Dashboard, die Workflow-Läufe von GitHub Actions (runRow aus app.js) */
 function fActivityView() {
   if (FG.act === undefined) {
     FG.act = null;
-    gh(`${R()}/commits?path=forge&per_page=100&sha=${ST.branch}`).then(c => { FG.act = c.map(x => ({at: x.commit.author.date, msg: x.commit.message.split("\n")[0].replace(/\s*\[skip ci\]/g, "").replace(/^Autoforge:\s*/, "")}))
-      .filter(x => x.msg && !/^Rendern \w+ \d+%$/.test(x.msg) && x.msg !== "AUTO"); if (FG.view === "activity") render(); }).catch(err => { FG.act = []; FG.actErr = err.message; if (FG.view === "activity") render(); });
+    gh(`${R()}/actions/runs?per_page=30`).then(r => { FG.act = r.workflow_runs || []; FG.actErr = ""; if (FG.view === "activity") render(); }).catch(err => { FG.act = []; FG.actErr = err.message; if (FG.view === "activity") render(); });
   }
-  const kind = m => /fehler|error|abgebrochen/i.test(m) ? ["err", "!"] : /fertig|approved|gewählt/i.test(m) ? ["ok", "✓"] : /angehalten|gelöscht|rejected/i.test(m) ? ["mute", "•"] : ["acc-c", "·"];
-  const when = d => new Date(d).toLocaleString("de-DE", {timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
-  const rows = (FG.act || []).map(x => { const [c, i] = kind(x.msg); return `<div class="frow"><span class="pill ${c}" style="min-width:26px;justify-content:center">${i}</span><div class="frow-t"><b>${esc(x.msg)}</b><span>${when(x.at)}</span></div></div>`; }).join("");
-  return `<div class="hero"><div><h1>Activity</h1><p>Alles, was in Autoforge passiert ist: Scripts, Renderings, Freigaben, Abbrüche.</p></div><div class="spacer"></div>
+  return `<div class="hero"><div><h1>Activity</h1><p>Alles, was in Autoforge passiert ist: Scripts, Renderings, Uploads. Fehlgeschlagene Läufe öffnest du für die Details.</p></div><div class="spacer"></div>
     <button class="btn" data-f="actreload">${icon("refresh")}Aktualisieren</button></div>
-    <div class="panel">${FG.act === null ? `<div class="empty">Lade …</div>` : rows || `<div class="empty">${FG.actErr ? esc(FG.actErr) : "Noch keine Aktivität."}</div>`}</div>`;
+  <div class="section-h"><h2>Aktivität</h2><span class="spacer"></span><a class="btn sm ghost" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/actions" target="_blank" rel="noopener">Alle auf GitHub ${icon("ext")}</a></div>
+  <div class="panel">${FG.act === null ? `<div class="empty">Lade …</div>` : FG.act.length ? FG.act.map(runRow).join("") : `<div class="empty">${FG.actErr ? esc(FG.actErr) : "Noch keine Läufe."}</div>`}</div>`;
 }
 function fSettingsView() {
   const s = FG.secrets, lim = FG.settings.daily_limit;
