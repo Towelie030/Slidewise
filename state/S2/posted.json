@@ -23,5 +23,14 @@
   "status": "SEND_TO_USER_INBOX",
   "fail_reason": "",
   "at": "2026-12-06T17:51:21+00:00"
+ },
+ {
+  "id": "094_brain_teaser_v3_04",
+  "runde": 1,
+  "publish_id": "p_inbox_url~v2.7716375286060812310",
+  "status": "SEND_TO_USER_INBOX",
+  "fail_reason": "",
+  "manuell": true,
+  "at": "2026-12-07T01:59:24+00:00"
  }
 ]
