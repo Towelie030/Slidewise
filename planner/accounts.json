@@ -5,13 +5,8 @@
   },
   "S1": {
     "name": "",
-    "enabled": true,
-    "post_times": [
-      8,
-      9,
-      10,
-      11
-    ],
+    "enabled": false,
+    "post_times": [],
     "rotation": true,
     "is_aigc": true,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
