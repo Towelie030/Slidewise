@@ -1043,3 +1043,29 @@ body[data-plat="ig"] .bgfx i:nth-child(3){background:#c13584}
 .top::after{background:linear-gradient(90deg,var(--pink),var(--accent) 50%,var(--pink))}
 body.forge .top::after{background:linear-gradient(90deg,#ff9e85,#00d2ef 30%,var(--accent) 60%,var(--pink))}
 body[data-plat="tt"] .top::after{background:linear-gradient(90deg,#25f4ee,var(--accent) 45%,#fe2c55)}
+
+/* V1.95: Stat-Karten je Plattform (TT kuehl lila/blau, IG warm orange/pink, YT rot) */
+body[data-plat="tt"] .stat.feature{background:linear-gradient(135deg,#1b1060,#4a2cc0 55%,#7b3cf0);box-shadow:0 18px 40px -20px rgba(100,60,240,.7)}
+body[data-plat="tt"] .stat.feature::after{background:radial-gradient(circle,rgba(37,244,238,.38),transparent 70%)}
+body[data-plat="tt"] .stat.c-ok{border-top-color:#25f4ee}
+body[data-plat="tt"] .stat.c-ok .k svg{background:color-mix(in srgb,#25f4ee 16%,transparent);color:#25f4ee}
+body[data-plat="tt"] .stat.c-warn{border-top-color:#a259ff}
+body[data-plat="tt"] .stat.c-warn .k svg{background:color-mix(in srgb,#a259ff 16%,transparent);color:#a259ff}
+body[data-plat="tt"] .stat.c-pink{border-top-color:#fe2c55}
+body[data-plat="tt"] .stat.c-pink .k svg{background:color-mix(in srgb,#fe2c55 16%,transparent);color:#fe2c55}
+body[data-plat="ig"] .stat.feature{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af);box-shadow:0 18px 40px -20px rgba(221,42,123,.65)}
+body[data-plat="ig"] .stat.feature::after{background:radial-gradient(circle,rgba(255,214,120,.42),transparent 70%)}
+body[data-plat="ig"] .stat.c-ok{border-top-color:#ffb347}
+body[data-plat="ig"] .stat.c-ok .k svg{background:color-mix(in srgb,#ffb347 16%,transparent);color:#ffb347}
+body[data-plat="ig"] .stat.c-warn{border-top-color:#ff5e7e}
+body[data-plat="ig"] .stat.c-warn .k svg{background:color-mix(in srgb,#ff5e7e 16%,transparent);color:#ff5e7e}
+body[data-plat="ig"] .stat.c-pink{border-top-color:#c13584}
+body[data-plat="ig"] .stat.c-pink .k svg{background:color-mix(in srgb,#c13584 16%,transparent);color:#c13584}
+body[data-plat="yt"] .stat.feature{background:linear-gradient(135deg,#5c0010,#c2121f 60%,#ff3b3b);box-shadow:0 18px 40px -20px rgba(230,30,30,.65)}
+body[data-plat="yt"] .stat.feature::after{background:radial-gradient(circle,rgba(255,160,140,.40),transparent 70%)}
+body[data-plat="yt"] .stat.c-ok{border-top-color:#ff7a5c}
+body[data-plat="yt"] .stat.c-ok .k svg{background:color-mix(in srgb,#ff7a5c 16%,transparent);color:#ff7a5c}
+body[data-plat="yt"] .stat.c-warn{border-top-color:#ffb199}
+body[data-plat="yt"] .stat.c-warn .k svg{background:color-mix(in srgb,#ffb199 16%,transparent);color:#ffb199}
+body[data-plat="yt"] .stat.c-pink{border-top-color:#ff3b3b}
+body[data-plat="yt"] .stat.c-pink .k svg{background:color-mix(in srgb,#ff3b3b 16%,transparent);color:#ff3b3b}
