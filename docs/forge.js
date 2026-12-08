@@ -4,7 +4,7 @@
 "use strict";
 
 const FG = {view: "dash", loaded: false, loading: false, projects: [], queue: [], settings: null, chat: {}, status: {}, secrets: null, filter: "all", deleted: new Set(), acc: {tt: {}, yt: {}, ig: {}}, wmLocal: {}};
-const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json", styles: "forge/styles.json", looks: "forge/looks.json"};
+const FORGE_FILES = {projects: "forge/projects.json", queue: "forge/queue.json", settings: "forge/settings.json", chat: "forge/chat.json", status: "forge/status.json", styles: "forge/styles.json", looks: "forge/looks.json", refs: "forge/references.json"};
 const FORGE_DEFAULT_SETTINGS = {daily_limit: 5, currency: "USD", spent: {}};
 const FSTAT = {   // Reihenfolge = Ablauf
   idea: {label: "Idea", cls: "mute"},
@@ -36,7 +36,7 @@ async function forgeLoad() {
     const repo = await gh(R()); ST.branch = repo.default_branch;
     const [p, q, s, c, st, sty, lks] = await Promise.all([forgeRead(FORGE_FILES.projects, []), forgeRead(FORGE_FILES.queue, []), forgeRead(FORGE_FILES.settings, null), forgeRead(FORGE_FILES.chat, {}), forgeRead(FORGE_FILES.status, {}), forgeRead(FORGE_FILES.styles, {}), forgeRead(FORGE_FILES.looks, [])]);
     FG.projects = Array.isArray(p) ? p : []; FG.queue = Array.isArray(q) ? q : [];
-    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.styles = sty || {}; FG.looks = Array.isArray(lks) ? lks : []; FG.loaded = true;
+    FG.settings = {...FORGE_DEFAULT_SETTINGS, ...(s || {})}; FG.chat = c || {}; FG.status = st || {}; FG.styles = sty || {}; FG.looks = Array.isArray(lks) ? lks : []; FG.refs = await forgeRead(FORGE_FILES.refs, {groups: []}); if (!Array.isArray(FG.refs.groups)) FG.refs = {groups: []}; FG.loaded = true; fRefPoll();
     forgeSecrets(); forgeAccounts(); fStyleNotify();
   } catch (e) { FG.error = e.message || String(e); }
   FG.loading = false; if (FORGE) render();
@@ -57,7 +57,7 @@ async function forgeSecrets() {   // nur die Namen; GitHub gibt Werte nie heraus
   catch { FG.secrets = "unknown"; }
   if (FORGE && FG.view === "settings") render();
 }
-const fData = k => ({projects: FG.projects, queue: FG.queue, settings: FG.settings, chat: FG.chat})[k];
+const fData = k => ({projects: FG.projects, queue: FG.queue, settings: FG.settings, chat: FG.chat, refs: FG.refs})[k];
 const fFile = k => ({path: FORGE_FILES[k], b64: textToB64(JSON.stringify(fData(k), null, 2) + "\n")});
 /* Vor dem Speichern mit dem neuesten Stand im Repo zusammenführen: AUTO (Workflow) schreibt dieselben Dateien. */
 async function forgeMerge(k) {
@@ -69,6 +69,9 @@ async function forgeMerge(k) {
   } else if (k === "chat") {
     for (const [id, msgs] of Object.entries(remote)) { if (FG.deleted.has(id)) continue; const mine = FG.chat[id] || [], seen = new Set(mine.map(m => m.at + m.text));
       FG.chat[id] = [...mine, ...msgs.filter(m => !seen.has(m.at + m.text))].sort((a, b) => (a.at || "").localeCompare(b.at || "")); }
+  } else if (k === "refs") {
+    for (const rg of (remote.groups || [])) { let lg = FG.refs.groups.find(g => g.id === rg.id); if (!lg) { if (FG.refDeleted?.has(rg.id)) continue; FG.refs.groups.push(lg = {...rg, videos: []}); }
+      for (const rv of (rg.videos || [])) { const lv = lg.videos.find(v => v.id === rv.id); if (!lv) { if (!FG.refDeleted?.has(rv.id)) lg.videos.push(rv); } else if (rv.status !== "running" && lv.status === "running") Object.assign(lv, rv); } }
   } else if (k === "settings") FG.settings.spent = {...(remote.spent || {}), ...Object.fromEntries(Object.entries(FG.settings.spent || {}).filter(([d, v]) => v > ((remote.spent || {})[d] || 0)))};
 }
 async function forgeSave(keys, msg, extra = []) { for (const k of keys) await forgeMerge(k); await commit([...keys.map(fFile), ...extra], "Autoforge: " + msg); }
@@ -257,7 +260,37 @@ function fSettingsView() {
       <div class="flist">${FKEYS.map(row).join("")}</div>
       ${s === "unknown" ? `<p class="hint">Dein GitHub-Token darf die Secrets-Liste nicht lesen. Gib ihm das Recht „Secrets: Read-only“ oder schau direkt auf GitHub nach.</p>` : ""}
       <a class="btn sm" href="https://github.com/${esc(SET.owner)}/${esc(SET.repo)}/settings/secrets/actions" target="_blank" rel="noopener">Secrets auf GitHub ${icon("ext")}</a></div>
+    ${fRefCard()}
   </div>`;
+}
+
+/* ---------- Referenz-Videos (V1.93): Gruppen mit YouTube-Links, Analyse-Dateien im Repo ---------- */
+const fRefBase = (g, v) => `https://github.com/${SET.owner}/${SET.repo}/tree/${ST.branch}/forge/references/${g}/${v}`;
+const fRefSt = v => v.status === "done" ? `<span class="pill ok"><i></i>Fertig</span>` : v.status === "error" ? `<span class="pill err" title="${esc(v.error || "")}"><i></i>Fehler</span>` : `<span class="pill mute"><i></i>Läuft …</span>`;
+function fRefCard() {
+  const gs = FG.refs?.groups || [];
+  const vid = (g, v) => `<div class="frow"><div class="frow-t"><b>${esc(v.title || v.url)}</b><span>${esc(v.status === "error" ? v.error : v.status === "done" ? `${Math.floor((v.duration || 0) / 60)}:${String((v.duration || 0) % 60).padStart(2, "0")} min · ${v.cuts || 0} Schnitte · ${v.channel || ""}` : "wird analysiert, dauert 1–3 Minuten")}</span></div>${fRefSt(v)}
+    <div class="frow-a">${v.status === "done" ? `<a class="btn sm" href="${fRefBase(g.id, v.id)}" target="_blank" rel="noopener">${icon("ext")}Datei</a>` : ""}${v.status === "error" ? `<button class="btn sm" data-f="refretry" data-g="${esc(g.id)}" data-v="${esc(v.id)}">${icon("refresh")}Nochmal</button>` : ""}<button class="btn sm ghost" data-f="refdel" data-g="${esc(g.id)}" data-v="${esc(v.id)}">${icon("trash")}</button></div></div>`;
+  const grp = g => `<div class="fref-g"><div class="fref-h"><b>${esc(g.name)}</b><span class="hint">${(g.videos || []).length} Videos</span>${(g.videos || []).length ? "" : `<button class="btn sm ghost" data-f="refgdel" data-g="${esc(g.id)}">${icon("trash")}</button>`}</div>
+    <div class="flist">${(g.videos || []).map(v => vid(g, v)).join("") || `<div class="hint" style="padding:10px 16px">Noch kein Video. Füg unten einen YouTube-Link ein.</div>`}</div>
+    <div class="fref-add"><input class="input" id="fRefU-${esc(g.id)}" placeholder="YouTube-Link (https://www.youtube.com/watch?v=…)"><button class="btn accent" data-f="refadd" data-g="${esc(g.id)}">${icon("plus")}Analysieren</button></div></div>`;
+  return `<div class="panel fcard fref"><h3>${icon("spark")}Referenz-Videos</h3>
+      <p class="hint">Lege pro Genre eine Gruppe an und füge YouTube-Beispiele hinzu. Pro Link entsteht eine Analyse-Datei (Frames, Transkript mit Zeit, Schnitte, Farben) im Repo unter <code>forge/references/</code>. Claude liest sie in jedem Thread direkt von dort. Nur für Vorlagen zum Verstehen eines Genres, nicht zum Weiterverwenden fremder Videos.</p>
+      ${gs.map(grp).join("")}
+      <div class="fref-add"><input class="input" id="fRefGName" placeholder="Neue Gruppe, z. B. Drama-Storys"><button class="btn" data-f="refgnew">${icon("plus")}Gruppe</button></div>
+    </div>`;
+}
+
+
+let fRefTimer = null;
+function fRefPoll() {   // solange eine Analyse läuft: alle 20 s nachsehen
+  clearInterval(fRefTimer);
+  fRefTimer = setInterval(async () => {
+    if (!FORGE || !(FG.refs?.groups || []).some(g => g.videos.some(v => v.status === "running"))) return clearInterval(fRefTimer);
+    try { const r = await forgeRead(FORGE_FILES.refs, null); if (!r) return; let ch = false;
+      for (const g of FG.refs.groups) for (const v of g.videos) { const rv = (r.groups.find(x => x.id === g.id)?.videos || []).find(x => x.id === v.id); if (rv && rv.status !== "running" && v.status === "running") { Object.assign(v, rv); ch = true; } }
+      if (ch && FG.view === "settings") render(); } catch {}
+  }, 20000);
 }
 
 /* ---------- Fenster ---------- */
@@ -288,9 +321,9 @@ function fProjectModal(id) {
           <div class="hint">Gilt für Script, Stimme und Untertitel dieses Projects.</div></div></div>
       <div class="field fad-only"><label>Produkt</label><input class="input" name="product" value="${esc(p.product || "")}" placeholder="z. B. Magnetic phone holder"><div class="hint">Wofür die Ad-Stories werben. Kann auch später rein.</div></div>
       <div class="field"><label>Verknüpfte Accounts <span class="hint">(geht auch später über „+ Account“)</span></label><div class="row3">
-        <div><span class="hint">TikTok</span>${fPicker("tt", p.accounts?.tt)}</div>
-        <div class="fad-hide"><span class="hint">YouTube</span>${fPicker("yt", p.accounts?.yt)}</div>
-        <div class="fad-hide"><span class="hint">Instagram</span>${fPicker("ig", p.accounts?.ig)}</div></div></div>
+        <div><span class="hint plb pl-tt"><i></i>TikTok</span>${fPicker("tt", p.accounts?.tt)}</div>
+        <div class="fad-hide"><span class="hint plb pl-yt"><i></i>YouTube</span>${fPicker("yt", p.accounts?.yt)}</div>
+        <div class="fad-hide"><span class="hint plb pl-ig"><i></i>Instagram</span>${fPicker("ig", p.accounts?.ig)}</div></div></div>
       ${fWmEditor(p, id)}
       <div class="mf">${id ? `<button type="button" class="btn danger" data-f="pdel" data-p="${esc(id)}">${icon("trash")}Löschen</button>` : "<span></span>"}
         <div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div></div>
@@ -418,6 +451,24 @@ document.addEventListener("click", e => {
   if (f === "idea") return fIdeaModal(el.dataset.p);
   if (f === "script") return fScriptModal(id);
   if (f === "play") return fPlayModal(id);
+  if (f === "refgnew") { const n = ($("#fRefGName")?.value || "").trim(); if (!n) return toast("Gib der Gruppe einen Namen.", true);
+    return busy(el, async () => { FG.refs.groups.push({id: fid("g"), name: n, videos: []}); await forgeSave(["refs"], `Referenz-Gruppe ${n}`); render(); }); }
+  if (f === "refgdel") return busy(el, async () => { const g = FG.refs.groups.find(x => x.id === el.dataset.g); FG.refDeleted = (FG.refDeleted || new Set()).add(el.dataset.g); FG.refs.groups = FG.refs.groups.filter(x => x !== g); await forgeSave(["refs"], `Referenz-Gruppe ${g?.name} gelöscht`); render(); });
+  if (f === "refadd" || f === "refretry") return busy(el, async () => {
+    const g = FG.refs.groups.find(x => x.id === el.dataset.g); if (!g) return; let v;
+    if (f === "refadd") { const u = ($(`#fRefU-${g.id}`)?.value || "").trim(); let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch {}
+      if (!/^https:\/\//.test(u) || !(h.endsWith("youtube.com") || h === "youtu.be")) return toast("Das ist kein YouTube-Link (https://…).", true);
+      g.videos.push(v = {id: fid("v"), url: u, status: "running", added: new Date().toISOString()}); }
+    else { v = g.videos.find(x => x.id === el.dataset.v); if (!v) return; v.status = "running"; v.error = ""; }
+    await forgeSave(["refs"], `Referenz ${v.url}`); await dispatch("reference.yml", {group: g.id, vid: v.id, url: v.url});
+    toast("Analyse gestartet. Dauert etwa 1–3 Minuten."); render(); fRefPoll();
+  });
+  if (f === "refdel") return busy(el, async () => {
+    const g = FG.refs.groups.find(x => x.id === el.dataset.g), v = g?.videos.find(x => x.id === el.dataset.v); if (!v) return;
+    g.videos = g.videos.filter(x => x !== v); (FG.refDeleted = FG.refDeleted || new Set()).add(v.id);
+    const pre = `forge/references/${g.id}/${v.id}/`; let del = [];
+    try { del = (await gh(`${R()}/git/trees/${ST.branch}?recursive=1`)).tree.filter(t => t.type === "blob" && t.path.startsWith(pre)).map(t => ({path: t.path, del: true})); } catch {}
+    await forgeSave(["refs"], `Referenz gelöscht`, del); render(); });
   if (f === "limit") return fLimitModal(1);
   if (f === "limitq") { const i = $("#fLimitForm [name=limit]"); if (i) i.value = el.dataset.v; document.querySelectorAll(".flimit-q .btn").forEach(b => b.classList.toggle("accent", b === el)); return; }
   if (f === "limitgo") return busy(el, async () => {
@@ -570,7 +621,7 @@ function fAccLabel(pl, k) {
   const a = fAcc(pl, k), img = a.avatar ? `<img src="${esc(a.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'${esc(a.label)}'}))">` : `<i>${esc(a.label.slice(0, 1))}</i>`;
   return `<b class="fpk-id">[${esc(a.label)}]</b><span class="fpk-av">${img}</span><span class="fpk-n">${esc(a.name || (a.user ? "@" + a.user : "Noch nicht verbunden"))}</span>`;
 }
-const fAccChip = (pl, k) => `<span class="fachip" title="${FPL[pl].name}">${fAccLabel(pl, k)}</span>`;
+const fAccChip = (pl, k) => `<span class="fachip pl-${pl}" title="${FPL[pl].name}">${fAccLabel(pl, k)}</span>`;
 function fPicker(pl, sel) {
   return `<div class="fpick" data-pl="${pl}" data-v="${esc(sel || "")}"><button type="button" class="fpk-btn" data-fp="open">${sel ? fAccLabel(pl, sel) : `<span class="fpk-n hint">– keiner –</span>`}<span class="fpk-car">▾</span></button>
     <div class="fpk-list"><button type="button" data-fp="pick" data-k=""><span class="fpk-n hint">– keiner –</span></button>${Array.from({length: 10}, (_, i) => FPL[pl].key + (i + 1)).map(k => `<button type="button" data-fp="pick" data-k="${k}" class="${k === sel ? "on" : ""} ${fAcc(pl, k).on ? "" : "dim"}">${fAccLabel(pl, k)}</button>`).join("")}</div></div>`;
@@ -590,8 +641,8 @@ function fAddAccModal(pid) {
   const p = fProj(pid); if (!p) return;
   $("#modal").innerHTML = `<div class="box"><div class="mh"><b>Accounts für „${esc(p.name)}“</b><button class="btn icon ghost" data-a="mclose">${icon("x")}</button></div>
     <form class="mb form" id="fAccForm" data-id="${esc(pid)}">
-      <div class="field"><span class="hint">TikTok</span>${fPicker("tt", p.accounts?.tt)}</div>
-      ${p.mode === "ad" ? `<div class="hint">Ad mode geht nur auf TikTok.</div>` : `<div class="field"><span class="hint">YouTube</span>${fPicker("yt", p.accounts?.yt)}</div><div class="field"><span class="hint">Instagram</span>${fPicker("ig", p.accounts?.ig)}</div>`}
+      <div class="field"><span class="hint plb pl-tt"><i></i>TikTok</span>${fPicker("tt", p.accounts?.tt)}</div>
+      ${p.mode === "ad" ? `<div class="hint">Ad mode geht nur auf TikTok.</div>` : `<div class="field"><span class="hint plb pl-yt"><i></i>YouTube</span>${fPicker("yt", p.accounts?.yt)}</div><div class="field"><span class="hint plb pl-ig"><i></i>Instagram</span>${fPicker("ig", p.accounts?.ig)}</div>`}
       <div class="mf"><span></span><div style="display:flex;gap:8px"><button type="button" class="btn" data-a="mclose">Abbrechen</button><button class="btn accent" type="submit">${icon("check")}Speichern</button></div></div>
     </form></div>`;
   $("#modal").classList.add("on");

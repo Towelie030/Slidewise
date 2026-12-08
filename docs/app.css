@@ -1003,3 +1003,20 @@ body.forge .stat.feature::after{background:radial-gradient(circle,rgba(255,176,3
 .fv:has(input:checked){border-color:var(--accent,#3d7bf0);background:var(--card)}
 .fv input{display:none}.fvn{font-weight:600;font-size:13px;min-width:92px}.fvn i{font-style:normal;color:var(--muted)}
 .fvd{flex:1;font-size:12px;color:var(--muted)}
+
+/* V1.93: Plattform-Farben (TikTok schwarz/cyan/pink, Instagram Verlauf, YouTube rot) + Referenz-Videos */
+:root{--tt-cyan:#25F4EE;--tt-pink:#FE2C55;--yt:#FF0000;--ig:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)}
+.plb i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.plb.pl-tt i{background:#000;box-shadow:-2px -1px 0 var(--tt-cyan),2px 1px 0 var(--tt-pink)}
+.plb.pl-yt i{background:var(--yt)}
+.plb.pl-ig i{background:var(--ig)}
+.fachip.pl-tt{box-shadow:inset 3px 0 0 var(--tt-cyan),inset 5px 0 0 var(--tt-pink)}
+.fachip.pl-yt{box-shadow:inset 4px 0 0 var(--yt)}
+.fachip.pl-ig{position:relative;box-shadow:inset 4px 0 0 #D62976}
+.fachip.pl-ig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:99px 0 0 99px;background:linear-gradient(180deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)}
+.fref{grid-column:1/-1;align-items:stretch}
+.fref-g{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
+.fref-h{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--chip)}
+.fref-h .hint{flex:1}
+.fref-add{display:flex;gap:8px;padding:10px 12px}
+.fref-add .input{flex:1;min-width:0}
