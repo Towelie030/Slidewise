@@ -229,7 +229,7 @@ function fQueueView(reviewOnly) {
   if (reviewOnly) return `<div class="hero"><div><h1>Review</h1><p>Hier stoppt alles. Approve startet das Rendern. Das fertige Video legst du per Post-Button in die Queue des verknüpften Accounts, Slidewise lädt zu dessen Zeiten hoch.</p></div><div class="spacer"></div></div>
     <div class="panel">${list.map(fRow).join("") || `<div class="empty">Nichts zu prüfen.</div>`}</div>`;
   return `<div class="hero"><div><h1>Queue</h1><p>Idea → Script → Review → Approved → Done. Nur was du approvest, wird später gerendert und gepostet.</p></div><div class="spacer"></div>
-    <button class="btn accent" data-f="idea" ${FG.projects.length ? "" : "disabled title='Zuerst ein Project anlegen'"}>${icon("plus")}Neue Idea</button></div>
+    <button class="btn ghost" data-f="discardall">${icon("trash")}Alles verwerfen</button> <button class="btn accent" data-f="idea" ${FG.projects.length ? "" : "disabled title='Zuerst ein Project anlegen'"}>${icon("plus")}Neue Idea</button></div>
     <div class="seg fseg">${chip("all", "Alle")}${order.map(k => chip(k, FSTAT[k].label)).join("")}</div>
     <div class="panel" style="margin-top:14px">${list.map(fRow).join("") || `<div class="empty">${FG.projects.length ? "Hier ist gerade nichts." : "Leg zuerst ein Project an, dann kannst du Ideas sammeln."}</div>`}</div>`;
 }
@@ -414,6 +414,24 @@ async function fCancelRuns() {   // laufenden Render-Workflow stoppen (best effo
     for (const run of r.workflow_runs || []) await gh(`${R()}/actions/runs/${run.id}/cancel`, {method: "POST"}).catch(() => {});
   } catch (err) { /* ohne Actions-Recht bleibt es beim Statuswechsel */ }
 }
+function fRefKey(url) {   // gleiches YouTube-Video = gleicher Schlüssel (watch?v=, shorts/, youtu.be/, embed/, live/)
+  try { const u = new URL(String(url).trim()); if (u.hostname.toLowerCase() === "youtu.be") return u.pathname.split("/")[1] || url;
+    return u.searchParams.get("v") || (u.pathname.match(/\/(?:shorts|embed|live|v)\/([\w-]{6,})/) || [])[1] || String(url).trim().toLowerCase(); } catch { return String(url).trim().toLowerCase(); }
+}
+async function fDiscardAll(el) {   // alles in der Queue abbrechen und verwerfen (nicht Gepostetes)
+  const list = FG.queue.filter(q => !fHanded(q) && q.status !== "rejected");
+  if (!list.length) return toast("Die Queue ist schon leer.");
+  if (!el.classList.contains("sure")) { el.classList.add("sure"); el.innerHTML = icon("trash") + `Sicher? ${list.length} verwerfen`; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("trash") + "Alles verwerfen"; }, 4000); return; }
+  const old = JSON.stringify(FG.queue);
+  const ok = await busy(el, async () => {
+    for (const q of list) { q.status = "rejected"; delete q.hold; delete q.render; delete q.handoff; q.updated = fNow(); }
+    await fCancelRuns();
+    await forgeSave(["queue"], `Queue verworfen (${list.length})`);
+    return true;
+  });
+  if (!ok) { FG.queue.splice(0, FG.queue.length, ...JSON.parse(old)); return; }
+  toast(`${list.length} verworfen, laufende Renders gestoppt.`); render();
+}
 async function fCtl(f, id, btn) {   // Queue-Steuerung: anhalten, fortsetzen, abbrechen, neu starten
   const q = fItem(id); if (!q) return; const old = JSON.stringify(q);
   const ok = await busy(btn, async () => {
@@ -449,6 +467,7 @@ document.addEventListener("click", e => {
   if (f === "filter") { FG.filter = el.dataset.k; return render(); }
   if (f === "pedit") return fProjectModal(el.dataset.p);
   if (f === "idea") return fIdeaModal(el.dataset.p);
+  if (f === "discardall") return fDiscardAll(el);
   if (f === "script") return fScriptModal(id);
   if (f === "play") return fPlayModal(id);
   if (f === "refgnew") { const n = ($("#fRefGName")?.value || "").trim(); if (!n) return toast("Gib der Gruppe einen Namen.", true);
@@ -458,6 +477,8 @@ document.addEventListener("click", e => {
     const g = FG.refs.groups.find(x => x.id === el.dataset.g); if (!g) return; let v;
     if (f === "refadd") { const u = ($(`#fRefU-${g.id}`)?.value || "").trim(); let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch {}
       if (!/^https:\/\//.test(u) || !(h.endsWith("youtube.com") || h === "youtu.be")) return toast("Das ist kein YouTube-Link (https://…).", true);
+      const k = fRefKey(u), dup = FG.refs.groups.some(x => x.videos.some(y => y.status !== "error" && fRefKey(y.url) === k));
+      if (dup) return toast("Dieses Video ist schon in einer Gruppe, es wird nicht doppelt analysiert.", true);
       g.videos.push(v = {id: fid("v"), url: u, status: "running", added: new Date().toISOString()}); }
     else { v = g.videos.find(x => x.id === el.dataset.v); if (!v) return; v.status = "running"; v.error = ""; }
     await forgeSave(["refs"], `Referenz ${v.url}`); await dispatch("reference.yml", {group: g.id});
