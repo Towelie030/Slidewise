@@ -1,5 +1,6 @@
 {
-  "daily_limit": 5,
+  "daily_limit": 1,
+  "currency": "USD",
   "spent": {
     "2026-12-06": 0.0507,
     "2026-12-07": 1.0194
