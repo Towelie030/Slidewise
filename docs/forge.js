@@ -481,8 +481,9 @@ document.addEventListener("click", e => {
       if (dup) return toast("Dieses Video ist schon in einer Gruppe, es wird nicht doppelt analysiert.", true);
       g.videos.push(v = {id: fid("v"), url: u, status: "running", added: new Date().toISOString()}); }
     else { v = g.videos.find(x => x.id === el.dataset.v); if (!v) return; v.status = "running"; v.error = ""; }
-    await forgeSave(["refs"], `Referenz ${v.url}`); await dispatch("reference.yml", {group: g.id});
-    toast("Analyse gestartet. Mehrere Links werden nacheinander abgearbeitet."); render(); fRefPoll();
+    await forgeSave(["refs"], `Referenz ${v.url}`); render();   // Link sofort sichtbar, auch wenn der Start gleich scheitert
+    try { await dispatch("reference.yml", {group: g.id}); toast("Analyse gestartet. Mehrere Links werden nacheinander abgearbeitet."); fRefPoll(); }
+    catch (err) { toast(`Link gespeichert, aber der Workflow-Start ging nicht: ${err.message}. Über „Offene starten“ nochmal versuchen.`, true); }
   });
   if (f === "refrun") return busy(el, async () => { await dispatch("reference.yml", {group: el.dataset.g}); toast("Alle offenen Videos der Gruppe werden nacheinander analysiert."); fRefPoll(); });
   if (f === "refdel") return busy(el, async () => {

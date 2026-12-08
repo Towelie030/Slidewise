@@ -304,6 +304,7 @@ function render() {
   const app = $("#app");
   if (!SET.token || !SET.owner || !SET.repo) { app.innerHTML = setupView(); return; }
   $("#repo").textContent = `${SET.owner}/${SET.repo}`;
+  try { localStorage.setItem("cd.ui", JSON.stringify({forge: FORGE, plat: PLAT, view: ST.view, acc: ST.cAcc, fview: typeof FG !== "undefined" ? FG.view : "dash"})); } catch {}   // Reload bleibt auf derselben Oberfläche
   document.body.classList.toggle("forge", FORGE);
   document.title = FORGE ? "Autoforge" : "Slidewise – Steuerzentrale";
   const bt = $(".brand"); if (bt) bt.title = FORGE ? "Zurück zu Slidewise" : "Zu Autoforge wechseln";
@@ -1414,8 +1415,13 @@ function startConnect(acc) {
 
 /* ---------- Start ---------- */
 document.addEventListener("DOMContentLoaded", () => {
+  let u = {}; try { u = JSON.parse(localStorage.getItem("cd.ui") || "{}"); } catch {}
+  if (u.forge && SET.token) { FORGE = true; if (typeof FG !== "undefined" && u.fview) FG.view = u.fview; }
   render();
-  // Plattform wird bei jedem Öffnen neu gewählt (Startseite), deshalb hier noch nichts laden
+  // Neuladen: gleiche Plattform, Tab und Account wie vorher (nur mit Token); sonst Startseite
+  if (!FORGE && u.plat && PL[u.plat] && SET.token && SET.owner && SET.repo) {
+    setPlat(u.plat); Object.assign(ST, {cfg: null, posted: {}, stats: {}, groups: {}, tree: [], paths: new Set(), view: u.view || "dash", cAcc: u.acc || null, open: null, lastView: null}); load();
+  }
   setInterval(() => { if (document.visibilityState === "visible" && SET.token && ST.cfg && !$("#modal").classList.contains("on") && !DR.queue.length && !(ST.open && ST.tab === "settings") && !(ST.view === "content" && (BM.ren || BM.pren || BM.sel))) load(true); }, 60000);
 });
 window.__CD = {ST, postsFor, accState, tzNow};   // für Tests
