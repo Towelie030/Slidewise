@@ -280,7 +280,8 @@ function fProjectModal(id) {
           <div id="fTimes">${fTimeRows(p)}</div>
           <button type="button" class="btn sm" data-f="addtime">${icon("plus")}Zeit</button>
           <div class="hint">z. B. 08:00 mit 3 Videos: der Bot schreibt sie nacheinander, gerendert wird ebenfalls eins nach dem anderen. Pro Video nimmt er die älteste Idea von dir, sonst erfindet Claude selbst eine. Ohne Zeiten startest du Videos per Button.</div>
-          <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" name="auto_approve" ${p.auto_approve ? "checked" : ""}><span><b>Ohne Approval</b> <span class="hint">(Test-Phase vorbei: Videos werden ohne Review gerendert und direkt an Slidewise übergeben, sie landen im Tab Posted)</span></span></label></div>
+          <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" name="auto_approve" ${p.auto_approve ? "checked" : ""}><span><b>Ohne Approval</b> <span class="hint">(Test-Phase vorbei: Videos werden ohne Review gerendert und direkt an Slidewise übergeben, sie landen im Tab Posted)</span></span></label>
+          <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" name="auto_next" ${p.auto_next === false ? "" : "checked"}><span><b>Folgethema merken</b> <span class="hint">(das im Outro angekündigte Thema wird als Idee gespeichert; es startet nie von selbst, Vorrat höchstens 3 Videos)</span></span></label></div>
         <div class="field"><label>Farbe</label><div class="fcolors">${FCOLORS.map(c => `<label><input type="radio" name="color" value="${c}" ${p.color === c ? "checked" : ""}><i style="background:${c}"></i></label>`).join("")}</div></div></div>
       <div class="row2"><div class="field"><label>Stimme <span class="hint">(▶ zum Anhören)</span></label><div id="fVoiceBox" data-sel="${esc(p.voice_id || "")}" data-old="${esc(p.voice || "")}">${fVoiceHtml(p.lang, p.voice_id, p.voice)}</div></div>
         <div class="field"><label>Sprache</label><div class="seg" id="fLang"><button type="button" data-l="English" class="${!/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">English</button><button type="button" data-l="Deutsch" class="${/^(de|ger)/i.test(p.lang || "") ? "on" : ""}">Deutsch</button></div>
@@ -516,7 +517,7 @@ document.addEventListener("submit", async e => {
       const data = {name: String(fd.get("name")).trim(), mode, niche: String(fd.get("niche")).trim(), look: (id && fProj(id)?.look_locked) ? fProj(id).look : String(fd.get("look") || fProj(id)?.look || "flat-motion"), style: "",
         times: fd.getAll("tm").flatMap((x, i) => Array(Math.max(1, Math.min(8, parseInt(fd.getAll("tn")[i]) || 1))).fill(String(x))).filter(fValidT).sort().slice(0, 24), color: fd.get("color") || FCOLORS[0],
         accounts: mode === "ad" ? {tt: fPick("tt")} : {tt: fPick("tt"), yt: fPick("yt"), ig: fPick("ig")}, lang: $("#fLang .on")?.dataset.l || "English", voice: ($("#fVoiceBox [name=vid]:checked")?.dataset.g) || "f", voice_id: $("#fVoiceBox [name=vid]:checked")?.value || "",
-        product: String(fd.get("product") || "").trim(), auto_approve: !!fd.get("auto_approve")};
+        product: String(fd.get("product") || "").trim(), auto_approve: !!fd.get("auto_approve"), auto_next: !!fd.get("auto_next")};
       if (!id) data.bot_on = false; if (!data.times.length) data.bot_on = false;
       const pid = id || fid("p_"), W = FG.wmEdit, extra = [];
       if (W.newFile) { const ext = (W.newFile.name.match(/\.(png|jpe?g|webp|svg)$/i)?.[1] || "png").toLowerCase(); W.file = `forge/watermarks/${pid}.${ext}`; extra.push({path: W.file, b64: await readFile(W.newFile)}); FG.wmLocal[pid] = W.url; }

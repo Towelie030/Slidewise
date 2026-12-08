@@ -45,9 +45,12 @@ def catalog():
 def resolve(lang, voice):
     """voice = Stimmen-ID aus dem Katalog oder 'f'/'m' (alt/unbekannt). Gibt (Engine, ElevenLabs-Voice-ID) zurück."""
     cat = catalog()
-    v = cat.get(voice)
-    if not (v and v["lang"] == lang): v = cat.get(VOICES.get((lang, "m" if voice == "m" else "f")) or VOICES[("en", "f")])
-    return "eleven", (v or {}).get("vid") or "ekJ0doQ5Wa25P7W5HCj7"
+    if voice in ("f", "m"): v = cat.get(VOICES[(lang, voice)])   # alte Projekte ohne Stimme
+    else:
+        v = cat.get(voice)
+        if not (v and v["lang"] == lang):   # nie still eine andere Stimme nehmen: lieber klar abbrechen
+            raise RuntimeError(f"Stimme „{voice}“ gibt es nicht (mehr) für {lang}: im Projekt eine Stimme wählen")
+    return "eleven", v["vid"]
 
 
 TEMPO = 1.08   # Sprechtempo +8 % (Tonhöhe bleibt), Wortzeiten werden mit skaliert
@@ -95,13 +98,18 @@ def synth(text, wav_path, lang="en", gender="f", outro="", gap=0.55):
     Gibt zurück: (Dauer Hauptteil, Dauer gesamt, Wörter inkl. Outro, Startzeit Outro oder None)."""
     import numpy as np
     import soundfile as sf
-    a, words = speak(text, lang, gender)
-    main = len(a) / SR
-    start = None
-    if outro.strip():
-        b, w2 = speak(outro.strip(), lang, gender)
-        start = round(main + gap, 3)
-        a = np.concatenate([a, np.zeros(int(gap * SR), dtype=a.dtype), b])
-        words = words + [{"w": x["w"], "start": round(x["start"] + start, 3), "end": round(x["end"] + start, 3)} for x in w2]
+    if not outro.strip():
+        a, words = speak(text, lang, gender)
+        sf.write(str(wav_path), a, SR)
+        return len(a) / SR, len(a) / SR, words, None
+    # Voiceover und Outro in EINEM Aufruf: gleiche Stimme, gleiches Modell, gleicher Klang. Beim Outro-Wort wird getrennt.
+    full = text.strip() + "\n\n" + outro.strip()
+    a, words = speak(full, lang, gender)
+    n = len(text.split())
+    if len(words) <= n:
+        raise RuntimeError("Outro nicht im Voiceover gefunden")
+    start = words[n]["start"]
+    main = words[n - 1]["end"]
+    return_words = words
     sf.write(str(wav_path), a, SR)
-    return main, len(a) / SR, words, start
+    return main, len(a) / SR, return_words, round(start, 3)

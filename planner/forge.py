@@ -73,6 +73,8 @@ Rules:
   scene's "visual" and copy it unchanged into "style". For a typography look the visuals are only abstract gradient backgrounds; the on-screen text carries the story.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
+- STRUCTURE (always, in this order): 1) HOOK in the first 3 seconds: a question, bold claim or riddle, no greeting, no intro. 2) OPEN LOOP right after: promise that the answer comes later. 3) BUILD-UP: tension rises, a new stimulus (new picture, number, step) every 3 to 5 seconds, each step raises a new question. 4) TWIST at about 70 % of the video: something unexpected that flips the viewer's assumption (a surprising fact, reversal or, in a story, a plot twist). 5) PAYOFF in the last seconds: short resolution, then the closing question.
+- LENGTH (hard rule): the finished video must run 60 to 90 seconds, never under 60. The voiceover therefore has 170 to 220 words (about 2.5 words per second) before the outro. Count the words. If the topic is thin, add more concrete steps, examples and the twist; never pad with filler.
 - 9 to 14 scenes by default (the video should feel rich and detailed); use fewer, down to 5, ONLY when the topic truly cannot carry more. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
   Each scene has:
   "visual" = what the viewer SEES in this scene, 90-150 words, in detail: the objects and their exact arrangement (foreground, middle, background), colours, sizes, the sequence of movements with rough timing (what appears first, what follows, what changes at the end), camera move (slow push-in, pan, parallax; a dramatic zoom-in on a key detail is welcome where it helps, never forced), and secondary motion (particles, glow, pulses, small loops) that keeps every second alive; written for a motion designer who builds it from code (shapes,
@@ -85,7 +87,7 @@ Rules:
 - DEVICES AND DISPLAYS: when the topic involves a phone, screen, app or display, show that display large and clearly in the scenes that explain it, with legible, simplified UI content that matches what the voiceover says at that moment. But do not keep the display on screen for the whole video: alternate with cutaway diagrams, cross-sections, close-ups and metaphors so the video stays varied.
 - EXPLAIN PRECISELY: each scene covers exactly one point and the visual shows that point step by step (cause -> effect), never decoration instead of explanation. The visuals must always make sense for what is being said; every moving element has a reason. No random shapes, no unrelated stock imagery.
 - NATURAL FLOW: scenes should feel like one coherent story with logical order and motivated transitions (what appears in one scene continues or answers the previous one), not a list of unrelated clips.
-- Voiceover: natural spoken {LANG}, about 2.5 words per second; aim for 30-50 seconds unless told otherwise. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff. Write exactly as a real person talks: contractions, varied sentence length, occasional rhetorical question, commas and dashes for natural pauses, no stiff or written-style phrases, no abbreviations or symbols (write numbers and units as words).
+- Voiceover: natural spoken {LANG}, about 2.5 words per second; 170-220 words (70-85 seconds), see LENGTH above. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff. Write exactly as a real person talks: contractions, varied sentence length, occasional rhetorical question, commas and dashes for natural pauses, no stiff or written-style phrases, no abbreviations or symbols (write numbers and units as words).
 - End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
 - "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition. The outro must tease exactly the topic you put into "next_topic".
 - "next_topic" = the concrete idea of the NEXT video of this project (one short sentence, {LANG}, same niche, not a repeat of existing ideas). It is saved and will really be produced next, so the tease in the outro is a promise.
@@ -214,6 +216,15 @@ def due_slots(project, now, fired):
     return out
 
 
+STOCK_MAX = 3   # höchstens so viele fertige/in Arbeit befindliche, noch nicht übergebene Videos pro Projekt auf Vorrat
+
+
+def stock(pid, queue):
+    """Videos eines Projekts auf Vorrat: Script/Review/Render/fertig, aber noch nicht an Slidewise übergeben (und nicht abgebrochen)."""
+    return sum(1 for q in queue if q.get("project") == pid and not q.get("posted") and not q.get("rejected")
+               and (q.get("status") in ("script", "review", "approved") or (q.get("status") == "done" and not q.get("archived"))))
+
+
 def pick_item(pid, queue, chats, taken):
     """Die älteste manuell eingetragene Idea ohne offene Rückfrage, sonst None (dann erfindet Claude eine)."""
     for q in sorted(queue, key=lambda x: (not x.get("teaser"), x.get("created", ""))):   # angekündigte Themen zuerst
@@ -238,6 +249,7 @@ def main():
     spent = settings.setdefault("spent", {})
 
     # 1) Chat-Antworten und "Schreiben"-Klicks
+    runs_changed_pre = False
     todo = [(q, None) for q in queue if q.get("project") in projects and needs_work(q, chats.get(q["id"], []))]
     taken = {q["id"] for q, _ in todo}
     # 2) fällige Slots und "Jetzt erstellen": erst manuelle Ideas, sonst neue Idea erfinden
@@ -249,6 +261,10 @@ def main():
         if req and req not in runs["reqs"]:
             marks.append(req)
         for mark in marks:
+            if stock(p["id"], queue) + sum(1 for t, _ in todo if t.get("project") == p["id"]) >= STOCK_MAX:
+                if "|" not in mark:
+                    runs["reqs"].append(mark); runs_changed_pre = True   # "Jetzt erstellen" bei vollem Vorrat: verbraucht, nicht aufstauen
+                continue   # Vorrat voll: Zeit-Slot erzeugt nichts
             item = pick_item(p["id"], queue, chats, taken)
             if item is None:
                 item = {"id": "q_" + os.urandom(5).hex(), "project": p["id"], "title": "", "status": "idea", "invented": True,
@@ -264,9 +280,9 @@ def main():
         if not (p.get("bot_on") and p.get("times")) or any(i["project"] == p["id"] for i, _ in todo):
             continue
         mine = [q for q in queue if q.get("project") == p["id"]]
-        busy = [q for q in mine if q.get("status") in ("script", "review") or (q.get("status") == "approved" and not q.get("video_url"))]
-        if len(busy) >= len(p["times"]) or any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine):
-            continue
+        target = min(STOCK_MAX, len(p["times"]))   # mindestens ein Tag vorproduziert (= Zahl der Zeit-Slots), nie mehr als STOCK_MAX
+        if stock(p["id"], queue) >= target or any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine):
+            continue   # genug auf Vorrat, oder es wird gerade noch gerendert (strikt nacheinander)
         item = pick_item(p["id"], queue, chats, taken | inflight)
         if item:
             taken.add(item["id"])
@@ -291,7 +307,8 @@ def main():
         print("Kein ANTHROPIC_API_KEY")
         todo = []
 
-    changed = runs_changed = False
+    changed = False
+    runs_changed = runs_changed_pre
     titles = [q.get("title", "") for q in queue if q.get("title")]
     for item, mark in todo[:MAX_PER_RUN]:
         if spent.get(today, 0) >= settings["daily_limit"]:
@@ -339,7 +356,7 @@ def main():
             item["autoflow"] = True   # vom Bot angestoßen (Zeit-Slot, Jetzt erstellen, Folgethema): kein Approve, läuft bis zur Übergabe durch
         titles.append(item["title"])
         nt = (data.get("next_topic") or "").strip()
-        if nt and not item.get("teaser_done"):   # im Outro angekündigtes Thema: wird das nächste Video
+        if nt and not item.get("teaser_done") and pr.get("auto_next", True):   # im Outro angekündigtes Thema: wird das nächste Video
             item["teaser_done"] = True
             queue.append({"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
                           "teaser": True, "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()})
