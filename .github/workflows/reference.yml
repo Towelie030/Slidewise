@@ -1,6 +1,6 @@
 name: Referenz analysieren
 
-# Autoforge > Settings > Referenz-Videos: lädt einen YouTube-Link, baut daraus Frames, Transkript und Stil-Daten
+# Autoforge > Settings > Referenz-Videos: lädt alle offenen YouTube-Links einer Gruppe nacheinander, baut daraus Frames, Transkript und Stil-Daten
 # und legt sie unter forge/references/<Gruppe>/<Video>/ ab, damit Claude die Vorlage lesen kann.
 on:
   workflow_dispatch:
@@ -9,11 +9,11 @@ on:
         description: "Gruppen-ID"
         required: true
       vid:
-        description: "Video-ID im Tool"
-        required: true
+        description: "(nicht mehr nötig, alle offenen Videos der Gruppe werden abgearbeitet)"
+        required: false
       url:
-        description: "YouTube-Link"
-        required: true
+        description: "(nicht mehr nötig)"
+        required: false
 
 permissions:
   contents: write
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,11 +40,10 @@ jobs:
         working-directory: planner
         env:
           GROUP: ${{ inputs.group }}
-          VID: ${{ inputs.vid }}
-          URL: ${{ inputs.url }}
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: python reference.py
       - name: Speichern
+        if: always()
         run: |
           git config user.name "slidewise"
           git config user.email "slidewise@users.noreply.github.com"

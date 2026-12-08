@@ -269,9 +269,9 @@ const fRefBase = (g, v) => `https://github.com/${SET.owner}/${SET.repo}/tree/${S
 const fRefSt = v => v.status === "done" ? `<span class="pill ok"><i></i>Fertig</span>` : v.status === "error" ? `<span class="pill err" title="${esc(v.error || "")}"><i></i>Fehler</span>` : `<span class="pill mute"><i></i>Läuft …</span>`;
 function fRefCard() {
   const gs = FG.refs?.groups || [];
-  const vid = (g, v) => `<div class="frow"><div class="frow-t"><b>${esc(v.title || v.url)}</b><span>${esc(v.status === "error" ? v.error : v.status === "done" ? `${Math.floor((v.duration || 0) / 60)}:${String((v.duration || 0) % 60).padStart(2, "0")} min · ${v.cuts || 0} Schnitte · ${v.channel || ""}` : "wird analysiert, dauert 1–3 Minuten")}</span></div>${fRefSt(v)}
+  const vid = (g, v) => `<div class="frow"><div class="frow-t"><b>${esc(v.title || v.url)}</b><span>${esc(v.status === "error" ? v.error : v.status === "done" ? `${Math.floor((v.duration || 0) / 60)}:${String((v.duration || 0) % 60).padStart(2, "0")} min · ${v.cuts || 0} Schnitte · ${v.channel || ""}` : "wartet oder wird analysiert, mehrere Videos laufen nacheinander")}</span></div>${fRefSt(v)}
     <div class="frow-a">${v.status === "done" ? `<a class="btn sm" href="${fRefBase(g.id, v.id)}" target="_blank" rel="noopener">${icon("ext")}Datei</a>` : ""}${v.status === "error" ? `<button class="btn sm" data-f="refretry" data-g="${esc(g.id)}" data-v="${esc(v.id)}">${icon("refresh")}Nochmal</button>` : ""}<button class="btn sm ghost" data-f="refdel" data-g="${esc(g.id)}" data-v="${esc(v.id)}">${icon("trash")}</button></div></div>`;
-  const grp = g => `<div class="fref-g"><div class="fref-h"><b>${esc(g.name)}</b><span class="hint">${(g.videos || []).length} Videos</span>${(g.videos || []).length ? "" : `<button class="btn sm ghost" data-f="refgdel" data-g="${esc(g.id)}">${icon("trash")}</button>`}</div>
+  const grp = g => `<div class="fref-g"><div class="fref-h"><b>${esc(g.name)}</b><span class="hint">${(g.videos || []).length} Videos</span>${(g.videos || []).some(v => v.status === "running") ? `<button class="btn sm" data-f="refrun" data-g="${esc(g.id)}">${icon("refresh")}Offene starten</button>` : ""}${(g.videos || []).length ? "" : `<button class="btn sm ghost" data-f="refgdel" data-g="${esc(g.id)}">${icon("trash")}</button>`}</div>
     <div class="flist">${(g.videos || []).map(v => vid(g, v)).join("") || `<div class="hint" style="padding:10px 16px">Noch kein Video. Füg unten einen YouTube-Link ein.</div>`}</div>
     <div class="fref-add"><input class="input" id="fRefU-${esc(g.id)}" placeholder="YouTube-Link (https://www.youtube.com/watch?v=…)"><button class="btn accent" data-f="refadd" data-g="${esc(g.id)}">${icon("plus")}Analysieren</button></div></div>`;
   return `<div class="panel fcard fref"><h3>${icon("spark")}Referenz-Videos</h3>
@@ -460,9 +460,10 @@ document.addEventListener("click", e => {
       if (!/^https:\/\//.test(u) || !(h.endsWith("youtube.com") || h === "youtu.be")) return toast("Das ist kein YouTube-Link (https://…).", true);
       g.videos.push(v = {id: fid("v"), url: u, status: "running", added: new Date().toISOString()}); }
     else { v = g.videos.find(x => x.id === el.dataset.v); if (!v) return; v.status = "running"; v.error = ""; }
-    await forgeSave(["refs"], `Referenz ${v.url}`); await dispatch("reference.yml", {group: g.id, vid: v.id, url: v.url});
-    toast("Analyse gestartet. Dauert etwa 1–3 Minuten."); render(); fRefPoll();
+    await forgeSave(["refs"], `Referenz ${v.url}`); await dispatch("reference.yml", {group: g.id});
+    toast("Analyse gestartet. Mehrere Links werden nacheinander abgearbeitet."); render(); fRefPoll();
   });
+  if (f === "refrun") return busy(el, async () => { await dispatch("reference.yml", {group: el.dataset.g}); toast("Alle offenen Videos der Gruppe werden nacheinander analysiert."); fRefPoll(); });
   if (f === "refdel") return busy(el, async () => {
     const g = FG.refs.groups.find(x => x.id === el.dataset.g), v = g?.videos.find(x => x.id === el.dataset.v); if (!v) return;
     g.videos = g.videos.filter(x => x !== v); (FG.refDeleted = FG.refDeleted || new Set()).add(v.id);
