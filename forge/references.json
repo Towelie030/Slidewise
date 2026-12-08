@@ -3,7 +3,14 @@
     {
       "id": "gmxfa4o2jse8i",
       "name": "In meiner Stadt",
-      "videos": []
+      "videos": [
+        {
+          "id": "vmxfa5ddyiw0s",
+          "url": "https://www.youtube.com/shorts/AqOnnQA5FFQ",
+          "status": "running",
+          "added": "2026-12-08T22:37:46.630Z"
+        }
+      ]
     }
   ]
 }
