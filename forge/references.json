@@ -3,7 +3,38 @@
     {
       "id": "gmxfa4o2jse8i",
       "name": "In meiner Stadt",
-      "videos": []
+      "videos": [
+        {
+          "id": "vmxfa8jxgivvq",
+          "url": "https://www.youtube.com/shorts/_yy3Kx0G4RQ",
+          "status": "running",
+          "added": "2026-12-08T22:40:15.076Z"
+        },
+        {
+          "id": "vmxfa8u8plify",
+          "url": "https://www.youtube.com/shorts/qavBOTCURMM",
+          "status": "running",
+          "added": "2026-12-08T22:40:28.441Z"
+        },
+        {
+          "id": "vmxfaa83zpiye",
+          "url": "https://www.youtube.com/shorts/LBgzMJZK22g",
+          "status": "running",
+          "added": "2026-12-08T22:41:33.071Z"
+        },
+        {
+          "id": "vmxfacp8g3tj3",
+          "url": "https://www.youtube.com/shorts/sNAeZaRJqHI",
+          "status": "running",
+          "added": "2026-12-08T22:43:28.576Z"
+        },
+        {
+          "id": "vmxfadtzt0ggl",
+          "url": "https://www.youtube.com/shorts/HIn8qXGvzkE",
+          "status": "running",
+          "added": "2026-12-08T22:44:21.401Z"
+        }
+      ]
     }
   ]
 }
