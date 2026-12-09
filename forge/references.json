@@ -10,7 +10,8 @@
           "status": "error",
           "added": "2026-12-08T22:52:47.371Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] sNAeZaRJqHI: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:17:16.048994+00:00"
+          "updated": "2026-12-08T23:17:16.048994+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfaprlnjnjx",
@@ -18,7 +19,8 @@
           "status": "error",
           "added": "2026-12-08T22:53:38.171Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] AqOnnQA5FFQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:17:28.615903+00:00"
+          "updated": "2026-12-08T23:17:28.615903+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfb0fmf8jzk",
@@ -26,7 +28,8 @@
           "status": "error",
           "added": "2026-12-08T23:01:55.863Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] HIn8qXGvzkE: Sign in to confirm you're human. This helps protect our community from bots. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for ",
-          "updated": "2026-12-08T23:17:34.428096+00:00"
+          "updated": "2026-12-08T23:17:34.428096+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfb0mvf6hgk",
@@ -34,7 +37,8 @@
           "status": "error",
           "added": "2026-12-08T23:02:05.259Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] tWXma8jT39A: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:17:39.757533+00:00"
+          "updated": "2026-12-08T23:17:39.757533+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfb14mpq5v5",
@@ -42,7 +46,8 @@
           "status": "error",
           "added": "2026-12-08T23:02:28.273Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] _yy3Kx0G4RQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:17:48.657133+00:00"
+          "updated": "2026-12-08T23:17:48.657133+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfb59vifuzo",
@@ -50,7 +55,8 @@
           "status": "error",
           "added": "2026-12-08T23:05:41.694Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] Zx1t_g2C5jM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:17:54.096956+00:00"
+          "updated": "2026-12-08T23:17:54.096956+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfb5haa7kon",
@@ -58,7 +64,8 @@
           "status": "error",
           "added": "2026-12-08T23:05:51.298Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] qavBOTCURMM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:17:59.537485+00:00"
+          "updated": "2026-12-08T23:17:59.537485+00:00",
+          "progress": 0
         },
         {
           "id": "vmxfb5misy13l",
@@ -66,7 +73,8 @@
           "status": "error",
           "added": "2026-12-08T23:05:58.084Z",
           "error": "Download fehlgeschlagen: ERROR: [youtube] LBgzMJZK22g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
-          "updated": "2026-12-08T23:18:05.351873+00:00"
+          "updated": "2026-12-08T23:18:05.351873+00:00",
+          "progress": 0
         }
       ]
     }
