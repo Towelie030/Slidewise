@@ -3,7 +3,7 @@
 - Link: https://www.youtube.com/shorts/sNAeZaRJqHI
 - Kanal: ashiiva
 - Länge: 1:26 (86 s), Format: 360x640
-- Aufrufe: 516396, hochgeladen: 20261203
+- Aufrufe: 516669, hochgeladen: 20261203
 - Schnitte: 46 erkannt, ca. 32.1 pro Minute (durchschnittlich alle 1.9 s)
 - Lautstärke: mittel -14.9 dB, Spitze 0.0 dB
 - Farbpalette (häufigste): #cccccc (8%), #845454 (4%), #0c0c3c (4%), #2484e4 (4%), #9c9c9c (4%), #b4b4b4 (3%), #846c6c (3%), #b48454 (3%)
