@@ -9,7 +9,8 @@ if not exist "%H%\venv\Scripts\python.exe" (
   py -3 -m venv "%H%\venv" || (pause & exit /b)
   "%H%\venv\Scripts\python.exe" -m pip install -q -U pip yt-dlp playwright imageio-ffmpeg || (pause & exit /b)
 )
-"%H%\venv\Scripts\python.exe" -m pip install -q -U yt-dlp >nul 2>nul
+"%H%\venv\Scripts\python.exe" -m pip install -q -U "yt-dlp[default]" >nul 2>nul
+where deno >nul 2>nul || (echo Installiere Deno ^(YouTube braucht es zum Entschluesseln^)... & winget install -e --id DenoLand.Deno --accept-source-agreements --accept-package-agreements & echo Bitte dieses Fenster schliessen und die Datei neu starten. & pause & exit /b)
 if not exist "%~dp0referenz-helfer.py" (echo referenz-helfer.py muss im selben Ordner liegen. & pause & exit /b)
 "%H%\venv\Scripts\python.exe" "%~dp0referenz-helfer.py" %*
 pause

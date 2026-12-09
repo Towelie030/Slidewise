@@ -80,7 +80,7 @@ def main():
     for n, (g, v) in enumerate(todo, 1):
         print(f"\n[{n}/{len(todo)}] {v['url']}")
         work = tempfile.mkdtemp(prefix="ref_")
-        cmd = [sys.executable, "-m", "yt_dlp", "--no-playlist", "-f", "bv*[height<=720]+ba/b[height<=720]/b", "--merge-output-format", "mp4",
+        cmd = [sys.executable, "-m", "yt_dlp", "--no-playlist", "-f", "bv*[height<=720]+ba/b[height<=720]/bv*+ba/b", "--merge-output-format", "mp4", "--remote-components", "ejs:github",
                "--write-info-json", "--write-auto-subs", "--write-subs", "--sub-langs", "de.*,en.*", "--sub-format", "vtt",
                "-o", os.path.join(work, "v.%(ext)s"), "--no-warnings", "--cookies", COOKIES, *ffloc, v["url"]]
         r = subprocess.run(cmd)
