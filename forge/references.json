@@ -105,12 +105,16 @@
         {
           "id": "vmxfb5misy13l",
           "url": "https://www.youtube.com/shorts/LBgzMJZK22g",
-          "status": "running",
+          "status": "done",
           "added": "2026-12-08T23:05:58.084Z",
           "error": "",
-          "updated": "2026-12-09T00:49:22.633920+00:00",
+          "updated": "2026-12-09T01:02:04.079097+00:00",
           "progress": 90,
-          "restarted": "2026-12-09T00:59:22.000Z"
+          "restarted": "2026-12-09T00:59:22.000Z",
+          "title": "In meiner Stadt bekommst du einen Wunsch 🎁 #robloxstories #robloxgames #wunsch #robloxshorts",
+          "channel": "ashiiva",
+          "duration": 78,
+          "cuts": 35
         }
       ]
     }
