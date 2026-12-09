@@ -68,9 +68,22 @@ def main():
         login()
     refs = api(c, "GET", "contents/forge/references.json")
     data = json.loads(base64.b64decode(refs["content"]))
-    todo = [(g, v) for g in data.get("groups", []) for v in g.get("videos", []) if v.get("status") in ("running", "error")]
+    vids = [(g, v) for g in data.get("groups", []) for v in g.get("videos", [])]
+    def uploaded(g, v):  # liegt das Video schon im Upload-Ordner (wartet auf Analyse)?
+        d = api(c, "GET", f"contents/forge/references/_inbox/{g['id']}/{v['id']}")
+        return bool(d) and any(x.get("name") == "v.mp4" for x in d)
+    done = [x for x in vids if x[1].get("status") == "done"]
+    todo, waiting = [], []
+    for g, v in vids:
+        if v.get("status") in ("running", "error"):
+            (waiting if uploaded(g, v) else todo).append((g, v))
+    print(f"\n{len(done)} fertig, {len(waiting)} warten auf die Analyse, {len(todo)} werden heruntergeladen.")
+    if waiting and not todo:
+        for gid in {g["id"] for g, _ in waiting}:  # Analyse für bereits hochgeladene Videos anstoßen
+            api(c, "POST", "actions/workflows/reference.yml/dispatches", {"ref": "main", "inputs": {"group": gid}})
+        print("Analyse für die wartenden Videos gestartet.")
     if not todo:
-        print("Keine offenen Referenz-Videos."); input("ENTER zum Beenden"); return
+        input("ENTER zum Beenden"); return
     ffloc = []
     try:
         import imageio_ffmpeg; ffloc = ["--ffmpeg-location", imageio_ffmpeg.get_ffmpeg_exe()]
