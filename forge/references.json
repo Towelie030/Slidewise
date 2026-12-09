@@ -27,10 +27,10 @@
         {
           "id": "vmxfb0fmf8jzk",
           "url": "https://www.youtube.com/shorts/HIn8qXGvzkE",
-          "status": "running",
+          "status": "error",
           "added": "2026-12-08T23:01:55.863Z",
-          "error": "",
-          "updated": "2026-12-09T00:22:17.089541+00:00",
+          "error": "Download fehlgeschlagen: ERROR: [youtube] HIn8qXGvzkE: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips o",
+          "updated": "2026-12-09T00:42:45.990871+00:00",
           "progress": 5,
           "restarted": "2026-12-09T00:41:53.315Z"
         },
