@@ -77,15 +77,22 @@ base = ["yt-dlp", "--no-playlist", "-f", "bv*[height<=720]+ba/b[height<=720]/b",
         "-o", os.path.join(work, "v.%(ext)s"), "--no-warnings"]
 if cookies:
     cf = os.path.join(work, "cookies.txt"); open(cf, "w").write(cookies); base += ["--cookies", cf]
+INBOX = os.path.join(ROOT, "forge", "references", "_inbox", GROUP, VID)  # vom Referenz-Helfer (PC des Nutzers) hochgeladen
+if os.path.exists(os.path.join(INBOX, "v.mp4")):
+    import shutil
+    for f in glob.glob(os.path.join(INBOX, "*")):
+        shutil.copy(f, work)
+    print("Video kommt vom Referenz-Helfer, kein Download nötig.")
+    cookies = ""
 r = None
-for clients in (None, "tv,ios", "web_safari,mweb"):
+for clients in ((None, "tv,ios", "web_safari,mweb") if not glob.glob(os.path.join(work, "v.mp4")) else ()):
     cmd = base + (["--extractor-args", f"youtube:player_client={clients}"] if clients else []) + [URL]
     r = run(cmd)
     if glob.glob(os.path.join(work, "v.mp4")):
         break
 if not glob.glob(os.path.join(work, "v.mp4")):
     err = (r.stderr or r.stdout or "").strip().splitlines()[-1:] or ["unbekannter Fehler"]
-    hint = " YouTube blockiert oft Server-Abrufe; Secret YT_COOKIES (cookies.txt) kann helfen." if "bot" in " ".join(err).lower() else ""
+    hint = " YouTube blockiert Server-Abrufe: Referenz-Helfer auf dem PC nutzen (Settings > Referenz-Videos)." if "bot" in " ".join(err).lower() else ""
     fail("Download fehlgeschlagen: " + err[0] + hint)
 
 video = os.path.join(work, "v.mp4")

@@ -53,7 +53,10 @@ def publish(vid, vdir):
     git("config", "user.name", "slidewise"); git("config", "user.email", "slidewise@users.noreply.github.com")
     git("checkout", "--", "forge/references.json")
     if os.path.isdir(vdir):
-        git("add", "-A", vdir); git("commit", "-m", "Referenz Dateien [skip ci]")
+        git("add", "-A", vdir)
+    git("rm", "-r", "-q", "--ignore-unmatch", "-f", f"forge/references/_inbox/{GROUP}/{vid}")  # Upload des Referenz-Helfers aufräumen
+    if git("diff", "--cached", "--quiet").returncode != 0:
+        git("commit", "-m", "Referenz Dateien [skip ci]")
     for _ in range(4):
         git("pull", "--rebase", "-q", "-X", "theirs")
         data = load()

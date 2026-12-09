@@ -283,6 +283,7 @@ function fRefCard() {
     <div class="fref-add"><input class="input" id="fRefU-${esc(g.id)}" placeholder="YouTube-Link (https://www.youtube.com/watch?v=…)"><button class="btn accent" data-f="refadd" data-g="${esc(g.id)}">${icon("plus")}Analysieren</button></div></div>`;
   return `<div class="panel fcard fref"><h3>${icon("spark")}Referenz-Videos</h3>
       <p class="hint">Lege pro Genre eine Gruppe an und füge YouTube-Beispiele hinzu. Pro Link entsteht eine Analyse-Datei (Frames, Transkript mit Zeit, Schnitte, Farben) im Repo unter <code>forge/references/</code>. Claude liest sie in jedem Thread direkt von dort. Nur für Vorlagen zum Verstehen eines Genres, nicht zum Weiterverwenden fremder Videos.</p>
+      <p class="hint">YouTube sperrt Downloads auf GitHub-Servern? Dann den <b>Referenz-Helfer</b> auf deinem PC nutzen (Windows, mit deiner YouTube-Anmeldung): beide Dateien in denselben Ordner laden und <code>Referenz-Helfer.bat</code> starten. <a href="helper/Referenz-Helfer.bat" download>Referenz-Helfer.bat</a> · <a href="helper/referenz-helfer.py" download>referenz-helfer.py</a></p>
       ${gs.map(grp).join("")}
       <div class="fref-add"><input class="input" id="fRefGName" placeholder="Neue Gruppe, z. B. Drama-Storys"><button class="btn" data-f="refgnew">${icon("plus")}Gruppe</button></div>
     </div>`;
