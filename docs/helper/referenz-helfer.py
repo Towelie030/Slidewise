@@ -89,6 +89,7 @@ def main():
         import imageio_ffmpeg; ffloc = ["--ffmpeg-location", imageio_ffmpeg.get_ffmpeg_exe()]
     except Exception:
         pass
+    wait_ids = {v["id"] for _, v in waiting}
     ok, groups = [], {g["id"] for g, _ in waiting}  # Analyse immer auch für Videos im Upload-Ordner anstoßen
     for n, (g, v) in enumerate(todo, 1):
         print(f"\n[{n}/{len(todo)}] {v['url']}")
@@ -115,7 +116,7 @@ def main():
         data = json.loads(base64.b64decode(refs["content"]))
         for g in data["groups"]:
             for v in g["videos"]:
-                if v["id"] in ok:
+                if v["id"] in ok or v["id"] in wait_ids:
                     v.update(status="running", error="", progress=0, restarted=time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()))
         api(c, "PUT", "contents/forge/references.json", {"message": "Referenz-Helfer: bereit zur Analyse", "sha": refs["sha"],
             "content": base64.b64encode(json.dumps(data, ensure_ascii=False, indent=2).encode()).decode()})
