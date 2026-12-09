@@ -81,10 +81,15 @@ def main():
         print(f"\n[{n}/{len(todo)}] {v['url']}")
         work = tempfile.mkdtemp(prefix="ref_")
         cmd = [sys.executable, "-m", "yt_dlp", "--no-playlist", "-f", "bv*[height<=720]+ba/b[height<=720]/bv*+ba/b", "--merge-output-format", "mp4", "--remote-components", "ejs:github",
-               "--write-info-json", "--write-auto-subs", "--write-subs", "--sub-langs", "de.*,en.*", "--sub-format", "vtt",
+               "--write-info-json", "--write-auto-subs", "--sub-langs", "de,en", "--sub-format", "vtt", "--sleep-subtitles", "3", "--ignore-errors",
                "-o", os.path.join(work, "v.%(ext)s"), "--no-warnings", "--cookies", COOKIES, *ffloc, v["url"]]
         r = subprocess.run(cmd)
         mp4 = os.path.join(work, "v.mp4")
+        if not os.path.exists(mp4):  # Untertitel gesperrt (429)? Nochmal ohne Untertitel
+            print("  Neuer Versuch ohne Untertitel ...")
+            cmd2 = [x for x in cmd if x not in ("--write-auto-subs", "--sub-langs", "de,en", "--sub-format", "vtt", "--sleep-subtitles", "3")]
+            subprocess.run(cmd2)
+        time.sleep(4)
         if not os.path.exists(mp4):
             print("  Download fehlgeschlagen. Mit  Referenz-Helfer.bat --login  neu anmelden und nochmal versuchen."); continue
         if os.path.getsize(mp4) > 90 * 1024 * 1024:
