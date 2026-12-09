@@ -1069,3 +1069,8 @@ body[data-plat="yt"] .stat.c-warn{border-top-color:#ffb199}
 body[data-plat="yt"] .stat.c-warn .k svg{background:color-mix(in srgb,#ffb199 16%,transparent);color:#ffb199}
 body[data-plat="yt"] .stat.c-pink{border-top-color:#ff3b3b}
 body[data-plat="yt"] .stat.c-pink .k svg{background:color-mix(in srgb,#ff3b3b 16%,transparent);color:#ff3b3b}
+
+.fring{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap}
+.fring svg{display:block}
+.fref-h .pill{margin-left:auto}
+.fref-h .btn[disabled]{opacity:.4;cursor:default;pointer-events:none;filter:grayscale(1)}

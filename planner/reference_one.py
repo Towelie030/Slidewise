@@ -27,6 +27,29 @@ def setstatus(**kw):
     open(REFS, "a").write("\n")
 
 
+def gitq(*a):
+    return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
+
+
+def prog(pc):
+    """Fortschritt in % sofort ins Repo schreiben, damit die Oberfläche ihn zeigt (nur der Eintrag dieses Videos)."""
+    try:
+        gitq("config", "user.name", "slidewise"); gitq("config", "user.email", "slidewise@users.noreply.github.com")
+        gitq("checkout", "--", "forge/references.json")
+        for _ in range(3):
+            gitq("pull", "--rebase", "-q", "-X", "theirs")
+            setstatus(progress=pc)
+            gitq("add", "forge/references.json")
+            if gitq("diff", "--cached", "--quiet").returncode == 0:
+                return
+            gitq("commit", "-m", "Referenz Fortschritt [skip ci]")
+            if gitq("push").returncode == 0:
+                return
+            gitq("reset", "--soft", "HEAD~1"); gitq("checkout", "--", "forge/references.json")
+    except Exception:
+        pass
+
+
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
@@ -46,6 +69,7 @@ host = (urlparse(URL).hostname or "").lower()
 if urlparse(URL).scheme != "https" or not (host.endswith("youtube.com") or host == "youtu.be"):
     fail("Nur YouTube-Links (https) sind erlaubt.")
 
+prog(5)
 work = tempfile.mkdtemp(prefix="ref_")
 cookies = os.environ.get("YT_COOKIES", "")
 base = ["yt-dlp", "--no-playlist", "-f", "bv*[height<=720]+ba/b[height<=720]/b", "--merge-output-format", "mp4",
@@ -65,6 +89,7 @@ if not glob.glob(os.path.join(work, "v.mp4")):
     fail("Download fehlgeschlagen: " + err[0] + hint)
 
 video = os.path.join(work, "v.mp4")
+prog(35)
 info = {}
 try:
     info = json.load(open(glob.glob(os.path.join(work, "*.info.json"))[0], encoding="utf-8"))
@@ -95,6 +120,7 @@ for t in times:
     if os.path.exists(p):
         frames.append((t, p))
 
+prog(50)
 # 2) Schnitte erkennen
 sc = run(["ffmpeg", "-i", video, "-vf", "select='gt(scene,0.32)',showinfo", "-f", "null", "-"])
 cuts = [float(m) for m in re.findall(r"pts_time:([0-9.]+)", sc.stderr)]
@@ -105,6 +131,7 @@ for t in cuts[:MAX_CUTS]:
     if os.path.exists(p):
         cut_frames.append((t, p))
 
+prog(65)
 # 3) Farbpalette
 pal = {}
 for _, p in frames:
@@ -124,6 +151,7 @@ vd = run(["ffmpeg", "-i", video, "-af", "volumedetect", "-vn", "-f", "null", "-"
 mean = re.search(r"mean_volume: (-?[0-9.]+) dB", vd)
 mx = re.search(r"max_volume: (-?[0-9.]+) dB", vd)
 
+prog(80)
 # 5) Untertitel/Transkript
 def parse_vtt(path):
     out, last = [], ""
@@ -144,6 +172,7 @@ transcript = parse_vtt(vtts[0]) if vtts else []
 lang = re.search(r"\.([a-z]{2}[\w-]*)\.vtt$", vtts[0]).group(1) if vtts else ""
 words = sum(len(t.split()) for _, t in transcript)
 
+prog(90)
 # 6) Kontaktbögen
 def sheet(items, name):
     cols, w = 4, 270

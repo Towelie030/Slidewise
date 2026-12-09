@@ -266,12 +266,19 @@ function fSettingsView() {
 
 /* ---------- Referenz-Videos (V1.93): Gruppen mit YouTube-Links, Analyse-Dateien im Repo ---------- */
 const fRefBase = (g, v) => `https://github.com/${SET.owner}/${SET.repo}/tree/${ST.branch}/forge/references/${g}/${v}`;
-const fRefSt = v => v.status === "done" ? `<span class="pill ok"><i></i>Fertig</span>` : v.status === "error" ? `<span class="pill err" title="${esc(v.error || "")}"><i></i>Fehler</span>` : `<span class="pill mute"><i></i>Läuft …</span>`;
+const fRing = pc => { const r = 9, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, +pc || 0)); return `<span class="fring" title="Fortschritt"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/><circle cx="13" cy="13" r="${r}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - p / 100)).toFixed(1)}" transform="rotate(-90 13 13)"/></svg><b>${Math.round(p)}%</b></span>`; };
+const fRefSt = v => v.status === "running" ? fRing(v.progress) : v.status === "done" ? `<span class="pill ok"><i></i>Fertig</span>` : v.status === "error" ? `<span class="pill err" title="${esc(v.error || "")}"><i></i>Fehler</span>` : `<span class="pill mute"><i></i>Läuft …</span>`;
+function fRefHealth(g) {
+  const vs = g.videos || [], run = vs.filter(v => v.status === "running").length, er = vs.filter(v => v.status === "error").length;
+  if (er) return `<span class="pill err" title="Fehlerhafte Videos mit Nochmal oder Offene starten neu starten"><i></i>${er} fehlerhaft</span>`;
+  if (run) return `<span class="pill warn"><i></i>${run} laufen</span>`;
+  return `<span class="pill ok"><i></i>${vs.length ? "Alles ok" : "Bereit"}</span>`;
+}
 function fRefCard() {
   const gs = FG.refs?.groups || [];
   const vid = (g, v) => `<div class="frow"><div class="frow-t"><b>${esc(v.title || v.url)}</b><span>${esc(v.status === "error" ? v.error : v.status === "done" ? `${Math.floor((v.duration || 0) / 60)}:${String((v.duration || 0) % 60).padStart(2, "0")} min · ${v.cuts || 0} Schnitte · ${v.channel || ""}` : "wartet oder wird analysiert, mehrere Videos laufen nacheinander")}</span></div>${fRefSt(v)}
     <div class="frow-a">${v.status === "done" ? `<a class="btn sm" href="${fRefBase(g.id, v.id)}" target="_blank" rel="noopener">${icon("ext")}Datei</a>` : ""}${v.status === "error" ? `<button class="btn sm" data-f="refretry" data-g="${esc(g.id)}" data-v="${esc(v.id)}">${icon("refresh")}Nochmal</button>` : ""}<button class="btn sm ghost" data-f="refdel" data-g="${esc(g.id)}" data-v="${esc(v.id)}">${icon("trash")}</button></div></div>`;
-  const grp = g => `<div class="fref-g"><div class="fref-h"><b>${esc(g.name)}</b><span class="hint">${(g.videos || []).length} Videos</span>${(g.videos || []).some(v => v.status === "running") ? `<button class="btn sm" data-f="refrun" data-g="${esc(g.id)}">${icon("refresh")}Offene starten</button>` : ""}${(g.videos || []).length ? "" : `<button class="btn sm ghost" data-f="refgdel" data-g="${esc(g.id)}">${icon("trash")}</button>`}</div>
+  const grp = g => `<div class="fref-g"><div class="fref-h"><b>${esc(g.name)}</b><span class="hint">${(g.videos || []).length} Videos</span>${fRefHealth(g)}<button class="btn sm" data-f="refrun" data-g="${esc(g.id)}"${(g.videos || []).some(v => v.status === "running" || v.status === "error") ? "" : " disabled"}>${icon("refresh")}Offene starten</button>${(g.videos || []).length ? "" : `<button class="btn sm ghost" data-f="refgdel" data-g="${esc(g.id)}">${icon("trash")}</button>`}</div>
     <div class="flist">${(g.videos || []).map(v => vid(g, v)).join("") || `<div class="hint" style="padding:10px 16px">Noch kein Video. Füg unten einen YouTube-Link ein.</div>`}</div>
     <div class="fref-add"><input class="input" id="fRefU-${esc(g.id)}" placeholder="YouTube-Link (https://www.youtube.com/watch?v=…)"><button class="btn accent" data-f="refadd" data-g="${esc(g.id)}">${icon("plus")}Analysieren</button></div></div>`;
   return `<div class="panel fcard fref"><h3>${icon("spark")}Referenz-Videos</h3>
@@ -288,7 +295,7 @@ function fRefPoll() {   // solange eine Analyse läuft: alle 20 s nachsehen
   fRefTimer = setInterval(async () => {
     if (!FORGE || !(FG.refs?.groups || []).some(g => g.videos.some(v => v.status === "running"))) return clearInterval(fRefTimer);
     try { const r = await forgeRead(FORGE_FILES.refs, null); if (!r) return; let ch = false;
-      for (const g of FG.refs.groups) for (const v of g.videos) { const rv = (r.groups.find(x => x.id === g.id)?.videos || []).find(x => x.id === v.id); if (rv && rv.status !== "running" && v.status === "running") { Object.assign(v, rv); ch = true; } }
+      for (const g of FG.refs.groups) for (const v of g.videos) { const rv = (r.groups.find(x => x.id === g.id)?.videos || []).find(x => x.id === v.id); if (rv && ((rv.status !== "running" && v.status === "running") || (rv.status === "running" && (rv.progress || 0) !== (v.progress || 0)))) { Object.assign(v, rv); ch = true; } }
       if (ch && FG.view === "settings") render(); } catch {}
   }, 20000);
 }
@@ -485,7 +492,9 @@ document.addEventListener("click", e => {
     try { await dispatch("reference.yml", {group: g.id}); toast("Analyse gestartet. Mehrere Links werden nacheinander abgearbeitet."); fRefPoll(); }
     catch (err) { toast(`Link gespeichert, aber der Workflow-Start ging nicht: ${err.message}. Über „Offene starten“ nochmal versuchen.`, true); }
   });
-  if (f === "refrun") return busy(el, async () => { await dispatch("reference.yml", {group: el.dataset.g}); toast("Alle offenen Videos der Gruppe werden nacheinander analysiert."); fRefPoll(); });
+  if (f === "refrun") return busy(el, async () => { const g = FG.refs.groups.find(x => x.id === el.dataset.g); let n = 0; for (const v of g?.videos || []) if (v.status === "error") { v.status = "running"; v.error = ""; v.progress = 0; n++; }
+    if (n) { await forgeSave(["refs"], `Referenzen neu gestartet (${n})`); render(); }
+    await dispatch("reference.yml", {group: el.dataset.g}); toast("Alle offenen Videos der Gruppe werden nacheinander analysiert."); fRefPoll(); });
   if (f === "refdel") return busy(el, async () => {
     const g = FG.refs.groups.find(x => x.id === el.dataset.g), v = g?.videos.find(x => x.id === el.dataset.v); if (!v) return;
     g.videos = g.videos.filter(x => x !== v); (FG.refDeleted = FG.refDeleted || new Set()).add(v.id);

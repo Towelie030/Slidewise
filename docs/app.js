@@ -83,7 +83,7 @@ async function commit(files, message) {
   }
 }
 const dispatch = (wf, inputs) => {
-  if (SOON()) throw new Error(`${PN()} ist noch nicht angebunden. Die Oberfläche funktioniert schon, das Senden kommt im nächsten Schritt.`);
+  if (SOON() && /^post/.test(wf)) throw new Error(`${PN()} ist noch nicht angebunden. Die Oberfläche funktioniert schon, das Senden kommt im nächsten Schritt.`);
   if (inputs?.account) inputs = {...inputs, account: D(inputs.account)};
   return gh(`${R()}/actions/workflows/${wf}/dispatches`, {method: "POST", body: JSON.stringify({ref: ST.branch, inputs})});
 };
