@@ -811,7 +811,7 @@
     "id": "q_5e9317871a",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie Kopfhörer Lärm einfach löschen",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Wie können Kopfhörer Lärm einfach verschwinden lassen?",
     "scenes": [
@@ -873,15 +873,23 @@
     ],
     "voiceover": "Wie können Kopfhörer Lärm einfach verschwinden lassen? Der Trick ist verrückt, und gleich verstehst du ihn. Schall ist eine Welle. Luft wird zusammengedrückt, dann wieder auseinandergezogen, immer im Wechsel. Außen am Kopfhörer sitzt ein winziges Mikrofon. Es hört den Lärm mit, bevor er dein Ohr erreicht. Ein kleiner Chip rechnet die Welle nach und dreht sie um. Wo der Lärm einen Berg hat, kommt ein Tal. Diese gespiegelte Welle spielt der Lautsprecher ab, direkt neben dem Original. Berg trifft Tal, beides gleicht sich aus. Das nennt man destruktive Interferenz. Übrig bleibt fast nichts. Das Ganze muss blitzschnell gehen. Kommt die Gegenwelle zu spät, klappt es nicht, deshalb rechnet der Chip in winzigen Bruchteilen einer Millisekunde. Und jetzt die Wendung: Dein Kopfhörer macht nichts leiser. Er macht sogar mehr Schall. Er erzeugt selbst Lärm, nur eben den perfekten Gegenlärm. Deshalb klappt es bei gleichmäßigem Brummen wie einem Flugzeugmotor super, bei einem plötzlichen Knall oder bei Stimmen aber kaum, die sind zu unvorhersehbar. Die hohen Töne schluckt am Ende die Polsterung ganz mechanisch. Stille entsteht also, indem man noch mehr Schall hinzufügt. Ziemlich verrückt, oder? Welches Geräusch würdest du am liebsten wegzaubern?",
     "created": "2026-12-09T19:45:48+00:00",
-    "updated": "2026-12-09T20:23:16+00:00",
+    "updated": "2026-12-09T20:23:22+00:00",
     "outro": "Als Nächstes: Warum ein QR-Code sogar zerkratzt noch funktioniert.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-09T20:23:16+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-09T20:23:22+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/wie-kopfhorer-larm-einfach-loschen_q_5e9317871a.mp4",
+    "handoff": "S4",
+    "posted": {
+      "acc": "S4",
+      "label": "S4",
+      "at": "2026-12-09T20:23:22+00:00",
+      "auto": true
     }
   },
   {
