@@ -806,5 +806,89 @@
       "at": "2026-12-07T23:41:15+00:00",
       "auto": true
     }
+  },
+  {
+    "id": "q_5e9317871a",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie Kopfhörer Lärm einfach löschen",
+    "status": "approved",
+    "invented": true,
+    "hook": "Wie können Kopfhörer Lärm einfach verschwinden lassen?",
+    "scenes": [
+      {
+        "visual": "Isometric scene on a soft blue-to-violet gradient background. In the center a tidy geometric headphone model with rounded ear cups and a headband floats above a smooth rounded platform, casting a soft shadow. Around it, chunky grey isometric blocks, a small jet-plane model and a tiny bus model emit jagged orange sound-wave ribbons that flow toward the headphones. Over about two seconds the ribbons ripple in, hit the ear cups and the cups pulse once with a soft glow. The camera slowly pushes in on the headphones, small light particles drift upward, and the platform rotates a few degrees to keep the scene alive.",
+        "text": "Lärm einfach löschen?",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric diagram on the same blue-violet gradient. A long glass tube lies diagonally across the frame, filled with many small round teal air particles. A flat paddle at the left end pushes forward; compressed zones of tightly packed particles travel along the tube, followed by stretched thin zones. Above the tube a smooth sine-wave line draws itself in sync, peaks over the dense zones and valleys over the thin ones. Particles jiggle back and forth only slightly while the pattern travels. Camera slowly pans along the tube. At the end a small glowing marker rides a wave peak to show the rhythm, with soft shadows under the tube.",
+        "text": "Schall = Luftwelle",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric close-up of a single headphone ear cup, large in the middle of the frame, drawn as a clean rounded cylinder in light grey with a soft shadow. On its outer shell a small round microphone opening glows softly in mint green. From the upper left, a jagged orange noise wave travels in as a ribbon of small arrows and enters the microphone opening with a little ripple. A thin mint line then leads from the microphone into the cup, hinting at the path inside. The camera makes a slow push-in toward the microphone, with a gentle pulse ring emanating from it every second and floating dust-like particles around.",
+        "text": "Außenmikrofon lauscht mit",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric cutaway of the ear cup, shell semi-transparent, showing a small green chip board in the middle as a flat square tile with tiny geometric circuit lines and a processor block. On the left the incoming orange wave enters through a thin conduit and is shown as a line graph on a small floating isometric panel. In about three seconds the chip lights up, a copy of the wave appears on a second panel and is then flipped vertically: peaks swing down into valleys, valleys up into peaks, rendered in cyan. Small spark pulses run along the circuit lines. Camera slowly orbits ten degrees and slightly pushes in.",
+        "text": "Chip dreht die Welle um",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric view of the ear cup interior with a round speaker membrane, a flat circular disc in dark grey with a bright ring, set into the cup wall facing a simple person-shaped silhouette head in soft grey seen from the side with the ear drawn as a rounded notch. From the chip a cyan line runs to the speaker. The membrane starts to vibrate visibly, pushing out a cyan wave ribbon toward the ear. Next to it the orange wave of the original noise arrives from the right, so both waves run side by side toward the ear. Soft glow pulses at the membrane, camera slowly pans toward the ear.",
+        "text": "Gegenwelle aus dem Lautsprecher",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric wide shot over a long horizontal track on the gradient background. From the left an orange wave ribbon with bumps and dips glides in, from the right a cyan mirrored ribbon glides in. They meet in the center, where a glowing circle appears. As they overlap, the bumps of one fill the dips of the other, the combined ribbon flattens into a calm straight mint line that continues to the right ending at the head silhouette's ear. Small orange and cyan particles fade into sparkles at the overlap. Camera slowly tracks along while the flat line gently glows and the platform casts soft shadows.",
+        "text": "Berg + Tal = Stille",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene with a timing diagram on a floating rectangular platform. Two small runner characters made of geometric shapes, one orange as the noise wave and one cyan as the counter wave, run along parallel lanes toward a finish gate. In the first attempt the cyan runner starts late, so the waves miss each other and the combined ribbon on a display tile looks messy and jagged; a small red cross icon pulses. Then the runner starts in perfect sync and the display tile flattens, with a green check icon pulsing. A stopwatch model with a thin sweeping hand sits in the corner. Camera does a gentle push-in on the finish gate.",
+        "text": "Timing ist alles",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric scene, dramatic moment. The ear cup stands center on a platform, and its surface is clean and calm. Suddenly a sliding panel opens a cutaway and reveals a hidden glowing cyan wave ribbon continuously pouring from the speaker into the cup, while the orange noise ribbon arrives too. A scale model with two pans appears: on one side a block labelled by an orange noise icon, on the other a block with a cyan icon, both equal and balanced, while a plus sign shape floats between. The camera performs a quick dramatic zoom-in on the speaker membrane, which pulses brightly, with sparks bursting outward once, then settles into a slow glow.",
+        "text": "Er macht mehr Schall!",
+        "weight": 4
+      },
+      {
+        "visual": "Isometric split scene on a gradient background with two platforms. On the left platform, a steady jet engine model emits regular, evenly spaced orange waves that the headphone model absorbs; the combined line on a display tile becomes flat and a green check icon pulses. On the right platform, a speech bubble shape and a small firework-like bang burst emit irregular, spiky orange waves that arrive randomly; the cyan counter wave lags behind, and the display tile stays bumpy with a yellow warning triangle pulsing. Camera slowly pans from left to right, then pulls back slightly to show both side by side, with soft shadows and drifting particles.",
+        "text": "Gleichmäßig klappt, Knall nicht",
+        "weight": 4
+      },
+      {
+        "visual": "Isometric cutaway close-up of a headphone ear cushion, a plump rounded ring in dark grey with a soft shadow, sliced open to show a fine foam structure made of tiny repeating geometric cells. Small high-pitched orange wave ribbons, drawn with short tight zigzags, hit the cushion from the outside and shrink in the foam, fading into little warm sparkles and a faint heat glow. Deeper low wave ribbons with long slow curves pass through the foam toward the cup, where a small microphone icon catches them. Camera slowly orbits and pushes in on the foam cells. Small particles drift, and a soft pulse follows each absorbed wave.",
+        "text": "Polster schluckt hohe Töne",
+        "weight": 2
+      },
+      {
+        "visual": "Isometric finale scene, wide and calm. A person-shaped silhouette in soft grey sits on a small isometric sofa platform wearing the headphone model. Around the platform, orange noise blocks of jet, bus and a crowd shape gently fade down in size and opacity until only a quiet halo remains. Above the head a thin mint-colored flat line glows as a symbol of calm, with small cyan and orange waves merging into it. The gradient background brightens slightly from deep blue to a warm lilac. Camera slowly pulls back and rises, soft shadows stretch, and a few tiny sparkles float upward.",
+        "text": "Welches Geräusch würdest du löschen?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Wie können Kopfhörer Lärm einfach verschwinden lassen? Der Trick ist verrückt, und gleich verstehst du ihn. Schall ist eine Welle. Luft wird zusammengedrückt, dann wieder auseinandergezogen, immer im Wechsel. Außen am Kopfhörer sitzt ein winziges Mikrofon. Es hört den Lärm mit, bevor er dein Ohr erreicht. Ein kleiner Chip rechnet die Welle nach und dreht sie um. Wo der Lärm einen Berg hat, kommt ein Tal. Diese gespiegelte Welle spielt der Lautsprecher ab, direkt neben dem Original. Berg trifft Tal, beides gleicht sich aus. Das nennt man destruktive Interferenz. Übrig bleibt fast nichts. Das Ganze muss blitzschnell gehen. Kommt die Gegenwelle zu spät, klappt es nicht, deshalb rechnet der Chip in winzigen Bruchteilen einer Millisekunde. Und jetzt die Wendung: Dein Kopfhörer macht nichts leiser. Er macht sogar mehr Schall. Er erzeugt selbst Lärm, nur eben den perfekten Gegenlärm. Deshalb klappt es bei gleichmäßigem Brummen wie einem Flugzeugmotor super, bei einem plötzlichen Knall oder bei Stimmen aber kaum, die sind zu unvorhersehbar. Die hohen Töne schluckt am Ende die Polsterung ganz mechanisch. Stille entsteht also, indem man noch mehr Schall hinzufügt. Ziemlich verrückt, oder? Welches Geräusch würdest du am liebsten wegzaubern?",
+    "created": "2026-12-09T19:45:48+00:00",
+    "updated": "2026-12-09T19:46:33+00:00",
+    "outro": "Als Nächstes: Warum ein QR-Code sogar zerkratzt noch funktioniert.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_bba4b3b16c",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie ein QR-Code funktioniert und warum er sogar zerkratzt noch lesbar ist",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-09T19:46:33+00:00",
+    "updated": "2026-12-09T19:46:33+00:00"
   }
 ]
