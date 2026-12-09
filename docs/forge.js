@@ -71,7 +71,7 @@ async function forgeMerge(k) {
       FG.chat[id] = [...mine, ...msgs.filter(m => !seen.has(m.at + m.text))].sort((a, b) => (a.at || "").localeCompare(b.at || "")); }
   } else if (k === "refs") {
     for (const rg of (remote.groups || [])) { let lg = FG.refs.groups.find(g => g.id === rg.id); if (!lg) { if (FG.refDeleted?.has(rg.id)) continue; FG.refs.groups.push(lg = {...rg, videos: []}); }
-      for (const rv of (rg.videos || [])) { const lv = lg.videos.find(v => v.id === rv.id); if (!lv) { if (!FG.refDeleted?.has(rv.id)) lg.videos.push(rv); } else if (rv.status !== "running" && lv.status === "running") Object.assign(lv, rv); } }
+      for (const rv of (rg.videos || [])) { const lv = lg.videos.find(v => v.id === rv.id); if (!lv) { if (!FG.refDeleted?.has(rv.id)) lg.videos.push(rv); } else if (rv.status !== "running" && lv.status === "running" && (rv.updated || "") >= (lv.restarted || "")) Object.assign(lv, rv); } }
   } else if (k === "settings") FG.settings.spent = {...(remote.spent || {}), ...Object.fromEntries(Object.entries(FG.settings.spent || {}).filter(([d, v]) => v > ((remote.spent || {})[d] || 0)))};
 }
 async function forgeSave(keys, msg, extra = []) { for (const k of keys) await forgeMerge(k); await commit([...keys.map(fFile), ...extra], "Autoforge: " + msg); }
@@ -487,12 +487,12 @@ document.addEventListener("click", e => {
       const k = fRefKey(u), dup = FG.refs.groups.some(x => x.videos.some(y => y.status !== "error" && fRefKey(y.url) === k));
       if (dup) return toast("Dieses Video ist schon in einer Gruppe, es wird nicht doppelt analysiert.", true);
       g.videos.push(v = {id: fid("v"), url: u, status: "running", added: new Date().toISOString()}); }
-    else { v = g.videos.find(x => x.id === el.dataset.v); if (!v) return; v.status = "running"; v.error = ""; }
+    else { v = g.videos.find(x => x.id === el.dataset.v); if (!v) return; v.status = "running"; v.error = ""; v.restarted = new Date().toISOString(); }
     await forgeSave(["refs"], `Referenz ${v.url}`); render();   // Link sofort sichtbar, auch wenn der Start gleich scheitert
     try { await dispatch("reference.yml", {group: g.id}); toast("Analyse gestartet. Mehrere Links werden nacheinander abgearbeitet."); fRefPoll(); }
     catch (err) { toast(`Link gespeichert, aber der Workflow-Start ging nicht: ${err.message}. Über „Offene starten“ nochmal versuchen.`, true); }
   });
-  if (f === "refrun") return busy(el, async () => { const g = FG.refs.groups.find(x => x.id === el.dataset.g); let n = 0; for (const v of g?.videos || []) if (v.status === "error") { v.status = "running"; v.error = ""; v.progress = 0; n++; }
+  if (f === "refrun") return busy(el, async () => { const g = FG.refs.groups.find(x => x.id === el.dataset.g); let n = 0; for (const v of g?.videos || []) if (v.status === "error") { v.status = "running"; v.error = ""; v.progress = 0; v.restarted = new Date().toISOString(); n++; }
     if (n) { await forgeSave(["refs"], `Referenzen neu gestartet (${n})`); render(); }
     await dispatch("reference.yml", {group: el.dataset.g}); toast("Alle offenen Videos der Gruppe werden nacheinander analysiert."); fRefPoll(); });
   if (f === "refdel") return busy(el, async () => {
