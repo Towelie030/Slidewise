@@ -89,7 +89,7 @@ def main():
         import imageio_ffmpeg; ffloc = ["--ffmpeg-location", imageio_ffmpeg.get_ffmpeg_exe()]
     except Exception:
         pass
-    ok, groups = [], set()
+    ok, groups = [], {g["id"] for g, _ in waiting}  # Analyse immer auch für Videos im Upload-Ordner anstoßen
     for n, (g, v) in enumerate(todo, 1):
         print(f"\n[{n}/{len(todo)}] {v['url']}")
         work = tempfile.mkdtemp(prefix="ref_")
@@ -110,7 +110,7 @@ def main():
         for f in glob.glob(os.path.join(work, "v.*")):
             upload(c, f, f"forge/references/_inbox/{g['id']}/{v['id']}/{os.path.basename(f)}")
         print("  hochgeladen"); ok.append(v["id"]); groups.add(g["id"])
-    if ok:  # Status auf "läuft" setzen und Analyse starten
+    if ok or groups:  # Status auf "läuft" setzen und Analyse starten
         refs = api(c, "GET", "contents/forge/references.json")
         data = json.loads(base64.b64decode(refs["content"]))
         for g in data["groups"]:
