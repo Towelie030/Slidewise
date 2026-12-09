@@ -49,12 +49,16 @@
         {
           "id": "vmxfb0mvf6hgk",
           "url": "https://www.youtube.com/shorts/tWXma8jT39A",
-          "status": "running",
+          "status": "done",
           "added": "2026-12-08T23:02:05.259Z",
           "error": "",
-          "updated": "2026-12-09T01:33:57.233250+00:00",
+          "updated": "2026-12-09T01:43:38.038931+00:00",
           "progress": 90,
-          "restarted": "2026-12-09T01:42:02.000Z"
+          "restarted": "2026-12-09T01:42:02.000Z",
+          "title": "In meiner Stadt wachst du jeden morgen in einem anderen Zeitalter auf",
+          "channel": "MeineStadt",
+          "duration": 122,
+          "cuts": 61
         },
         {
           "id": "vmxfb14mpq5v5",
