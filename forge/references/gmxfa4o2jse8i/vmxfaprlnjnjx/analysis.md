@@ -7,7 +7,7 @@
 - Schnitte: 68 erkannt, ca. 43.4 pro Minute (durchschnittlich alle 1.4 s)
 - Lautstärke: mittel -14.2 dB, Spitze -0.3 dB
 - Farbpalette (häufigste): #6c84b4 (6%), #546cb4 (6%), #9cb4cc (4%), #546c9c (4%), #3c5484 (4%), #0c2454 (3%), #6c849c (3%), #cce4fc (3%)
-- Sprache/Text: Transkript (de-orig), 1014 Wörter, ca. 647 Wörter/min
+- Sprache/Text: Transkript (de), 1014 Wörter, ca. 647 Wörter/min
 
 ## Bilder
 
