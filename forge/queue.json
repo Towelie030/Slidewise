@@ -896,7 +896,7 @@
     "id": "q_bba4b3b16c",
     "project": "p_mxcd0b6g55nt",
     "title": "Warum ein zerkratzter QR-Code trotzdem funktioniert",
-    "status": "approved",
+    "status": "done",
     "teaser": true,
     "hook": "Dieser Code ist zerkratzt und halb überklebt – und dein Handy liest ihn trotzdem.",
     "scenes": [
@@ -963,15 +963,23 @@
     ],
     "voiceover": "Dieser Code ist zerkratzt, verschmiert und halb überklebt – und dein Handy liest ihn trotzdem. Wie geht das? Die Antwort kommt gleich. Erst mal die Basis. Erfunden wurde der QR-Code neunzehnhundertvierundneunzig in Japan, um Autoteile in Fabriken schneller zu verfolgen. Ein Strichcode liest nur in einer Richtung, ein QR-Code in zwei – darum passt viel mehr Information hinein. Siehst du die drei großen Quadrate in den Ecken? Sie verraten der Kamera, wo oben und unten ist. Deshalb klappt das Scannen auch schräg oder auf dem Kopf. Eine gepunktete Linie dazwischen misst das Raster aus, wie ein Lineal. Und ein kleines Extra-Quadrat gleicht gewölbte Flächen aus. Der Rest sind Daten. Schwarz bedeutet eins, weiß bedeutet null. Acht Felder ergeben ein Byte – und ein Byte ist ein Zeichen. Jetzt der Clou: Zwischen den Daten steckt ein Reparaturcode, genannt Reed-Solomon. Er speichert zusätzliche Rechenwerte, mit denen sich fehlende Stücke ausrechnen lassen – wie bei einem Sudoku. Es gibt vier Stufen. Bei der höchsten darf etwa dreißig Prozent des Codes fehlen. Und jetzt der Twist: Das Logo in der Mitte vieler Codes ist in Wahrheit ein Loch. Die Designer beschädigen den Code absichtlich – und die Mathematik repariert ihn wieder. Und ein QR-Code enthält meist nur Text, oft einen Link. Die Seite lädt dann dein Handy. Welchen QR-Code scannst du am häufigsten?",
     "created": "2026-12-09T19:46:33+00:00",
-    "updated": "2026-12-10T19:28:42+00:00",
+    "updated": "2026-12-10T19:28:49+00:00",
     "outro": "Als Nächstes: Wie dein Handy kontaktlos bezahlt – folge TechHow!",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-10T19:28:42+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-10T19:28:49+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/warum-ein-zerkratzter-qr-code-trotzdem-f_q_bba4b3b16c.mp4",
+    "handoff": "S4",
+    "posted": {
+      "acc": "S4",
+      "label": "S4",
+      "at": "2026-12-10T19:28:49+00:00",
+      "auto": true
     }
   },
   {
