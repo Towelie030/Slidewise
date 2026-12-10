@@ -895,14 +895,90 @@
   {
     "id": "q_bba4b3b16c",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie ein QR-Code funktioniert und warum er sogar zerkratzt noch lesbar ist",
+    "title": "Warum ein zerkratzter QR-Code trotzdem funktioniert",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dieser Code ist zerkratzt und halb überklebt – und dein Handy liest ihn trotzdem.",
+    "scenes": [
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. A large square QR slab lies at the centre of the vertical frame, black modules on a white tile with a thin rim. Three diagonal scratches in light grey cut across it, and a torn orange sticky-note shape covers one corner. From the top, an isometric smartphone with a visible screen, bezel and side buttons glides down and tilts over the slab. On the screen a camera view shows the damaged code, and a green rounded frame snaps around it with a small pulse. Slow push-in on the screen, tiny white sparkles drift upward, the slab bobs gently.",
+        "text": "Zerkratzt. Überklebt. Trotzdem lesbar.",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. The scratched QR slab from before slowly sinks into the floor plane like a lid. Underneath, a hidden layer appears: a glowing grid of small orange and blue cubes connected by thin lines, like a secret circuit. A large isometric question-mark made of cubes rises from the grid, rotates once and hovers. Camera does a slow downward tilt, following the sinking slab. Small light pulses travel along the connecting lines, and the cubes shimmer in sequence from left to right for constant motion.",
+        "text": "Das Geheimnis steckt darunter",
+        "weight": 1
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in warm sand to soft orange. A small isometric factory floor with a grey conveyor belt running diagonally across the frame. Simple cardboard boxes and metal car parts (a gear, a piston, a wheel) ride along it, each with a tiny QR tile on its side. At the end of the belt a robot arm with a scanner head lowers, and a thin red light fan sweeps over a box, which then slides into a green crate. Background shows a stylised car body outline on a pedestal. Slow parallax pan along the belt, small dust particles and light flashes on every scan.",
+        "text": "Japan, 1994: Autoteile verfolgen",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in navy to violet. Two white tiles side by side on a floor plane. The left tile shows a classic barcode made of vertical bars, and a single thin red laser line sweeps left to right across it, drawing a single arrow beneath. The right tile shows a QR pattern, and a red scanning square sweeps across and then down, drawing two crossing arrows. Next to each tile a stack of small cubes shows capacity: a short stack for the barcode, a tall growing tower of cubes for the QR tile. The tower builds block by block, and the camera pushes in on it at the end.",
+        "text": "Eine Richtung gegen zwei",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in dark teal to blue. A big QR slab fills the lower frame. Its three corner squares, each built from a black ring, white ring and black centre block, rise slightly and glow in orange one after another. The slab then rotates on the floor: first ninety degrees, then one hundred eighty, then tilted at an odd angle. After each turn, a small isometric smartphone above it shows a green check and a tiny arrow lines up the glowing corners so the code snaps back to upright. Soft pulse rings spread from the corner squares, and the camera slowly circles a few degrees.",
+        "text": "Drei Ecken zeigen: Hier ist oben",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in deep blue to teal. A QR slab seen from above at an angle. First, a dotted line of alternating black and white cubes between two corner squares lights up in yellow, and a thin isometric ruler with evenly spaced tick marks slides alongside it, counting the cells. Then the scene cuts to a curved cylinder, a simple mug shape, with a QR tile wrapped around it and slightly warped. A small extra square inside the code glows turquoise, and a warped grid overlay straightens into a flat grid in a smooth morph. Light pulses run along the ruler, and the camera drifts slowly to the right.",
+        "text": "Lineal und Ausgleichs-Quadrat",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in indigo to purple. Camera zooms into the data area of the QR slab until single modules become big cubes: black cubes stand up tall, white cubes lie flat. Above the first cubes, floating digit shapes show one for black and zero for white. A row of eight cubes slides together and merges into one long rounded block, a byte, with a thin bracket around it. The byte then lifts, rotates and morphs into a single letter cube with a simple glyph on its face. A second row follows and the letter cubes line up to form a short word on a ledge. Gentle light sweeps over the cubes, and the camera pulls back slowly.",
+        "text": "Schwarz = 1, Weiß = 0",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in dark blue to teal. A tidy grid of blue data cubes, three by three, sits on a platform. Beside it, a row of orange repair cubes interleaves into the grid, and thin glowing lines connect each orange cube to several blue ones like a web. Then two blue cubes vanish in a small puff of smoke, leaving empty slots. The orange cubes pulse, and the connecting lines light up in sequence. Two new blue cubes grow back exactly into the empty slots with a small pop. In the background a simple isometric sudoku-style tile shows a missing number being filled in. Camera slowly pushes in on the restored grid.",
+        "text": "Reparaturcode: Reed-Solomon",
+        "weight": 5
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in teal to deep blue. Four QR tiles stand in a row on a diagonal stage, each a little bigger on a stepped platform. Each tile has a grey damage patch covering a larger share: tiny on the first, medium on the second, larger on the third, and nearly a third of the code on the fourth. Below each tile a vertical gauge fills with orange, rising step by step in a stair pattern, with the last gauge the tallest. A small smartphone icon hovers over each tile and shows a green check as the camera pans along the row. Little sparkles trail the gauges as they fill.",
+        "text": "Bis zu 30 Prozent dürfen fehlen",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in violet to deep blue. A QR slab in the centre of the frame. A round logo chip, a simple star shape in a circle, flies in from the upper right and lands in the middle of the code, covering a big square area. Black modules underneath crumble away as small cubes at the chip's edge. Orange repair cubes stream from the edges of the code along glowing lines, flow around the chip and rebuild the missing pattern, visible as faint outlines under the chip. A smartphone swoops in above, its screen shows the code with the chip, and a large green check appears. Camera does a dramatic push-in on the chip at the moment of the check.",
+        "text": "Das Logo ist ein absichtliches Loch",
+        "weight": 4
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in blue to light turquoise. On the left a QR slab on a small pedestal. From it a narrow ribbon made of tiny letter cubes slides out and arranges itself into a short web address strip with a link-chain icon. The ribbon travels along a floating isometric path to a smartphone on the right whose screen shows a simplified website layout with a header, an image block and two text bars. Behind the phone, a cloud-shaped server stack with blinking lights sends a stream of small page-shaped cards toward the phone screen. The cards land and assemble into the page layout. Camera drifts slowly along the path, with soft light pulses on the ribbon.",
+        "text": "Im Code steckt nur ein Link",
+        "weight": 3
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree isometric view, tidy geometric objects, soft shadows, smooth gradient background in warm purple to blue. A small isometric street corner with four simple objects: a cafe table with a menu stand, a poster board, a parcel box and a ticket card, each carrying a QR tile. A smartphone with visible screen and bezel floats in front, and its green scan frame hops from one code to the next with a small bounce, leaving a check mark above each object. Last, a big isometric question-mark made of cubes rises behind the objects and pulses gently. Camera slowly pulls back to show the whole scene. Floating sparkles and a gentle bob on each object keep the motion alive.",
+        "text": "Welchen Code scannst du am meisten?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Dieser Code ist zerkratzt, verschmiert und halb überklebt – und dein Handy liest ihn trotzdem. Wie geht das? Die Antwort kommt gleich. Erst mal die Basis. Erfunden wurde der QR-Code neunzehnhundertvierundneunzig in Japan, um Autoteile in Fabriken schneller zu verfolgen. Ein Strichcode liest nur in einer Richtung, ein QR-Code in zwei – darum passt viel mehr Information hinein. Siehst du die drei großen Quadrate in den Ecken? Sie verraten der Kamera, wo oben und unten ist. Deshalb klappt das Scannen auch schräg oder auf dem Kopf. Eine gepunktete Linie dazwischen misst das Raster aus, wie ein Lineal. Und ein kleines Extra-Quadrat gleicht gewölbte Flächen aus. Der Rest sind Daten. Schwarz bedeutet eins, weiß bedeutet null. Acht Felder ergeben ein Byte – und ein Byte ist ein Zeichen. Jetzt der Clou: Zwischen den Daten steckt ein Reparaturcode, genannt Reed-Solomon. Er speichert zusätzliche Rechenwerte, mit denen sich fehlende Stücke ausrechnen lassen – wie bei einem Sudoku. Es gibt vier Stufen. Bei der höchsten darf etwa dreißig Prozent des Codes fehlen. Und jetzt der Twist: Das Logo in der Mitte vieler Codes ist in Wahrheit ein Loch. Die Designer beschädigen den Code absichtlich – und die Mathematik repariert ihn wieder. Und ein QR-Code enthält meist nur Text, oft einen Link. Die Seite lädt dann dein Handy. Welchen QR-Code scannst du am häufigsten?",
+    "created": "2026-12-09T19:46:33+00:00",
+    "updated": "2026-12-10T18:49:06+00:00",
+    "outro": "Als Nächstes: Wie dein Handy kontaktlos bezahlt – folge TechHow!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_046252e7d3",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie funktioniert kontaktloses Bezahlen mit dem Handy per NFC und warum ist es sicher?",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-09T19:46:33+00:00",
-    "updated": "2026-12-10T18:47:29.696Z",
-    "go": true
+    "created": "2026-12-10T18:49:06+00:00",
+    "updated": "2026-12-10T18:49:06+00:00"
   }
 ]
