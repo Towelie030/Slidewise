@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-12T22:22:25+00:00",
+ "updated": "2026-12-13T02:50:11+00:00",
  "error": null,
  "profile": {
-  "display_name": "TechHow_",
-  "follower_count": 0,
   "following_count": 1,
   "likes_count": 0,
   "open_id": "-000yi0Gk8KfZF3ccf5QyCamlfel336rqaMm",
   "username": "techhow_",
   "video_count": 2,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=d31839e4&x-expires=1797285600&x-signature=SpITQkFU58dDzqPRV1QvV4PSpBs%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a"
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=55ad55b9&x-expires=1797300000&x-signature=G2PXlLhJFCJ45NowTdpcRviqSXE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "display_name": "TechHow_",
+  "follower_count": 0
  },
  "history": [
   {
@@ -59,32 +59,40 @@
    "videos": 2,
    "following": 1,
    "views": 0
+  },
+  {
+   "date": "2026-12-13",
+   "followers": 0,
+   "likes": 0,
+   "videos": 2,
+   "following": 1,
+   "views": 0
   }
  ],
  "videos": [
   {
-   "comment_count": 0,
-   "id": "7716601467766967585",
    "share_count": 0,
    "share_url": "https://www.tiktok.com/@techhow_/video/7716601467766967585?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "view_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0fWoHfEs5jZBI2EXDFWA4QDg9M7KGtCfbLIch~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_1ddf6e66&x-expires=1797199200&x-signature=iPoBn%2FHndff%2FvpfZqjd4Mx7uhs0%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716601467766967585",
-   "create_time": 1796661293,
+   "comment_count": 0,
    "like_count": 0,
+   "id": "7716601467766967585",
    "title": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
-   "video_description": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC "
+   "video_description": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
+   "view_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0fWoHfEs5jZBI2EXDFWA4QDg9M7KGtCfbLIch~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_771fe5d4&x-expires=1797213600&x-signature=wnYvlWIaCmxqQ4p6eiLvd8HzRR8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7716601467766967585&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
+   "create_time": 1796661293
   },
   {
-   "share_count": 0,
+   "comment_count": 0,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7716414425137286439?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "video_description": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
-   "like_count": 0,
-   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oogiZbXvoXBExBzQiANBraWxI1I0KlEvbAYJg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_4c5b749f&x-expires=1797199200&x-signature=ikuHk7CJ2BbpIKwk4z90kuGyo%2F4%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716414425137286439",
+   "view_count": 0,
+   "title": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
+   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oogiZbXvoXBExBzQiANBraWxI1I0KlEvbAYJg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_dd1cc60b&x-expires=1797213600&x-signature=gcwzPfAGP0sjXtxFssmnHnwdCyI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716414425137286439",
    "create_time": 1796617814,
    "id": "7716414425137286439",
-   "share_url": "https://www.tiktok.com/@techhow_/video/7716414425137286439?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
-   "view_count": 0,
-   "comment_count": 0
+   "like_count": 0,
+   "share_count": 0
   }
  ],
  "matches": {},
