@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15T22:19:02+00:00",
+ "updated": "2026-12-16T02:00:20+00:00",
  "error": null,
  "profile": {
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=c53ae5f9&x-expires=1797544800&x-signature=wOzW5%2FwlxA6gDbdo3DFKv9PD41I%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "username": "scroll_break21",
+  "video_count": 0,
+  "avatar_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=e782f295&x-expires=1797559200&x-signature=hP9oon8Mo9sfGOYXncTtldru6go%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "Scroll Break",
   "follower_count": 0,
   "following_count": 2,
   "likes_count": 12,
-  "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
-  "username": "scroll_break21",
-  "video_count": 0
+  "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi"
  },
  "history": [
   {
@@ -86,6 +86,14 @@
   },
   {
    "date": "2026-12-15",
+   "followers": 0,
+   "likes": 12,
+   "videos": 0,
+   "following": 2,
+   "views": 0
+  },
+  {
+   "date": "2026-12-16",
    "followers": 0,
    "likes": 12,
    "videos": 0,
