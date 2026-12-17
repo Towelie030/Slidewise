@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-16T20:44:32+00:00",
+ "updated": "2026-12-17T00:58:27+00:00",
  "error": null,
  "profile": {
+  "follower_count": 0,
+  "following_count": 1,
   "likes_count": 0,
   "open_id": "-000yi0Gk8KfZF3ccf5QyCamlfel336rqaMm",
   "username": "techhow_",
   "video_count": 2,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=8213d15e&x-expires=1797624000&x-signature=Uyvg2OyhQdDLSEdZhuXXpv6m6Zc%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
-  "display_name": "TechHow_",
-  "follower_count": 0,
-  "following_count": 1
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=130f2ff4&x-expires=1797638400&x-signature=qNK7vm1otDa5mts6LBOwVrQ93v4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "display_name": "TechHow_"
  },
  "history": [
   {
@@ -91,32 +91,40 @@
    "videos": 2,
    "following": 1,
    "views": 0
+  },
+  {
+   "date": "2026-12-17",
+   "followers": 0,
+   "likes": 0,
+   "videos": 2,
+   "following": 1,
+   "views": 0
   }
  ],
  "videos": [
   {
-   "like_count": 0,
-   "share_url": "https://www.tiktok.com/@techhow_/video/7716601467766967585?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "video_description": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
-   "view_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0fWoHfEs5jZBI2EXDFWA4QDg9M7KGtCfbLIch~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_855670f2&x-expires=1797537600&x-signature=8S6Nj5DqVcIy1E9hdcBlrhQvB1g%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716601467766967585",
+   "comment_count": 0,
    "create_time": 1796661293,
-   "id": "7716601467766967585",
-   "share_count": 0,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7716601467766967585?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
-   "comment_count": 0
+   "video_description": "wusstest du das schon?? #viral #fyp #fy #Techtips #NFC ",
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0fWoHfEs5jZBI2EXDFWA4QDg9M7KGtCfbLIch~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_e04e1e09&x-expires=1797552000&x-signature=IrD2amn60h1AJU%2B5wjl%2Bgzf4jxE%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716601467766967585",
+   "id": "7716601467766967585",
+   "like_count": 0,
+   "share_count": 0,
+   "view_count": 0
   },
   {
+   "view_count": 0,
+   "create_time": 1796617814,
+   "like_count": 0,
+   "video_description": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
+   "share_count": 0,
    "share_url": "https://www.tiktok.com/@techhow_/video/7716414425137286439?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
    "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oogiZbXvoXBExBzQiANBraWxI1I0KlEvbAYJg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_1a187a44&x-expires=1797537600&x-signature=BK0smiNQi9srmm4OEPvzEPkZcxM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716414425137286439&biz_tag=tt_video",
-   "create_time": 1796617814,
-   "share_count": 0,
-   "id": "7716414425137286439",
-   "like_count": 0,
-   "video_description": "Wusstes du das schon ? #viral #fypシ #tech #display  #blowup ",
-   "view_count": 0
+   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oogiZbXvoXBExBzQiANBraWxI1I0KlEvbAYJg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_f5a47368&x-expires=1797552000&x-signature=nNodYl%2F%2FtfOMx7qb9v%2FenlkVzoM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7716414425137286439",
+   "id": "7716414425137286439"
   }
  ],
  "matches": {},
