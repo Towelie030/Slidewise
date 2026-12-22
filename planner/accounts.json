@@ -68,7 +68,7 @@
   },
   "S4": {
     "name": "",
-    "enabled": false,
+    "enabled": true,
     "post_times": [],
     "rotation": true,
     "is_aigc": false,
