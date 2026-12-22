@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T18:53:16+00:00",
+ "updated": "2026-12-22T22:41:55+00:00",
  "error": null,
  "profile": {
+  "following_count": 0,
   "likes_count": 0,
   "open_id": "-000Qm3ijgDd6kkqHmG0GRYhVlibt3RQetAD",
   "username": "popculture.daily001",
   "video_count": 5,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/8c09f1fb43af3c2d172190bac395bec2~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=35d6a4aa&x-expires=1798135200&x-signature=ObYWlZC%2FGKXF%2Fco99XBLpt4mg54%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/8c09f1fb43af3c2d172190bac395bec2~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=447c33d0&x-expires=1798149600&x-signature=ZilXdkxTjXw8gsLYsUpzx1tZrT0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "Pop Culture Daily",
-  "follower_count": 0,
-  "following_count": 0
+  "follower_count": 0
  },
  "history": [
   {
@@ -160,62 +160,62 @@
   {
    "comment_count": 0,
    "create_time": 1796655444,
-   "like_count": 0,
-   "view_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/6b0565467c2840b4b4b61462ebe57743~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_f6abb574&x-expires=1799258400&x-signature=3QscJraYm3Ooapbjp4cuqqxnr94%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "id": "7716576354921106727",
    "share_count": 0,
    "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716576354921106727?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Follow for part 2 👀 #fyp #foryou #viral #trending",
-   "video_description": "Follow for part 2 👀 #fyp #foryou #viral #trending"
-  },
-  {
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/6b0565467c2840b4b4b61462ebe57743~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_8be1f002&x-expires=1799272800&x-signature=g0o4ouxVJWxsrUh9jgVGsYv7PPA%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "like_count": 0,
-   "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716376105128709415?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Want more? Follow me 🔔 #fyp #foryou #viral #trending",
-   "view_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/44ba9943669d4fb18db2868f3a777712~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_370d6c99&x-expires=1799258400&x-signature=lmzv1vb7fMa%2BzaSjNiPZdvgtMcU%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "create_time": 1796608866,
-   "share_count": 0,
-   "video_description": "Want more? Follow me 🔔 #fyp #foryou #viral #trending",
-   "comment_count": 0,
-   "id": "7716376105128709415"
+   "title": "Follow for part 2 👀 #fyp #foryou #viral #trending",
+   "video_description": "Follow for part 2 👀 #fyp #foryou #viral #trending",
+   "view_count": 0
   },
   {
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/4105f7af72f54f05bf27f2b7e463e8dc~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_5fed99df&x-expires=1799258400&x-signature=y5ChetlzftJvOJbPJzwAuhGWX0w%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "create_time": 1796586232,
-   "id": "7716279097747410209",
+   "video_description": "Want more? Follow me 🔔 #fyp #foryou #viral #trending",
+   "view_count": 0,
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/44ba9943669d4fb18db2868f3a777712~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_bf36118c&x-expires=1799272800&x-signature=FD%2BHhuHOHH1Y3h03l16uevO4E64%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "id": "7716376105128709415",
+   "like_count": 0,
+   "share_count": 0,
+   "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716376105128709415?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "create_time": 1796608866,
+   "title": "Want more? Follow me 🔔 #fyp #foryou #viral #trending"
+  },
+  {
    "like_count": 0,
    "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716279097747410209?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "view_count": 0,
-   "comment_count": 0,
-   "share_count": 0,
    "title": "Follow for part 2 👀 #fyp #foryou #viral #trending",
-   "video_description": "Follow for part 2 👀 #fyp #foryou #viral #trending"
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/4105f7af72f54f05bf27f2b7e463e8dc~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_319b4346&x-expires=1799272800&x-signature=X0E9ke7bbDy%2F5I8Nk2LwjCgy%2FhE%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "share_count": 0,
+   "video_description": "Follow for part 2 👀 #fyp #foryou #viral #trending",
+   "view_count": 0,
+   "create_time": 1796586232,
+   "id": "7716279097747410209"
   },
   {
-   "create_time": 1796578006,
+   "id": "7716243758362135847",
+   "view_count": 0,
    "share_count": 0,
    "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716243758362135847?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Want more? Follow me 🔔 #fyp #foryou #viral #trending",
-   "view_count": 0,
+   "video_description": "Want more? Follow me 🔔 #fyp #foryou #viral #trending",
    "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/3fc87d3f7a2142a1af7191d845885383~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_e536e9ca&x-expires=1799258400&x-signature=la0KcGdNR12hCUnzSnQgYlmd9%2Bs%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "id": "7716243758362135847",
-   "like_count": 0,
-   "video_description": "Want more? Follow me 🔔 #fyp #foryou #viral #trending"
+   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/3fc87d3f7a2142a1af7191d845885383~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_4f008114&x-expires=1799272800&x-signature=hePRUP6is%2BDSnD5wApQ3khW05tE%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "create_time": 1796578006,
+   "like_count": 0
   },
   {
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/eaf232b3489a4fea844ea9296da6500c~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_4611e536&x-expires=1799258400&x-signature=IV5F388PbEZFlzAu%2BQqMuyMTUcc%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
-   "id": "7716232941273156903",
-   "title": "Follow for part 2 👀 #fyp #foryou #viral #trending",
-   "video_description": "Follow for part 2 👀 #fyp #foryou #viral #trending",
-   "view_count": 0,
    "comment_count": 0,
-   "create_time": 1796575487,
-   "like_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/eaf232b3489a4fea844ea9296da6500c~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_c44ff0df&x-expires=1799272800&x-signature=%2Fe2imdCL0BmGkVEXeXbbZt8XphI%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "share_count": 0,
-   "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716232941273156903?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d"
+   "view_count": 0,
+   "create_time": 1796575487,
+   "id": "7716232941273156903",
+   "like_count": 0,
+   "share_url": "https://www.tiktok.com/@popculture.daily001/video/7716232941273156903?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Follow for part 2 👀 #fyp #foryou #viral #trending",
+   "video_description": "Follow for part 2 👀 #fyp #foryou #viral #trending"
   }
  ],
  "matches": {},
