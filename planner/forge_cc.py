@@ -18,7 +18,7 @@ BRIEF = """You are the animation director and motion designer for ONE short vert
 Write the complete HyperFrames composition into ./index.html in this folder. It must look like a hand-made motion-graphics piece, not a slideshow.
 
 Inputs (already in this folder):
-- plan.json: look (name + description, keep it in EVERY scene), brand colour, total duration, scenes [{start, dur, visual, weight}], words [{w,start,end}] (timing of EVERY spoken word, outro included), watermark {text, logo}, lang, outro {start, dur, text} (the closing line, spoken after the story).
+- plan.json: look (name + description, keep it in EVERY scene; look.direction = extra motion/content rules of this channel, follow them in every scene), brand colour, total duration, scenes [{start, dur, visual, weight}], words [{w,start,end}] (timing of EVERY spoken word, outro included), watermark {text, logo}, lang, outro {start, dur, text} (the closing line, spoken after the story).
 - voice.wav: the voiceover (already measured; scenes are timed to it). Include it as the <audio> element.
 - gsap.min.js, matter.min.js (local, load with relative <script src>), optional logo.png.
 - reference.html: a WORKING example of the file format (data-composition-id root, .clip elements with data-start / data-duration / data-track-index, paused GSAP timeline registered as window.__timelines["main"]). Follow its structure and rules exactly; do not copy its visuals.
@@ -62,7 +62,7 @@ def _run(job, env_extra, drop):
 def compose(job, props, look):
     """Bereitet den Job-Ordner vor und lässt Claude Code die Komposition schreiben. Gibt die Abschlussnotiz zurück."""
     job = Path(job)
-    plan = {"look": {"name": look.get("name", ""), "description": look.get("prompt", "")}, "color": props["color"],
+    plan = {"look": {"name": look.get("name", ""), "description": look.get("prompt", ""), "direction": look.get("direction", "")}, "color": props["color"],
             "title": props.get("title", ""), "duration": props["duration"], "voice": props["voice"], "watermark": props["watermark"],
             "scenes": [{k: s.get(k) for k in ("start", "dur", "visual", "weight")} for s in props["scenes"]],
             "words": props.get("words") or [], "lang": "German" if props.get("lang") == "de" else "English", "outro": props.get("outro")}

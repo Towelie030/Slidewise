@@ -1,50 +1,150 @@
 [
-  {
-    "id": "p_mxcd0b6g55nt",
-    "name": "TechHow",
-    "mode": "content",
-    "niche": "\"How tech works“: Technik einfach erklärt",
-    "style": "",
-    "per_day": 3,
-    "color": "#3d7bf0",
-    "active": false,
-    "accounts": {
-      "tt": "S4",
-      "yt": "",
-      "ig": ""
-    },
-    "lang": "Deutsch",
-    "created": "2026-12-06T21:34:30.808Z",
-    "product": "",
-    "auto": true,
-    "watermark": {
-      "file": "forge/watermarks/p_mxcd0b6g55nt.png",
-      "pos": "bl",
-      "claim": true,
-      "claim_text": "@techhow_"
-    },
-    "updated": "2026-12-23T01:56:24.729Z",
-    "times": [
-      "08:00",
-      "08:00",
-      "08:00"
-    ],
-    "bot_on": true,
-    "gen_req": {
-      "id": "g_mxzheqs9gwi7",
-      "at": "2026-12-23T01:56:24.729Z"
-    },
-    "style_req": {
-      "id": "s_mxcivqnoio57",
-      "at": "2026-12-07T00:18:55.284Z",
-      "wish": ""
-    },
-    "style_wish": "",
-    "look": "isometric",
-    "preview_req": null,
-    "voice": "m",
-    "voice_id": "el_achmed_de",
-    "auto_approve": false,
-    "auto_next": true
-  }
+ {
+  "id": "p_mxcd0b6g55nt",
+  "name": "TechHow",
+  "mode": "content",
+  "niche": "\"How tech works“: Technik einfach erklärt",
+  "style": "",
+  "per_day": 3,
+  "color": "#3d7bf0",
+  "active": false,
+  "accounts": {
+   "tt": "S4",
+   "yt": "",
+   "ig": ""
+  },
+  "lang": "Deutsch",
+  "created": "2026-12-06T21:34:30.808Z",
+  "product": "",
+  "auto": true,
+  "watermark": {
+   "file": "forge/watermarks/p_mxcd0b6g55nt.png",
+   "pos": "bl",
+   "claim": true,
+   "claim_text": "@techhow_"
+  },
+  "updated": "2026-12-23T01:56:24.729Z",
+  "times": [
+   "08:00",
+   "08:00",
+   "08:00"
+  ],
+  "bot_on": true,
+  "gen_req": {
+   "id": "g_mxzheqs9gwi7",
+   "at": "2026-12-23T01:56:24.729Z"
+  },
+  "style_req": {
+   "id": "s_mxcivqnoio57",
+   "at": "2026-12-07T00:18:55.284Z",
+   "wish": ""
+  },
+  "style_wish": "",
+  "look": "isometric",
+  "preview_req": null,
+  "voice": "m",
+  "voice_id": "el_achmed_de",
+  "auto_approve": false,
+  "auto_next": true,
+  "direction": "Isometrische Diagramme und Querschnitte: Bauteile fahren auseinander (Explosionsansicht), Signale als wandernde Punkte entlang von Leitungen, Beschriftungen mit dünnen Linien. Pro Szene ein Bauteil im Fokus, klare Ursache-Wirkung-Pfeile."
+ },
+ {
+  "id": "p_plottwist01",
+  "name": "Plot Twist Stories",
+  "mode": "content",
+  "niche": "Fiktive Drama- und Beichten-Storys (Mitbewohner, Hochzeit, Familie, Job, Nachbarn) in Serien aus Teil 1 und Teil 2. Struktur: Schock-Satz als Hook in den ersten 2 s, Vorgeschichte, Eskalation, Wendung, Cliffhanger. Teil 1 endet offen mit „Teil 2 auf meinem Profil“, Teil 2 löst auf und teasert die nächste Story. Jeder Teil allein 60–90 s. Erzählstimme warm und emotional, Dialoge als Chat-Blasen mit großen Untertiteln. Pflicht: klar als fiktiv/KI kennzeichnen, keine echten Personen oder Marken. Outro-Frage z. B. „Hättest du ihr verziehen? Folg mir für Teil 2.“ Themen-Tags: #storytime #drama #geschichten. Beispielthemen: Mitbewohnerin zahlte heimlich ein Jahr Miete; der Hochzeitsgast, den niemand eingeladen hat; der Zettel in der Brotdose; die geheime Tür der Nachbarin. Farbwelt: Nachtblau (#0A0F24) mit Magenta (#FF2D8A).",
+  "style": "",
+  "per_day": 2,
+  "color": "#ff2d8a",
+  "active": false,
+  "accounts": {
+   "tt": "S1",
+   "yt": "",
+   "ig": ""
+  },
+  "lang": "Deutsch",
+  "created": "2026-12-23T02:32:43.000Z",
+  "product": "",
+  "auto": true,
+  "watermark": null,
+  "updated": "2026-12-23T02:32:43.000Z",
+  "times": [],
+  "bot_on": false,
+  "gen_req": null,
+  "style_req": null,
+  "style_wish": "",
+  "look": "neon-noir",
+  "preview_req": null,
+  "voice": "m",
+  "voice_id": "el_lucius_de",
+  "auto_approve": false,
+  "auto_next": false,
+  "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert."
+ },
+ {
+  "id": "p_reichkopf01",
+  "name": "Reich im Kopf",
+  "mode": "content",
+  "niche": "Geld-Gewohnheiten, Mindset, Gründer-Storys und Zahlen sichtbar gemacht. Struktur: Hook, 3–4 Lektionen (jede mit Zahl oder konkretem Beispiel), Merksatz, Frage plus Follow-Aufruf. Optik ausschließlich Schwarz-Weiß: reines Schwarz mit weißen Strichfiguren, Linien-Icons, großen weißen Zahlen und Zitaten, Zähler und Balken als Animation; kein Gold, kein Grün, keine Farbe. Stimme tief, ruhig, selbstsicher. Pflicht: keine Gewinnversprechen, keine konkreten Anlageempfehlungen, Rechnungen als „Beispielrechnung“ kennzeichnen, keine Anlageberatung. Outro-Frage z. B. „Welche Gewohnheit startest du heute? Folg mir für tägliche Geld-Lektionen.“ Themen-Tags: #geld #mindset #finanzen. Beispielthemen: 5 Dinge, die Reiche nie kaufen; was aus 100 € im Monat wird; vier Geldfallen, die dich arm halten.",
+  "style": "",
+  "per_day": 2,
+  "color": "#ffffff",
+  "active": false,
+  "accounts": {
+   "tt": "S2",
+   "yt": "",
+   "ig": ""
+  },
+  "lang": "Deutsch",
+  "created": "2026-12-23T02:32:43.000Z",
+  "product": "",
+  "auto": true,
+  "watermark": null,
+  "updated": "2026-12-23T02:32:43.000Z",
+  "times": [],
+  "bot_on": false,
+  "gen_req": null,
+  "style_req": null,
+  "style_wish": "",
+  "look": "mono-line",
+  "preview_req": null,
+  "voice": "m",
+  "voice_id": "el_bob_de",
+  "auto_approve": false,
+  "auto_next": false,
+  "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt."
+ },
+ {
+  "id": "p_kopfhoch01",
+  "name": "Kopf Hoch",
+  "mode": "content",
+  "niche": "Positive Psychologie: Gewohnheiten, Dankbarkeit, Stressabbau, Selbstwert. Struktur: Hook (alltägliches Problem), einfache Erklärung („Studien deuten darauf hin“), 3 kleine Schritte, Mini-Übung zum Mitmachen, Frage plus Follow-Aufruf. Optik Soft Sunrise: Creme (#FFF6EC), Pfirsich (#FFB38A), Salbeigrün (#9DBFA5), weiche Formen, ruhige Bewegungen. Stimme sanft, warm, beruhigend. Pflicht: keine Heil- oder Therapieversprechen, keine Diagnosen, nur „Tipps“. Outro-Frage z. B. „Wofür bist du heute dankbar? Folg mir für tägliche Mind-Tipps.“ Themen-Tags: #motivation #psychologie #selbstliebe. Beispielthemen: 3 winzige Gewohnheiten für ein glücklicheres Gehirn; warum Dankbarkeit wirkt; die 2-Minuten-Regel gegen Überforderung; aufhören, zu viel zu grübeln.",
+  "style": "",
+  "per_day": 2,
+  "color": "#ffb38a",
+  "active": false,
+  "accounts": {
+   "tt": "S3",
+   "yt": "",
+   "ig": ""
+  },
+  "lang": "Deutsch",
+  "created": "2026-12-23T02:32:43.000Z",
+  "product": "",
+  "auto": true,
+  "watermark": null,
+  "updated": "2026-12-23T02:32:43.000Z",
+  "times": [],
+  "bot_on": false,
+  "gen_req": null,
+  "style_req": null,
+  "style_wish": "",
+  "look": "watercolor",
+  "preview_req": null,
+  "voice": "f",
+  "voice_id": "el_lola_de",
+  "auto_approve": false,
+  "auto_next": false,
+  "direction": "Weiche, runde Formen in Creme, Pfirsich und Salbeigrün. Langsame, atmende Bewegungen (sanftes Wachsen, Schweben, Pulsieren), Sonne geht auf, Blätter und Pflanzen wachsen. Mini-Übung: Schritt-für-Schritt-Anzeige mit Zähler (Einatmen/Ausatmen als wachsender Kreis). Keine harten Schnitte, nur Überblenden."
+ }
 ]
