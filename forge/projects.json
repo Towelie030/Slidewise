@@ -91,7 +91,7 @@
     "niche": "Geld-Gewohnheiten, Mindset, Gründer-Storys und Zahlen sichtbar gemacht. Struktur: Hook, 3–4 Lektionen (jede mit Zahl oder konkretem Beispiel), Merksatz, Frage plus Follow-Aufruf. Optik ausschließlich Schwarz-Weiß: reines Schwarz mit weißen Strichfiguren, Linien-Icons, großen weißen Zahlen und Zitaten, Zähler und Balken als Animation; kein Gold, kein Grün, keine Farbe. Stimme tief, ruhig, selbstsicher. Pflicht: keine Gewinnversprechen, keine konkreten Anlageempfehlungen, Rechnungen als „Beispielrechnung“ kennzeichnen, keine Anlageberatung. Outro-Frage z. B. „Welche Gewohnheit startest du heute? Folg mir für tägliche Geld-Lektionen.“ Themen-Tags: #geld #mindset #finanzen. Beispielthemen: 5 Dinge, die Reiche nie kaufen; was aus 100 € im Monat wird; vier Geldfallen, die dich arm halten.",
     "style": "",
     "per_day": 2,
-    "color": "#ffffff",
+    "color": "#ff6a1a",
     "active": false,
     "accounts": {
       "tt": "S2",
@@ -103,7 +103,7 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-23T02:32:43.000Z",
+    "updated": "2026-12-23T03:14:22.886Z",
     "times": [],
     "bot_on": false,
     "gen_req": null,
@@ -112,10 +112,11 @@
     "look": "mono-line",
     "preview_req": null,
     "voice": "m",
-    "voice_id": "el_bob_de",
+    "voice_id": "el_lucius_de",
     "auto_approve": false,
     "auto_next": false,
-    "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt."
+    "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt.",
+    "prefill": false
   },
   {
     "id": "p_kopfhoch01",
