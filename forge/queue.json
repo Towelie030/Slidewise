@@ -926,7 +926,7 @@
     "id": "q_371c47b4fc",
     "project": "p_plottwist01",
     "title": "Das Klopfen um 3:12 Uhr – Teil 1",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Jede Nacht um 3:12 klopft jemand dreimal an meine Wand.",
     "scenes": [
@@ -993,16 +993,24 @@
     ],
     "voiceover": "Jede Nacht um zwölf nach drei klopft jemand dreimal an meine Wand. Und gestern Nacht habe ich zurückgeklopft. Was dann kam, hätte ich nie erwartet. Vor sechs Wochen bin ich in eine kleine Altbauwohnung gezogen. Dünne Wände, Regen am Fenster, und nebenan wohnt angeblich eine alte Dame, Frau Brandt. Gesehen habe ich sie nie. Aber jede Nacht, immer um zwölf nach drei: klopf, klopf, klopf. Ich kaufte Ohrstöpsel. Hat nichts gebracht. Dann hängte ich einen Zettel an ihre Tür: Bitte nachts leise sein. Am nächsten Morgen war der Zettel weg. Dafür lag in meinem Briefkasten ein Umschlag, mit nur einem Satz: Bitte hör nicht auf zuzuhören. Mir lief es eiskalt den Rücken runter. In der Nacht lag ich wach und starrte auf die Uhr. Drei Uhr zwölf. Klopf, klopf, klopf. Ich legte die Hand an die Wand und klopfte zurück. Stille. Dann – zwei leise Klopfer. Gleich morgens bin ich zur Hausverwaltung gerannt. Die Frau dort wurde blass. Frau Brandt ist vor vier Monaten ausgezogen. Die Wohnung steht leer. Zuhause habe ich ein Glas an die Wand gehalten. Und jemand flüsterte meinen Namen. Dann klopfte es. Nicht an der Wand – an meiner Tür. Dreimal. Was hättest du getan?",
     "created": "2026-12-23T03:00:14+00:00",
-    "updated": "2026-12-23T03:24:19+00:00",
+    "updated": "2026-12-23T03:24:27+00:00",
     "outro": "Teil 2 verrät, wer wirklich geklopft hat – folg mir dafür.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-23T03:24:19+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-23T03:24:27+00:00"
     },
-    "teaser_done": true
+    "teaser_done": true,
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/das-klopfen-um-3-12-uhr-teil-1_q_371c47b4fc.mp4",
+    "handoff": "S1",
+    "posted": {
+      "acc": "S1",
+      "label": "S1",
+      "at": "2026-12-23T03:24:27+00:00",
+      "auto": true
+    }
   },
   {
     "id": "q_41232f6df1",
