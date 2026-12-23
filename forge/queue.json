@@ -2297,5 +2297,269 @@
     "outro": "Folg mir, morgen zeige ich, wie du Grübeln stoppst.",
     "auto": true,
     "autoflow": true
+  },
+  {
+    "id": "q_c83ddb755d",
+    "project": "p_plottwist01",
+    "title": "Die Miete, die ich nie zahlte – Teil 1",
+    "status": "approved",
+    "invented": true,
+    "hook": "Meine Mitbewohnerin zahlte ein Jahr lang heimlich meine Miete.",
+    "scenes": [
+      {
+        "visual": "Schock-Eröffnung, Nachtstadt im Regen. Im Vordergrund die Silhouette einer jungen Frau im Scheinwerferkegel, von hinten, ganzer Körper mit Armen, Händen und Kapuzenjacke, sie steht auf nassem Asphalt. Dahinter Hochhaus-Silhouetten in Nachtblau, zwei Nebelschichten ziehen langsam durch. Magenta- und Cyan-Neonröhren spiegeln sich als zitternde Streifen in den Pfützen. Regentropfen fallen in feinen Linien, kleine Ringe auf dem Boden. Die Kamera startet weit und macht einen schnellen Zoom-in auf die Figur, am Ende des Zooms ein kurzer Magenta-Flash mit leichtem Glitch (zwei versetzte Farbkanäle für 0,2 Sekunden). Weiches Bloom um alle Neonlichter, die Neonröhre über ihr flackert einmal.",
+        "text": "Ein Jahr heimlich bezahlt",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Langsamer Schwenk über eine Altbau-Fassade bei Regen, Silhouette-Stil. Drei hohe Fenster, im mittleren Fenster glimmt warmes Magenta-Licht, dahinter zeichnen sich zwei Figurenumrisse ab, jeweils mit Kopf, Schultern und Armen, die an einem Tisch sitzen. Im Vordergrund eine Straßenlaterne mit Cyan-Neonring, Regen fällt schräg durch ihren Lichtkegel. Nebelschichten gleiten hinter dem Haus. Auf dem nassen Gehweg spiegelt sich das Fenster als zittrige Magenta-Fläche. Die Kamera schiebt sich langsam auf das Fenster zu, Parallax: Laterne bewegt sich schneller als das Haus. Kleine Bloom-Pulse im Takt eines ruhigen Herzschlags.",
+        "text": "Lena und Mara, zwei Jahre WG",
+        "weight": 2,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Chat-Szene auf dunklem Nachtblau-Hintergrund mit verschwommenen Neonlichtern und Regentropfen auf einer Scheibe. Ein großes Smartphone mit Bildschirm, Rahmen und Seitentasten steht mittig, Chatfenster gut lesbar. Rechts erscheint eine magentafarbene Blase, Tippen-Punkte laufen, dann poppt sie auf: Überweisung gesendet. Links antwortet eine cyanfarbene Blase: Alles klar, Vermieter bezahlt. Darunter wiederholt sich das Muster dreimal schneller, mit Kalenderblättern, die oben mit Datum erster eines Monats nach oben wegrutschen. Leichter Push-in der Kamera, Glow an jeder neuen Blase.",
+        "text": "Jeden Ersten: Anteil überweisen",
+        "weight": 3,
+        "sfx": "message"
+      },
+      {
+        "visual": "Flur einer Altbauwohnung als Silhouetten-Szene. Im Vordergrund ein schmaler Holzboden mit Neonschimmer von Magenta durch ein Fenster in der Tür, am Boden liegt ein weißer Briefumschlag mit Fensterfeld, im Lichtkegel hell hervorgehoben. Eine Hand an einem Arm einer Frauen-Silhouette greift von rechts ins Bild, fünf Finger, Daumen, Handgelenk, hebt den Brief auf. Hinter ihr verschwommen eine Garderobe und ein Koffer-Umriss, draußen Regen am Fenster. Die Kamera kippt langsam nach unten und folgt dem Brief nach oben. Staubpartikel glitzern im Neonlicht.",
+        "text": "Ein Brief von der Hausverwaltung",
+        "weight": 3,
+        "sfx": "knock"
+      },
+      {
+        "visual": "Großaufnahme eines geöffneten Briefs auf dunkler Fläche, Neonglanz von oben. Das Papier zeigt vereinfachte Textzeilen als helle Balken, eine Zeile leuchtet magenta hervor: zwölf Monate bezahlt von Frau Hoffmann. Eine weibliche Silhouette beugt sich von links über das Blatt, Arme und Hände halten das Papier an den Rändern. Die Kamera zoomt langsam auf die magentafarbene Zeile, die Balken pulsieren einmal. Hintergrund: Regen auf Fensterglas, Cyan-Lichtbokeh, Nebel zieht durch. Kleine Glitch-Streifen laufen kurz über das Papier.",
+        "text": "Zwölf Monate bezahlt?!",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Innenansicht des Kopfes als Metapher in Silhouette: Eine Frauen-Silhouette im Profil steht still, im Kopf-Bereich leuchten Zahlen von eins bis zwölf als Neonziffern, die wild durcheinander kreisen. Ein Herz-Symbol in Magenta auf Brusthöhe pulsiert immer schneller, jeder Puls sendet einen Ring aus Bloom. Hintergrund Nachtstadt im Regen, Nebel, Cyan-Neonschilder. Die Kamera zittert leicht und zoomt Stück für Stück ein. Am Ende friert das Herz für einen Moment, ein kurzer Flash.",
+        "text": "Hat sie mein Geld behalten?",
+        "weight": 2,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Großes Smartphone im Fokus, Bildschirm gut lesbar: eine Kontoliste mit Zeilen. Neonbokeh und Regentropfen dahinter. Eine Hand mit Arm und Ärmel einer Silhouette hält das Gerät, Daumen scrollt von unten nach oben. Zeile eins: rote Zahl, ausgehende Überweisung an Mara. Direkt darunter am selben Datum eine grüne Zahl, gleicher Betrag, Eingang von Mara, Verwendungszweck Rückzahlung. Beide Zeilen leuchten abwechselnd magenta und cyan. Das Muster wiederholt sich beim Scrollen zwölf Mal, ein Zähler oben rechts springt bis zwölf. Push-in auf die letzten beiden Zeilen.",
+        "text": "Gleiche Summe. Gleicher Tag.",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Schock-Moment: Die Kontoliste friert ein, die Kamera macht einen schnellen Zoom-in auf das Wort Rückzahlung, begleitet von einem Magenta-Flash und Glitch (Farbkanäle versetzt, horizontale Störstreifen). Dahinter das Handy in der Hand, Regen und Neon verwischen. Danach beruhigt sich das Bild, Nebel zieht ruhig durch, eine Cyan-Neonröhre flackert. Die Frauen-Silhouette im Hintergrund wendet langsam den Kopf zu einer Tür am Ende des Flurs, Lichtstreifen fällt unter der Türritze hervor. Der Moment endet mit sanftem Bloom-Pulsieren.",
+        "text": "Zwölf Mal.",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Zimmerinnenraum als Silhouetten-Szene, Nachtblau mit Neonlicht von draußen durch Regen auf der Scheibe. Eine Frauen-Silhouette in voller Gestalt schiebt eine Tür auf, Arm, Hand und Finger an der Klinke. Im Raum ein Schreibtisch, eine Stehlampe mit Magenta-Schein und auf dem Tisch ein Schuhkarton mit leuchtender Beschriftung in Cyan als Neon-Etikett. Die Kamera schiebt sich langsam wie ein Dolly vorwärts durch die Türöffnung, Staub schwebt im Lichtstrahl. Nebelschwaden kriechen am Boden entlang. Der Schuhkarton pulsiert sanft.",
+        "text": "Ein Karton mit meinem Namen",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Nahaufnahme des offenen Schuhkartons auf dem Schreibtisch, von oben. Zwei Hände einer Silhouette mit Armen, je fünf Finger, heben einen gelben Zettel heraus, darunter liegt ein zweiter dicker Umschlag mit dem Neon-Namen Lena. Der Zettel hat handschriftähnliche Linien als helle Striche, eine Zeile leuchtet magenta. Glow auf dem Papier, Regenschatten gleiten über die Fläche, weil das Fenster nass ist. Die Kamera dreht sich leicht, Parallax zwischen Karton und Hintergrund. Cyan-Lichtreflex wandert über den Tisch.",
+        "text": "„Sag ihr niemals, warum.“",
+        "weight": 4,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Ruhige Totale des Flurs mit der Frauen-Silhouette in der Mitte, den Umschlag fest in beiden Händen. Am Ende des Flurs die Wohnungstür mit Milchglas, dahinter schiebt sich eine zweite Silhouette in den Neonschein. Ein Schlüsselbund-Schatten dreht sich im Schloss, ein Cyan-Lichtstreifen wandert durch das Glas. Die Kamera zieht langsam zurück, sodass der Flur länger wirkt. Herzschlag-Pulse im Bloom, Regen trommelt am Fenster, Nebel kriecht über den Boden.",
+        "text": "Ein Schlüssel dreht sich",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Cliffhanger-Bild: Die Tür öffnet sich einen Spalt, Magenta-Neonlicht fällt als scharfer Streifen auf Lena, die erstarrt mit dem Umschlag steht. Das Bild friert ein, der Bildschirm flackert: horizontale Störstreifen, Bildrauschen, kurze Farbverschiebung in Magenta und Cyan, Scanlines, ein letzter Glitch, dann Abdunklung ins Nachtblau. Im Hintergrund bleibt die Regenstadt als eingefrorenes Standbild sichtbar, Regentropfen hängen still. Zum Schluss pulsiert nur noch ein kleiner Magenta-Glow.",
+        "text": "Teil 2 auf meinem Profil",
+        "weight": 2,
+        "sfx": "impact"
+      }
+    ],
+    "voiceover": "Meine Mitbewohnerin hat ein Jahr lang heimlich meine Miete bezahlt. Und ich habe es nur durch einen Brief erfahren. Ich bin Lena und wohne seit zwei Jahren mit Mara zusammen. Jeden Ersten überweise ich ihr meinen Anteil, sie zahlt den Vermieter. Letzten Dienstag liegt ein Brief der Hausverwaltung im Flur. Mara ist im Urlaub, also mache ich ihn auf. Da steht: Wir bestätigen, dass Ihr Zimmer seit zwölf Monaten von Frau Hoffmann bezahlt wird. Danke für die pünktliche Zahlung. Ich lese es dreimal. Zwölf Monate? Ich habe doch jeden Monat überwiesen! Mein Herz rast. Hat Mara mein Geld behalten? Ich öffne meine Bank-App und scrolle durch die Monate. Da ist meine Überweisung. Und direkt darunter, am selben Tag, ein Eingang von Mara. Gleicher Betrag. Verwendungszweck: Rückzahlung. Zwölf Mal. Ich hatte die Benachrichtigungen ausgeschaltet. Aber warum? Ich gehe in ihr Zimmer, die Tür ist nie abgeschlossen. Auf dem Schreibtisch steht ein Schuhkarton, beschriftet mit meinem Namen. Darin liegt ein Zettel in ihrer Handschrift: Sag ihr niemals, warum ich das tue. Darunter ein Umschlag, adressiert an mich. Da dreht sich ein Schlüssel in der Wohnungstür. Mara. Eine Woche zu früh. Was hättest du jetzt getan?",
+    "created": "2026-12-23T22:45:46+00:00",
+    "updated": "2026-12-23T22:46:43+00:00",
+    "outro": "Wie reagiert Lena? Folg mir für Teil 2.",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_f6979b6ec8",
+    "project": "p_reichkopf01",
+    "title": "Vier Geldfallen, die dich arm halten",
+    "status": "approved",
+    "invented": true,
+    "hook": "Vier Geldfallen halten dich arm. In drei steckst du schon.",
+    "scenes": [
+      {
+        "visual": "Reines Schwarz, 9:16. In der Mitte baut sich mit dünnen weißen Linien eine große Falle auf: eine Fallgrube als Querschnitt, darüber eine dünne Bodenlinie, die in der Mitte einbricht. Eine weiße Strichfigur (Kopf, Rumpf, zwei Arme, zwei Beine) geht ruhig von links nach rechts und bleibt kurz vor dem Loch stehen. Vier kleine Linien-Icons (Münze, Kreis-Pfeil, Schild, Auge) schweben als Umriss über dem Rand und werden nacheinander kurz hell. Langsames Push-in auf die Figur, feine weiße Staubpunkte steigen auf, die Bodenlinie pulsiert leicht. Nur Weiß auf Schwarz, keine Grautöne.",
+        "text": "4 GELDFALLEN",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Harter Wipe von links. Vier große weiße Umriss-Kreise stehen untereinander im vertikalen Bild, nummeriert mit großen Ziffern 1 bis 4. Die Kreise 1, 2 und 3 füllen sich nacheinander mit einem schnellen weißen Strichmuster, als wären sie schon besetzt. Kreis 4 bleibt leer und wird von einem dünnen weißen Fragezeichen-Umriss umkreist, das langsam rotiert. Daneben steht eine kleine Strichfigur, die mit einer Hand auf die Kreise zeigt, vollständig mit Arm und Schulter gezeichnet. Kamera schiebt langsam zu Kreis 4. Kleine Pulse laufen als Ringe um das Fragezeichen.",
+        "text": "Die vierte kommt zum Schluss",
+        "weight": 2,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Wipe nach oben. Ein weißer Umriss eines Smartphones (Bildschirm, Rand, Lautstärketasten) füllt die Mitte des Bilds. Auf dem Display erscheinen nacheinander zwölf einfache Kacheln im Raster, je mit einem Linien-Icon (Play-Dreieck, Notenzeichen, Zahnrad, Buch, Hantel, Wolke und weitere). Jede Kachel poppt im Abstand von etwa 0,3 Sekunden auf, daneben steht klein eine weiße 9. Ein Daumen einer vollständigen Strichhand mit Arm tippt am Ende auf das Display. Langsames Push-in, die Kacheln atmen leicht. Nur Schwarz und Weiß.",
+        "text": "FALLE 1: ABOS",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Harter Wipe. Schwarzer Hintergrund, oben die kleine Zeile 12 mal 9 Euro in dünner weißer Schrift. In der Mitte zählt eine riesige weiße Zahl von 0 auf 108 hoch, darunter das Wort pro Monat. Nach einer Sekunde wird die Zahl mit einem Wipe-Strich nach oben geschoben, und darunter zählt eine noch größere weiße Zahl bis 1296 hoch. Unter den Zahlen wächst ein dicker weißer Balken von links nach rechts, während der Zähler läuft. Am Ende zeigt ein kleiner Umriss-Stempel Beispielrechnung. Leichter Zoom auf die Endzahl, weiße Funken am Balkenende.",
+        "text": "1296 € im Jahr",
+        "weight": 3,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Wipe von rechts. Eine Strichfigur steht links vor einem großen Linien-Icon eines Fernsehers, daneben schwebt ein Preisschild mit durchgestrichener großer Zahl. Das Preisschild schrumpft, bis nur noch eine kleine Rate in einem Kästchen übrig bleibt. Rechts davon stapeln sich dünne Umriss-Kästchen, eines pro Monat, die Reihe wächst langsam nach oben. Die Figur blickt nur auf das kleine Kästchen und nicht auf den Stapel. Parallax: Kästchen bewegen sich vor der Figur leicht schneller. Kleine Staubpunkte, ruhige Kamerafahrt nach rechts.",
+        "text": "FALLE 2: RATENKAUF",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Harter Wipe. Oben steht in dünner weißer Schrift Tausend Euro Kredit, zwölf Prozent im Jahr. In der Mitte ein Münzstapel aus zehn Umriss-Münzen, daneben ein zweiter, kleinerer Stapel, der Stück für Stück anwächst. Eine große weiße Zahl zählt von 0 auf 120 hoch. Darunter baut sich ein waagerechter Balken auf, dessen kleiner Endabschnitt hell leuchtet. Ein dünner Pfeil zeigt von der Zahl auf einen Umriss-Stundenglas-Icon, das sich langsam dreht. Am Ende erscheint ein Umriss-Stempel Beispielrechnung. Push-in auf die Zahl.",
+        "text": "120 € nur fürs Warten",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Wipe nach unten. Eine Strichfigur steht neben einer Waschmaschine als Linien-Icon (Rechteck, Rundtür, Knöpfe). Die Maschine wackelt, dünne Blitzlinien zucken, dann bricht sie als einfache Linien in zwei Teile. Die Figur hebt beide Arme, vollständige Arme mit Händen, und schaut auf einen leeren Umriss-Tresor, in dem nur ein einzelner kleiner Kreis liegt. Dann füllt sich ein Schild-Icon links daneben Stück für Stück mit weißen Linien. Kamera zoomt langsam auf den leeren Tresor, kleine Staubpartikel fallen von der Maschine.",
+        "text": "FALLE 3: KEIN PUFFER",
+        "weight": 3,
+        "sfx": "knock"
+      },
+      {
+        "visual": "Harter Wipe. Oben dünne Schrift 1800 € Ausgaben mal 3 Monate. Drei Umriss-Kalenderblätter schieben sich nacheinander ins Bild und docken an einen dicken weißen Balken an. Darüber zählt eine riesige weiße Zahl von 0 auf 5400 hoch. Danach schrumpft der Balken zu einem kleinen Stück, und daneben erscheint groß die Zahl 50, die einen ersten kleinen Balken aufbaut, mit einem Pfeil nach oben. Eine kleine Strichfigur steht daneben und zeigt mit Arm und Hand auf den Anfang. Am Rand der Stempel Beispielrechnung. Ruhiger Push-in.",
+        "text": "5400 €: klein anfangen",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Harter Wipe mit Pause. Drei große weiße Haken erscheinen untereinander und werden dann von einem dünnen weißen Strich durchgestrichen, daneben stehen die Linien-Icons Abo, Rate, Puffer. Die Strichfigur steht in der Mitte, der Kopf neigt sich leicht. Plötzlich verschwimmen alle Icons zu Umrissen, die Bodenlinie reißt auf, und ein riesiges geschlossenes Auge als Linien-Icon füllt den Hintergrund. Das Auge öffnet sich langsam, die Pupille wird ein weißer Punkt. Die Kamera zoomt dramatisch in die Pupille, weiße Ringe pulsieren nach außen. Nur Schwarz und Weiß.",
+        "text": "Das Problem siehst du nie",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Wipe von links. Die Strichfigur sitzt an einem einfachen Umriss-Tisch, vor ihr ein Blatt als Rechteck mit dünnen Zeilen und ein Stift in ihrer vollständigen Hand. Zeile für Zeile schreibt sich eine Liste: kleine Kreise und weiße Striche, die Zahlen andeuten. Links daneben läuft ein Kreis-Timer von 0 bis 10 Minuten, rechts steht ein Kalender-Icon, dessen zwölf Kästchen nacheinander aufleuchten. Dann erscheint eine große weiße Zahl 2 mit dem Wort Stunden im Jahr. Langsamer Push-in, Staubpunkte schweben, ruhig und selbstsicher.",
+        "text": "FALLE 4: NICHT HINSCHAUEN",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Harter Wipe. Die Zahl 10 Minuten und die Zahl 2 Stunden stehen groß in der Mitte und lösen sich als Linien auf. Dann baut sich Buchstabe für Buchstabe ein riesiges weißes Zitat in der Bildmitte auf. Hinter dem Zitat läuft eine dünne waagerechte Linie, die sich von links nach rechts zieht und unter dem Zitat stoppt. Ein kleines Auge-Icon öffnet sich über dem Zitat und blinzelt einmal. Über das Bild gleiten ganz langsam wenige weiße Funken nach oben. Kein Grau, keine Farbe. Leichter Zoom auf das Zitat, ruhige Bewegung.",
+        "text": "Sichtbar ist besiegbar.",
+        "weight": 2,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Wipe nach oben. Die Strichfigur steht mittig, mit voll gezeichnetem Körper, und dreht sich langsam zum Betrachter. Um sie herum leuchten die vier Linien-Icons der Fallen in einem Kreis: Abo, Ratenkauf, Puffer, Auge. Eines nach dem anderen pulsiert hell, als würde die Figur wählen. Ein großes weißes Fragezeichen baut sich als Umriss über ihr auf und füllt sich langsam. Unten steht eine dünne waagerechte Linie. Die Kamera zieht ganz langsam zurück, kleine Staubpunkte schweben. Nur Weiß auf Schwarz.",
+        "text": "Welche Falle erwischt dich?",
+        "weight": 2,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Vier Geldfallen halten dich arm. In drei davon steckst du wahrscheinlich schon. Die vierte ist die gefährlichste, und die kommt ganz zum Schluss. Falle eins: Abos. Zwölf kleine Abos, jedes neun Euro im Monat. Fühlt sich nach nichts an. Beispielrechnung: hundertacht Euro im Monat, eintausendzweihundertsechsundneunzig Euro im Jahr. Für Dinge, die du kaum nutzt. Falle zwei: Ratenkauf. Du siehst nur noch die Rate, nicht mehr den Preis. Beispielrechnung: tausend Euro Kredit bei zwölf Prozent Zinsen im Jahr. Das sind einhundertzwanzig Euro dafür, dass du nicht warten wolltest. Falle drei: kein Puffer. Dann geht die Waschmaschine kaputt, und du zahlst mit Schulden. Faustregel: drei Monatsausgaben zur Seite legen. Beispielrechnung: bei achtzehnhundert Euro Ausgaben im Monat sind das fünftausendvierhundert Euro. Klingt viel? Dann fang mit fünfzig Euro an. Jetzt denkst du: kündigen, sparen, Puffer bauen. Aber das ist nicht der Kern. Die Fallen sind gar nicht das Problem. Das Problem ist: Du siehst sie nie. Falle vier: nicht hinschauen. Die Gewohnheit dagegen ist simpel. Einmal im Monat, zehn Minuten, jede Zahl aufschreiben. Das sind zwei Stunden im Jahr. Was du nicht misst, kannst du nicht ändern. Das ist eine Gewohnheit, keine Anlageberatung. Merk dir: Sichtbar ist besiegbar. Welche Falle hat dich schon erwischt?",
+    "created": "2026-12-23T22:45:46+00:00",
+    "updated": "2026-12-23T22:47:39+00:00",
+    "outro": "Morgen: Warum Reiche ihre Geldgespräche anders führen. Folg mir für tägliche Geld-Lektionen.",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_8ece5043f8",
+    "project": "p_kopfhoch01",
+    "title": "Zwei Minuten gegen den Berg im Kopf",
+    "status": "approved",
+    "invented": true,
+    "hook": "Die Liste ist so lang, dass du lieber gar nicht anfängst?",
+    "scenes": [
+      {
+        "visual": "Full-screen watercolor on textured cream paper (#FFF6EC). In the foreground a tall, wobbly stack of peach and sage-green paper notes, loosely outlined in ink, leans gently and sways. Behind it a soft peach wash bleeds into grey-green clouds. A simple person-shaped silhouette in loose ink sits small at the bottom, shoulders slumped, looking up at the stack. Slow camera push-in toward the stack over the whole scene. The stack grows taller by a few notes at about one second, one note at a time, each landing with a small paint bloom. Tiny pastel paint splashes drift upward like dust. The colours wash slightly darker towards the end, then settle.",
+        "text": "Die Liste ist zu lang?",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "The tall note stack from before dissolves with a soft crossfade into a large round peach sun-like circle painted with bleeding watercolor edges in the middle of the frame. Inside the circle a simple ink-outlined stopwatch with a sage-green rim appears, its hand sweeping slowly through a two-minute arc, which is filled with a gentle peach wash. Around it sage-green leaf shapes grow slowly outward, one by one, from the bottom of the frame. Background cream paper with visible texture and soft blooms in the corners. The circle breathes with a slow pulse, growing and shrinking by about five percent. Light particles of paint float upward. Slow push-in.",
+        "text": "Nur zwei Minuten",
+        "weight": 2,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "A huge mountain painted in heavy grey-lilac and peach watercolor washes fills the background, edges bleeding into the cream paper. In the foreground a small ink-outlined person-shaped silhouette, complete with head, torso, two arms and legs, stands at the foot of the mountain and looks up. Small cloud blooms drift slowly across the peak. As the scene progresses the mountain looks bigger because the camera slowly tilts up and pushes in, while the silhouette shrinks slightly. Tiny sage-green puddle splashes sit at its feet. A faint pulsing peach glow rises behind the summit. Colours darken a bit, then lighten again at the end of the scene.",
+        "text": "Ein großer Berg im Kopf",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "The mountain scene crossfades into a calm cream background. A row of five paper notes in peach and sage-green watercolor is laid out in the middle of the frame, each with loose ink scribbles in place of text. One note at the center glows peach and slowly lifts and moves toward the camera, while the others gently fade into soft washes. A big watercolor number one blooms in the upper area, in sage-green with ink outline, expanding like a drop of paint spreading on wet paper. Small leaf sprouts grow from the corners of the chosen note. The camera pushes in on the chosen note for a dramatic zoom on its edge. Gentle breathing pulse on the glow.",
+        "text": "Schritt 1: Eine Aufgabe wählen",
+        "weight": 2,
+        "sfx": "click"
+      },
+      {
+        "visual": "On the cream paper a big, ink-outlined stack of dishes painted in peach and sage watercolor sits on the left. It slowly shrinks, step by step, into a single small glass painted in soft peach, standing alone on a round sage-green plate in the center. A gentle watercolor arrow-like swirl shows the transformation. A big watercolor number two blooms above in peach. Around the glass, small sage-green leaves sprout and unfold with calm movement, and a soft sunlit wash spreads behind it. The camera slowly pushes in on the glass at the end. Little paint splashes sparkle and float. The shrink takes about three seconds, then everything rests and pulses softly.",
+        "text": "Schritt 2: Winzig machen",
+        "weight": 2,
+        "sfx": "pop"
+      },
+      {
+        "visual": "A large, friendly kitchen-timer drawn in loose ink and filled with a peach watercolor wash stands in the middle of the cream paper frame. A whole hand with five fingers, thumb, palm and wrist, attached to a sleeved arm coming from the lower edge of the frame in sage-green watercolor, gently turns the dial. The dial points to two, a watercolor number three blooms above in sage-green. The timer hand then starts to sweep slowly as a peach wash fills the arc. A soft sun rises behind the timer, casting warm glow rings that pulse outward. Sage leaves float around it. Slow push-in and a small gentle wobble of the timer, as if it were ticking.",
+        "text": "Schritt 3: Timer auf zwei Minuten",
+        "weight": 2,
+        "sfx": "click"
+      },
+      {
+        "visual": "The center of the frame shows a big, soft peach circle painted in watercolor, bleeding into the cream paper, with a sage-green ring around it. It grows slowly and smoothly for four seconds as a breathing guide, then shrinks again for four seconds. A counter in loose ink numerals, one to four, appears below the circle and changes with each beat. Sage-green leaves unfold and fold together in sync with the circle. In the background a soft sunrise wash slowly brightens from peach to a warm cream. Gentle floating particles rise on the inhale and sink on the exhale. The camera stays calm with a slight push-in. Everything is in rhythm and very calm.",
+        "text": "Einatmen ... Ausatmen",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "The calm circle fades into a darker, quiet wash. Cream paper with a dusky peach-grey bloom spreading from the center outward. A single small sage-green sprout in the middle of the frame stands still, slightly bowed. The camera slowly pushes in towards the sprout. A faint shadow of a question-mark-like swirl made from ink splatter appears in the background and pulses slowly, like a heartbeat. Paint droplets fall slowly in the upper area and land with small ripples around the sprout. The lighting dims a little and the colours get more muted for suspense, with a thin peach line of light behind the sprout.",
+        "text": "Jetzt kommt die Wendung",
+        "weight": 1,
+        "sfx": "tension"
+      },
+      {
+        "visual": "A burst of warm peach light blooms from behind the small sprout, a watercolor sunrise exploding softly across the whole frame. The sprout shoots upward and grows fast into a big, lush plant with large sage-green leaves and a peach flower opening at the top, in loose ink outlines and wet-in-wet washes. At the bottom a small ink-outlined person-shaped silhouette with a whole arm and hand takes one first step on a stepping stone painted in peach. Follow-up stones appear automatically in front of it, one after another, leading toward the horizon. Camera pans up following the growing plant, then pulls back. Paint splashes sparkle like confetti. Strong colour contrast to the previous scene.",
+        "text": "Nicht die Aufgabe zählt, sondern der Anfang",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "A soft, wide meadow in watercolor: a small peach sun in the upper right, sage-green hills layered in the background. In the foreground a small round glass from before stands on a stone, and a tiny golden-peach star blooms above it, spinning gently. Two paths branch apart: on one the silhouette keeps walking, on the other it rests on the grass with its arms stretched out, both cheerful, both lit by the same warm light. A little sage-green plant grows next to each. Slow parallax pan across the meadow. Light particles float. The camera slowly pushes in on the star at the end.",
+        "text": "Auch kleine Erfolge zählen",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "A recap in a row of three round watercolor medallions arranged vertically on cream paper: the top medallion in sage-green with a single note, the middle in peach with a small glass, the bottom in cream with a rim of peach and a timer. They appear one after another, each growing from a paint drop with a soft bloom, then pulse gently. A thin ink line connects them like a growing vine with small leaves. In the background a soft sunrise wash climbs slowly from the lower edge. Slow push-in on the medallions. A final warm glow washes over all three at the end.",
+        "text": "Eine Aufgabe. Winzig. Zwei Minuten.",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "A wide calm sunrise scene in watercolor: a large peach sun rising over sage-green rolling hills, the wash bleeding softly into the cream paper sky. In the foreground a small blooming plant with a few leaves sways gently, and a small ink-outlined person-shaped silhouette, with whole arms and hands, sits on a hill and looks into the light, relaxed. Slow, breathing zoom-out of the camera. A big soft question-mark shape made of peach paint bloom appears slowly above the sun and gently pulses. Fireflies of paint particles float upward. Peaceful ending.",
+        "text": "Welche winzige Aufgabe startest du heute?",
+        "weight": 2,
+        "sfx": "reveal"
+      }
+    ],
+    "voiceover": "Die Liste ist so lang, dass du lieber gar nicht anfängst? Bleib kurz da. Ich zeige dir einen Trick, der nur zwei Minuten dauert – und warum genau diese zwei Minuten so klug sind, verrate ich dir gleich. Wenn alles gleichzeitig auf dich einprasselt, sieht dein Kopf nur einen Berg. Studien deuten darauf hin, dass große, vage Aufgaben mehr Stress auslösen als kleine, klare. Schritt eins: Such dir die Aufgabe aus, vor der du dich am meisten drückst. Nur eine. Schritt zwei: Mach sie winzig. Nicht „Wohnung aufräumen“, sondern „ein Glas in die Spülmaschine stellen“. Schritt drei: Stell dir einen Timer auf zwei Minuten. Mehr musst du nicht. Wirklich nicht. Probier es gleich mit. Atme ein, während der Kreis wächst – eins, zwei, drei, vier. Und aus, ganz langsam. Dann such dir deine winzige Aufgabe. Und jetzt kommt der Teil, den viele überraschend finden. Der Trick ist gar nicht die Aufgabe, sondern der Anfang. Oft ist nämlich der erste Schritt das Schwerste. Und hast du einmal losgelegt, machst du häufig von selbst weiter. Und wenn nicht? Dann hast du trotzdem etwas geschafft. Kleine Erfolge fühlen sich gut an und machen den nächsten Anfang leichter. Also: eine Aufgabe, winzig gemacht, zwei Minuten. Das ist alles. Welche winzige Aufgabe startest du heute? Schreib sie mir in die Kommentare.",
+    "created": "2026-12-23T22:45:46+00:00",
+    "updated": "2026-12-23T22:48:23+00:00",
+    "outro": "Morgen: warum Dankbarkeit wirkt. Folg mir für tägliche Mind-Tipps.",
+    "auto": true,
+    "autoflow": true
   }
 ]
