@@ -945,15 +945,85 @@
   {
     "id": "q_41232f6df1",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie GPS im Handy funktioniert und woher das Handy weiß, wo du gerade bist.",
-    "status": "idea",
+    "title": "Woher weiß dein Handy, wo du bist? GPS erklärt",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Satelliten wissen nicht, dass es dich gibt. Trotzdem finden sie dich.",
+    "scenes": [
+      {
+        "visual": "Full-screen smooth gradient background from deep navy at the top to teal at the bottom. In the center an isometric Earth as a tidy geometric globe, simplified continents in soft green tiles, resting on a thin circular isometric platform with a soft shadow. Around it three small isometric satellites (boxy body, two blue solar panels) glide along a thin glowing orbit ring, slightly tilted at 30 degrees. At the start the camera slowly pushes in from far away. On the globe surface a tiny isometric phone stands on a small pin tile, pulsing gently with a soft cyan ring every second. A thin dotted question-mark-shaped path of light curves from the satellites down to the phone, drawing itself over two seconds. Small star particles drift slowly in the background. At the end the camera zooms in slightly on the phone pin, which glows brighter.",
+        "text": "Wer weiß, wo du bist?",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Same navy-to-teal gradient. The globe slides to the lower edge of the frame and shrinks, making room above. In the center-top a large isometric analog clock, a rounded cube-shaped clock with a white face and a golden second hand, floats and rotates slowly in the 30-degree view, with soft shadow below. The second hand ticks smoothly, and a small orbit of tiny sparkling dots circles the clock. A thin leader line with a small circle at its end points from the clock to a satellite silhouette in the background, which fades in at about one second. Below, three small question-mark-shaped glow dots appear one after another. A slow push-in toward the clock face, the golden hand speeding up briefly, then returning to a calm tick. Soft light pulses run along the clock's rim.",
+        "text": "Die Antwort: eine Uhr",
+        "weight": 2,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Gradient background shifts to a deep blue with a lighter horizon glow. An isometric satellite is shown large in the center in an exploded view: the boxy body splits apart along the diagonal axis, solar panels slide outward left and right, and a small glowing atomic clock module (a cylinder with a swirling atom icon of three orbiting dots) rises out of the middle and hovers above. Thin labeling lines with small round ends connect each part to empty label dots on the edges. Over the next seconds the parts slide back together, the satellite shrinks, and about thirty copies of it appear as small icons along a ring around a tiny Earth, popping in one after the other in rows. A thin vertical dimension line with arrows between the Earth and one satellite pulses to show the great height. Slow camera orbit around the satellite.",
+        "text": "31 Satelliten, 20.000 km hoch",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Gradient stays deep blue. A single isometric satellite sits in the upper part of the frame. From it, concentric translucent cyan rings expand downward through the frame in the 30-degree view, like a cone of waves, repeating every second. Riding on the rings are small isometric data packets, little glowing cubes, each with a tiny clock icon and a tiny satellite icon on its face. They travel as moving dots along the thin signal path toward the bottom. In the lower area an isometric phone on a small platform waits, its antenna icon lighting up softly. Thin leader lines with dot ends label the packet, one pointing to the clock icon and one to the satellite icon. A gentle parallax makes the rings slide past the camera, and small sparkles trail behind the cubes.",
+        "text": "Ich bin Satellit 7. Es ist genau jetzt.",
+        "weight": 4,
+        "sfx": "message"
+      },
+      {
+        "visual": "Calm gradient from dark teal to blue. On the left an isometric satellite, on the right at the bottom an isometric phone with a large, clearly drawn screen showing a simplified map with a blue dot. Between them a long isometric light rail, a thin straight track. A bright dot travels along it from the satellite to the phone, leaving a fading tail, taking about two seconds. Above the track an isometric timeline bar fills from left to right in sync with the dot, and a small stopwatch icon at its end spins. When the dot arrives, the phone gives a short pulse ring and the bar freezes, with a thin leader line from the bar to a small orange marker labeled only by a clock symbol. A slow camera pan follows the dot from left to right, ending with a push-in on the phone.",
+        "text": "Etwa 70 Millisekunden unterwegs",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Soft gradient from indigo to blue. In the center an isometric calculation stage: three rounded blocks are arranged in a row on a floor tile, a stopwatch cube, a multiplication cross cube and a glowing yellow lightning-bolt cube standing for the speed of light. Thin arrows with moving dots flow from the blocks into a result cube on the right, which is a long ruler-shaped bar with tick marks. When the dots arrive, the ruler extends from the result cube across the floor toward a tiny satellite at the horizon, growing in smooth steps. Thin leader lines mark the ruler's ends with small circles. Camera slowly pushes in on the ruler as it stretches. Small pulses of light run along the ruler tick marks, and soft shadows move with them.",
+        "text": "Zeit × Lichtgeschwindigkeit = Entfernung",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Dark blue gradient with a subtle grid floor in isometric perspective. First, one satellite hovers at the top left; around it a large translucent cyan sphere inflates, and on the floor a tiny phone sits on the sphere's surface. Then a second satellite appears at the top right with an orange sphere, the two spheres overlap, and where they cut each other a glowing ring appears, drawn as a thin bright circle. A third satellite appears at the top center with a green sphere that cuts the ring at two glowing points. One point is above the floor, floating in space, and fades with a small cross; the other, near the phone, stays and pulses. Camera orbits slowly around the intersection. Thin leader lines point to the ring and the two points.",
+        "text": "Drei Kugeln, ein Punkt",
+        "weight": 5,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Gradient shifts to a warmer dark purple-blue. In the center an isometric phone shown as a cross-section: the housing splits apart in an exploded view, the screen floats up, and inside a small cheap quartz clock chip on the green circuit board is highlighted with a wobbling outline and tiny jitter lines. Next to it a fourth satellite appears at the top with a precise golden clock icon. A thin signal path with moving dots runs from the satellite down to the chip. The chip's wobble calms down and its outline switches to a steady glow as the dots reach it. Four small satellite icons line up on the right edge, each lit one after another. Thin leader lines connect the chip, the board and the satellite. Slow push-in on the chip at the end.",
+        "text": "Die Handyuhr ist billig",
+        "weight": 4,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Dark gradient with a dramatic indigo-to-magenta tone. A satellite at the top and a phone at the bottom, connected by thin vertical signal paths. Many cyan dots stream steadily downward from the satellite to the phone. Beside them, a second upward path from the phone toward the satellite appears, empty and gray. A large rounded cross sign builds over it with a short impact: the path breaks into small fragments and fades. The phone sits calmly on its platform with its antenna icon glowing as a small ear-shaped receiver symbol. At the sides a small crossed-out Wi-Fi symbol and a crossed-out cell tower icon pop in. A quick camera zoom-in on the phone follows the impact, then a slow pull-back. Dust-like particles float downward from the satellite.",
+        "text": "Dein Handy sendet nichts",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Gradient returns to calm teal-blue, brighter than before. A large isometric phone stands in the center, its screen large and clear, showing a simplified city map with streets as light gray tiles and a pulsing blue dot with a soft ring. Four thin signal lines with moving dots arrive from the four small satellites above and meet exactly at the blue dot. Around the phone, small isometric buildings and a road rise from the map floor in a diagorama, building one after another in a ripple. Thin leader lines label the blue dot and the four signal lines with small circles. The camera slowly pushes in on the blue dot. Soft sparkles pulse out from the dot in a calm loop, marking the successful result.",
+        "text": "Nur Verspätungen messen",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Smooth navy-to-teal gradient, like the opening. The isometric Earth globe sits at the bottom center, slowly rotating, with a small orbit ring and the satellites gliding along it, three small ones seen from a distance. In the middle of the frame a large isometric question-mark block, rounded and glowing, floats and turns slowly with soft shadows beneath it. At its feet a small isometric phone with a pulsing blue map dot rests on the globe. A thin dotted path of light runs from the phone up through the question-mark block toward the satellites, with a dot traveling back and forth along it in a loop. Star particles drift gently. A slow pull-back from the globe lets the whole scene breathe.",
+        "text": "Wo hast du zuletzt navigiert?",
+        "weight": 3,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Hoch über dir kreisen Satelliten, und keiner weiß, dass es dich gibt. Trotzdem findet dein Handy dich auf wenige Meter genau. Wie? Die Antwort hat mit einer Uhr zu tun. Rund um die Erde fliegen etwa einunddreißig GPS-Satelliten, in gut zwanzigtausend Kilometern Höhe. Jeder hat eine Atomuhr an Bord. Und jeder funkt unaufhörlich: Ich bin Satellit Nummer so und so, und es ist genau jetzt diese Uhrzeit. Dein Handy hört zu. Das Signal ist etwa siebzig Millisekunden unterwegs. Aus der Verspätung rechnet das Handy: Zeit mal Lichtgeschwindigkeit ist gleich Entfernung. Ein Satellit allein sagt nur: Du bist irgendwo auf einer riesigen Kugel um mich. Der zweite macht daraus einen Kreis. Der dritte lässt zwei Punkte übrig, einer liegt im Weltall. Den streicht das Handy. Warum dann vier Satelliten? Die Uhr im Handy ist billig, schon ein winziger Fehler, und du stehst kilometerweit daneben. Der vierte Satellit korrigiert sie. Und jetzt kommt das Verrückte: Dein Handy sendet dabei gar nichts. Kein Signal nach oben, kein Internet nötig. Die Satelliten sprechen, dein Handy lauscht nur. Dein Handy misst also nur Verspätungen, und daraus entsteht dein blauer Punkt. Wo hast du heute zuletzt navigiert?",
     "created": "2026-12-23T02:59:46+00:00",
-    "updated": "2026-12-23T04:31:38.881Z",
-    "go": true
+    "updated": "2026-12-23T04:34:38+00:00",
+    "outro": "Als Nächstes: Wie bezahlt dein Handy kontaktlos, nur durch Antippen? Folge mir!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_bfc832a737",
@@ -1191,85 +1261,85 @@
         }
       ]
     },
-    "hook": "Dreimal klopfte es an meiner Tür. Und dann sah ich, wer davor stand.",
+    "hook": "Es klopfte dreimal an meiner Tür – und ich machte auf.",
     "scenes": [
       {
-        "visual": "Vertikales Vollbild, Wohnungstür von innen, frontal, dunkles Holz mit leuchtendem Türspion in Magenta und einem Kettenriegel. Im Vordergrund steht die Erzählerin als komplette Silhouette im Scheinwerferkegel, Kopf, Schultern, Arme und Beine sichtbar, und weicht einen Schritt zurück. Unter der Tür fällt cyanfarbenes Neonlicht durch den Spalt, Nebel kriecht über den nassen Boden und spiegelt Magenta. Dreimal schlägt es: Bei jedem Schlag vibriert die Tür, ein magentafarbener Flash blitzt auf und die Kamera ruckt näher. Danach ein schneller, dramatischer Zoom auf den Spion. Regenfäden am Flurfenster, Staubpartikel im Neonlicht, die Röhren flackern leicht.",
-        "text": "Dreimal. An meiner Tür.",
-        "weight": 3,
+        "visual": "Hochformat, Wohnungstür von innen, frontal, dunkles Holz, magenta glimmender Türspion, Kettenriegel. Vorn links die Erzählerin als Silhouette im Scheinwerferkegel, ganze Gestalt mit Armen und Händen, erstarrt. Unter der Tür fällt cyanfarbenes Neonlicht, Nebel kriecht über den Boden. Dreimal klopft es: jeder Schlag lässt die Tür vibrieren, dazu ein kurzer magentafarbener Glitch-Flash und ein Mini-Zoom auf den Spion. Regenschlieren am Flurfenster im Hintergrund, Staubpartikel im Neonlicht, Bloom pulsiert im Takt der Schläge. Am Ende schiebt sich die Kamera langsam näher an die Tür.",
+        "text": "Drei Schläge. Meine Tür.",
+        "weight": 2,
         "sfx": "knock"
       },
       {
-        "visual": "Der Blick durch den Türspion: ein runder, leicht verzerrter Fisheye-Ausschnitt füllt das Hochformat, die Ränder sind dunkel und verschwommen. Im Flur steht eine schlanke jugendliche Silhouette, ganzer Körper mit Kopf, Schultern, Armen und Beinen, nass vom Regen, die Schultern leicht hochgezogen. Hinter ihr ein Fenster mit Regen, Neonröhren in Magenta und Cyan verschwimmen im Nebel. Von der Decke tropft Wasser, kleine Wellenringe in einer Pfütze. Die Silhouette hebt langsam die Arme, beide Hände offen, als wolle sie zeigen, dass sie nichts Böses will. Langsamer Push-in, Bloom pulsiert, Regenschleier ziehen durchs Bild, am Ende ein kurzes Glitch-Flackern.",
-        "text": "Wer bist du?",
-        "weight": 3,
+        "visual": "Nahaufnahme der Tür im Hochformat. Die Silhouette der Erzählerin steht dicht davor, eine Hand mit fünf klar gezeichneten Fingern und Handgelenk legt sich auf den Kettenriegel, der Arm ist bis zur Schulter zu sehen. Die Tür öffnet sich einen schmalen Spalt, die Kette spannt sich straff. Durch den Spalt fällt ein dünner Streifen cyanfarbenes Neonlicht auf ihr Gesicht, im Hintergrund wabern Nebelschichten und Regen. Ein leises Schniefen zeigt sich als kleine, zittrige Wellenlinie in Cyan. Langsamer Push-in auf den Spalt, die Neonröhre im Flur flackert, Regentropfen laufen am Fensterglas.",
+        "text": "Nur die Kette. Ein Spalt.",
+        "weight": 2,
         "sfx": "tension"
       },
       {
-        "visual": "Chat-Oberfläche als Dialog-Darstellung, Hochformat, unscharfe Nachtstadt mit Regen und Neonbokeh im Hintergrund. Rechts eine cyanfarbene Blase der Erzählerin mit den Platzhalterlinien, darunter eine Tipp-Punkte-Blase links in Magenta, die dreimal hüpft und dann aufpoppt. Die Blase füllt sich mit zwei Zeilen großer Schrift, und danach schiebt sich eine zweite Blase unter die erste. Ein kleines Absenderfeld zeigt eine graue Silhouette ohne Gesicht. Kamera schiebt langsam ein, die Blasen pulsieren sanft im Rhythmus eines Herzschlags. Beim Wort Oma Glitch-Flash in Magenta und kurzer Zoom. Regentropfen laufen am Bildschirmrand, Neonreflexe wandern über die Fläche.",
-        "text": "„Frau Brandt ist meine Oma.“",
-        "weight": 3,
-        "sfx": "message"
-      },
-      {
-        "visual": "Straßenschlucht im Regen, Hochformat. Mittig ein modernes Pflegeheim als hell erleuchteter Block mit vielen Fenstern in warmem Magenta. Im Vordergrund geht eine gebückte alte Silhouette mit Gehstock, komplett gezeichnet mit Beinen, Armen und Kopf, an der Hand einer Pflegekraft-Silhouette durch den Scheinwerferkegel. Links im Hintergrund ein Altbau mit einem einzigen dunklen Fenster. Ein Kalenderblatt flattert durchs Bild und zeigt eine Vier aus Neonlinien. Pfützen spiegeln Röhren in Cyan und Magenta, Nebelschwaden ziehen vorbei, die Kamera fährt langsam seitlich von der Altbau-Fassade zum Heim. Regenfäden im Gegenlicht, kleine Wellenringe, sanfte Bloom-Pulsation.",
-        "text": "Oma: seit vier Monaten im Pflegeheim.",
-        "weight": 3,
-        "sfx": "whoosh"
-      },
-      {
-        "visual": "Leere Altbauwohnung bei Nacht, Hochformat. Auf einem nackten Dielenboden steht ein einzelner Schlafsack, daneben ein Rucksack und ein Schlüsselbund mit kleinem magentafarbenem Anhänger. Im Vordergrund sitzt Emil als vollständige Silhouette mit Kopf, Rumpf, beiden Armen und angezogenen Knien am Boden und hält den Schlüssel in der Hand mit fünf Fingern. Im Hintergrund durch das Fenster Regen und Nachtstadt mit Neonröhren in Cyan und Magenta. Links verblasst eine zweite, größere Silhouette, die mit erhobenem Arm streitet, und löst sich im Nebel auf. Langsamer Push-in, Staub tanzt im Neonlicht, Reflexe auf den nassen Fensterscheiben flackern.",
-        "text": "Kein Bett. Nur ihr Schlüssel.",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Querschnitt durch die dicke Wand zwischen zwei Zimmern, Hochformat. Links das Zimmer der Erzählerin mit Bett, rechts die leere Wohnung, beide als Silhouettenräume mit Regenfenstern und Neonlicht. Von rechts schlagen dreimal magentafarbene Schallringe durch die Wand, bei jedem Schlag poppt eine kleine Neonziffer auf: eins, zwei, drei. Dann antworten von links zwei cyanfarbene Ringe, die in die rechte Seite hinüberlaufen. Beide Ringarten treffen sich in der Wandmitte und formen kurz ein leuchtendes Herz aus Neonlinie. Kamera fährt sanft an der Wand entlang, Nebel am Boden, Staubpartikel, Bloom pulsiert im Takt der Ringe.",
-        "text": "Drei Klopfer: Bist du da? Zwei: Ich bin da.",
-        "weight": 4,
-        "sfx": "pop"
-      },
-      {
-        "visual": "Rechte Wohnung, Emil als vollständige Silhouette liegt im Schlafsack auf dem Boden, Augen als schwache Cyan-Lichtpunkte, eine Hand mit fünf Fingern an der Wand. Über ihm eine große analoge Uhr, Zeiger rasten auf zwölf nach drei ein. Hinter ihm blättern Kalenderseiten in schneller Folge davon, sechs Wochen als sechs Neonbalken, die sich nacheinander füllen. Dreimal pulsiert ein magentafarbener Ring aus seiner Hand durch die Wand, jedes Mal Flash und Mini-Zoom, doch zurück kommt nur Stille als flache Linie. Regen am Fenster, Neonröhren verschwimmen im Nebel, Atemwölkchen steigen auf, die Kamera schiebt sich langsam heran.",
-        "text": "Sechs Wochen. Keine Antwort.",
-        "weight": 4,
-        "sfx": "heartbeat"
-      },
-      {
-        "visual": "Dieselbe Wand im Querschnitt, Hochformat, diesmal im Moment der Antwort. Rechts liegt Emil, hebt den Kopf, beide Arme sichtbar, die flache Hand an der Wand. Links die Erzählerin als Silhouette, die ihre Hand an die Wand legt. Zwei kleine cyanfarbene Ringe wandern von links durch die Wand, treffen seine Hand und bringen die Wand zum Aufleuchten. Dramatischer, schneller Zoom-in auf seine Hand, magentafarbener Glitch-Flash über das ganze Bild, dann kurz Stille und Regen. Danach legt er die Stirn an die Wand und seine Schultern beben. Neonröhren draußen flackern, Staub fliegt auf, Reflexe auf dem Boden pulsieren warm.",
-        "text": "Bis gestern.",
-        "weight": 3,
+        "visual": "Hochformat, Flur im Gegenlicht. Durch die geöffnete Tür steht eine schmale, tropfnasse Jugendlichen-Silhouette im Scheinwerferkegel, ganze Gestalt mit Kopf, Schultern, beiden Armen, Beinen und einem Rucksack, Wasser tropft von den Schultern. Der Boden ist nass und spiegelt Magenta und Cyan der Neonröhre. Hinter der Figur Regen im Treppenhausfenster, Nebel am Boden. Die Kamera zoomt schnell auf die Figur, ein kurzer magentafarbener Flash, dann beruhigt sich das Bild. Regentropfen fallen in Zeitlupe, kleine Wellenringe in der Pfütze, sanfte Bloom-Pulsation.",
+        "text": "Ein Junge. Tropfnass.",
+        "weight": 2,
         "sfx": "impact"
       },
       {
-        "visual": "Hausflur im Treppenhaus, Hochformat, cyanfarbenes Neonlicht fällt durchs Fenster, Regenschatten wandern über den Boden. Vorn Emil als ganze Silhouette, der ein weißes Papierblatt von einer dunklen Wohnungstür abzieht, ein Arm mit Hand und fünf Fingern deutlich am Blatt. Er knüllt es nicht, sondern faltet es sorgsam zusammen. Überblendung auf einen Tisch im Neonlicht, auf dem ein Umschlag liegt, ein Stift schreibt einen Satz aus leuchtenden Linien. Dann gleitet der Umschlag in einen Metall-Briefkasten. Nebel am Boden, Staub im Lichtstrahl, nasse Fußspuren mit Magenta-Spiegelung, die Röhren flimmern leise.",
-        "text": "Er schämte sich. Also schrieb er.",
+        "visual": "Hochformat, Chat-Oberfläche vor unscharfer Nachtstadt mit Regen und Neonbloom. Rechts eine magentafarbene Blase mit der Frage der Erzählerin, links poppt nach drei springenden Tipp-Punkten eine cyanfarbene Blase auf, große lesbare Schrift. Daneben je eine kleine graue Silhouette als Absender. Die Blase der Antwort pulsiert leicht, die Kamera drückt langsam ein. Im Hintergrund fällt Regen am Glas herunter, Neonröhren verschwimmen in Nebel. Am Ende zittert die Blase kurz, ein feiner Glitch läuft darüber.",
+        "text": "„Du hast geantwortet.“",
+        "weight": 2,
+        "sfx": "message"
+      },
+      {
+        "visual": "Hochformat, kleine Küche im Neonschein. In der Mitte ein Tisch, links die Erzählerin, rechts Jonas, beide als vollständige Silhouetten mit Köpfen, Armen und Händen sitzend im Scheinwerfer. Zwei Tassen mit aufsteigendem Dampf, der sich als weiche Schlieren in Magenta färbt. Hinter dem Fenster Regen, eine Nachtstadt mit Cyan- und Magentaröhren, Nebelschichten. Die Kamera fährt langsam um den Tisch, die Schatten der Figuren wachsen an der Wand. Kleine Staubpartikel glimmen, das Neonlicht flackert sehr leicht, Spiegelungen auf dem feuchten Fensterbrett.",
+        "text": "Jonas. Frau Brandts Enkel.",
+        "weight": 2,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Hochformat, Querschnitt durch das Altbauhaus mit vier Stockwerken. Im Obergeschoss links ein leerer, dunkler Raum, rechts das beleuchtete Zimmer der Erzählerin. Ein kleiner Schlüssel glüht magenta und schwebt zur Tür des leeren Raums. Daneben leuchtet ein kleines Haus-Symbol in Cyan, ein Pflegeheim, durch eine dünne Neonlinie mit einem Kalender verbunden, auf dem vier Kästchen nacheinander aufleuchten. Regen am Fassadenrand, Nebel wandert durchs Treppenhaus, Neonröhren der Bar gegenüber spiegeln sich in den Fenstern. Langsamer Parallax-Schwenk nach oben, Funken steigen vom Schlüssel auf.",
+        "text": "Er behielt den Zweitschlüssel.",
         "weight": 3,
         "sfx": "click"
       },
       {
-        "visual": "Nahaufnahme eines Klingelschilds an einer Wand im Hausflur, Hochformat. Ein metallenes Schild mit mehreren Klingelknöpfen und Platzhalterstrichen, einer davon glimmt magenta. Daneben die Silhouette von Emil, ganzer Körper im Scheinwerfer, der den Finger an einer vollständig gezeichneten Hand auf das Schild richtet. Aus dem Schild steigen cyanfarbene Flüsterwellen als kleine pulsierende Linien auf und formen einen Nebelhauch. Kamera schiebt langsam ein, Regen prasselt gegen das Flurfenster, Neonreflexe wandern über das Metall, Staub schwebt im Lichtkegel. Am Ende ein leises Röhrenflackern, die Wellen beruhigen sich zu einer geraden Linie.",
-        "text": "Mein Name? Stand am Klingelschild.",
+        "visual": "Hochformat, der leere Nachbarraum bei Nacht. In der Mitte sitzt eine Silhouette eines Jungen in voller Gestalt auf dem Boden, die Knie angezogen, Arme darum geschlungen, Rucksack neben ihm. Das Fenster dahinter zeigt Regen und die Neonstadt in Magenta und Cyan, Nebelschichten. An der Wand hängt eine analoge Uhr, die auf zwölf nach drei springt. Die Kamera schiebt sich langsam heran, dann hebt der Junge den Arm, die Hand mit fünf Fingern legt sich flach an die Wand. Dreimal pulsiert ein magentafarbener Ring, jedes Mal mit leichtem Kamera-Ruck. Staubpartikel schweben, Reflexe auf dem Boden flackern.",
+        "text": "Die Stille war zu laut.",
         "weight": 3,
-        "sfx": ""
+        "sfx": "heartbeat"
       },
       {
-        "visual": "Wohnungstür von innen, Hochformat, dann Schnitt in die Küche. Die Erzählerin als ganze Silhouette schiebt mit einer Hand die Kette zurück, die Tür schwingt auf, Emil steht im Neonlicht des Flurs, Regentropfen perlen an seiner Jacke. Weicher Wechsel: Am Küchentisch sitzen beide, zwei dampfende Tassen mit aufsteigenden Magenta-Dampfschwaden. Draußen hellt sich der Nachthimmel von Nachtblau langsam zu einem schwachen Rosa auf, die Neonröhren verblassen. Kamera fährt langsam vom Tisch ans Fenster, Regen wird dünner, Nebel löst sich, warme Bloom-Wellen pulsieren sanft, Lichtpartikel steigen auf.",
-        "text": "Kette ab. Tee bis zum Morgen.",
+        "visual": "Hochformat, ein Umschlag als große Fläche im Vordergrund, dahinter unscharfe Neonstadt im Regen. Der Umschlag öffnet sich langsam, ein Blatt gleitet heraus, auf dem sich einzelne Platzhalterzeilen in Magenta zeichnen. Daneben entsteht eine kleine Chat-Blase mit einer feinen Flüsterwelle in Cyan, die pulsiert. Unten steht die Silhouette des Jungen an der Wand, Ohr nah am Glas, ein Trinkglas ist als Schallverstärker angedeutet. Kamera drückt langsam ein, Regentropfen perlen, Nebel zieht durchs Bild, kleiner Glitch am Ende der Szene.",
+        "text": "Der Umschlag. Das Flüstern. Er.",
+        "weight": 3,
+        "sfx": "typing"
+      },
+      {
+        "visual": "Hochformat, Smartphone groß im Bild, mit Bildschirm, Rahmen und Tasten, als Telefonat mit Frau Brandt. Auf dem Display ein runder, grauer Anruf-Avatar als Silhouette einer älteren Dame und eine pulsierende Schallwelle in Magenta. Darunter Chat-Blasen im Wechsel links und rechts mit großen Stichworten, Tipp-Punkte springen. Eine Hand mit fünf Fingern hält das Gerät, Arm der Erzählerin sichtbar. Im Hintergrund Regen am Fenster, Cyan-Neonreflexe in der Scheibe, Nebelschichten. Kamera drückt langsam ein, eine Träne rollt als Lichtpunkt über den Rand des Displays, dann ein kurzer Flash.",
+        "text": "Sie weinte am Telefon.",
+        "weight": 2,
+        "sfx": "send"
+      },
+      {
+        "visual": "Hochformat, Zentrum der Szene: eine dicke Wand im Querschnitt, links und rechts je ein Raum mit Silhouette. Links drei magentafarbene Schallringe, über ihnen leuchtet ein großes Neonfragezeichen in Magenta, rechts antworten zwei cyanfarbene Ringe, darüber ein Neonherz in Cyan. Die Ringe fließen in einer Schleife zwischen den Räumen hin und her. Der Hintergrund ist die Nachtstadt im Regen mit Nebelschichten und Bloom. Beim Aufleuchten des Herzens schneller Zoom-in plus kurzer magentafarbener Glitch-Flash, danach schweben Funken und Staub langsam nach oben.",
+        "text": "Drei: Bist du da? Zwei: Ich bin da.",
         "weight": 4,
         "sfx": "reveal"
       },
       {
-        "visual": "Chat-Oberfläche als Telefonat-Darstellung, Hochformat, im Hintergrund eine weiche Nachtstadt, die im Morgengrauen verblasst. Oben links eine magentafarbene Blase der Oma mit Tipp-Punkten, die aufpoppt, dann eine cyanfarbene Blase der Erzählerin rechts. Darunter schwebt eine große Neon-Sprechblase mit einem Herz-Symbol. Unten sitzen zwei Silhouetten, Emil und die Erzählerin, komplett gezeichnet, nebeneinander auf einem Sofa, ein Arm über Emils Schulter. Kamera drückt langsam ein, Regen versiegt, die Neonröhren dimmen. Am Ende friert das Bild kurz ein, ein sanftes magentafarbenes Aufleuchten, dann wechselt es zur Schlusskarte.",
+        "visual": "Hochformat, Wohnungstür offen, Flur im warmen Magentalicht. Im Scheinwerfer steht eine erwachsene Silhouette, ganze Gestalt mit Mantel, beide Arme umschließen die kleinere Silhouette des Jungen, Köpfe aneinander gelehnt. Das Cyanlicht aus dem Treppenhaus wird zu weichem Magenta. Draußen hinter dem Flurfenster lässt der Regen nach, die Nebelschichten lichten sich leicht, Neonröhren glimmen ruhig. Langsame Kamerafahrt rückwärts, kleine Herzpartikel steigen in Magenta auf, die Pfütze am Boden spiegelt die Szene, sanfter Bloom pulsiert wie ein Herzschlag.",
+        "text": "Seine Mutter hielt ihn fest.",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Hochformat, Schlafzimmer der Erzählerin bei Nacht, Totale. Die Silhouette steht in voller Gestalt, Arm und Hand mit fünf Fingern flach an der Wand. Die analoge Uhr über ihr zeigt zwölf nach drei. Sie klopft zweimal, zwei sanfte cyanfarbene Ringe wandern durch die Wand und lösen sich in Funken auf. Hinter dem Fenster Regen, die Neonstadt in Magenta und Cyan, Nebelschichten, nasse Dächer mit Spiegelungen. Langsamer Push-in aufs Zifferblatt, am Ende leuchtet ein Neonfragezeichen sanft über der Figur, Staub tanzt im Lichtschein.",
         "text": "Hättest du die Tür aufgemacht?",
-        "weight": 5,
-        "sfx": "message"
+        "weight": 3,
+        "sfx": ""
       }
     ],
-    "voiceover": "Dreimal Klopfen an meiner Tür. Ich kam kaum zum Atmen. Durch den Spion sah ich einen Jungen, nass vom Regen, vielleicht neunzehn. Ich ließ die Kette dran und fragte: Wer bist du? Er flüsterte: Emil. Frau Brandt ist meine Oma. Ich war völlig sprachlos. Er erzählte alles. Seine Oma ist vor vier Monaten ins Pflegeheim gezogen. Er hatte Streit mit seinem Vater und kein Bett, nur ihren Schlüssel. Also schlief er heimlich in der leeren Wohnung. Früher hatten die beiden ein Zeichen: Dreimal klopfen heißt: Bist du da? Zweimal zurück heißt: Ich bin da. Jede Nacht um zwölf nach drei hat seine Oma so nach ihm geschaut. Also klopfte er, sechs Wochen lang, und niemand antwortete. Bis gestern. Den Zettel hatte er abgehängt, weil er sich schämte. Den Umschlag schrieb er, weil er nicht wusste, wie er sonst fragen sollte. Und mein Name? Stand am Klingelschild. Ich nahm die Kette ab. Wir tranken Tee, bis es hell wurde. Am Morgen riefen wir im Pflegeheim an. Seine Oma weinte und sagte nur: Ich wusste, dass jemand antwortet. Er schläft jetzt auf meinem Sofa, bis wir eine Lösung haben. Hättest du die Tür aufgemacht?",
+    "voiceover": "Drei Schläge an meiner Tür. Ich stand erstarrt da, das Herz in der Kehle. Wer ist da? Nur ein leises Schniefen. Ich ließ die Kette dran und öffnete einen Spalt. Draußen stand ein Junge, vielleicht fünfzehn, tropfnass, mit Rucksack. Er sagte nur: Du hast geantwortet. Ich machte Tee, wir setzten uns. Er heißt Jonas. Frau Brandt ist seine Oma. Sie lebt seit vier Monaten im Pflegeheim, und er hat heimlich den Zweitschlüssel behalten. Zuhause gab es Streit, er wollte nur weg. Nachts war es so still, dass er es nicht ausgehalten hat. Also klopfte er, dreimal, um zwölf nach drei, genau wie seine Oma früher. Den Umschlag und das Flüstern kamen von ihm. Er wollte nur, dass jemand zuhört. Aber warum hat meine Antwort ihn so berührt? Ich rief morgens Frau Brandt an. Sie weinte. Drei Klopfer heißen bei uns: Bist du da? Zwei heißen: Ich bin da. Das hat sie jahrelang mit dem Nachbarn vor mir gemacht. Und Jonas hat sie gesagt: Klopf, wenn du jemanden brauchst. Irgendwer antwortet immer. Und ich, ohne es zu wissen, mit zwei Klopfern, habe ihm genau das gesagt: Ich bin da. Heute Morgen kam seine Mutter und hat ihn einfach nur festgehalten. Seitdem klopft es nachts nicht mehr. Aber manchmal klopfe ich. Zweimal. Hättest du die Tür aufgemacht?",
     "created": "2026-12-23T03:12:00+00:00",
-    "updated": "2026-12-23T04:33:12+00:00",
-    "outro": "Wer saß ungeladen am Tisch? Folg mir für die nächste Story.",
+    "updated": "2026-12-23T04:35:48+00:00",
+    "outro": "Wer saß bei der Hochzeit ungeladen am Tisch? Folg mir für die nächste Story.",
     "auto": true,
     "autoflow": true
   },
@@ -1426,5 +1496,193 @@
       "at": "2026-12-23T04:20:08+00:00",
       "auto": true
     }
+  },
+  {
+    "id": "q_85d0d8e974",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie funktioniert kontaktloses Bezahlen per NFC mit dem Handy?",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-23T04:34:38+00:00",
+    "updated": "2026-12-23T04:34:38+00:00"
+  },
+  {
+    "id": "q_1d85429310",
+    "project": "p_reichkopf01",
+    "title": "Die 72er-Regel: Wann verdoppelt sich Geld?",
+    "status": "approved",
+    "invented": true,
+    "hook": "Eine einzige Zahl verrät, wann sich Geld verdoppelt.",
+    "scenes": [
+      {
+        "visual": "Pure black full-screen vertical frame. In the center a huge white number 72 builds itself from thin white line strokes, drawn stroke by stroke in about one second, then holds with a slow push-in. A thin white circle outline pulses once around it, and tiny white dust particles drift upward in the background. Below the number a thin white horizontal line extends from the center to both edges, then a small white question mark icon drawn in line style fades in underneath. At the end of the scene the number gives one soft pulse. Strictly black and white, no grey gradients, no colour.",
+        "text": "Eine Zahl. Verdoppelung.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Wipe transition from the left. Pure black background. A white line-drawn stick figure stands in the lower third, seen from the side, with one hand (five fingers, thumb, palm, wrist, attached to a full arm) raised toward a thin white vertical door outline at the right. Behind the door a white line coin icon glows as a thin outline. The door slowly opens a crack, white light lines fan out, then a small padlock icon draws itself in on the door. Slow camera push-in toward the door, small white particles float upward. The tension builds, then the figure freezes. Only white lines on black.",
+        "text": "Am Ende dreht sich die Regel.",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Hard wipe cut. Pure black frame. In the middle a large white equation draws itself in thin strokes: the number 72, then a division sign, then an empty white box outline, then an equals sign, then the word Jahre as a white line icon of a small calendar. The empty box fills with a bold white percent symbol that pops in with a small bounce. A thin white arrow curves from the percent symbol to the calendar icon. The camera pushes in slowly while small white tick marks pulse around the equation. The calendar flips one page at the end. Strictly black and white.",
+        "text": "72 geteilt durch Prozent = Jahre",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Black background. At the top the small white label Beispielrechnung sits in a thin outlined rectangle. In the center a huge white counter shows 72 then a division sign and 6, and the numbers slide together. A white counter then counts up rapidly from 0 to 12 in huge numbers, filling most of the frame. Under the number a white horizontal timeline with twelve thin tick marks draws itself from left to right, one tick every beat, with a small white coin stack at the start and a double-sized coin stack appearing at the end tick. Slow push-in. White only.",
+        "text": "Beispielrechnung: 72 ÷ 6 = 12",
+        "weight": 4,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Wipe from the right. Pure black frame with three white thin-line bars of horizontal calendar strips stacked vertically in the frame. Each strip has a big white percentage on the left: 3 Prozent, 6 Prozent, 9 Prozent. A white bar grows from left to right in each row, with the 9 percent bar growing shortest in length and the 3 percent bar longest, a white counter at the end of each bar counting up to 8, 12 and 24 Jahre. Rows build one after another with about one second delay. A thin white vertical baseline anchors the bars. Small white pulses run along the bar tips. Slow camera tilt downward. Strictly black and white.",
+        "text": "9 % = 8 Jahre, 3 % = 24",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Hard cut. Black background. A white thin-line warning triangle icon with a wavy line chart inside draws itself in the upper third; the wavy line chart wobbles up and down like a jagged line. Below, a white outlined stamp-like rectangle with the words Kein Versprechen is drawn without being a photo, then slides in with a small bump. A white stick figure stands below the chart with both arms spread palms up, whole arms with hands visible, shrugging gently. The chart line wobbles continuously while the camera slowly pushes in. White lines only, no grey.",
+        "text": "Reine Rechnung. Kein Versprechen.",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Wipe from below. Pure black frame. At the top a small white outlined label Beispielrechnung. In the center a very tall white bar chart with three columns of increasing height on a thin white baseline: the first column labeled 10.000 Euro, second 20.000 Euro, third 40.000 Euro, with big white counting numbers above each column that count up to their values. Between columns, thin white curved arrows labeled 12 Jahre jump from one column to the next. The third column grows tallest, almost to the top of the frame, with a small white sparkle line animation at its top. Slow push-in on the tall column. White only.",
+        "text": "10.000 → 20.000 → 40.000",
+        "weight": 5,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Hard cut to pure black, one beat of stillness, a white heartbeat-like line crossing the screen once from left to right. Then the huge white word TWIST is drawn in thin strokes, then the digits 72 flip like a card and show their back side, with the equation reversing: the arrow from the earlier scene now points backwards in a thin white curve. A thin white stick figure stands small at the bottom and turns around to look at the large mirrored number. Slow dramatic zoom-in on the flipped number, white particles falling downward. Strictly black and white.",
+        "text": "Die Regel läuft auch rückwärts.",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Wipe from the left. Pure black frame. A big white thin-line circle represents a shopping basket icon with a coin on the left side, showing a full basket of items drawn as simple outlines: bread, bottle, bag. A white counter at the top reads 3 Prozent Inflation. The basket then shrinks gradually to half size while a white clock-like ring fills around it for 24 Jahre, the counter counting up from 0 to 24. At the end, the basket is exactly half as full, with half of the item icons dissolving into small white particles drifting away. The camera slowly pushes in. White only, no grey.",
+        "text": "3 % Inflation: Kaufkraft halbiert",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Hard wipe. Pure black background. A white outlined credit card icon with a chip and stripe sits in the upper center, drawn completely with correct proportions. Below it a stack of white outline coin columns labeled 18 Prozent. A white counter counts 72 ÷ 18 = 4 in huge numbers. Then a debt tower made of white thin-line blocks doubles in height in four steps, one every beat, with a small calendar flipping with each step. At the final step the tower reaches the top of the frame and a white stick figure at the bottom looks up at it with both hands (whole arms, five fingers each) on the head. Slow upward tilt camera. White only.",
+        "text": "18 % Schulden: 4 Jahre",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Wipe from the right. Pure black frame with a big white quotation mark icon top left and the huge white sentence appearing line by line in thin typography in the center, with the word wen glowing slightly brighter through a white pulse, not a colour. Below it a white line balance scale icon tips from one side to the other, with a coin stack on the left pan and a debt block on the right pan, swinging gently back and forth. Slow push-in on the scale. Small white particles drift upward. Strictly black and white.",
+        "text": "Zinsen arbeiten immer. Für wen?",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Hard cut to pure black with a thin white stick figure at the bottom center standing calmly with both arms at its sides, looking at a huge white question mark that draws itself in thin strokes above it. On the left a small white coin stack icon and on the right a small white debt block icon, each with a thin upward arrow that pulses in turn. A white counter in the middle reads 72 and slowly pulses like a heartbeat. The camera pushes in slowly toward the question mark while small white particles loop upward. The final beat holds still. Strictly black and white, no colour.",
+        "text": "Was verdoppelt sich bei dir?",
+        "weight": 3,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Teile die Zahl zweiundsiebzig durch einen Zinssatz – und du weißt, wann sich Geld verdoppelt. Wie das geht? Gleich. Aber am Ende dreht sich die Regel gegen dich. Das ist die Zweiundsiebziger-Regel. Lektion eins: Du nimmst zweiundsiebzig und teilst durch den Prozentsatz. Das Ergebnis sind die Jahre bis zur Verdopplung. Beispielrechnung: sechs Prozent im Jahr. Zweiundsiebzig geteilt durch sechs ergibt zwölf. Nach zwölf Jahren hat sich der Betrag verdoppelt. Lektion zwei: Es wird schneller, wenn die Zahl größer ist. Bei neun Prozent sind es acht Jahre, bei drei Prozent dagegen vierundzwanzig. Das ist reine Rechnung, kein Versprechen – Zinsen schwanken, und Erträge sind nie garantiert. Lektion drei: Zeit ist der eigentliche Hebel. Beispielrechnung: zehntausend Euro, sechs Prozent. Nach zwölf Jahren zwanzigtausend, nach vierundzwanzig Jahren vierzigtausend. Die zweite Hälfte bringt doppelt so viel dazu wie die erste. Jetzt der Twist: Die Regel funktioniert auch rückwärts. Drei Prozent Inflation bedeuten ungefähr: Nach vierundzwanzig Jahren kauft dein Geld nur noch die Hälfte. Und Schulden? Achtzehn Prozent Zinsen auf eine offene Kreditkartenschuld – zweiundsiebzig durch achtzehn, vier Jahre. Dann hat sich die Schuld verdoppelt, wenn du nichts tust. Merk dir: Zinsen arbeiten immer – die Frage ist nur, für wen. Welche Zahl in deinem Leben verdoppelt sich gerade – zu deinem Vorteil oder zu deinem Nachteil?",
+    "created": "2026-12-23T04:33:38+00:00",
+    "updated": "2026-12-23T04:36:34+00:00",
+    "outro": "Morgen: vier Geldfallen, die dich still arm halten. Folg mir!",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_f8d35ff439",
+    "project": "p_kopfhoch01",
+    "title": "Vorsätze, die bleiben: Der Anker-Trick",
+    "status": "approved",
+    "invented": true,
+    "hook": "Warum sind deine guten Vorsätze nach drei Tagen weg?",
+    "scenes": [
+      {
+        "visual": "Full-screen cream paper texture with soft watercolor washes. In the lower third three small round peach suns sit in a row on a sage-green hill, each painted with loose ink outlines. Beneath the first sun a young sage-green sprout stands tall. Under the second it bends slightly. Under the third it droops and fades into a pale wash. Over about four seconds the suns light up one after another with a gentle pulse. A slow push-in moves toward the drooping sprout. Peach paint blooms spread softly in the background and tiny paint splashes drift upward like dust in morning light. The washes bleed into each other without any hard edges.",
+        "text": "Nach drei Tagen vergessen?",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "The drooping sprout from the last scene dissolves through a soft cross-fade into a large calm sage-green leaf shape in the center. It breathes slowly, growing and shrinking a few percent. Behind it a big peach watercolor sun rises from the bottom edge and floods the cream paper with warm light. A small loose-ink key shape, painted in a golden peach wash, floats gently beside the leaf and tilts slowly back and forth, as a symbol of a promised trick. Soft blooms of sage and peach spread at the edges. Paint specks float upward. The camera drifts slowly upward in a gentle parallax, with the leaf in front and the sun behind.",
+        "text": "Du bist nicht faul.",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "A large soft brain silhouette in peach watercolor, drawn with loose ink outlines, sits in the upper middle of the frame. Below it is a sage-green meadow. A thin path slowly appears across the meadow, as if worn by many footsteps. Small round footprints in darker peach appear one after another along the path, about one every half second. Beside the path, tall untouched grass sways in a calm loop. Small glowing paint dots drift from the brain down to the path, to suggest saved energy. The camera pushes in slowly along the path. Colors bleed softly into one another on the textured paper.",
+        "text": "Das Gehirn liebt Routinen",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Two soft round watercolor blobs on cream paper. On the left sits a big, calm sage-green blob with loose ink outlines and a worn path leading toward it, as a known habit. On the right a small peach blob, still pale, floats in from the edge. Over about five seconds a thin, wobbly ink line grows from the small blob to the big one and the two blobs connect like two puzzle pieces. At the moment of contact a soft peach bloom spreads out and the small blob takes on a warm color. Slow breathing pulses move through both shapes. Tiny paint splashes sparkle around the joint. The camera slowly pushes in toward it.",
+        "text": "Neues an Altes hängen",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Three simple objects drawn with watercolor and loose ink float in a calm vertical row over a cream background: a toothbrush in a glass, a coffee mug with soft steam curls, and a house key on a ring. Each object is complete, with believable proportions. They bob gently, one after another. After about three seconds a soft peach ring, like a glowing anchor circle, wraps around the mug and the other two objects fade slightly. A small sage-green anchor symbol, painted in a loose wash, drops down beside the mug and settles with a little ripple of color. Light peach paint blooms spread under the objects. The camera pushes in slowly toward the mug.",
+        "text": "Schritt 1: Dein Anker",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Three small scenes appear one after another as soft round watercolor vignettes. First, a clear glass of water with a sage-green tint that fills slowly. Then three cream-colored circles inflate and deflate one after the other, like three calm breaths. Then a small open notebook with a pencil that draws a single short loose line. Each vignette floats in from below, pulses softly, and then gently slides up and out as the next one blends in. Behind them a large peach sun rises slowly. Paint drops fall into the glass and make little circles. All shapes are small and light, with soft edges. A slow vertical camera drift keeps the motion calm.",
+        "text": "Schritt 2: Winzig starten",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "A huge heavy mountain painted in dark sage watercolor fills the frame, with an ink-drawn tiny figure silhouette at its foot, drawn as a simple rounded person shape. A tense moment: the camera pushes in slowly and the mountain feels huge. Then the mountain shrinks in a smooth, soft motion, its color washes lightening from dark sage to peach, until it has become a tiny round pebble in the palm of a small simple person-shaped silhouette with a whole arm and a five-fingered hand. The pebble glows gently. Big blooms of peach spread through the cream background. Paint splashes burst outward at the moment the pebble appears. Then everything settles into a calm pulse.",
+        "text": "Je kleiner, desto besser",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "A round stopwatch-like ring painted in a peach watercolor wash sits in the middle of the frame. A sage-green arc fills a small portion of it over about four seconds, so it clearly feels very short. Around the ring several grey-lilac cloud puffs, which stand for excuses, drift in from the edges. As the arc fills, each cloud gets thinner and dissolves into little drops of pale watercolor that sink down and wash into the cream paper. A small sage sprout grows out of the bottom of the ring and unfolds two leaves. Gentle pulses move through the ring like a calm heartbeat. The camera pushes in slowly toward the ring.",
+        "text": "Nur zwanzig Sekunden",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "A simple, round, person-shaped silhouette in soft peach watercolor stands in the middle of the frame, with arms, hands and a calm face painted in loose ink lines. It lifts its chin and smiles gently. As it smiles a warm sun burst of peach and cream rays spreads from its chest, and a soft bloom washes across the whole frame. At its feet a sage-green sprout takes root. Little roots drawn in ink spread below the ground line and the sprout grows two sturdy leaves. Small sparkles of paint drift up in slow spirals. The camera pushes in slowly toward the smile and then pulls back with a gentle parallax between the figure and the background.",
+        "text": "Schritt 3: Kurz freuen",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Soft transition: the sprout from the last scene stays in the lower middle while the background washes shift to a calmer cream with sage-green edges. A large cream circle with a loose peach ink outline appears in the middle, as an invitation. Beside it, three small sage-green dots stand in a row, each representing a step: anchor, tiny habit and smile. They glow one after another with a gentle pulse. A small painted sun rises behind the circle and spreads a warm peach wash over the paper. Paint specks float upward slowly. The camera pushes in slowly toward the circle. Everything breathes calmly and invites the viewer to join in.",
+        "text": "Jetzt du",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "A big cream-colored circle with a peach watercolor edge sits in the middle of the vertical frame and grows slowly to double its size as if breathing in, then shrinks again as if breathing out. Under it a row of four small round dots. During the growing phase the dots light up one by one in sage green, about one per second, to show the count. Below that, a peach wave line rises and falls in time with the circle. Behind it a soft sunrise glow brightens and dims with the breath. Light paint drops float up with the inhale and sink with the exhale. The camera stays almost still, with only a very slow breathing zoom.",
+        "text": "Einatmen … und aus",
+        "weight": 5,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "The cream circle from the last scene settles into the lower middle and turns into a small round sun that rises above a soft sage-green hill. In front of the hill stands a mug on a simple wooden table, painted in loose ink and watercolor, with a tiny sage sprout in a small cup next to it. From the sprout a peach question-mark-like curl of paint swirls up into the sky and turns into birds made of soft brush strokes. Slowly the whole picture brightens with a warm, golden wash. The camera pulls back slowly to show the whole scene. Paint blooms and light dust drift up, and the scene ends with a calm pulse.",
+        "text": "Welche Mini-Gewohnheit morgen?",
+        "weight": 4,
+        "sfx": "coin"
+      }
+    ],
+    "voiceover": "Du nimmst dir etwas Gutes vor – und nach drei Tagen ist es wieder vergessen. Kennst du das? Das heißt nicht, dass du faul bist. Gleich zeige ich dir einen Trick, der es leichter machen kann. Und am Ende probieren wir ihn zusammen aus. Studien deuten darauf hin, dass unser Gehirn Routinen liebt, weil sie Energie sparen. Was du jeden Tag tust, läuft fast von allein. Genau da setzen wir an: Wir hängen etwas Neues an etwas Altes. Schritt eins: Such dir einen Anker. Etwas, das du sowieso jeden Tag machst. Zähne putzen, Kaffee kochen, die Wohnungstür aufschließen. Schritt zwei: Mach die neue Gewohnheit winzig. Ein Glas Wasser trinken. Drei ruhige Atemzüge. Ein einziger Satz in dein Notizbuch. Und jetzt kommt die Überraschung: Je lächerlich kleiner, desto besser. Denn dein Kopf findet keine Ausrede, wenn es nur zwanzig Sekunden dauert. Schritt drei: Gönn dir danach einen Moment Freude. Lächle kurz und sag innerlich: Geschafft. Dieses gute Gefühl kann helfen, dass sich die Gewohnheit festigt. Jetzt du. Such dir deinen Anker. Atme ein, zwei, drei, vier. Und aus. Und überleg dir deine winzige Gewohnheit. Ganz klein, bitte. Welche winzige Gewohnheit hängst du morgen an deinen Anker?",
+    "created": "2026-12-23T04:33:38+00:00",
+    "updated": "2026-12-23T04:37:32+00:00",
+    "outro": "Morgen erfährst du, warum Dankbarkeit wirkt – folg mir für tägliche Mind-Tipps.",
+    "auto": true,
+    "autoflow": true
   }
 ]
