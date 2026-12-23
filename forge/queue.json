@@ -1403,14 +1403,14 @@
     ],
     "voiceover": "Ich habe nicht aufgemacht – und das war richtig. Gleich erfährst du, wer um drei Uhr drei klingelt. Ich stelle eine zweite Kamera auf, direkt auf mein Bett gerichtet. Drei Uhr zwei. Mein Herz hämmert. Drei Uhr drei – es klingelt. Ich bleibe liegen und halte die Luft an. Am Morgen klopfe ich bei meiner Nachbarin. Sie öffnet, als hätte sie auf mich gewartet. Komm rein, sagt sie leise. Auf ihrem Tisch liegt ein alter Klingelknopf, ein Kabel führt durch die Wand zu meiner Tür. Sie hat die Klingel auf ihre Wohnung umgelegt. Sie drückt sie jede Nacht selbst. Warum, frage ich. Sie sieht auf ein Foto und sagt: Mein Mann ist im Schlaf gelaufen. Immer um drei Uhr drei. Bis er eines Nachts oben am offenen Treppenhausfenster stand. Dann zeigt sie mir meine Aufnahme von innen. Und jetzt kommt der Moment, der mir die Haare aufstellt. Die Klinke, die sich senkt – das war ich. Ich stehe jede Nacht auf, mit offenen Augen, und will raus. Ich schlafwandle. Ihre Klingel weckt mich, bevor ich die Tür aufbekomme. Seitdem schließe ich nachts ab, und der Schlüssel liegt bei ihr. Ich habe ihr Kuchen gebracht. Sie hat geweint. Hättest du ihr direkt geglaubt – oder wärst du ausgezogen?",
     "created": "2026-12-23T03:12:00+00:00",
-    "updated": "2026-12-23T19:21:21+00:00",
+    "updated": "2026-12-23T19:26:53+00:00",
     "outro": "Morgen: Der Zettel in der Brotdose. Folg mir für Teil 1!",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-23T19:21:21+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-23T19:26:53+00:00"
     }
   },
   {
