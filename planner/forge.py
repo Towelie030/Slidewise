@@ -13,7 +13,7 @@ Erledigte Slots/Anfragen stehen in forge/runs.json (projects.json wird vom Plane
 Alle Kosten zählen ins Daily Limit (forge/settings.json → spent).
 """
 import json
-import subprocess, re
+import subprocess, re, shutil
 import os
 import sys
 import time
@@ -143,7 +143,26 @@ def build_prompt(project, item, chat, titles=()):
     return "\n".join(x for x in lines if x is not None)
 
 
+def _ask_abo(system, prompt):
+    """Zuerst das Abo (claude -p mit CLAUDE_CODE_OAUTH_TOKEN, kostet kein API-Geld). None = nicht möglich/fehlgeschlagen → API-Key."""
+    tok = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()
+    if not tok or not shutil.which("claude"): return None
+    full = (system + "\n\n=== TASK ===\n" + prompt + "\n\n=== OUTPUT FORMAT ===\nAnswer with ONE JSON object only (no markdown, no text around it) that follows this JSON schema exactly:\n" + json.dumps(SCHEMA))
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}; env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
+    try:
+        p = subprocess.run(["claude", "-p", "--model", MODEL, "--max-turns", "1", "--output-format", "text"], input=full, env=env, capture_output=True, text=True, timeout=900)
+        out = p.stdout.strip()
+        if p.returncode != 0 or not out: print("[Abo] fehlgeschlagen:", (p.stderr or out)[-200:], flush=True); return None
+        a, b = out.find("{"), out.rfind("}")
+        return json.loads(out[a:b + 1])
+    except Exception as e:
+        print("[Abo] Fehler:", str(e)[:200], flush=True); return None
+
+
 def ask_claude(project, item, chat, titles=(), retry=True):
+    system = RULES.replace("{SFX_HELP}", SFX_HELP).replace("{LANG}", "GERMAN" if str(project.get("lang", "")).lower().startswith(("de", "ger")) else "ENGLISH")
+    data = _ask_abo(system, build_prompt(project, item, chat, titles))
+    if data is not None: print("[Abo] Script über Abo geschrieben", flush=True); return data, 0.0
     import anthropic
     client = anthropic.Anthropic()
     resp = client.messages.create(
@@ -341,7 +360,7 @@ def main():
 
     if not todo:
         print("Nichts zu tun")
-    elif not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+    elif not os.environ.get("ANTHROPIC_API_KEY", "").strip() and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         status["problems"].append({"type": "key", "text": "ANTHROPIC_API_KEY fehlt: Claude kann keine Scripts schreiben."})
         print("Kein ANTHROPIC_API_KEY")
         todo = []
