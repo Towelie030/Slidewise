@@ -2420,10 +2420,15 @@
     ],
     "voiceover": "Meine Mitbewohnerin hat ein Jahr lang heimlich meine Miete bezahlt. Und ich habe es nur durch einen Brief erfahren. Ich bin Lena und wohne seit zwei Jahren mit Mara zusammen. Jeden Ersten überweise ich ihr meinen Anteil, sie zahlt den Vermieter. Letzten Dienstag liegt ein Brief der Hausverwaltung im Flur. Mara ist im Urlaub, also mache ich ihn auf. Da steht: Wir bestätigen, dass Ihr Zimmer seit zwölf Monaten von Frau Hoffmann bezahlt wird. Danke für die pünktliche Zahlung. Ich lese es dreimal. Zwölf Monate? Ich habe doch jeden Monat überwiesen! Mein Herz rast. Hat Mara mein Geld behalten? Ich öffne meine Bank-App und scrolle durch die Monate. Da ist meine Überweisung. Und direkt darunter, am selben Tag, ein Eingang von Mara. Gleicher Betrag. Verwendungszweck: Rückzahlung. Zwölf Mal. Ich hatte die Benachrichtigungen ausgeschaltet. Aber warum? Ich gehe in ihr Zimmer, die Tür ist nie abgeschlossen. Auf dem Schreibtisch steht ein Schuhkarton, beschriftet mit meinem Namen. Darin liegt ein Zettel in ihrer Handschrift: Sag ihr niemals, warum ich das tue. Darunter ein Umschlag, adressiert an mich. Da dreht sich ein Schlüssel in der Wohnungstür. Mara. Eine Woche zu früh. Was hättest du jetzt getan?",
     "created": "2026-12-23T22:45:46+00:00",
-    "updated": "2026-12-23T22:46:43+00:00",
+    "updated": "2026-12-23T23:57:17+00:00",
     "outro": "Wie reagiert Lena? Folg mir für Teil 2.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-23T23:57:17+00:00"
+    }
   },
   {
     "id": "q_f6979b6ec8",
