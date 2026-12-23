@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parent.parent
 FORGE = REPO / "forge"
 HFD = Path(__file__).resolve().parent / "hyperframes"
 JOB = HFD / "job"
-MAX_PER_RUN = int(os.environ.get("RENDER_MAX", "2"))
+MAX_PER_RUN = int(os.environ.get("RENDER_MAX", "30"))   # strikt nacheinander; ein Lauf arbeitet alle freigegebenen Videos ab
 FPS = 30
 OUTRO_DEFAULT = {"en": "That was just the start. Follow along to see what comes next.",
                  "de": "Das war erst der Anfang. Folge mir, um mehr zu sehen."}
@@ -155,16 +155,29 @@ def publish(item, proj, mp4):
     return url, handoff
 
 
-def main():
+def pending():
     q = load("queue.json", [])
     projects = {p["id"]: p for p in load("projects.json", [])}
-    todo = [x for x in q if x.get("status") == "approved" and not x.get("video_url") and not x.get("hold")
-            and (x.get("render") or {}).get("stage") != "error"
-            and (projects.get(x["project"]) or {}).get("mode", "content") == "content"]
+    return projects, [x for x in q if x.get("status") == "approved" and not x.get("video_url") and not x.get("hold")
+                      and (x.get("render") or {}).get("stage") != "error"
+                      and (projects.get(x["project"]) or {}).get("mode", "content") == "content"]
+
+
+def main():
     only = os.environ.get("ITEM")
-    if only: todo = [x for x in q if x["id"] == only]
-    print(f"{len(todo)} Idea(s) zu rendern", flush=True)
-    for item in todo[:MAX_PER_RUN]:
+    done_ids = set()
+    for _ in range(MAX_PER_RUN):   # nach jedem Video Queue neu lesen: neue Freigaben kommen in dieselbe Reihe, ein Fehler stoppt die anderen nicht
+        if only:
+            if only in done_ids: break
+            q = load("queue.json", []); projects = {p["id"]: p for p in load("projects.json", [])}
+            todo = [x for x in q if x["id"] == only]
+        else:
+            projects, todo = pending()
+            todo = [x for x in todo if x["id"] not in done_ids]
+        print(f"{len(todo)} Idea(s) zu rendern", flush=True)
+        if not todo: break
+        item = sorted(todo, key=lambda x: x.get("updated", ""))[0]
+        done_ids.add(item["id"])
         proj = projects.get(item["project"]) or {}
         try:
             mp4 = render_one(item, proj)

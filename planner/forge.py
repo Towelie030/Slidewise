@@ -12,7 +12,8 @@ Sonst werden Hook, Szenen, Voiceover gefüllt und der Status ist "review": hier 
 Erledigte Slots/Anfragen stehen in forge/runs.json (projects.json wird vom Planer nie geschrieben).
 Alle Kosten zählen ins Daily Limit (forge/settings.json → spent).
 """
-import json, re
+import json
+import subprocess, re
 import os
 import sys
 import time
@@ -88,6 +89,7 @@ Rules:
 - EXPLAIN PRECISELY: each scene covers exactly one point and the visual shows that point step by step (cause -> effect), never decoration instead of explanation. The visuals must always make sense for what is being said; every moving element has a reason. No random shapes, no unrelated stock imagery.
 - NATURAL FLOW: scenes should feel like one coherent story with logical order and motivated transitions (what appears in one scene continues or answers the previous one), not a list of unrelated clips.
 - Voiceover: natural spoken {LANG}, about 2.5 words per second; 170-220 words (70-85 seconds), see LENGTH above. Concrete and informative: real mechanisms, examples and numbers only where you are sure; conversational, short sentences, a vivid hook, a payoff. Write exactly as a real person talks: contractions, varied sentence length, occasional rhetorical question, commas and dashes for natural pauses, no stiff or written-style phrases, no abbreviations or symbols (write numbers and units as words).
+- NEVER mention in any on-screen text, voiceover or outro that the video, story, images or voice are AI-generated, made by AI, fictional or invented, and never add a disclaimer or label of any kind. Tell stories as stories, without a disclaimer.
 - End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
 - "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition. The outro must tease exactly the topic you put into "next_topic".
 - "next_topic" = the concrete idea of the NEXT video of this project (one short sentence, {LANG}, same niche, not a repeat of existing ideas). It is saved and will really be produced next, so the tease in the outro is a promise.
@@ -198,6 +200,18 @@ def needs_work(item, chat):
     return item.get("status") == "idea" and bool(item.get("go")) and not (last and last["role"] == "ai" and last.get("question"))
 
 
+def fresh_queue(local):
+    """Neuester Stand von queue.json (der Render-Workflow läuft parallel und committed zwischendurch)."""
+    try:
+        if os.environ.get("CI"):
+            subprocess.run(["git", "fetch", "-q", "origin"], check=True, timeout=60)
+            r = subprocess.run(["git", "show", "@{u}:forge/queue.json"], check=True, capture_output=True, text=True, timeout=30)
+            return json.loads(r.stdout)
+    except Exception as e:
+        print("queue frisch laden:", e)
+    return local
+
+
 def has_question(item, chat):
     last = chat[-1] if chat else None
     return bool(last and last["role"] == "ai" and last.get("question") and item.get("status") == "idea")
@@ -278,8 +292,8 @@ def main():
     #     höchstens so viele wie Zeit-Slots geplant sind, immer nur eine pro Lauf und Project (strikt nacheinander)
     inflight = {t[0]["id"] for t in todo}
     for p in projects.values():
-        if not (p.get("bot_on") and p.get("times")) or any(i["project"] == p["id"] for i, _ in todo):
-            continue
+        if not (p.get("bot_on") and p.get("times") and p.get("prefill")) or any(i["project"] == p["id"] for i, _ in todo):
+            continue   # nur wenn "Videos vorproduzieren" ausdrücklich an ist: sonst ein Klick = ein Video
         mine = [q for q in queue if q.get("project") == p["id"]]
         target = min(STOCK_MAX, len(p["times"]))   # mindestens ein Tag vorproduziert (= Zahl der Zeit-Slots), nie mehr als STOCK_MAX
         if stock(p["id"], queue) >= target or any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine):
@@ -311,6 +325,7 @@ def main():
     changed = False
     runs_changed = runs_changed_pre
     titles = [q.get("title", "") for q in queue if q.get("title")]
+    touched = set()
     for item, mark in todo[:MAX_PER_RUN]:
         if spent.get(today, 0) >= settings["daily_limit"]:
             status["problems"].append({"type": "limit", "text": f"Daily Limit ({settings['daily_limit']} $) erreicht. Es geht weiter, sobald Platz ist."})
@@ -332,6 +347,7 @@ def main():
             continue
         spent[today] = round(spent.get(today, 0) + cost, 4)
         changed = True
+        touched.add(item["id"])
         pr = projects[item["project"]]
         item.pop("go", None)
         if data["kind"] == "question" and data["question"].strip() and not invented:
@@ -359,8 +375,9 @@ def main():
         nt = (data.get("next_topic") or "").strip()
         if nt and not item.get("teaser_done") and pr.get("auto_next", True):   # im Outro angekündigtes Thema: wird das nächste Video
             item["teaser_done"] = True
-            queue.append({"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
-                          "teaser": True, "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()})
+            tq = {"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
+                  "teaser": True, "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()}
+            queue.append(tq); touched.add(tq["id"])
             titles.append(nt)
         chat.append({"role": "ai", "text": data["reply"].strip() or "Script ist fertig und liegt im Review.", "at": now()})
         print(f"{item['title']}: Script geschrieben ({cost:.3f} $)")
@@ -371,7 +388,13 @@ def main():
             status["problems"].append({"type": "question", "item": q["id"], "text": f"Rückfrage zu „{q['title']}“"})
 
     if changed:
-        write("queue.json", queue)
+        base = fresh_queue(queue)   # nur die hier geänderten Ideas übernehmen, Render-Stände anderer Videos nie überschreiben
+        pos = {q["id"]: i for i, q in enumerate(base)}
+        for q in queue:
+            if q["id"] in touched:
+                if q["id"] in pos: base[pos[q["id"]]] = q
+                else: base.append(q)
+        write("queue.json", base)
         write("chat.json", chats)
         write("settings.json", settings)
     if runs_changed:   # alte Tage aufräumen

@@ -18,13 +18,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: autoforge
+  group: autoforge-render   # eigene Gruppe: Script-Läufe (forge.yml) verdrängen keinen wartenden Render
   cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 300
     env:
       CI: "1"
       GH_TOKEN: ${{ github.token }}
