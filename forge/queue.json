@@ -757,13 +757,90 @@
   {
     "id": "q_bf493ea66e",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie funktioniert GPS im Handy und wie findet es deinen Standort auf wenige Meter genau?",
+    "title": "So findet dein Handy dich per GPS",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy weiß auf wenige Meter genau, wo du stehst – und sendet dafür nichts ins All.",
+    "scenes": [
+      {
+        "visual": "Isometrische Szene im 30-Grad-Winkel auf gleichmäßigem Blau-Violett-Verlauf. Im Vordergrund steht eine kleine, schwebende quadratische Plattform in Hellgrau mit weichem Schatten. Darauf steht aufrecht ein vollständiges Smartphone mit abgerundeten Ecken, Rahmen, Seitentasten und großem Display. Auf dem Display ist eine vereinfachte Karte mit hellen Straßenlinien und einem blau pulsierenden Standortpunkt zu sehen. Der Punkt sendet alle 0,8 Sekunden einen weichen Ring aus. Über dem Handy zeichnet sich ein gestrichelter Pfeil nach oben in den Himmel, der nach kurzer Zeit von einem roten, durchgestrichenen Kreis überlagert wird: das Handy sendet nichts hinauf. Langsames Heranzoomen auf das Display, im Hintergrund driften kleine helle Partikel nach oben. Kamera schwenkt leicht nach rechts.",
+        "text": "Wie weiß dein Handy, wo du bist?",
+        "weight": 3
+      },
+      {
+        "visual": "Gleicher isometrischer Look, gleicher Verlauf, der sich nun zu tiefem Dunkelblau verschiebt. Die Plattform mit dem Handy rückt nach unten ins Bild und verkleinert sich. Aus dem Handy-Display wächst ein großes, isometrisches Uhr-Symbol: runde Scheibe in Gelb und Weiß, zwei Zeiger, die sich im Sekundentakt bewegen. Dahinter erscheint ein goldener, abstrakter Schatten in Form eines Einstein-Haarwirbels aus weichen, geometrischen Kurven, nur angedeutet, kein Gesicht. Die Uhr pulsiert dreimal sanft, dazu kreisen kleine Sternpartikel langsam um sie. Die Kamera fährt langsam an die Uhr heran, bis sie das Bild füllt. Ein dünner Lichtstrahl zieht von der Uhr nach oben und deutet die Spannung an, die später aufgelöst wird.",
+        "text": "Das Geheimnis: eine Uhr",
+        "weight": 2
+      },
+      {
+        "visual": "Isometrische Weltraumansicht auf Verlauf von Dunkelblau zu Schwarzviolett. Unten im Bild liegt ein großer, geometrisch gezeichneter Erdglobus als Viertelausschnitt in Blau und Grün, mit sanftem Schatten. Darüber schweben in drei gestaffelten Bahnen etwa acht kleine, gut erkennbare isometrische Satelliten: ein goldener Würfelkörper mit zwei rechteckigen Solarpanels in Dunkelblau. Gestrichelte, hellblaue Ellipsen markieren ihre Bahnen, die Satelliten gleiten langsam entlang. Eine vertikale Maßlinie mit Pfeilen an beiden Enden verbindet Erde und Satellit, ein Marker pulsiert in der Mitte der Linie für die große Höhe. Die Kamera fährt langsam nach oben, Sterne bewegen sich im Parallax-Effekt unterschiedlich schnell.",
+        "text": "20.000 km hoch, rund 30 Satelliten",
+        "weight": 2
+      },
+      {
+        "visual": "Nahaufnahme eines einzelnen isometrischen Satelliten in Gold mit zwei dunkelblauen Solarflächen, mittig im Bild auf dem Verlauf aus Dunkelblau zu Türkis. Von seiner Unterseite gehen konzentrische, halbtransparente Signalringe in Weiß und Türkis nach unten ab, jeder Ring dehnt sich im Sekundentakt aus und verblasst. In den Ringen laufen kleine geometrische Pakete mit: ein winziger Standort-Pin und ein kleines Uhrsymbol, die wie Kapseln auf einem Förderband in Richtung Erde wandern. Am Satelliten sitzt eine kleine Atomuhr als kompaktes Zylinderelement mit leuchtendem Gelb, deren Zeiger sichtbar tickt. Die Kamera umkreist den Satelliten um etwa fünfzehn Grad und zoomt dabei leicht auf die Uhr.",
+        "text": "Hier bin ich – und es ist genau jetzt",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene: Links oben ein Satellit, rechts unten auf einer Plattform das vollständige Smartphone mit Rahmen und Display. Zwischen beiden läuft ein langer, hellblauer Signalstrahl in 30-Grad-Diagonale. Auf dem Strahl wandert ein leuchtender Paketpunkt vom Satelliten zum Handy, begleitet von einer kleinen Stoppuhr-Scheibe, deren Zeiger genau dann startet, wenn das Paket losfliegt, und stoppt, wenn es ankommt. Das Handy-Display zeigt eine einfache Antennenwelle, die nur empfängt: Pfeile zeigen ausschließlich Richtung Handy. Ein zweiter, weiter entfernter Satellit sendet gleichzeitig, sein Paket braucht sichtbar länger, die Stoppuhr zeigt einen größeren Ausschlag. Kamera folgt dem Paket mit leichtem Schwenk, Partikel in Hellblau.",
+        "text": "Je weiter weg, desto später",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrisches Rechendiagramm auf sanftem Verlauf von Violett zu Blau. In der Mitte schweben drei große, glatte Blöcke in Reihe, verbunden durch Pluszeichen und Gleichheitszeichen als geometrische Formen: Block eins zeigt eine Stoppuhr, Block zwei einen kleinen Lichtblitz als Symbol für Lichtgeschwindigkeit, Block drei ein langes Lineal mit Skala. Sie rasten nacheinander von links nach rechts ein, jedes Mal mit einem kleinen Schatten-Bounce. Dann dehnt sich das Lineal sichtbar aus und zieht eine gestrichelte Linie bis zu einem kleinen Satelliten, der am oberen Bildrand erscheint. Auf dem Weg dorthin läuft ein heller Puls, der die Geschwindigkeit des Lichts verdeutlicht. Leichte Kamerafahrt nach rechts, Partikel gleiten durchs Bild.",
+        "text": "Zeit × Lichtgeschwindigkeit = Entfernung",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene mit Plattform in der Mitte, darauf ein kleines Handy-Symbol als vollständiges Gerät. Der Hintergrund bleibt Verlauf in Blau-Violett. Schritt eins: Ein Satellit erscheint oben, um ihn wächst eine große, halbtransparente türkise Kugel, auf deren Oberfläche das Handy sitzt. Schritt zwei: Ein zweiter Satellit erzeugt eine zweite Kugel in Orange, die erste überlappt sich, und genau an der Schnittstelle leuchtet ein weißer, ringförmiger Kreis. Schritt drei: Eine dritte Kugel in Lila entsteht, der Kreis schrumpft zu zwei leuchtenden Punkten, einer auf der Plattform, der andere weit oben im Weltraum, der blass durchgestrichen wird. Kamera dreht sich langsam um dreißig Grad, Kugeln pulsieren leicht.",
+        "text": "1 Kugel, 2 Kreis, 3 zwei Punkte",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrische Szene: Links ein Handy-Querschnitt als Würfelmodell, in dem eine kleine, schlichte Quarzuhr als graue Scheibe mit einem gelblich flackernden Zeiger zu sehen ist; der Zeiger wackelt leicht und lässt kleine rote Fehlerfunken fallen. Rechts daneben eine glänzende, präzise goldene Atomuhr zum Vergleich, ihr Zeiger bewegt sich gleichmäßig. Dazwischen eine Waage, die zugunsten der Atomuhr kippt. Darüber legt sich eine Landkarte als flache, isometrische Fläche; ein Standort-Pin springt nach rechts, ein langer, gestrichelter Pfeil zeigt dreihundert Kilometer Abweichung, der Pin landet weit außerhalb in einem roten Feld. Kamera zieht zurück, um die Abweichung zu zeigen. Weiche Schatten.",
+        "text": "1 Tausendstelsekunde = 300 km Fehler",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene mit vier Satelliten, gleichmäßig verteilt in der Höhe, jeder in seiner eigenen Farbe: Türkis, Orange, Lila, Gelb. Von jedem wächst eine halbtransparente Kugel nach unten. Zuerst treffen sich nur drei Kugeln und lassen einen unscharfen Bereich übrig, in dem ein roter Pin wackelt. Dann wächst die vierte, gelbe Kugel dazu, ein kleiner Uhren-Regler am Handy dreht sich dabei automatisch nach links und rechts, bis alle vier Kugeln exakt an einem Punkt zusammentreffen. Der Pin färbt sich grün, ein bestätigender Ring pulsiert. Unten steht das vollständige Handy auf der Plattform, sein Display zeigt eine Mini-Karte mit grünem Standortpunkt. Kamera schiebt langsam heran.",
+        "text": "Vierter Satellit löst den Uhrenfehler",
+        "weight": 3
+      },
+      {
+        "visual": "Dramatischer Twist: Der Verlauf wechselt von Blau zu tiefem Violett mit einem goldenen Schimmer. Im Bild zwei große isometrische Uhren nebeneinander: links die Bodenuhr auf einer Mini-Erde, rechts die Satellitenuhr auf einer Plattform in der Höhe. Beide Zeiger starten gleichzeitig. Nach einigen Sekunden läuft der Zeiger der Satellitenuhr leicht vor und hinterlässt einen gelben Geisterschatten, ein Spalt zwischen den Zifferblättern öffnet sich und wird als kleiner, leuchtender Keil in Gold sichtbar. Ein Zeitraffer-Kalender blättert einen Tag durch. Am Ende wandert ein Standort-Pin auf einer Karte zehn Kilometer weit weg, als langer gestrichelter Pfeil mit rotem Ziel. Kamera zoomt dramatisch auf den wachsenden Spalt zwischen den Uhren.",
+        "text": "Einstein: Zeit läuft oben anders",
+        "weight": 5
+      },
+      {
+        "visual": "Isometrische Zusammenfassung auf ruhigem Blau-Türkis-Verlauf. Links oben ein Satellit mit einem kleinen Uhrsymbol, ein hellblauer Signalpfeil läuft diagonal nach rechts unten zum vollständigen Handy auf einer Plattform. Auf dem Display erscheint eine saubere Karte, auf der ein grüner Standortpunkt landet und einmal sanft bounct. Daneben schwebt ein durchgestrichenes WLAN-Symbol und ein durchgestrichenes Mobilfunk-Symbol als einfache Icons, um zu zeigen, dass kein Internet nötig ist. Eine kleine, pulsierende Zeit-Welle läuft entlang des Signalpfeils und verbindet alle drei Elemente. Kamera zieht leicht nach hinten, sodass die ganze Kette sichtbar wird, Glanzpunkte gleiten über die Plattform.",
+        "text": "Satelliten senden Zeit, Handy rechnet",
+        "weight": 2
+      },
+      {
+        "visual": "Letzte Szene, ruhiger Blick auf die isometrische Plattform. Das vollständige Handy steht in der Mitte, sein Display zeigt eine Uhr mit großen Zeigern, die den Platz der Karte einnimmt. Um das Handy kreisen langsam vier kleine Satelliten in Gold, die jeweils einen dünnen, hellblauen Lichtfaden zur Uhr senden. Über der Szene schwebt ein großes, weiches Fragezeichen aus geometrischen Teilen in Weiß-Gelb, das langsam hin und her wippt. Der Hintergrund verläuft sanft von Blau zu Violett, kleine Sterne blinken. Die Kamera fährt in einer langsamen Kreisbewegung um das Handy, der Fokus bleibt auf der Uhr als Antwort auf die Frage.",
+        "text": "Dein Navi ist eigentlich eine Uhr?",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Dein Handy weiß auf wenige Meter genau, wo du stehst – und sendet dafür nichts ins All. Wie geht das? Das Geheimnis ist eine Uhr – und am Ende verrate ich, warum Einstein dein Navi rettet. Rund zwanzigtausend Kilometer über dir kreisen etwa dreißig Satelliten. Jeder sendet ununterbrochen eine winzige Nachricht: Hier bin ich, und genau jetzt ist es diese Uhrzeit. Dein Handy hört nur zu. Das Signal ist Bruchteile einer Sekunde unterwegs – und je weiter weg der Satellit, desto später kommt es an. Das Signal reist mit Lichtgeschwindigkeit. Also rechnet das Handy: Laufzeit mal Lichtgeschwindigkeit ergibt die Entfernung. Ein Satellit allein heißt: irgendwo auf einer riesigen Kugel. Zwei ergeben einen Kreis, drei nur noch zwei Punkte – einer davon liegt im Weltall. Doch die Handyuhr ist billig und geht ein bisschen falsch. Schon eine Tausendstelsekunde Fehler wäre dreihundert Kilometer daneben. Darum nimmt es einen vierten Satelliten dazu und rechnet den Uhrenfehler gleich mit aus, bis sich alles in einem Punkt trifft. Und jetzt Einstein: Wegen Tempo und Abstand zur Erde gehen die Atomuhren der Satelliten im Vergleich zu uns jeden Tag um rund achtunddreißig Millionstelsekunden vor. Ohne Korrektur wärst du nach einem Tag etwa zehn Kilometer daneben. Also: Satelliten senden Zeit, dein Handy rechnet Strecken. Kein Internet nötig. Hättest du gedacht, dass dein Navi im Kern eine Uhr ist?",
+    "created": "2026-12-23T00:35:30+00:00",
+    "updated": "2026-12-23T01:58:03+00:00",
+    "outro": "Morgen: Warum dein Handyakku im Winter plötzlich schlappmacht – folge uns!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_51f6b9b31e",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Warum der Handyakku bei Kälte schneller leer wird und was im Akku dabei passiert.",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-23T00:35:30+00:00",
-    "updated": "2026-12-23T00:35:30+00:00"
+    "created": "2026-12-23T01:58:03+00:00",
+    "updated": "2026-12-23T01:58:03+00:00"
   }
 ]

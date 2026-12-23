@@ -166,5 +166,12 @@
       "text": "Ich habe das Thema NFC-Bezahlen in elf Szenen erklärt, vom Magnetfeld über Token und Einmalcode bis zur Überraschung, dass das Handy oft sicherer ist als die Plastikkarte.",
       "at": "2026-12-23T00:35:30+00:00"
     }
+  ],
+  "q_bf493ea66e": [
+    {
+      "role": "ai",
+      "text": "Ich habe GPS in zwölf Schritten erklärt: Satelliten senden Zeit, das Handy rechnet Strecken, vier Satelliten lösen den Uhrenfehler, und die Einstein-Korrektur ist der Twist.",
+      "at": "2026-12-23T01:58:03+00:00"
+    }
   ]
 }
