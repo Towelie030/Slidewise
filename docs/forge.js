@@ -396,7 +396,7 @@ function fPlayModal(id) {
     <div class="mb">${q.video_url ? `<video class="fplayer" src="${esc(q.video_url)}" controls autoplay playsinline></video>` : `<div class="fvid-ph big">${icon("play")}<span>Für dieses Video gibt es noch keine Datei.</span></div>`}
       <p class="hint" style="margin:10px 0 0">${esc(p?.name || "–")}${q.hook ? " · " + esc(q.hook) : ""}</p>
       ${fHanded(q) ? `<div class="section-h" style="margin-top:14px"><h2>Caption &amp; Hashtags</h2><span class="spacer"></span><button class="btn sm" data-f="vcopy" data-id="${esc(q.id)}">${icon("check")}Kopieren</button></div><textarea readonly rows="5" style="width:100%">${esc(fCaption(q))}</textarea><p class="hint" style="margin:6px 0 0">TikTok nimmt bei Video-Entwürfen keine Caption an. Hier kopieren und in der App einfügen.</p>` : ""}
-      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">${fSent(q) ? "Gesendet bei" : "Übergeben an"} ${esc(q.posted.label || q.posted.acc)}</span>${fSent(q) ? `<button class="btn" data-f="vrepost" data-id="${esc(q.id)}">${icon("refresh")}Nochmal posten</button>` : ""}` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
+      ${q.status === "done" ? `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">${q.video_url ? (q.posted ? `<span class="pill ok" style="align-self:center">${fSent(q) ? "Gesendet bei" : "Übergeben an"} ${esc(q.posted.label || q.posted.acc)}</span>${fSent(q) ? `<button class="btn" data-f="vrepost" data-id="${esc(q.id)}">${icon("refresh")}Nochmal posten</button>` : ""}<button class="btn" data-f="vback" data-id="${esc(q.id)}">${icon("refresh")}Zurück ins Projekt</button>` : `<button class="btn accent" data-f="vpost" data-id="${esc(q.id)}">${icon("check")}Post</button>`) : ""}<button class="btn danger" data-f="vdel" data-id="${esc(q.id)}">${icon("trash")}Video löschen</button></div>` : ""}</div></div>`;
   $("#modal").classList.add("on"); const vp = $("#modal video.fplayer"); if (vp && q.video_url) vp.addEventListener("error", () => fBlobPlay(q, vp), {once: true});
 }
 
@@ -537,6 +537,17 @@ document.addEventListener("click", e => {
       q.posted = {acc, label: q.posted.label, at: fNow()}; q.updated = fNow();
       await forgeSave(["queue"], `Nochmal posten: ${q.title} → ${acc}`, [{path: `state/${D(acc)}/posted.json`, b64: textToB64(JSON.stringify(ST.posted[acc], null, 1) + "\n")}]);
       toast(`Wieder in der Queue von ${q.posted.label || acc}. Es geht zum nächsten Zeitpunkt raus.`); closeModal(); render();
+    });
+  }
+  if (f === "vback") {   // versehentlich übergeben: aus Slidewise-Queue nehmen, Video liegt wieder im Project (Post-Button wieder da)
+    const q = fItem(id), acc = q?.posted?.acc; if (!q || !/^S\d+$/.test(acc || "")) return;
+    if (!el.classList.contains("sure")) { el.classList.add("sure"); el.textContent = "Sicher? Nochmal klicken"; setTimeout(() => { el.classList.remove("sure"); el.innerHTML = icon("refresh") + "Zurück ins Projekt"; }, 4000); return; }
+    return busy(el, async () => {
+      let files = [];
+      try { files = (await gh(`${R()}/contents/docs/${acc}/posts/${id}?ref=${ST.branch}`)).map(x => ({path: x.path, del: true})); } catch (err) { if (err.status !== 404) throw err; }
+      const lab = q.posted.label || acc; delete q.posted; q.updated = fNow();
+      await forgeSave(["queue"], `Zurück ins Projekt: ${q.title}`, files);
+      toast(`Zurück im Project. Aus der Queue von ${lab} genommen, mit Post kannst du es neu übergeben.`); closeModal(); render();
     });
   }
   if (f === "vdel") {   // fertiges Video löschen: Datei im Release, ggf. Post-Ordner im Account und der Eintrag
