@@ -68,12 +68,12 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-23T22:42:22.860Z",
+    "updated": "2026-12-23T22:42:56.791Z",
     "times": [
       "03:00",
       "03:00"
     ],
-    "bot_on": false,
+    "bot_on": true,
     "gen_req": {
       "id": "g_my0pbdsrosma",
       "at": "2026-12-23T22:25:31.035Z"
