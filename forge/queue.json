@@ -1193,14 +1193,14 @@
     ],
     "voiceover": "Du bekommst zehn nette Rückmeldungen und eine kritische – und woran denkst du abends? Genau, an die eine. Warum macht dein Kopf das? Gleich kommt ein Trick, der dreißig Sekunden dauert. Forscher nennen das Negativitätsbias. Studien deuten darauf hin, dass unser Gehirn Unangenehmes stärker gewichtet als Schönes. Früher war das sinnvoll: Wer die Gefahr bemerkte, kam eher nach Hause. Heute bleibt davon oft nur das Grübeln über einen Satz von heute Morgen. Dein Kopf macht seinen Job – nur eben ein bisschen zu eifrig. Du kannst ihm sanft ein Gegengewicht geben. Drei kleine Tipps. Eins: Such dir jeden Abend ein gutes Ding. Der Kaffee, der noch warm war, oder ein nettes Wort. Zwei: Bleib dabei. Lass das Schöne zehn Sekunden lang wirken, statt sofort weiterzuscrollen. Drei: Sag es laut oder schreib es in eine kurze Notiz. Und jetzt mach mit. Denk an einen schönen Moment von heute. Atme vier Sekunden ein, und sechs Sekunden aus. Noch zweimal. Spürst du, wie die Schultern weicher werden? Und jetzt das Überraschende: Du musst negative Gedanken gar nicht wegdrücken. Es reicht, dem Guten genauso viel Platz zu geben. Ein winziger Moment pro Tag – wie ein Samen, den du gießt. Das sind nur Tipps, keine Therapie. Welches gute Ding war heute dein erstes?",
     "created": "2026-12-23T03:03:08+00:00",
-    "updated": "2026-12-23T03:49:56+00:00",
+    "updated": "2026-12-23T03:50:20+00:00",
     "outro": "Folg mir – morgen zeige ich dir die Zwei-Minuten-Regel gegen Überforderung.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-23T03:49:56+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-23T03:50:20+00:00"
     }
   },
   {
