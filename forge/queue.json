@@ -2033,5 +2033,269 @@
     "voiceover": "",
     "created": "2026-12-23T22:26:58+00:00",
     "updated": "2026-12-23T22:26:58+00:00"
+  },
+  {
+    "id": "q_7ff93f1e61",
+    "project": "p_plottwist01",
+    "title": "Der Zettel in der Brotdose – Teil 1",
+    "status": "approved",
+    "invented": true,
+    "hook": "In meiner Brotdose lag ein Zettel, und ich wohne allein.",
+    "scenes": [
+      {
+        "visual": "Full-screen vertical night city in heavy rain, deep navy background (#0A0F24). Far skyline silhouettes in two fog layers, magenta and cyan neon tubes blur into soft bloom. In the foreground a rain-streaked window frame with a lit kitchen behind it. On a counter sits a complete, believable rectangular lunchbox with snap clips, lid slightly open, and a small folded paper peeks out, glowing faintly magenta. Rain drops run down the glass in slow loops. Camera starts wide and does a slow push-in on the lunchbox over about 4 seconds, neon reflections shimmer on the wet window, fog drifts sideways, magenta particles rise like sparks.",
+        "text": "Ein Zettel. In meiner Brotdose.",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Interior silhouette scene in the same neon rain look. A woman silhouette (full body, clearly drawn, head, shoulders, two arms, hands with five fingers) stands at a kitchen counter and packs the lunchbox with bread and cheese, shown as simple flat shapes. A cyan neon tube lights her from the side. She closes the lid, clicks both clips, walks to a fridge, opens it (cold cyan light spills on the wet-looking floor), places the box, closes it. A single key icon with a glowing outline floats in the foreground and then is the only one, one copy, pulsing softly. Slow pan right, rain sounds visualised as streaks on the window behind.",
+        "text": "Nur ich habe den Schlüssel",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Extreme close-up on a folded white paper note held open by a complete hand with five fingers, attached to a wrist and forearm of a silhouetted woman. Dark navy background, magenta neon edge-light on the paper, soft bloom. The handwriting is represented as neat looping magenta strokes, not readable letters, with small curls. The paper trembles slightly. Rain-wet reflections of neon pulse beneath on the table. Fast dramatic zoom-in on the strokes at the end, a short magenta glitch flash and horizontal scan-line tear on the last beat. Fog layers drift behind, drops of rain fall past a window in the background.",
+        "text": "„Iss das nicht.“",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Top-down view of the lunchbox open on a dark wet-looking table in the neon rain mood: a sandwich of two bread slices and cheese drawn as simple clean shapes, a small apple beside it. A cyan light tube above makes a halo of bloom. Three small magnifier-like glow circles appear one after another over bread, cheese and apple, each pulsing and showing a green-free neutral tick in cyan: everything looks normal. Then a magenta question-mark shape grows slowly beside the loopy handwriting strokes of the note, which sits to the side and does not match the neat strokes of a smaller sample from her own shopping list drawn as angular scribbles. Slow push-in, rain streaks.",
+        "text": "Nicht meine Schrift",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Phone shown large and complete in vertical frame: rounded body, thin bezel, notch, side buttons, held by a hand with five fingers and a wrist, silhouetted. Screen shows a dark chat app with navy background. Magenta bubble on the right (her message, three typing dots first, then it pops in), grey-blue bubble on the left from Tom appears after a typing-dots pulse. Bubbles are simplified lines of text-like bars. Neon reflections on screen glass, rain on a window blurred behind. Camera slowly pushes toward the screen, bubbles pop one by one every 1.5 seconds.",
+        "text": "Tom: „Bestimmt ein Büro-Scherz“",
+        "weight": 4,
+        "sfx": "message"
+      },
+      {
+        "visual": "Wide shot: a silhouetted woman at a desk by a rain-covered window, laptop open, glowing cyan. Behind her, the night city skyline in fog layers with magenta neon signs as pure shapes with no readable letters. A big calendar shape on the wall flips pages quickly (months passing), with a small office building icon crossed out in magenta. She turns her head slowly toward the viewer. The laptop glow flickers, rain streaks fall, light reflections slide across the desk. Slow parallax: foreground desk moves faster than the skyline. End with a small magenta pulse around her head silhouette.",
+        "text": "Ich arbeite von zuhause",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "The lunchbox falls in slow motion into a dark trash bin lid opening, drawn as a simple can silhouette under a cyan street light in the rain, drops splashing in bloom. Cut by whoosh-like horizontal wipe to morning: a window with pale-magenta dawn glow behind skyline silhouettes, the refilled lunchbox on the counter with a new folded note glowing. A large clock face spins its hands quickly one full turn, fog slides. The note is unfolded by a complete hand with five fingers connected to an arm, short magenta glitch on the unfolding. Camera pushes in on the note.",
+        "text": "Am nächsten Morgen: Zettel Nummer zwei",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Full-screen large typography-like composition made from shapes only: the note strokes enlarge, filling the vertical frame in glowing magenta handwriting curves over a navy gradient with rain streaks and fog. Two silhouette heads appear in profile on left and right, facing each other with an eye shape between them drawn as a cyan glowing eye that opens slowly. The eye's pupil follows the viewer and pulses like a heartbeat. Camera slow push-in, then a quick zoom on the eye with a brief magenta flash and glitch at the end. Raindrops freeze mid-fall for a half second and resume.",
+        "text": "„Er weiß, dass du es weißt.“",
+        "weight": 4,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Bedroom and kitchen in cutaway: top, a small compact phone on a tripod shape, complete with lens, standing on a shelf and aiming at the kitchen, with a small blinking red-magenta record light. Bottom, a silhouetted woman in bed under a blanket, a bedside lamp glowing cyan, and her phone held in a hand with five fingers. Time-lapse feeling: the window behind goes from dusk blue to deep night, neon signs flicker. The moon-less sky is replaced by neon glow in fog. Slow push-in towards her face silhouette, her eyes open as a small cyan glint.",
+        "text": "Ich stelle eine Kamera auf",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Phone shown large and complete, vertical, held in a hand with five fingers and a wrist, showing a night-vision-like live view in navy and cyan tones of the kitchen. The kitchen door slowly opens, a tall silhouette steps in calmly holding a small key shape that glows magenta. It opens the fridge: cold cyan light floods the scene. The figure takes the lunchbox and writes with one arm, with a hand showing five fingers, then stops. Rain on the window behind. Slow zoom into the screen. Small timestamp bar shown as abstract digits-free line at the top.",
+        "text": "Jemand kommt mit Schlüssel rein",
+        "weight": 5,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Close-up on the phone screen: the silhouette in the kitchen turns slowly toward the camera lens. Its face is revealed as a clean stylised figure of a young man, simple shapes (jaw, hair, shoulders) lit by cyan fridge light, with a wide smile drawn as a glowing thin magenta curve. Dramatic fast zoom-in onto the smile, then a magenta glitch and white-magenta flash, scan lines tearing the picture for a moment. Rain drops hit the window behind the phone, bloom flares pulse on the beat, fog drifts across the frame.",
+        "text": "Es war Tom. Er lächelt.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "The phone in her hand lights up with an incoming chat bubble on the left side of a dark chat screen, shown large: three typing dots pulse, then the message pops in as bars of text and a small exclamation icon in magenta. The sender avatar is a simple circle silhouette. Behind the phone, the woman's silhouette in bed, frightened, shoulders raised, blanket in her fist (a complete hand with five fingers). Heartbeat-like pulses of magenta glow around the phone. Camera slow push-in, neon rain reflects on the window and bounces across the bubbles.",
+        "text": "Tom: „Das bin nicht ich.“",
+        "weight": 4,
+        "sfx": "message"
+      },
+      {
+        "visual": "Final shot: dark apartment kitchen seen through the open bedroom door at the end of a long hallway, in navy with fog layers. At the far end, a tall silhouette stands in the cyan fridge light, face turned toward the viewer, a magenta neon tube flickering. Rain on the windows. Slow push-in down the hallway, a quick final zoom on the silhouette, then the image freezes. The screen flickers with magenta glitch lines, a rolling horizontal tear, tiny static particles, and the picture stays frozen with a faint pulsing glow.",
+        "text": "Wer steht in meiner Küche?",
+        "weight": 4,
+        "sfx": "heartbeat"
+      }
+    ],
+    "voiceover": "Heute Morgen lag ein Zettel in meiner Brotdose, und ich wohne allein. Ich packe sie jeden Abend selbst, stelle sie in den Kühlschrank, fertig. Den Schlüssel hat nur ich. Dachte ich. Auf dem Zettel stand ein einziger Satz: Iss das nicht. Ich hab die Dose angestarrt. Das Brot sah normal aus, der Käse auch. Aber die Schrift war ordentlich, mit kleinen Schleifen. Nicht meine. Also hab ich meinem Freund Tom geschrieben. Er antwortete sofort: Bestimmt ein Scherz aus dem Büro. Ein Scherz? Ich arbeite von zuhause. Ich hab das Brot weggeworfen. Am nächsten Morgen: der nächste Zettel. Diesmal stand da: Er weiß, dass du es weißt. Ich wusste gar nichts. Mir wurde kalt. Ich hab eine Kamera in die Küche gestellt und bin ins Bett. Mitten in der Nacht hab ich das Livebild geöffnet. Die Küchentür ging auf. Jemand kam rein, ganz ruhig, mit einem Schlüssel. Er nahm die Dose aus dem Kühlschrank und drehte sich zur Kamera um. Es war Tom. Und er lächelte. Im selben Moment vibrierte mein Handy. Nachricht von Tom: Schau nicht hin. Das bin nicht ich. Aber wer lächelt dann in meiner Küche? Hättest du ihm geglaubt?",
+    "created": "2026-12-23T22:42:55+00:00",
+    "updated": "2026-12-23T22:43:49+00:00",
+    "outro": "Teil 2 auf meinem Profil: Wer lächelte in Noras Küche?",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_753032a411",
+    "project": "p_reichkopf01",
+    "title": "Vier Geldfallen, die dich arm halten",
+    "status": "approved",
+    "invented": true,
+    "hook": "Vier Geldfallen halten dich arm – die gefährlichste kennst du nicht.",
+    "scenes": [
+      {
+        "visual": "Reines Schwarz, 9:16. In der Mitte eine große weiße Strichfigur von vorn, Kopf als Kreis, Körper und Arme als dünne Linien, steht ruhig da. Vier weiße Linien-Kreise bauen sich nacheinander als Fallen-Symbole um sie auf: ein Kreis oben links, oben rechts, unten links, unten rechts, jeweils mit einem einfachen Fragezeichen-Icon. Die vierte Markierung unten rechts pulsiert langsam und bleibt als einzige unscharf angedeutet, nur als gestrichelter Umriss. Langsamer Push-in auf die Figur, feine weiße Staubpartikel driften nach oben. Alles strikt weiß auf Schwarz, keine Grautöne, keine Farbe. Am Ende zieht die Kamera leicht an der Figur vorbei zum gestrichelten Kreis.",
+        "text": "4 Geldfallen",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Harter Wipe von links nach rechts. Auf Schwarz erscheint eine riesige weiße Ziffer-Reihe 1, 2, 3, 4 untereinander, jede in dünner Konturschrift. Die Ziffern 1 bis 3 füllen sich nacheinander weiß aus, jeweils mit einem kleinen Linien-Häkchen daneben. Die Ziffer 4 bleibt nur als Umriss und trägt ein großes Schloss-Icon aus dünnen Linien, das leicht wackelt. Eine dünne weiße Linie läuft von der 4 zu einem Münzstapel-Icon unten, der größer ist als alles andere und langsam wächst. Kamera fährt langsam von oben nach unten entlang der Liste. Kleine Funken aus weißen Punkten umkreisen das Schloss.",
+        "text": "Die vierte kostet am meisten",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Wipe nach oben. Ein großes Smartphone-Icon aus weißen Linien (Rahmen, Bildschirm, Home-Leiste) füllt die Mitte. Auf dem Bildschirm erscheinen nacheinander fünf einfache Zeilen, jede mit einem Kreis-Symbol links und einer weißen Zahl 10 rechts, die einzeln einpoppen. Eine Strichfigur mit vollständiger Hand hält das Gerät von unten, Arm erkennbar bis zur Schulter. Dann verschwindet das Telefon nach oben, und eine riesige weiße Zahl zählt von 0 auf 50 hoch, danach springt ein Balken auf Länge 600. Fünf kleine Münzen-Icons fallen in den Balken. Leichter Parallax-Effekt der Zahlen, ruhig.",
+        "text": "5 × 10 € = 600 € im Jahr",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Harter Wipe von rechts. Ein weißes Linien-Haus-Icon links, rechts davon eine Strichfigur, die einen Rucksack mit der Zahl 1000 trägt. Von der Figur führt ein dünner Pfeil zu einem Bankgebäude-Icon aus Linien. Aus dem Bank-Icon tropfen kleine weiße Münzen, die zu einem wachsenden Balken stapeln. Eine große weiße Zahl zählt langsam von 0 bis 120 hoch, daneben das Prozentzeichen mit zwölf in dünner Schrift. Der Rucksack wird sichtbar schwerer, die Figur beugt sich leicht. Langsamer Zoom auf die zählende Zahl. Kleine weiße Pulsringe gehen von der Zahl aus.",
+        "text": "1000 € Dispo, 12 % = 120 €",
+        "weight": 4,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Wipe nach unten. Eine Strichfigur steht links vor einem großen Linien-Icon einer Waschmaschine (Trommel, Tür, Knöpfe), aus der dünne Rauchlinien aufsteigen und die ein Kreuz-Symbol bekommt. Rechts davon ein leeres Sparschwein-Icon, dessen Linien-Münzschlitz offen steht und in das keine Münze fällt. Eine riesige weiße Zahl 500 erscheint oben und ein dünner Balken darunter, der leer bleibt. Dann baut sich ein zweiter Balken in drei Segmenten auf, beschriftet nur mit drei kleinen Strichen für drei Monate. Kamera schwenkt langsam von der Maschine zum Sparschwein. Staubpartikel schweben.",
+        "text": "Kein Puffer = Kredit",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Alles fährt in Zeitlupe leicht heraus, dann dunkelt die Szene zu reinem Schwarz ab. Eine einzelne dünne weiße Linie läuft quer über den Bildschirm und bricht in der Mitte ab. Dort erscheint ein großes Augen-Icon aus Linien, das geschlossen ist. Langsamer Push-in auf das Auge, ein Herzschlag-Puls lässt den Umriss leicht atmen. Drumherum blinken kurz schwache weiße Zahlenfragmente auf, die wieder verschwinden, bevor man sie lesen kann. Die Spannung baut sich durch immer langsamere Bewegungen auf. Nur Weiß auf Schwarz, keine Grautöne.",
+        "text": "Und jetzt der Dreh",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Harter Wipe. Das Augen-Icon öffnet sich ruckartig, eine große weiße Strichfigur steht mit dem Rücken zum Betrachter und hält die Hand vor die Augen, Arm und Schulter deutlich sichtbar. Vor ihr hängt ein großer Kontoauszug als Linien-Rechteck mit unleserlichen Strichzeilen. Die Figur dreht den Kopf weg. Riesiges weißes Wort aus Linien: kein Wort, nur ein durchgestrichenes Augen-Symbol, das über der Szene groß aufzoomt. Kamera schiebt dramatisch auf das durchgestrichene Auge. Die drei früheren Symbole (Abo, Dispo, Waschmaschine) erscheinen klein im Hintergrund und verstecken sich hinter dem Kontoauszug.",
+        "text": "Falle 4: Wegschauen",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Wipe von links. Ein großes Fragezeichen aus dünnen Linien in der Mitte, darum kreisen kleine Münzen-Icons, die immer wieder wegfliegen und im Dunkel verschwinden. Eine Strichfigur steht ratlos daneben, beide Arme vollständig gezeichnet, Schultern gehoben. Aus dem Kontoauszug-Rechteck oben ziehen sich Pfeile zu den Münzen, die ins Leere zeigen. Langsamer Parallax: Münzen im Vordergrund bewegen sich schneller als die Figur. Ein kleiner Balken unten schrumpft von voll auf leer, ruhig, ohne Hektik. Am Ende bleibt nur das Fragezeichen stehen und pulsiert zweimal.",
+        "text": "Wohin floss dein Geld?",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Harter Wipe nach oben. Eine große Uhr aus Linien füllt die Mitte, der Zeiger läuft schnell von 0 bis 10 Minuten, ein weißer Kreisbogen baut sich dabei auf. Danach ein Kalender-Icon, in dem ein Tag mit einem Häkchen markiert wird. Aus dem Kalender klappt ein Kontoauszug auf, drei Zeilen leuchten nacheinander auf: ein Abo-Symbol, ein Prozentzeichen, ein Mini-Balken. Eine Strichfigur mit Lupe in der Hand, Hand und Arm komplett gezeichnet, geht über den Auszug. Riesige weiße Zahl 10 steht oben. Ruhige Kamerafahrt von der Uhr zur Lupe.",
+        "text": "10 Minuten im Monat",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Wipe von rechts. Die drei Symbole Abo, Dispo-Prozent und Puffer-Balken stehen nebeneinander, jeweils unter einer weißen Lupe, die sie nacheinander aufleuchten lässt. Darunter baut sich ein Balken aus drei Segmenten auf, der sich langsam füllt, bis er breit ist. Eine ruhige Strichfigur steht darunter, aufrecht, Hände in den Hüften, selbstsicher. Kamera zieht langsam zurück und zeigt die ganze Komposition. Kleine weiße Funken steigen auf. Alles strikt weiß, keine Grautöne.",
+        "text": "Sichtbar = veränderbar",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Harter Wipe. Auf reinem Schwarz steht ein riesiges weißes Zitat in dünner Konturschrift, Zeile für Zeile erscheinend, jede Zeile gleitet von unten ein. Unter dem Zitat eine dünne weiße Linie, die sich von links nach rechts zieht. Darunter ein kleiner Linien-Taschenrechner. Sehr langsamer Push-in auf den Text, ein leichter Atemeffekt lässt die Linien pulsieren. Am Ende fahren die Buchstaben leicht auseinander und ordnen sich wieder, ruhig und selbstsicher.",
+        "text": "Was du nicht zählst, zählt gegen dich.",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Wipe von links. Eine Strichfigur steht vor einem großen Fragezeichen und hält einen Kontoauszug in der Hand, Arm und Hand komplett. Neben ihr ein Linien-Icon eines Kreises mit einem Pfeil, der langsam im Kreis läuft. Unten eine kleine Zeile in dünner Schrift, getrennt von der Szene: Beispielrechnungen, keine Anlageberatung. Langsame Kamerafahrt zurück, die Figur wird kleiner, das Fragezeichen größer. Feine weiße Partikel steigen auf, ein ruhiger Puls im Fragezeichen.",
+        "text": "Wann hast du zuletzt hingeschaut?",
+        "weight": 4,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Vier Geldfallen halten dich arm, und die gefährlichste davon hast du wahrscheinlich noch nie gesehen. Ich zeige sie dir der Reihe nach. Die vierte kostet am meisten, und sie steht in keiner Rechnung. Falle eins: vergessene Abos. Beispielrechnung: fünf Abos, je zehn Euro im Monat. Das sind fünfzig Euro im Monat. Und sechshundert Euro im Jahr, für Dinge, die du kaum noch nutzt. Falle zwei: teure Schulden. Beispielrechnung: tausend Euro im Dispo bei zwölf Prozent Zinsen. Das sind hundertzwanzig Euro im Jahr, nur fürs Leihen. Dieses Geld arbeitet nicht für dich, sondern gegen dich. Falle drei: kein Puffer. Ohne Rücklage wird jede Reparatur zum Kredit. Geht die Waschmaschine kaputt, vielleicht fünfhundert Euro, zahlst du plötzlich Zinsen auf etwas, das gestern noch funktioniert hat. Oft heißt es, drei Monatsausgaben seien ein guter Anfang. Und jetzt der Dreh: Die vierte Falle ist keine Zahl. Es ist das Wegschauen. Die meisten können nicht sagen, wohin ihr Geld letzten Monat geflossen ist. Nicht aus Dummheit, sondern aus Unbehagen. Dabei reichen zehn Minuten im Monat. Du findest die Abos, siehst die Zinsen und weißt, wie dünn dein Puffer ist. Merk dir: Was du nicht zählst, zählt gegen dich. Das ist keine Anlageberatung, nur ein Blick auf Gewohnheiten. Wann hast du zuletzt wirklich auf deine Kontoauszüge geschaut?",
+    "created": "2026-12-23T22:42:55+00:00",
+    "updated": "2026-12-23T22:44:43+00:00",
+    "outro": "Morgen: Was aus hundert Euro im Monat wird. Folg mir dafür.",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_8b01fa31fa",
+    "project": "p_kopfhoch01",
+    "title": "Warum offene Aufgaben dich nachts wachhalten",
+    "status": "approved",
+    "invented": true,
+    "hook": "Warum denkst du ausgerechnet im Bett an alles, was du noch erledigen musst?",
+    "scenes": [
+      {
+        "visual": "Full-screen watercolor wash on textured cream paper (#FFF6EC), peach (#FFB38A) and sage (#9DBFA5) blooms bleeding into each other. In the middle, a loosely inked round bedroom window with a soft crescent moon. In the foreground a simple person-shaped silhouette, drawn with loose ink outline, lies in bed under a sage blanket, eyes open. Above the head, small peach thought bubbles pop up one after another, each holding a tiny ink doodle: a shopping bag, an envelope, a calendar. They pulse gently and drift upward. Camera slowly pushes in toward the bubbles over about four seconds. Soft paint splashes shimmer in the corners, dust-like particles float slowly. At the end the bubbles wobble slightly, as if restless.",
+        "text": "Warum denkst du im Bett daran?",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Watercolor wash, cream background with a sage bloom spreading from the bottom. A large round open-topped basket of loose ink outline sits in the centre. One by one, small peach paper notes with scribbled ink lines float down and land in the basket, but each note sticks out with a little glowing peach halo that pulses. The basket slowly fills and starts to overflow. Camera tilts gently down, then slowly pulls back to show the full pile. Light peach splashes bloom behind it with each new note. Tiny sage leaves drift past in the foreground. The mood stays calm but a little crowded.",
+        "text": "Die Antwort kommt gleich",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Soft watercolor scene: on the left a simple loose-ink character silhouette in peach wash stands at a round table. On the table lies a half-finished puzzle drawn as a circle with a missing sage piece, glowing softly. Next to it lies a complete puzzle, faded and grey-cream, almost transparent. A thin ink arrow swings slowly from the glowing unfinished puzzle to the character's head, where a small peach spark pulses. Camera slowly pans from the faded puzzle to the glowing one and pushes in on the missing piece. Paint blooms expand slowly in the background, tiny sparkles float upward.",
+        "text": "Zeigarnik-Effekt",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Cream paper wash with a large, soft peach sun disc rising slowly from the lower edge, bleeding into sage-green hills. Across the sky, a loose-ink rope forms a gentle wave. Hanging on it like laundry, little sage tags each show a tiny doodle: a phone, a mail, a plant. The tags sway in a quiet breeze, left and right. Slowly, one tag after another turns brighter, one every second. Camera does a slow parallax drift, with the hills moving slightly faster than the sun. Soft clouds of watercolour pigment bloom around the tags. Studies suggest the brain keeps such open tasks in the foreground.",
+        "text": "Offenes bleibt im Vordergrund",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Watercolor wash, peach to cream gradient. A large open notebook drawn with loose ink outline fills the vertical frame, seen slightly from above. A whole hand with five fingers, thumb, palm and wrist, part of an arm in a sage sleeve, enters from the right and holds a round-bodied pen. The pen writes a flowing line of peach scribbles, then a sage check box appears beside it. Camera pushes in slowly onto the page. Small watercolour blossoms bloom next to each written line, particles float gently. After writing, the page glows softly for a moment.",
+        "text": "Schritt 1: Aufschreiben",
+        "weight": 4,
+        "sfx": "typing"
+      },
+      {
+        "visual": "Cream background with sage bloom. The notebook page from before stays in the centre, now showing three rounded rows. Next to each row a small peach clock circle appears and its hand sweeps slowly around, then a sage tick pops into place. A loose-ink curved arrow links the first row with a small sun icon labelled by shape only, a plain peach disc. The rows slide slightly, ordering themselves into a neat list from top to bottom with soft easing. Camera drifts slowly upward along the list. Paint droplets splash softly at each tick, subtle pulses keep it alive.",
+        "text": "Schritt 2: Wann? Plane es",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Soft watercolor scene, the basket from earlier returns, now smaller. The glowing halo notes gently fly from the basket into the notebook, one after another, and their halos fade from bright peach to calm cream. The basket empties and a sage plant sprouts from its bottom, growing two leaves, then four. Camera slowly pulls back from the notebook to show the whole calm scene. Light sage blooms spread across the paper, tiny glowing pollen floats upward, and the whole image slowly relaxes in brightness over a few seconds.",
+        "text": "Schritt 3: Loslassen",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Warm watercolor wash, the sun now half up behind sage hills. A large peach circle at the centre sits as a breathing guide, loose ink outline. In the circle, a counter shows the numbers one, two, three, four in simple ink digits, changing every second. The circle grows slowly while the counter rises, then shrinks gently while the counter falls. Gentle sage rings ripple outward with every breath. Camera holds nearly still with a very slow push-in. Watercolor blooms in the corners pulse in the rhythm of breathing, tiny floating specks drift.",
+        "text": "Mini-Übung: Atme mit",
+        "weight": 5,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Cream paper wash. The notebook lies closed in the centre, a soft sage ribbon around it, glowing slightly. Suddenly a large peach sun disc blooms right behind it, bright, and a flood of loose peach and sage watercolor splashes spreads outward across the whole frame. Surprising twist: the closed notebook lifts gently and floats upward while a tiny ink-outlined thought bubble above it shows a small smiling cloud. Camera zooms dramatically in on the ribbon, then pulls back with a bloom. Pigment particles shimmer.",
+        "text": "Schon ein Plan beruhigt",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Watercolor wash of a calm night room: dark-cream background with peach and sage glow. The person-shaped silhouette lies in bed again, but this time eyes closed, calmly. A plant on the nightstand grows slowly, unfolding sage leaves, and a small peach moon glows through the round window. The thought bubbles above the head dissolve gently into soft peach mist, one by one, floating away. Camera slowly pulls back and drifts upward. Soft particles and slow breathing pulses of the blanket keep it alive. The scene fades with a gentle bloom at the end.",
+        "text": "Ruhe für den Kopf",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Final scene: full-frame sunrise in watercolor. A large peach sun rises behind sage hills on cream textured paper, rays as loose wet brush strokes. In the foreground a small sage sprout grows into a flower with three peach petals, one petal opening per second. Ink outline loose around everything. Camera pushes in slowly. Pigment blooms and paint splashes spread softly in the sky, floating pollen drifts. Calm and warm mood, then everything softly blends to cream for the transition to the outro.",
+        "text": "Wofür bist du dankbar?",
+        "weight": 3,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Warum denkst du ausgerechnet im Bett an alles, was du noch erledigen musst? Das ist kein Zufall, und gleich zeige ich dir einen winzigen Trick, der helfen kann. Erst mal: Stell dir deinen Kopf wie einen Korb vor. Jede Aufgabe, die du nicht zu Ende bringst, bleibt darin liegen und leuchtet ein bisschen. Die Psychologin Bluma Zeigarnik hat schon vor fast hundert Jahren beobachtet, dass wir unerledigte Dinge besser im Gedächtnis behalten als erledigte. Das nennt man Zeigarnik-Effekt. Studien deuten darauf hin, dass offene Aufgaben unsere Gedanken immer wieder anstupsen, gerade wenn es ruhig wird. Hier sind drei kleine Tipps. Erstens: Schreib auf, was dich beschäftigt. Einfach alles, ungeordnet, auf Papier. Zweitens: Setz neben jede Aufgabe ein Wann. Morgen früh, Freitag, nach dem Mittagessen. Ein konkreter Zeitpunkt ist wie ein kleines Versprechen an dich selbst. Drittens: Lass los. Klapp das Heft zu und sag dir: Das ist gut aufgehoben. Und jetzt probier es gleich mit. Atme vier Sekunden ein, während der Kreis wächst. Und vier Sekunden aus, während er kleiner wird. Noch einmal. Und jetzt kommt das Überraschende: Forschende berichten, dass oft schon ein Plan reicht, damit sich offene Aufgaben weniger aufdringlich anfühlen. Du musst sie gar nicht erledigen, nur sortieren. Dein Kopf darf sich dann ein bisschen ausruhen. Probier es heute Abend aus. Und sag mir: Wofür bist du heute dankbar?",
+    "created": "2026-12-23T22:42:55+00:00",
+    "updated": "2026-12-23T22:45:14+00:00",
+    "outro": "Folg mir, morgen zeige ich, wie du Grübeln stoppst.",
+    "auto": true,
+    "autoflow": true
   }
 ]
