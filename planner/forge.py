@@ -92,6 +92,7 @@ Rules:
 - NEVER mention in any on-screen text, voiceover or outro that the video, story, images or voice are AI-generated, made by AI, fictional or invented, and never add a disclaimer or label of any kind. Tell stories as stories, without a disclaimer.
 - End with a question to the viewer. Do not put the follow call into the voiceover: it goes into "outro".
 - "outro" = ONE short spoken closing line (max 12 words, {LANG}) that invites the viewer to follow to see more, specific to this video's topic and NOT the generic words "follow for more" (e.g. teasing the next video). It is spoken after a visual transition. The outro must tease exactly the topic you put into "next_topic".
+- SERIES: if the project tells stories in parts and this script is a Part 1 (title ends with "Teil 1" / "Part 1"), it ends on an open cliffhanger, and "next_topic" MUST be exactly the same story's Part 2: the same title with "Teil 2" / "Part 2" instead. If the prompt gives "Previous part", this script is that story's Part 2: continue exactly where Part 1 stopped (same characters, names, place, mood, visual look and colours; do not retell Part 1 except one short recap sentence), answer every question Part 1 left open with a payoff, and make "next_topic" a brand new story's Part 1.
 - "next_topic" = the concrete idea of the NEXT video of this project (one short sentence, {LANG}, same niche, not a repeat of existing ideas). It is saved and will really be produced next, so the tease in the outro is a promise.
 - No invented facts or numbers. If the topic needs current facts you cannot know, keep it general or ask.
 - Ad mode: tell a short story, mention the product naturally in context, build up to presenting the product at the end.
@@ -115,6 +116,10 @@ def build_prompt(project, item, chat, titles=()):
         "Idea: none given. Invent ONE fresh, specific idea that fits the niche, style and product. Do not ask a question, "
         "make reasonable assumptions and write the script.",
     ]
+    prev = item.get("prev")
+    if prev:
+        lines += ["", "Previous part (this script is its direct continuation, Part 2 of the same story):",
+                  json.dumps(prev, ensure_ascii=False)]
     if not item.get("title") and titles:
         lines += ["", "Ideas that already exist (do NOT repeat or closely resemble them): " + " | ".join(titles[-40:])]
     if item.get("hook") or item.get("scenes") or item.get("voiceover"):
@@ -292,9 +297,16 @@ def main():
     #     höchstens so viele wie Zeit-Slots geplant sind, immer nur eine pro Lauf und Project (strikt nacheinander)
     inflight = {t[0]["id"] for t in todo}
     for p in projects.values():
-        if not (p.get("bot_on") and p.get("times") and p.get("prefill")) or any(i["project"] == p["id"] for i, _ in todo):
-            continue   # nur wenn "Videos vorproduzieren" ausdrücklich an ist: sonst ein Klick = ein Video
+        if not (p.get("bot_on") and p.get("times")) or any(i["project"] == p["id"] for i, _ in todo):
+            continue
         mine = [q for q in queue if q.get("project") == p["id"]]
+        busy = any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine)
+        part2 = next((q for q in mine if q.get("series") and q.get("status") == "idea" and not q.get("hold") and q["id"] not in taken | inflight), None)
+        if part2 and not busy:   # Teil 2 einer Serie wird immer direkt nach Teil 1 geschrieben (strikt nacheinander), auch ohne "vorproduzieren"
+            taken.add(part2["id"]); part2["prewrite"] = True; todo.append((part2, None))
+            continue
+        if not p.get("prefill"):
+            continue   # sonst nur mit ausdrücklich eingeschaltetem "Videos vorproduzieren": ein Klick = ein Video
         target = min(STOCK_MAX, len(p["times"]))   # mindestens ein Tag vorproduziert (= Zahl der Zeit-Slots), nie mehr als STOCK_MAX
         if stock(p["id"], queue) >= target or any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine):
             continue   # genug auf Vorrat, oder es wird gerade noch gerendert (strikt nacheinander)
@@ -377,6 +389,10 @@ def main():
             item["teaser_done"] = True
             tq = {"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
                   "teaser": True, "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()}
+            if re.search(r"(teil|part)\s*1\s*$", item["title"].strip(), re.I) and re.search(r"(teil|part)\s*2", nt, re.I):
+                tq["series"] = True   # Teil 2 derselben Story: kennt Teil 1 und wird direkt danach geschrieben
+                tq["prev"] = {"title": item["title"], "hook": item["hook"], "voiceover": item["voiceover"], "outro": item.get("outro", ""),
+                              "scenes": [{"visual": sc["visual"], "text": sc["text"]} for sc in item["scenes"]]}
             queue.append(tq); touched.add(tq["id"])
             titles.append(nt)
         chat.append({"role": "ai", "text": data["reply"].strip() or "Script ist fertig und liegt im Review.", "at": now()})
