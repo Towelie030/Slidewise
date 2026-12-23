@@ -47,7 +47,7 @@
   },
   "S3": {
     "name": "",
-    "enabled": true,
+    "enabled": false,
     "post_times": [],
     "rotation": true,
     "is_aigc": false,
