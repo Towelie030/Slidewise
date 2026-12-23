@@ -1297,5 +1297,81 @@
     "voiceover": "",
     "created": "2026-12-23T03:12:00+00:00",
     "updated": "2026-12-23T03:12:00+00:00"
+  },
+  {
+    "id": "q_5b1bc3c055",
+    "project": "p_reichkopf01",
+    "title": "Mehr Gehalt, trotzdem pleite? Lifestyle-Inflation",
+    "status": "approved",
+    "invented": true,
+    "hook": "Du verdienst mehr – und trotzdem bleibt nichts übrig.",
+    "scenes": [
+      {
+        "visual": "Pure black full-screen frame. In the centre a huge white number 3000 counts up quickly from 2500, thin white outline digits, slight glow pulse at the end. Below it a thin white horizontal line draws itself from left to right. Then a wipe from the right replaces the number with an open empty wallet line icon in the lower third; a few white dust particles drift out of it. Slow push-in on the wallet over the last second. Strictly white on #000000, no grey, no colour. Vertical 9:16 composition, number in the upper middle, wallet in the lower middle, tiny white dots floating slowly upward in the background for constant life.",
+        "text": "Mehr Gehalt. Nichts übrig.",
+        "weight": 3
+      },
+      {
+        "visual": "Black screen. A simple white stick figure with a round head, torso, two arms and two legs stands in the centre, shoulders slumped, one complete hand with five fingers scratching its head. Above its head a large thin-line question mark draws itself stroke by stroke. To the left a small line icon of a calendar flips pages quickly, to the right a coin icon rolls out of frame and disappears. Camera slowly pushes in on the figure while the question mark pulses softly. At the end a hard wipe from the left clears the frame. White lines only on pure black, thin strokes, no fills of grey.",
+        "text": "Warum? Gleich wird's klar.",
+        "weight": 3
+      },
+      {
+        "visual": "Pure black background. Lesson one starts: a huge white numeral 1 sits at the top left, outlined. In the centre two vertical white outlined bars stand side by side on a thin baseline. The left bar is tall and labelled by a counter that reads 2500 and stays. The right bar grows upward from the baseline like a filling outline until it is taller, while a counter above it counts from 2500 up to 3000. A small white up-arrow between them pulses. Slow upward camera tilt follows the growth. A thin line frame near the bottom holds the words for a Beispielrechnung label that fades in. Only white on black.",
+        "text": "Lektion 1: Beispielrechnung",
+        "weight": 4
+      },
+      {
+        "visual": "Black frame, the white bar from before fills the centre, now drawn as a tall outlined rectangle labelled 3000 at the top. From the bottom, a white hatched fill rises inside it, representing expenses, accompanied by small white line icons popping in one after another at its side: a house, a streaming play button, a fork and knife. The hatched fill climbs until it nearly reaches the top, counter running up to 2950. Only a tiny thin white sliver stays empty at the top, and a huge counter shows 50 inside a pulsing circle outline. Slow push-in on the sliver at the end, a thin white arrow points to it. Pure white on black.",
+        "text": "2950 raus. 50 übrig.",
+        "weight": 4
+      },
+      {
+        "visual": "Black background, split into left and right halves by a thin white vertical line that draws from top to bottom. On the left stands a white stick figure with a small crown-like tie icon, a full body with head, arms with hands and legs, labelled by a name tag line icon. On the right stands a second stick figure of the same build, slightly smaller. Above the left figure a tall outlined bar rises with a counter up to 4000. Above the right figure a shorter bar rises with a counter up to 2500. Both figures stand calmly, one small idle sway. Slow camera drift downward. White lines on pure black only.",
+        "text": "Lektion 2: Beispielrechnung",
+        "weight": 4
+      },
+      {
+        "visual": "Black screen, same split layout. Inside each bar a white hatched fill rises for expenses: on the left it almost fills the whole 4000 bar up to 3900, on the right it fills the 2500 bar up to 2000. The empty remaining gaps are shown as thin white open outlines: a tiny gap on the left with a counter reading 100, a clearly larger gap on the right with a counter reading 500. Then the right gap lifts out as a block and drops five small coin stacks line icons next to the left gap, which holds one coin. A big white multiplier x5 pops in at the centre with a pulse. A hard wipe ends the scene. Pure white on black.",
+        "text": "Ben spart fünfmal so viel",
+        "weight": 4
+      },
+      {
+        "visual": "Black frame. A huge outlined numeral 3 at the top left. In the centre a white outlined bar labelled by a counter reading 500 represents a raise. A thin white vertical line draws down its middle and splits the bar into two equal halves. The right half slides along a thin white line pipe, drawn as two parallel lines, into a line-art safe with a round dial in the lower right, the dial turning one full turn. A small calendar icon with a repeating circular arrow appears next to the pipe to show a monthly standing order. The left half stays in place. Camera slowly follows the sliding half. Only white on black, no grey.",
+        "text": "Lektion 3: Beispielrechnung",
+        "weight": 4
+      },
+      {
+        "visual": "Black screen. Twelve small outlined squares, a row of calendar months, appear in a grid of three columns and four rows in the centre, one after another every half second. As each square appears, a small white coin icon drops into the safe drawn below the grid, the safe line icon slightly bouncing each time. Above everything a giant white counter counts up in steps from 250 to 3000, steady and calm. When it reaches 3000 the grid wipes away to the left and the safe stays for a moment with a soft pulse ring of thin white circles expanding outwards. Slow push-in on the counter. Pure white on black.",
+        "text": "250 mal zwölf = 3000",
+        "weight": 3
+      },
+      {
+        "visual": "Black background. A large white line-drawn head silhouette in profile fills the middle, a brain outline inside it. In front of the face a stick-and-carrot setup: a thin line arm of a fishing-rod style stick extends from the head's forehead, with a small line-art car icon dangling on a string just ahead of the face, constantly out of reach. As the scene goes on the car icon glows with thin radiating lines, then the lines fade away one by one, and the car shrinks slightly, while a new nicer car outline pops in further ahead. A big white zigzag line along the bottom shows excitement falling back to flat. Slow push-in on the head. Pure white on black.",
+        "text": "Dein Kopf gewöhnt sich",
+        "weight": 4
+      },
+      {
+        "visual": "Black screen. A thin white closed eye outline in the upper part opens slowly, and below it a white outlined bar shrinks into a small coin icon as if hidden behind a thin white curtain line. A hand attached to a full arm and a stick-figure shoulder reaches toward the coin, five fingers visible, then a thin white barrier line slides across between hand and coin, making it unreachable. The coin glows once with a soft ring. Camera does a slow pull-back to reveal the whole figure standing calmly. A hard wipe from the bottom closes the scene. White lines only on pure #000000.",
+        "text": "Unsichtbar gespart, nie vermisst",
+        "weight": 3
+      },
+      {
+        "visual": "Pure black frame with a large white quote typed in one stroke line by line, drawn as thin outline lettering centred in the vertical frame, framed by two thin horizontal white lines above and below that grow outward from the centre. Around the quote, small line icons softly float: a coin, a stack of coins, an up-arrow. Each loops slowly in place. At the end all icons fade out except one coin stack, which pulses once. Slow push-in on the quote. Strictly white on black, calm and confident motion, no grey, no colour.",
+        "text": "Was du nicht siehst, gibst du nicht aus.",
+        "weight": 3
+      },
+      {
+        "visual": "Black screen. A single white stick figure with full body, head, two arms with hands and legs, stands in the lower third looking up toward a large thin-line question mark that draws itself above it, with a small white raised-hand gesture from the figure. Beneath the figure a thin white line draws a ground. Small white dots form a ring slowly rotating around the question mark. In the bottom area a thin line frame fades in around a short note field reading as a hint for the viewer that all numbers are example calculations and not financial advice. Slow push-in on the figure. Pure white on black, no colour.",
+        "text": "Nur Rechenbeispiele. Keine Anlageberatung.",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Du verdienst mehr als vor drei Jahren. Und trotzdem ist am Monatsende nichts übrig. Warum? Das zeige ich dir gleich – und am Ende kommt ein Dreh, den kaum jemand kennt. Erste Lektion: Ausgaben wachsen leise mit. Beispielrechnung: Dein Gehalt steigt von zweitausendfünfhundert auf dreitausend Euro. Du gönnst dir mehr – größere Wohnung, neues Abo, öfter essen gehen. Plötzlich gibst du zweitausendneunhundertfünfzig aus. Übrig bleiben fünfzig Euro. Das nennt man Lifestyle-Inflation. Zweite Lektion: Nicht das Einkommen zählt, sondern das, was bleibt. Beispielrechnung: Anna verdient viertausend und gibt dreitausendneunhundert aus. Ben verdient zweitausendfünfhundert und gibt zweitausend aus. Anna spart hundert Euro, Ben fünfhundert. Der kleinere Lohn gewinnt – mit dem fünffachen Betrag. Dritte Lektion: Entscheide vor der Erhöhung. Beispielrechnung: Bei fünfhundert Euro mehr gehen zweihundertfünfzig sofort per Dauerauftrag weg, bevor du sie überhaupt siehst. Das sind in einem Jahr dreitausend Euro. Du vermisst nichts, weil du das Mehr nie in der Hand hattest. Und jetzt der Dreh: Dein Kopf gewöhnt sich erstaunlich schnell an jeden Komfort. Das neue Auto fühlt sich normal an, der Kontostand nicht. Du jagst einem Gefühl hinterher, das ständig verschwindet. Merk dir: Was du nicht siehst, gibst du nicht aus. Alles hier sind Rechenbeispiele, keine Anlageberatung. Welche Gehaltserhöhung ist bei dir einfach versickert?",
+    "created": "2026-12-23T03:15:51+00:00",
+    "updated": "2026-12-23T03:16:49+00:00",
+    "outro": "Morgen: Was aus hundert Euro im Monat werden kann. Folg mir.",
+    "auto": true,
+    "autoflow": true
   }
 ]
