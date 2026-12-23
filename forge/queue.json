@@ -1041,7 +1041,7 @@
     "id": "q_bfc832a737",
     "project": "p_plottwist01",
     "title": "Um 3:03 Uhr klingelt es – Teil 1",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Jede Nacht um drei Uhr drei klingelt es. Niemand steht da.",
     "scenes": [
@@ -1103,15 +1103,23 @@
     ],
     "voiceover": "Jede Nacht um drei Uhr drei klingelt es bei mir – und niemand steht vor der Tür. Ich erzähle dir, warum ich nicht mehr schlafe. Und was meine Kamera gestern aufgenommen hat. Vor drei Wochen bin ich in eine Altbauwohnung gezogen. Dritter Stock, günstige Miete, draußen flackert die Neonreklame vom Kiosk. Beim Einzug stand meine Nachbarin im Flur, sah mich lange an und fragte leise: Schläfst du gut? Schon in der ersten Nacht klingelt es. Drei Uhr drei. Ich reiße die Tür auf – nichts. Nur der leere Flur und ein flackerndes Licht. Am nächsten Tag wieder. Und am übernächsten. Immer auf die Minute genau. Mein Vermieter sagt: Die Klingel ist seit Jahren abgeklemmt. Wie kann sie dann läuten? Also klebe ich eine kleine Kamera gegenüber an die Wand, direkt auf meine Tür gerichtet. Gestern Nacht, drei Uhr drei, klingelt es wieder. Am Morgen sehe ich mir die Aufnahme an. Der Flur ist leer. Niemand drückt die Klingel. Aber dann senkt sich die Türklinke. Langsam. Von innen. Von meiner Seite. Und in dem Moment vibriert mein Handy. Eine unbekannte Nummer. Nur ein Satz: Danke, dass du nie aufmachst. Mach es auch heute nicht. Der Absender heißt: Nachbarin, dritter Stock. Dabei habe ich ihr nie meine Nummer gegeben. Würdest du heute Nacht die Tür aufmachen?",
     "created": "2026-12-23T03:03:08+00:00",
-    "updated": "2026-12-23T03:49:47+00:00",
+    "updated": "2026-12-23T03:49:54+00:00",
     "outro": "Teil 2 verrät, wer um drei Uhr drei klingelt. Folg mir!",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-23T03:49:47+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-23T03:49:54+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/um-3-03-uhr-klingelt-es-teil-1_q_bfc832a737.mp4",
+    "handoff": "S1",
+    "posted": {
+      "acc": "S1",
+      "label": "S1",
+      "at": "2026-12-23T03:49:54+00:00",
+      "auto": true
     }
   },
   {
