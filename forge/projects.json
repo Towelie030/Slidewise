@@ -23,13 +23,13 @@
       "claim": true,
       "claim_text": "@techhow_"
     },
-    "updated": "2026-12-23T00:33:33.395Z",
+    "updated": "2026-12-23T00:33:48.570Z",
     "times": [
       "08:00",
       "08:00",
       "08:00"
     ],
-    "bot_on": false,
+    "bot_on": true,
     "gen_req": {
       "id": "g_mxgjfi319ebi",
       "at": "2026-12-09T19:45:21.997Z"
