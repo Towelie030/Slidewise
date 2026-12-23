@@ -34,11 +34,11 @@
   {
    "id": "el_achmed_en",
    "vid": "wDMPiTMVb5DVgOhn33JP",
-   "label": "Achmed Mag Mett",
+   "label": "sanft, ruhig, M",
    "lang": "en",
    "engine": "eleven",
    "gender": "m",
-   "note": "velvet close-up"
+   "note": "soft and calm"
   },
   {
    "id": "el_bob_en",
@@ -52,11 +52,11 @@
   {
    "id": "el_lola_en",
    "vid": "Ny7r2ffG0v2p3DYyFvhb",
-   "label": "Lola",
+   "label": "sanft, ruhig, W",
    "lang": "en",
    "engine": "eleven",
    "gender": "f",
-   "note": "immersive storytelling"
+   "note": "soft and calm"
   },
   {
    "id": "el_helmut_de",
@@ -88,11 +88,11 @@
   {
    "id": "el_achmed_de",
    "vid": "wDMPiTMVb5DVgOhn33JP",
-   "label": "Achmed Mag Mett",
+   "label": "sanft, ruhig, M",
    "lang": "de",
    "engine": "eleven",
    "gender": "m",
-   "note": "velvet close-up"
+   "note": "soft and calm"
   },
   {
    "id": "el_bob_de",
@@ -106,11 +106,29 @@
   {
    "id": "el_lola_de",
    "vid": "Ny7r2ffG0v2p3DYyFvhb",
-   "label": "Lola",
+   "label": "sanft, ruhig, W",
    "lang": "de",
    "engine": "eleven",
    "gender": "f",
-   "note": "immersive storytelling"
+   "note": "soft and calm"
+  },
+  {
+   "id": "el_narrator_en",
+   "vid": "Lx8FLpMdqPr5gyGNDtNf",
+   "label": "dunkel, Erzähler, M",
+   "lang": "en",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "dark narrator"
+  },
+  {
+   "id": "el_narrator_de",
+   "vid": "Lx8FLpMdqPr5gyGNDtNf",
+   "label": "dunkel, Erzähler, M",
+   "lang": "de",
+   "engine": "eleven",
+   "gender": "m",
+   "note": "dark narrator"
   }
  ]
 }

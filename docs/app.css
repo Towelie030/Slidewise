@@ -822,11 +822,11 @@ footer.wrap{text-align:center}
 .frow-t b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frow-t span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frow-a{display:flex;gap:6px;flex:none}
-.fprojs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.fproj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--pc)}
+.fprojs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fproj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;display:flex;flex-direction:column;gap:9px;border-top:4px solid var(--pc)}
 .fproj-h{display:flex;align-items:center;gap:12px}
 .fproj-h>div{flex:1;min-width:0;display:flex;flex-direction:column}
-.fproj-h b{font-size:16px}
+.fproj-h b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fproj-h>div span{font-size:12.5px;color:var(--muted)}
 .fproj-ic svg{width:38px;height:38px;padding:9px;border-radius:11px;color:#fff;background:var(--pc)}
 .fproj-m{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
