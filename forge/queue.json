@@ -1431,7 +1431,7 @@
     "id": "q_1d85429310",
     "project": "p_reichkopf01",
     "title": "Die 72er-Regel: Wann verdoppelt sich Geld?",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Eine einzige Zahl verrät, wann sich Geld verdoppelt.",
     "scenes": [
@@ -1510,14 +1510,22 @@
     ],
     "voiceover": "Teile die Zahl zweiundsiebzig durch einen Zinssatz – und du weißt, wann sich Geld verdoppelt. Wie das geht? Gleich. Aber am Ende dreht sich die Regel gegen dich. Das ist die Zweiundsiebziger-Regel. Lektion eins: Du nimmst zweiundsiebzig und teilst durch den Prozentsatz. Das Ergebnis sind die Jahre bis zur Verdopplung. Beispielrechnung: sechs Prozent im Jahr. Zweiundsiebzig geteilt durch sechs ergibt zwölf. Nach zwölf Jahren hat sich der Betrag verdoppelt. Lektion zwei: Es wird schneller, wenn die Zahl größer ist. Bei neun Prozent sind es acht Jahre, bei drei Prozent dagegen vierundzwanzig. Das ist reine Rechnung, kein Versprechen – Zinsen schwanken, und Erträge sind nie garantiert. Lektion drei: Zeit ist der eigentliche Hebel. Beispielrechnung: zehntausend Euro, sechs Prozent. Nach zwölf Jahren zwanzigtausend, nach vierundzwanzig Jahren vierzigtausend. Die zweite Hälfte bringt doppelt so viel dazu wie die erste. Jetzt der Twist: Die Regel funktioniert auch rückwärts. Drei Prozent Inflation bedeuten ungefähr: Nach vierundzwanzig Jahren kauft dein Geld nur noch die Hälfte. Und Schulden? Achtzehn Prozent Zinsen auf eine offene Kreditkartenschuld – zweiundsiebzig durch achtzehn, vier Jahre. Dann hat sich die Schuld verdoppelt, wenn du nichts tust. Merk dir: Zinsen arbeiten immer – die Frage ist nur, für wen. Welche Zahl in deinem Leben verdoppelt sich gerade – zu deinem Vorteil oder zu deinem Nachteil?",
     "created": "2026-12-23T04:33:38+00:00",
-    "updated": "2026-12-23T05:12:14+00:00",
+    "updated": "2026-12-23T05:12:19+00:00",
     "outro": "Morgen: vier Geldfallen, die dich still arm halten. Folg mir!",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-23T05:12:14+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-23T05:12:19+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/die-72er-regel-wann-verdoppelt-sich-geld_q_1d85429310.mp4",
+    "handoff": "S2",
+    "posted": {
+      "acc": "S2",
+      "label": "S2",
+      "at": "2026-12-23T05:12:19+00:00",
+      "auto": true
     }
   },
   {
