@@ -133,7 +133,7 @@ def build_prompt(project, item, chat, titles=()):
         lines += ["", "Previous part (this script is its direct continuation, Part 2 of the same story):",
                   json.dumps(prev, ensure_ascii=False)]
     if not item.get("title") and titles:
-        lines += ["", "Ideas that already exist (do NOT repeat or closely resemble them): " + " | ".join(titles[-40:])]
+        lines += ["", "Topics this channel already has or has already posted (do NOT repeat or closely resemble ANY of them, not even with a different angle or title): " + " | ".join(titles)]
     if item.get("hook") or item.get("scenes") or item.get("voiceover"):
         lines += ["", "Current script (revise it according to the owner's latest message):",
                   json.dumps({k: item.get(k) for k in ("title", "hook", "scenes", "voiceover", "outro")}, ensure_ascii=False)]
@@ -367,7 +367,9 @@ def main():
 
     changed = False
     runs_changed = runs_changed_pre
-    titles = [q.get("title", "") for q in queue if q.get("title")]
+    ptitles = {}   # alle Themen pro Project (ohne Grenze); nur endgültig gelöschte dürfen wiederkehren
+    for q in queue:
+        if q.get("title"): ptitles.setdefault(q.get("project"), []).append(q["title"])
     touched = set()
     for item, mark in todo[:MAX_PER_RUN]:
         if spent.get(today, 0) >= settings["daily_limit"]:
@@ -383,7 +385,7 @@ def main():
         invented = bool(item.get("invented")) and not item.get("title")
         chat = chats.get(item["id"], []) if invented else chats.setdefault(item["id"], [])
         try:
-            data, cost = ask_claude(projects[item["project"]], item, chat, titles)
+            data, cost = ask_claude(projects[item["project"]], item, chat, ptitles.setdefault(item["project"], []))
         except Exception as e:
             print(f"{item.get('title') or 'neue Idea'}: Fehler {e}")
             status["problems"].append({"type": "error", "item": item["id"], "text": f"„{item.get('title') or 'neue Idea'}“: {e}"[:300]})
@@ -414,7 +416,7 @@ def main():
         })
         if autoflow:
             item["autoflow"] = True   # vom Bot angestoßen (Zeit-Slot, Jetzt erstellen, Folgethema): kein Approve, läuft bis zur Übergabe durch
-        titles.append(item["title"])
+        ptitles.setdefault(item["project"], []).append(item["title"])
         nt = (data.get("next_topic") or "").strip()
         if nt and not item.get("teaser_done") and pr.get("auto_next", True):   # im Outro angekündigtes Thema: wird das nächste Video
             item["teaser_done"] = True
@@ -425,7 +427,7 @@ def main():
                 tq["prev"] = {"title": item["title"], "hook": item["hook"], "voiceover": item["voiceover"], "outro": item.get("outro", ""),
                               "scenes": [{"visual": sc["visual"], "text": sc["text"]} for sc in item["scenes"]]}
             queue.append(tq); touched.add(tq["id"])
-            titles.append(nt)
+            ptitles.setdefault(item["project"], []).append(nt)
         chat.append({"role": "ai", "text": data["reply"].strip() or "Script ist fertig und liegt im Review.", "at": now()})
         print(f"{item['title']}: Script geschrieben ({cost:.3f} $)")
 
