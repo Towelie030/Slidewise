@@ -1255,14 +1255,14 @@
     ],
     "voiceover": "Drei Schläge an meiner Tür. Ich stand erstarrt da, das Herz in der Kehle. Wer ist da? Nur ein leises Schniefen. Ich ließ die Kette dran und öffnete einen Spalt. Draußen stand ein Junge, vielleicht fünfzehn, tropfnass, mit Rucksack. Er sagte nur: Du hast geantwortet. Ich machte Tee, wir setzten uns. Er heißt Jonas. Frau Brandt ist seine Oma. Sie lebt seit vier Monaten im Pflegeheim, und er hat heimlich den Zweitschlüssel behalten. Zuhause gab es Streit, er wollte nur weg. Nachts war es so still, dass er es nicht ausgehalten hat. Also klopfte er, dreimal, um zwölf nach drei, genau wie seine Oma früher. Den Umschlag und das Flüstern kamen von ihm. Er wollte nur, dass jemand zuhört. Aber warum hat meine Antwort ihn so berührt? Ich rief morgens Frau Brandt an. Sie weinte. Drei Klopfer heißen bei uns: Bist du da? Zwei heißen: Ich bin da. Das hat sie jahrelang mit dem Nachbarn vor mir gemacht. Und Jonas hat sie gesagt: Klopf, wenn du jemanden brauchst. Irgendwer antwortet immer. Und ich, ohne es zu wissen, mit zwei Klopfern, habe ihm genau das gesagt: Ich bin da. Heute Morgen kam seine Mutter und hat ihn einfach nur festgehalten. Seitdem klopft es nachts nicht mehr. Aber manchmal klopfe ich. Zweimal. Hättest du die Tür aufgemacht?",
     "created": "2026-12-23T03:12:00+00:00",
-    "updated": "2026-12-23T04:59:19+00:00",
+    "updated": "2026-12-23T05:03:28+00:00",
     "outro": "Wer saß bei der Hochzeit ungeladen am Tisch? Folg mir für die nächste Story.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "video",
-      "pct": 65,
-      "at": "2026-12-23T04:59:19+00:00"
+      "stage": "upload",
+      "pct": 94,
+      "at": "2026-12-23T05:03:28+00:00"
     }
   },
   {
