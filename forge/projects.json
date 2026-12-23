@@ -23,8 +23,12 @@
       "claim": true,
       "claim_text": "@techhow_"
     },
-    "updated": "2026-12-09T19:45:21.997Z",
-    "times": [],
+    "updated": "2026-12-23T00:33:33.395Z",
+    "times": [
+      "08:00",
+      "08:00",
+      "08:00"
+    ],
     "bot_on": false,
     "gen_req": {
       "id": "g_mxgjfi319ebi",
@@ -40,6 +44,7 @@
     "preview_req": null,
     "voice": "m",
     "voice_id": "el_achmed_de",
-    "auto_approve": false
+    "auto_approve": false,
+    "auto_next": true
   }
 ]
