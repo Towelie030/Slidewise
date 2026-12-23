@@ -2003,15 +2003,15 @@
     ],
     "voiceover": "Dein Induktionsherd wird selbst kaum heiß – und trotzdem kocht das Wasser in Minuten. Wie geht das? Das Geheimnis steckt unter der Glasplatte – und es ist nicht das, was du denkst. Gleich siehst du es. Unter der Platte liegt eine flache Kupferspule, aufgewickelt wie eine Schnecke. Keine Heizdrähte, kein Feuer. Schaltest du ein, fließt in dieser Spule Wechselstrom. Er wechselt über zwanzigtausend Mal pro Sekunde die Richtung. Dabei entsteht rund um die Spule ein unsichtbares Magnetfeld, das ständig mitwechselt. Das Feld geht einfach durchs Glas. Aber es trifft den Topfboden aus Metall. Und jetzt passiert's: Im Metall werden kleine Kreisströme erzeugt, sogenannte Wirbelströme. Der Topfboden bremst diese Ströme, wie ein enger Gang, durch den zu viele Leute wollen. Das Ergebnis: Wärme. Die Hitze entsteht also direkt im Topf, nicht in der Herdplatte. Die Platte wird nur durch den heißen Topf warm. Aber jetzt die Überraschung: Töpfe aus Glas oder reinem Aluminium bleiben meist kalt. Der Boden muss magnetisch sein. Ein einfacher Test: Hält ein Magnet am Topfboden, funktioniert der Topf auf Induktion. Nimmst du den Topf weg, erkennt der Herd das und schaltet die Leistung ab. Deshalb ist die Platte so sicher. Unsichtbares Magnetfeld, Hitze direkt im Topf – so simpel und doch fast wie Zauberei. Welches Gerät in deiner Küche soll ich als Nächstes erklären?",
     "created": "2026-12-23T22:25:58+00:00",
-    "updated": "2026-12-23T22:31:38+00:00",
+    "updated": "2026-12-23T22:38:23+00:00",
     "outro": "Folge mir, und du erfährst, wie ein Mikrowellenherd Essen von innen erhitzt.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-23T22:31:38+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-23T22:38:23+00:00"
     }
   },
   {
