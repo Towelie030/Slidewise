@@ -68,8 +68,11 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-23T22:25:31.035Z",
-    "times": [],
+    "updated": "2026-12-23T22:42:22.860Z",
+    "times": [
+      "03:00",
+      "03:00"
+    ],
     "bot_on": false,
     "gen_req": {
       "id": "g_my0pbdsrosma",
@@ -84,7 +87,8 @@
     "auto_approve": false,
     "auto_next": false,
     "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert.",
-    "music": "mystery"
+    "music": "mystery",
+    "prefill": false
   },
   {
     "id": "p_reichkopf01",
