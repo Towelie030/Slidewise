@@ -1913,5 +1913,112 @@
       "at": "2026-12-23T19:46:57+00:00",
       "auto": true
     }
+  },
+  {
+    "id": "q_b52e338fbd",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Warum dein Induktionsherd selbst kalt bleibt",
+    "status": "approved",
+    "invented": true,
+    "hook": "Dein Induktionsherd wird selbst kaum heiß – und trotzdem kocht das Wasser in Minuten. Wie geht das?",
+    "scenes": [
+      {
+        "visual": "Isometrische Ansicht (30 Grad) einer glatten schwarzen Glaskeramik-Kochplatte in einer schlichten Küchenzeile, weiche Schatten, Hintergrund ein sanfter Verlauf von Petrolblau zu Violett. Mittig steht ein silberner Topf mit Wasser. Zuerst ist alles ruhig, dann steigen im Topf winzige Bläschen auf, und das Wasser beginnt zu sprudeln. Dampfwolken als weiche geometrische Kreise steigen nach oben. Daneben ein kleines Thermometer-Symbol an der Glasplatte: Die Anzeige neben dem Topf bleibt im blauen, kühlen Bereich, während die Anzeige im Topf schnell nach oben in Orange läuft. Langsamer Push-in der Kamera auf den Topf, feine Lichtpartikel schweben im Hintergrund, der Dampf pulsiert leicht.",
+        "text": "Kalte Platte, kochendes Wasser?",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Die Kamera fährt in der isometrischen Szene langsam zurück, die Kochplatte wird halbtransparent wie Glas, der Topf bleibt stehen. Unter der Platte erscheint ein großes, leuchtendes Fragezeichen aus dünnen Linien, das sich langsam dreht und pulsiert. Dünne Beschriftungslinien zeigen auf den Raum unter dem Glas. Rundherum kreisen kleine Lichtpunkte wie Neugier. Hintergrund bleibt der weiche Verlauf in Petrolblau und Violett, mit leichter Parallaxe: Vordergrund-Elemente wandern schneller als der Hintergrund. Am Ende der Szene schiebt sich ein dunkler Schleier über das Fragezeichen, bereit für die Explosionsansicht.",
+        "text": "Das Geheimnis liegt darunter",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Explosionsansicht: Die Glasplatte hebt sich in einer weichen Bewegung nach oben ab und schwebt über dem Herd. Darunter wird eine flache Kupferspule sichtbar, spiralförmig aufgewickelt wie eine Schnecke, kupferfarbener Metallverlauf mit weichen Glanzlichtern. Eine dünne Beschriftungslinie zeigt auf die Spule. Die Spule ist die klare Hauptfigur und liegt zentral im Bild auf einer hellgrauen Trägerplatte. Daneben sind durchgestrichene Symbole für Heizdraht und Flamme zu sehen, die sich nacheinander ausblenden. Die Kamera schwenkt langsam um 15 Grad um die Spule, sanfte Schatten wandern mit. Die Spiralwindungen leuchten nacheinander von außen nach innen auf.",
+        "text": "Nur eine Kupferspule",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Nahaufnahme der Kupferspule im isometrischen Querschnitt. Ein Netzkabel kommt von rechts unten, ein kleiner Schalter wird von einer vollständig gezeichneten Hand mit Fünf Fingern, Handgelenk und Unterarm, die von unten ins Bild fährt, umgelegt. Danach laufen leuchtende gelbe Punkte entlang der Spiralwindungen, erst im Uhrzeigersinn, dann in einem schnellen Wechsel gegen den Uhrzeigersinn. Zwei kleine Pfeile am Rand zeigen den Richtungswechsel. Ein Zähler als Balken füllt sich schnell und springt immer wieder zurück, um die hohe Frequenz zu zeigen. Die Spule glüht leicht warm. Die Kamera schiebt sich langsam heran, Funken-Partikel flimmern.",
+        "text": "Strom wechselt 20.000 Mal pro Sekunde",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Über der Spule bauen sich unsichtbare Magnetfeldlinien als dünne, geschwungene blaue Bögen auf. Sie steigen aus der Mitte der Spule nach oben, krümmen sich nach außen und tauchen am Rand wieder ein, wie ein Springbrunnen aus Linien. Die Bögen pulsieren im Takt und kippen abwechselnd die Richtung, kleine Pfeile an den Linien wechseln zwischen oben und unten. Eine Beschriftung mit dünner Linie zeigt Magnetfeld. Die Spule bleibt unten im Fokus, die Glasplatte schwebt weiterhin leicht transparent darüber. Hintergrundverlauf leicht heller. Langsamer Kamerakreis, weiche Lichtkränze um die Linien.",
+        "text": "Unsichtbares Magnetfeld",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Die Glasplatte senkt sich zurück auf die Spule, dann fährt der silberne Topf von rechts ins Bild und setzt sich sanft auf. Der Querschnitt zeigt jetzt nacheinander von unten nach oben: Spule, Glasplatte, Topfboden aus Metall. Die blauen Feldlinien wandern als Punkte durch das Glas hindurch, ohne es zu verändern, und treffen auf die Unterseite des Topfbodens, wo sie kleine Lichtringe erzeugen. Ein Pfeil zeigt von der Spule zum Topf, beschriftet mit dünner Linie. Das Glas bleibt farblich kühl-blau, der Topfboden wird mit einem hellen Rand betont. Leichter Push-in auf die Kontaktzone.",
+        "text": "Das Feld geht durchs Glas",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Extremer Zoom in den Topfboden im Querschnitt. Im Metall erscheinen kleine kreisförmige Strömungen als orangefarbene Ringe aus wandernden Punkten, die wie winzige Strudel kreisen. Immer mehr Strudel entstehen, bis der ganze Querschnitt gefüllt ist. Von der Spule gehen dünne blaue Pfeile in den Topfboden und lösen jeweils einen neuen Strudel aus (Ursache, Wirkung). Dünne Beschriftungslinie weist auf einen Strudel: Wirbelströme. Die Strudel drehen sich leicht schneller. Kamera gleitet langsam seitlich, Parallaxe zwischen Strudeln und Hintergrund, weicher Glow um die Ringe.",
+        "text": "Wirbelströme im Topfboden",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Metapher im Querschnitt: Der Topfboden als enger Korridor aus grauen Metallkacheln. Viele kleine gelbe Punkte, die Elektronen, drängen sich hindurch, rempeln gegen die Wände und bremsen. An jedem Rempler blitzt ein kleines orangefarbenes Funkenkreuz auf. Die Kacheln im Korridor färben sich nach und nach von Silber über Gelb zu Orange. Ein Thermometer-Balken am Rand steigt parallel. Ein Pfeil von den gebremsten Punkten zur Wärme trägt die Beschriftung Reibung wird Wärme. Die Kamera zoomt dramatisch auf eine Engstelle, in der besonders viele Punkte gleichzeitig stoßen, dann zieht sie wieder auf.",
+        "text": "Reibung wird Wärme",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Seitlicher Querschnitt des gesamten Aufbaus nebeneinander dargestellt: Links glüht der Topf kräftig orange, im Inneren sprudelt das Wasser. Rechts darunter bleibt die Glasplatte kühl-blau, nur direkt unter dem Topf zeigt ein zarter, heller Streifen etwas Restwärme, die vom Topf zurückstrahlt. Ein dicker Pfeil weist vom Topfboden nach oben zum Wasser, ein dünnerer, blasserer Pfeil vom Topf zur Platte hinunter. Beschriftungslinien: Hitze entsteht im Topf, Platte nur Restwärme. Hitzeflimmern als wellige Linien über dem Topf, kleine Dampfkugeln. Langsame Kamerafahrt von links nach rechts über den Aufbau.",
+        "text": "Hitze entsteht im Topf",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Dramatischer Stimmungswechsel: Der Hintergrundverlauf kippt kurz von Petrolblau zu einem tiefen Violett. Drei Töpfe stehen in einer Reihe auf der Kochplatte, jeweils mit eigenem Symbol: ein gläserner Topf, ein Aluminiumtopf und ein Stahltopf. Das Magnetfeld aus Spulen darunter trifft alle drei. Beim Stahltopf fließen Strudel und er wird orange. Beim Glas- und Aluminiumtopf prallen die blauen Linien fast wirkungslos ab, kleine graue Wölkchen steigen auf und die Töpfe bleiben blau und kalt. Über den kalten Töpfen erscheinen kleine X-Zeichen. Schneller Push-in, Rüttel-Effekt beim Reveal, Lichtpartikel gehen in alle Richtungen.",
+        "text": "Nicht jeder Topf funktioniert!",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Ein vollständig gezeichneter Arm mit Hand, fünf Fingern, Daumen und Handgelenk führt einen kleinen Hufeisenmagnet von oben an einen Topfboden. Der Magnet schnappt mit einer kurzen Federbewegung an den Stahltopf, ein grüner Haken erscheint und der Topf bekommt einen sanften grünen Glow. Beim zweiten Topf aus Glas fällt der Magnet ab, es erscheint ein rotes Kreuz. Dünne Beschriftungslinie am Magneten: Magnettest. Isometrische Küchenarbeitsplatte, leichter Schwenk, Hintergrund zurück in warmem Petrol. Kleine Sterne umschwirren den Haken.",
+        "text": "Magnet haftet = Topf passt",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Schnitt auf den Aufbau aus Spule, Glasplatte und Topf. Eine Hand mit fünf Fingern, Handgelenk und Unterarm hebt den Topf aus dem Bild nach oben. Sofort verschwinden die Strudel im Metall, die blauen Feldlinien über der Spule flackern, schrumpfen und erlöschen. Ein kleines Sensorsymbol an der Spule blinkt rot, dann geht die Anzeige auf Aus. Die Spule wird von Kupfer glühend zu mattem Grau. Ein Pfeil führt von Topf weg zu Spule aus, beschriftet mit Kein Topf – Leistung aus. Die Kamera gleitet ruhig zurück, Schatten werden weicher, Ruhe kehrt ein.",
+        "text": "Topf weg, Leistung aus",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Finale Totale in isometrischer Ansicht: Die komplette Küche mit Induktionsherd im Zentrum, der Topf dampft. Die Explosionsansicht fährt rückwärts zusammen: Glasplatte, Spule und Topf rasten nacheinander mit weichen Bewegungen ineinander. Über dem Herd schweben in einer Reihe die Symbole für Spule, Magnetfeld, Wirbelstrom und Wärme, verbunden durch einen leuchtenden Pfeil. Hintergrund gleitet in einen warmen Verlauf von Violett zu Orange. Am Ende erscheint ein großes, freundliches Fragezeichen aus Linien über dem Herd, das sanft pulsiert. Langsamer Pull-back, goldene Partikel steigen auf.",
+        "text": "Welches Gerät als Nächstes?",
+        "weight": 3,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Dein Induktionsherd wird selbst kaum heiß – und trotzdem kocht das Wasser in Minuten. Wie geht das? Das Geheimnis steckt unter der Glasplatte – und es ist nicht das, was du denkst. Gleich siehst du es. Unter der Platte liegt eine flache Kupferspule, aufgewickelt wie eine Schnecke. Keine Heizdrähte, kein Feuer. Schaltest du ein, fließt in dieser Spule Wechselstrom. Er wechselt über zwanzigtausend Mal pro Sekunde die Richtung. Dabei entsteht rund um die Spule ein unsichtbares Magnetfeld, das ständig mitwechselt. Das Feld geht einfach durchs Glas. Aber es trifft den Topfboden aus Metall. Und jetzt passiert's: Im Metall werden kleine Kreisströme erzeugt, sogenannte Wirbelströme. Der Topfboden bremst diese Ströme, wie ein enger Gang, durch den zu viele Leute wollen. Das Ergebnis: Wärme. Die Hitze entsteht also direkt im Topf, nicht in der Herdplatte. Die Platte wird nur durch den heißen Topf warm. Aber jetzt die Überraschung: Töpfe aus Glas oder reinem Aluminium bleiben meist kalt. Der Boden muss magnetisch sein. Ein einfacher Test: Hält ein Magnet am Topfboden, funktioniert der Topf auf Induktion. Nimmst du den Topf weg, erkennt der Herd das und schaltet die Leistung ab. Deshalb ist die Platte so sicher. Unsichtbares Magnetfeld, Hitze direkt im Topf – so simpel und doch fast wie Zauberei. Welches Gerät in deiner Küche soll ich als Nächstes erklären?",
+    "created": "2026-12-23T22:25:58+00:00",
+    "updated": "2026-12-23T22:26:58+00:00",
+    "outro": "Folge mir, und du erfährst, wie ein Mikrowellenherd Essen von innen erhitzt.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_cb96261613",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie ein Mikrowellenherd dein Essen von innen erhitzt",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-23T22:26:58+00:00",
+    "updated": "2026-12-23T22:26:58+00:00"
   }
 ]
