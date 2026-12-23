@@ -1333,21 +1333,21 @@
     ],
     "voiceover": "Du verdienst mehr als vor drei Jahren. Und trotzdem ist am Monatsende nichts übrig. Warum? Das zeige ich dir gleich – und am Ende kommt ein Dreh, den kaum jemand kennt. Erste Lektion: Ausgaben wachsen leise mit. Beispielrechnung: Dein Gehalt steigt von zweitausendfünfhundert auf dreitausend Euro. Du gönnst dir mehr – größere Wohnung, neues Abo, öfter essen gehen. Plötzlich gibst du zweitausendneunhundertfünfzig aus. Übrig bleiben fünfzig Euro. Das nennt man Lifestyle-Inflation. Zweite Lektion: Nicht das Einkommen zählt, sondern das, was bleibt. Beispielrechnung: Anna verdient viertausend und gibt dreitausendneunhundert aus. Ben verdient zweitausendfünfhundert und gibt zweitausend aus. Anna spart hundert Euro, Ben fünfhundert. Der kleinere Lohn gewinnt – mit dem fünffachen Betrag. Dritte Lektion: Entscheide vor der Erhöhung. Beispielrechnung: Bei fünfhundert Euro mehr gehen zweihundertfünfzig sofort per Dauerauftrag weg, bevor du sie überhaupt siehst. Das sind in einem Jahr dreitausend Euro. Du vermisst nichts, weil du das Mehr nie in der Hand hattest. Und jetzt der Dreh: Dein Kopf gewöhnt sich erstaunlich schnell an jeden Komfort. Das neue Auto fühlt sich normal an, der Kontostand nicht. Du jagst einem Gefühl hinterher, das ständig verschwindet. Merk dir: Was du nicht siehst, gibst du nicht aus. Alles hier sind Rechenbeispiele, keine Anlageberatung. Welche Gehaltserhöhung ist bei dir einfach versickert?",
     "created": "2026-12-23T03:15:51+00:00",
-    "updated": "2026-12-23T04:20:04+00:00",
+    "updated": "2026-12-23T04:20:08+00:00",
     "outro": "Morgen: Was aus hundert Euro im Monat werden kann. Folg mir.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-23T04:20:04+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-23T04:20:08+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/mehr-gehalt-trotzdem-pleite-lifestyle-in_q_5b1bc3c055.mp4",
     "handoff": "S2",
     "posted": {
       "acc": "S2",
       "label": "S2",
-      "at": "2026-12-23T04:11:19+00:00",
+      "at": "2026-12-23T04:20:08+00:00",
       "auto": true
     }
   }
