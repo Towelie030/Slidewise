@@ -985,13 +985,85 @@
   {
     "id": "q_046252e7d3",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie funktioniert kontaktloses Bezahlen mit dem Handy per NFC und warum ist es sicher?",
+    "title": "Handy-Bezahlen: Warum NFC so sicher ist",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Handy bezahlt – und verrät nie deine Kartennummer. Wie geht das?",
+    "scenes": [
+      {
+        "visual": "Saubere isometrische Szene im 30-Grad-Winkel auf weichem blauvioletten Verlaufshintergrund. Im Vordergrund steht ein kompaktes Kassenterminal mit Display, Tastenfeld und Kartenlesefläche. Ein modernes Smartphone mit Display, Rahmen und Kamerainsel gleitet in den ersten zwei Sekunden von oben schräg auf das Terminal zu und schwebt wenige Zentimeter darüber. Aus dem Terminal steigen sanft pulsierende Ringe auf. Über dem Handy erscheint eine Reihe grauer Würfel, die wie Ziffern einer Kartennummer aussehen. Sie lösen sich nacheinander in kleine Partikel auf und verschwinden. Weiche Schatten unter den Objekten. Die Kamera schiebt langsam heran. Im Hintergrund driften schwach leuchtende Punkte und geben Tiefe.",
+        "text": "Kartennummer? Fehlanzeige.",
+        "weight": 2
+      },
+      {
+        "visual": "Isometrischer Querschnitt durch das Kassenterminal: Das Gehäuse ist halbtransparent aufgeschnitten und zeigt eine flache kupferfarbene Spule aus mehreren Windungen direkt unter der Oberseite. Hintergrund ist ein weicher Verlauf von Dunkelblau zu Türkis. Aus der Spule breiten sich in der ersten Sekunde konzentrische, leicht transparente Magnetfeldringe nach oben aus, als Kuppel aus feinen Linien. Kleine Feldlinien-Pfeile wandern in Schleifen von der Spule weg und wieder zurück. Die Spule leuchtet rhythmisch in warmem Orange auf. Die Kamera fährt langsam an die Spule heran und dreht sich leicht um zehn Grad. Weiche Schatten, kleine Lichtpartikel steigen auf.",
+        "text": "Das Terminal baut ein Magnetfeld auf",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Ansicht: Das Smartphone liegt waagerecht über dem aufgeschnittenen Terminal, seine Rückseite ist halbtransparent und zeigt eine flache silberne Spule neben einem kleinen Chip. Die blauen Feldringe des Terminals erreichen die Handyspule. Sobald sie sie berühren, springen gelbe Blitzsymbole von Windung zu Windung und der Chip leuchtet grün auf. Rechts im Bild erscheint klein eine isometrische Ladematte mit Handy als Vergleich, mit demselben Wellenmuster, und blendet nach drei Sekunden wieder aus. Hintergrund: sanfter Verlauf in Violett. Langsamer Kameraschwenk nach rechts, schwebende Funkenpartikel, weiche Schatten.",
+        "text": "Wie bei einer Ladematte, nur winzig",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene mit Hintergrundverlauf von Blau zu Petrol. Auf einer Rasterfläche liegen Terminal und Handy dicht beieinander. Um beide spannt sich eine kleine grüne Halbkugel aus feinen Linien, die Funkreichweite. Ein Maßband in Isometrie zeigt wenige Zentimeter, ein Pfeil pulsiert. Weiter hinten steht eine graue Figur-Silhouette aus einfachen Formen mit einem Antennenkasten. Ihre grauen Funkwellen verblassen, bevor sie die grüne Kuppel erreichen, und ein kleines rotes Kreuz erscheint über der Silhouette. Die Figur wirkt klein und ratlos, ihr Kopf neigt sich leicht. Kamera zieht langsam zurück, damit der Abstand spürbar wird, Partikel treiben ruhig.",
+        "text": "Reichweite: nur wenige Zentimeter",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene auf warmem Verlauf von Violett zu Rosa. Links liegt eine Bankkarte als flaches Rechteck mit Chip und einer Reihe goldener Würfel als Kartennummer. Ein Pfeil führt zum Handy rechts. Auf dem Weg tauschen sich die goldenen Würfel in blaue, anders geformte Würfel aus: das Token. Die echte goldene Reihe schwebt nach hinten in einen kleinen, stabilen Tresor, der sich schließt, und ein Schloss rastet ein. Das Handy nimmt die blauen Würfel in eine Ablage auf dem Display auf, ein Häkchen blinkt. Die Kamera macht eine kurze, dramatische Heranfahrt auf den Tausch. Weiche Schatten, kleine Funken beim Einrasten.",
+        "text": "Token statt echter Nummer",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrischer Querschnitt durch das Handy auf einem Verlauf von Dunkelblau zu Violett. Im Inneren liegt ein kleiner Bereich mit dicker, glänzender Schutzwand, ein Tresorchip mit zackigem Rahmen. Darin liegt das blaue Token. Bei jeder Zahlung dreht sich ein kleines Zahnrad und eine neue Kachel mit wechselndem Muster aus Punkten und Linien schiebt sich heraus, der Einmalcode. Ein Betragssymbol mit Münze heftet sich an die Kachel. Danach erscheint ein Stempel mit einer großen Eins. Die Kachel fliegt zum Terminal und löst sich dort in Licht auf. Eine zweite Zahlung erzeugt eine völlig andere Kachel. Die Kamera schwenkt langsam mit, Partikel glimmen.",
+        "text": "Jede Zahlung: ein neuer Einmalcode",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrische Szene mit Verlauf von Dunkelgrau zu Blau. Ein schlichter Datendieb aus einfachen geometrischen Formen steht seitlich mit einem kleinen Kasten und fängt eine fliegende Code-Kachel aus der Luft. Die Kachel ist grau und trägt den Einmal-Stempel. Er läuft zum Terminal und hält sie hin. Das Terminal blinkt rot, ein großes Kreuz erscheint, die Kachel zerbröselt in kleine Würfel, die zu Boden fallen. Im Vordergrund erscheint das Handy erneut mit einer frischen blauen Kachel, die ein grünes Häkchen erhält. Die Kamera zoomt zum Terminal, dann zurück. Kleine Rauchpartikel, weiche Schatten und deutliche Farbtrennung Rot und Grün.",
+        "text": "Abgefangen heißt: wertlos",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene mit hellem Verlauf von Rosa zu Orange. Links liegt eine Plastikkarte groß und klar, mit Chip und gut lesbarer Reihe goldener Ziffernwürfel auf der Vorderseite. Eine Silhouette eines Kellners aus einfachen Formen hält ein kleines Smartphone auf die Karte, ein Kamera-Blitz pulsiert, und eine Kopie der goldenen Würfel erscheint auf seinem Display. Rechts daneben liegt das Handy mit dunklem, leerem Display. Die Silhouette hält dieselbe Kamera darauf, aber nur ein leeres graues Feld mit Fragezeichen erscheint. Die Kamera macht eine dramatische Heranfahrt auf die offene Kartennummer und dann auf das leere Feld. Weiche Schatten, ruhige Partikel.",
+        "text": "Die Karte zeigt alles offen",
+        "weight": 4
+      },
+      {
+        "visual": "Isometrische Großaufnahme des Smartphones mit gut sichtbarem Display, Rahmen und Seitentasten, auf ruhigem Verlauf von Blau zu Türkis. Auf dem Display steht ein vereinfachtes Zahlungsfenster mit Betrag, Kartensymbol und einem großen Fingerabdruck-Icon. Das Fenster pulsiert sanft. Ein Rasterlinienmuster scannt langsam über den Fingerabdruck von oben nach unten, die Linien färben sich grün. Ein Schloss-Symbol öffnet sich und ein Häkchen wächst. Daneben blenden zwei kleine Icons ein: ein Gesicht aus Kreisen und ein PIN-Feld mit vier Punkten. Beim Erfolg schwebt das Handy sanft zum Terminal. Kamera schiebt langsam heran, Lichtpartikel steigen auf.",
+        "text": "Ohne Entsperren keine Zahlung",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene auf hellem Verlauf von Türkis zu Violett. Vier kleine Tore stehen in einer Reihe wie Schranken auf einem Weg vom Handy zum Terminal. Das erste Tor trägt ein Spulen-Symbol, das zweite ein Token-Würfel-Symbol, das dritte ein Einmalcode-Symbol mit der Eins, das vierte ein Fingerabdruck-Symbol. Ein goldener Lichtpunkt läuft nacheinander durch jedes Tor, das beim Passieren kurz grün aufleuchtet. Am Ende bleibt eine dunkle Figur-Silhouette aus einfachen Formen vor dem ersten Tor stehen und kommt nicht weiter. Die Kamera fährt entlang der Tore, Lichtspuren und weiche Schatten sorgen für Tiefe.",
+        "text": "Vier Hürden für Diebe",
+        "weight": 3
+      },
+      {
+        "visual": "Isometrische Szene auf ruhigem Verlauf von Dunkelblau zu Violett. In der Mitte steht eine große geometrische Waage. Links in der Schale liegt die Plastikkarte mit sichtbaren Ziffernwürfeln, rechts liegt das Handy mit grünem Schild-Symbol. Das Handy-Ende senkt sich langsam, die Waage kommt mit einem kleinen Wackeln zur Ruhe, und die Karte wird leichter und hebt sich. Über der Waage erscheint ein großes Fragezeichen, das sanft pulsiert. Kleine Schildpartikel und Sterne schweben im Hintergrund. Die Kamera zieht langsam zurück und lässt das Bild wirken. Weiche Schatten, klare Formen.",
+        "text": "Handy oder Karte – was nutzt du?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Dein Handy bezahlt an der Kasse – und verrät dabei nicht mal deine Kartennummer. Wie geht das? Gleich weißt du's. Im Kassenterminal steckt eine kleine Spule. Sie baut ein unsichtbares Magnetfeld auf. Hältst du dein Handy ran, sitzt dort ebenfalls eine Spule. Das Feld schiebt Strom in diese Spule – wie bei einer Ladematte. Das reicht für ein kurzes Funksignal. Die Reichweite? Nur wenige Zentimeter. Das ist schon der erste Schutz: Wer mithören will, müsste dir quasi auf die Pelle rücken. Aber jetzt kommt der Clou. Beim Einrichten ersetzt dein Handy die echte Kartennummer durch eine Ersatznummer, ein sogenanntes Token. Die echte Nummer wird gar nicht übertragen. Und bei jeder Zahlung rechnet ein geschützter Bereich im Handy einen einmaligen Code aus. Er gilt nur für diese eine Zahlung. Fängt jemand die Daten ab, hat er einen verbrauchten Code. Damit kann er nichts anfangen. Und jetzt die Überraschung: Das Handy ist oft sicherer als deine Plastikkarte. Die zeigt ihre Nummer offen auf der Vorderseite, jeder könnte sie abfotografieren. Beim Handy gibt es nichts zum Abschreiben. Dazu kommt: Bezahlt wird nur, wenn du entsperrst – per Fingerabdruck, Gesicht oder PIN. Spule, Ersatznummer, Einmalcode, Entsperren – vier Hürden für Diebe. Hättest du gedacht, dass dein Handy sicherer ist als deine Karte?",
+    "created": "2026-12-10T18:49:06+00:00",
+    "updated": "2026-12-23T00:35:30+00:00",
+    "outro": "Als Nächstes: Wie findet dein Handy per GPS genau deinen Standort?",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_bf493ea66e",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie funktioniert GPS im Handy und wie findet es deinen Standort auf wenige Meter genau?",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-10T18:49:06+00:00",
-    "updated": "2026-12-10T18:49:06+00:00"
+    "created": "2026-12-23T00:35:30+00:00",
+    "updated": "2026-12-23T00:35:30+00:00"
   }
 ]

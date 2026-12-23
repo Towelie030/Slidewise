@@ -1,7 +1,5 @@
 {
-  "fired": {
-    "p_mxcd0b6g55nt|2026-12-07|1": "2026-12-07T11:09:52+00:00"
-  },
+  "fired": {},
   "reqs": [
     "g_mxcead8pg7z1",
     "g_mxcm02f4is9b",
@@ -10,6 +8,7 @@
     "g_mxcpuyhyw7ij",
     "g_mxcrns5mwh37",
     "g_mxcsipieyal2",
-    "g_mxgjfi319ebi"
+    "g_mxgjfi319ebi",
+    "g_mxzegnssayt3"
   ]
 }
