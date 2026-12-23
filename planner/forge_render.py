@@ -102,7 +102,7 @@ def render_one(item, proj):
     tm = timing(scenes, outro_at or round(main + 0.8, 3))
 
     from forge import look_of
-    lk = look_of(proj)
+    lk = dict(look_of(proj)); lk["direction"] = proj.get("direction", "")
     sc = [{"text": s.get("text", ""), "visual": s.get("visual", ""), "weight": s.get("weight"), "start": tm[i][0], "dur": tm[i][1]}
           for i, s in enumerate(scenes)]
 

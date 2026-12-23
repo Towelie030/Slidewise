@@ -75,7 +75,7 @@ Rules:
 - Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
 - STRUCTURE (always, in this order): 1) HOOK in the first 3 seconds: a question, bold claim or riddle, no greeting, no intro. 2) OPEN LOOP right after: promise that the answer comes later. 3) BUILD-UP: tension rises, a new stimulus (new picture, number, step) every 3 to 5 seconds, each step raises a new question. 4) TWIST at about 70 % of the video: something unexpected that flips the viewer's assumption (a surprising fact, reversal or, in a story, a plot twist). 5) PAYOFF in the last seconds: short resolution, then the closing question.
 - LENGTH (hard rule): the finished video must run 60 to 90 seconds, never under 60. The voiceover therefore has 170 to 220 words (about 2.5 words per second) before the outro. Count the words. If the topic is thin, add more concrete steps, examples and the twist; never pad with filler.
-- 9 to 14 scenes by default (the video should feel rich and detailed); use fewer, down to 5, ONLY when the topic truly cannot carry more. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
+- 10 to 14 scenes by default (the video should feel rich and detailed); use fewer, down to 5, ONLY when the topic truly cannot carry more. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
   Each scene has:
   "visual" = what the viewer SEES in this scene, 90-150 words, in detail: the objects and their exact arrangement (foreground, middle, background), colours, sizes, the sequence of movements with rough timing (what appears first, what follows, what changes at the end), camera move (slow push-in, pan, parallax; a dramatic zoom-in on a key detail is welcome where it helps, never forced), and secondary motion (particles, glow, pulses, small loops) that keeps every second alive; written for a motion designer who builds it from code (shapes,
     SVG icons, diagrams, charts, simple characters, typography) and animates it: name the objects, how they move and change over
@@ -106,6 +106,7 @@ def build_prompt(project, item, chat, titles=()):
         f"Mode: {'Ad (TikTok Shop, product story)' if p.get('mode') == 'ad' else 'Content (explainer)'}",
         f"Niche / topic area: {p.get('niche') or '-'}",
         f"Art style (locked): {p.get('style')}",
+        f"Format direction (motion and content rules for this channel, follow them in every scene): {p['direction']}" if p.get("direction") else "",
         f"Product: {p.get('product') or '-'}" if p.get("mode") == "ad" else "",
         "",
         (f"Idea: {item['title']}" + ("\nThis idea was announced in the previous video and queued automatically: do not ask a question, make reasonable assumptions and write the script." if item.get("teaser") else "")) if item.get("title") else

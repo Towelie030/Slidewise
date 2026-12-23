@@ -138,5 +138,12 @@
   "prompt": "futuristic sci-fi HUD interface look, thin glowing cyan lines, circular gauges, scanning sweeps, data readouts, dark translucent panels",
   "text_only": false,
   "desc": "Leuchtende Linien, Ringinstrumente und Scans wie im Raumschiff."
+ },
+ {
+  "id": "mono-line",
+  "name": "Mono line",
+  "prompt": "pure black background (#000000) with only white: thin white line drawings, stick figures, line icons, huge white numbers and quotes, white counters and bars; strictly black and white, no grey gradients, no colour, no green tint",
+  "text_only": false,
+  "desc": "Reines Schwarz mit weißen Strichfiguren, Linien-Icons und großen Zahlen. Nur Schwarz-Weiß."
  }
 ]
