@@ -1611,9 +1611,14 @@
     ],
     "voiceover": "Du nimmst dir etwas Gutes vor – und nach drei Tagen ist es wieder vergessen. Kennst du das? Das heißt nicht, dass du faul bist. Gleich zeige ich dir einen Trick, der es leichter machen kann. Und am Ende probieren wir ihn zusammen aus. Studien deuten darauf hin, dass unser Gehirn Routinen liebt, weil sie Energie sparen. Was du jeden Tag tust, läuft fast von allein. Genau da setzen wir an: Wir hängen etwas Neues an etwas Altes. Schritt eins: Such dir einen Anker. Etwas, das du sowieso jeden Tag machst. Zähne putzen, Kaffee kochen, die Wohnungstür aufschließen. Schritt zwei: Mach die neue Gewohnheit winzig. Ein Glas Wasser trinken. Drei ruhige Atemzüge. Ein einziger Satz in dein Notizbuch. Und jetzt kommt die Überraschung: Je lächerlich kleiner, desto besser. Denn dein Kopf findet keine Ausrede, wenn es nur zwanzig Sekunden dauert. Schritt drei: Gönn dir danach einen Moment Freude. Lächle kurz und sag innerlich: Geschafft. Dieses gute Gefühl kann helfen, dass sich die Gewohnheit festigt. Jetzt du. Such dir deinen Anker. Atme ein, zwei, drei, vier. Und aus. Und überleg dir deine winzige Gewohnheit. Ganz klein, bitte. Welche winzige Gewohnheit hängst du morgen an deinen Anker?",
     "created": "2026-12-23T04:33:38+00:00",
-    "updated": "2026-12-23T04:37:32+00:00",
+    "updated": "2026-12-23T05:12:20+00:00",
     "outro": "Morgen erfährst du, warum Dankbarkeit wirkt – folg mir für tägliche Mind-Tipps.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-23T05:12:20+00:00"
+    }
   }
 ]
