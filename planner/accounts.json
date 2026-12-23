@@ -7,7 +7,7 @@
     "name": "",
     "enabled": true,
     "post_times": [],
-    "rotation": true,
+    "rotation": false,
     "is_aigc": true,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
     "sprache": "Englisch",
