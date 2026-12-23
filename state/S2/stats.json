@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-23T04:45:22+00:00",
+ "updated": "2026-12-23T08:11:29+00:00",
  "error": null,
  "profile": {
-  "video_count": 1,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=34943650&x-expires=1798171200&x-signature=7hwtwbR7IptXQd%2BXAJoIf4BqPwI%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "Reich im Kopf",
   "follower_count": 0,
   "following_count": 2,
-  "likes_count": 12,
+  "likes_count": 16,
   "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
-  "username": "scroll_break21"
+  "username": "scroll_break21",
+  "video_count": 2,
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=6bd56e59&x-expires=1798185600&x-signature=eertxFx9n8%2FRZ3PV0%2FaLflTosNc%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a"
  },
  "history": [
   {
@@ -151,24 +151,36 @@
   {
    "date": "2026-12-23",
    "followers": 0,
-   "likes": 12,
-   "videos": 1,
+   "likes": 16,
+   "videos": 2,
    "following": 2,
-   "views": 18
+   "views": 255
   }
  ],
  "videos": [
   {
-   "like_count": 0,
+   "share_count": 0,
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722389503905762599?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Die 72er-Regel: Wann verdoppelt sich Geld? folge für mehr Tips! #geldverdienenmitdemhandy💸📲 #fyp #viral #trending #foryou ",
+   "video_description": "Die 72er-Regel: Wann verdoppelt sich Geld? folge für mehr Tips! #geldverdienenmitdemhandy💸📲 #fyp #viral #trending #foryou ",
+   "comment_count": 0,
+   "id": "7722389503905762599",
+   "like_count": 3,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oANIAftWvgRjDeKQDX1EATDM4GVFQlrNWWfQlp~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_326477f4&x-expires=1798099200&x-signature=BZLtu2Tkbn9SC7wlD3t2BHQY88M%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722389503905762599",
+   "create_time": 1798008935,
+   "view_count": 75
+  },
+  {
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722349349224615207?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Mehr Gehalt, trotzdem pleite? #trending #viral #fyp #geldverdienenmitdemhandy💸📲 ",
    "video_description": "Mehr Gehalt, trotzdem pleite? #trending #viral #fyp #geldverdienenmitdemhandy💸📲 ",
-   "view_count": 18,
+   "comment_count": 0,
    "create_time": 1797999587,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o8s9QUMjxIapUZGqGMgLWVeTQeleWjIDhDXzWA~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_e34dcf1f&x-expires=1798084800&x-signature=3IB99pWQ3XU1h62h1bIeEWQIUMo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722349349224615207&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "id": "7722349349224615207",
+   "like_count": 1,
    "share_count": 0,
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722349349224615207?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "comment_count": 0
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o8s9QUMjxIapUZGqGMgLWVeTQeleWjIDhDXzWA~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_8f6a7c91&x-expires=1798099200&x-signature=k%2FcS8%2B8zgVefQ7YnMbegoJM%2Btzo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722349349224615207",
+   "view_count": 180
   }
  ],
  "matches": {},
