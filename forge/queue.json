@@ -735,15 +735,15 @@
     ],
     "voiceover": "Dein Handy bezahlt an der Kasse – und verrät dabei nicht mal deine Kartennummer. Wie geht das? Gleich weißt du's. Im Kassenterminal steckt eine kleine Spule. Sie baut ein unsichtbares Magnetfeld auf. Hältst du dein Handy ran, sitzt dort ebenfalls eine Spule. Das Feld schiebt Strom in diese Spule – wie bei einer Ladematte. Das reicht für ein kurzes Funksignal. Die Reichweite? Nur wenige Zentimeter. Das ist schon der erste Schutz: Wer mithören will, müsste dir quasi auf die Pelle rücken. Aber jetzt kommt der Clou. Beim Einrichten ersetzt dein Handy die echte Kartennummer durch eine Ersatznummer, ein sogenanntes Token. Die echte Nummer wird gar nicht übertragen. Und bei jeder Zahlung rechnet ein geschützter Bereich im Handy einen einmaligen Code aus. Er gilt nur für diese eine Zahlung. Fängt jemand die Daten ab, hat er einen verbrauchten Code. Damit kann er nichts anfangen. Und jetzt die Überraschung: Das Handy ist oft sicherer als deine Plastikkarte. Die zeigt ihre Nummer offen auf der Vorderseite, jeder könnte sie abfotografieren. Beim Handy gibt es nichts zum Abschreiben. Dazu kommt: Bezahlt wird nur, wenn du entsperrst – per Fingerabdruck, Gesicht oder PIN. Spule, Ersatznummer, Einmalcode, Entsperren – vier Hürden für Diebe. Hättest du gedacht, dass dein Handy sicherer ist als deine Karte?",
     "created": "2026-12-10T18:49:06+00:00",
-    "updated": "2026-12-23T01:05:05+00:00",
+    "updated": "2026-12-23T01:05:30+00:00",
     "outro": "Als Nächstes: Wie findet dein Handy per GPS genau deinen Standort?",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-23T01:05:05+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-23T01:05:30+00:00"
     }
   },
   {
