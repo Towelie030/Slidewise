@@ -847,13 +847,91 @@
   {
     "id": "q_51f6b9b31e",
     "project": "p_mxcd0b6g55nt",
-    "title": "Warum der Handyakku bei Kälte schneller leer wird und was im Akku dabei passiert.",
+    "title": "Warum dein Akku in der Kälte schlappmacht",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dreißig Prozent – und das Handy geht trotzdem aus?",
+    "scenes": [
+      {
+        "visual": "Smooth blue-to-teal gradient background, clean isometric 30-degree view. A tidy geometric smartphone (rounded body, dark bezel, side buttons, bright screen) stands on a small isometric snowy platform block with soft shadow. The screen shows a large battery icon with a thirty percent fill in orange. Light snowflake particles drift diagonally across the frame. In the first second the screen glows, then flickers twice and fades to black, the battery icon shrinking to a tiny blinking outline. The camera starts wide and does a slow push-in toward the dark screen. A thin cold-blue glow pulses around the phone edges, and a faint frost pattern creeps in from the platform corners. Snow particles keep moving gently the whole time.",
+        "text": "30 Prozent – und aus?",
+        "weight": 2
+      },
+      {
+        "visual": "Same gradient background, isometric view. The black phone sits centered on the platform. Above it a thin-lined battery gauge diagram floats: ten small rounded blocks stacked in a row, three glowing orange, seven faint outline blocks. One by one the three orange blocks lift off as small glowing cubes and drift upward, leaving the gauge empty, then a large geometric question mark made of soft-shaded cubes assembles above the phone. A thin label line points from the question mark to the gauge. Camera slowly orbits a few degrees to the right. Small sparkles circle the question mark, and a gentle pulse runs through the empty gauge blocks every second.",
+        "text": "Wo sind die Prozente hin?",
+        "weight": 2
+      },
+      {
+        "visual": "Dark teal gradient background. The phone fades away and a flat battery cell appears in the center, then explodes outward in an isometric exploded view along a diagonal axis: a grey metal casing lifts off, below it a copper-coloured anode layer with graphite pattern, a thin translucent separator sheet, and a cathode layer in violet. Between the layers a pale blue translucent slab represents the electrolyte. Thin leader lines with small dots point to each part, leaving room for labels. Each layer slides apart with a soft ease over about two seconds, with soft shadows. Tiny blue dots (lithium ions) rest on the anode like seeds. Camera does a slow push-in on the stack, with a gentle floating bob of the layers.",
+        "text": "Anode, Kathode, Elektrolyt",
+        "weight": 3
+      },
+      {
+        "visual": "Same exploded battery, now compressed into a clean cross-section: anode on the left, cathode on the right, electrolyte channel between them, shown as isometric blocks. Many small glowing blue spheres (lithium ions) travel in streams from the anode through the separator to the cathode, moving at a lively steady pace. At the top, an orange wire leaves the cathode, runs to a small isometric phone icon and back to the anode. Small yellow dots travel along the wire as electric current, and the phone icon lights up. Thin arrows show cause and effect: ions move, so current flows. Camera slowly pans along the wire from battery to phone, ion trails shimmer.",
+        "text": "Ionen wandern = Strom",
+        "weight": 3
+      },
+      {
+        "visual": "The same cross-section, but the background gradient shifts from teal to icy blue and a big geometric snowflake drops in from above. Frost crystals spread over the casing edges. The electrolyte block changes colour from pale clear blue to a thicker, deeper, honey-like tone, shown with a slow wavy texture and a few slow-rising bubbles. A small honey jar icon with a thin leader line appears at the side as a comparison, with a fridge-like cold block next to it. A thermometer icon on the left drops its level, its liquid turning blue. The camera pushes in on the electrolyte as it thickens, while snow particles drift in the foreground.",
+        "text": "Kälte: Elektrolyt wird zäh",
+        "weight": 3
+      },
+      {
+        "visual": "Close-up isometric view of the electrode surface: a graphite anode block with a layered, tidy grid pattern at the left, the thick electrolyte as a slow wavy blue-gold slab in the middle. The blue ion spheres now move sluggishly, crawling forward with small stops, while in the earlier scene they raced. A few ions queue up in front of the anode surface like cars in a jam, with small cooling-blue sparks as reactions flicker slowly. A thin line labels the surface where ions must enter. A small speedometer icon shows its needle dropping from high to low. The camera slowly dollies along the surface, with slow shimmer in the background.",
+        "text": "Ionen kommen kaum voran",
+        "weight": 3
+      },
+      {
+        "visual": "Metaphor diagram in isometric style: a transparent pipe runs diagonally from a glowing battery block at the lower left to a phone block at the upper right. In the warm state, shown first for one second, the pipe is wide and many yellow dots flow through easily. Then a pair of geometric clamps squeeze the pipe in the middle while the colour turns icy blue; the flow narrows, and the dots bunch up behind the squeeze. A thin leader line labels the squeezed part as internal resistance. A cause-effect arrow runs from the clamps to a small voltage gauge on the phone side, whose needle sags. The camera slowly pushes in on the squeeze point, with small pulses around the clamps.",
+        "text": "Innerer Widerstand steigt",
+        "weight": 3
+      },
+      {
+        "visual": "An isometric chart platform: a flat tile with a thin-lined voltage curve drawn as a glowing line over a grid. A horizontal red dashed line marks the shutdown threshold. The curve first runs high and steady, then a pulse of load on the phone icon at the right edge makes the curve dip sharply and cross below the red line. At the crossing a small red shield icon lights up, the phone block next to the chart turns dark, and a power symbol made of simple geometry fades out. Leader lines label the threshold as safety limit. A tiny snowflake drifts down beside the curve. The camera slowly pans across the chart from left to right, with a soft glow pulsing at the crossing point.",
+        "text": "Spannung zu niedrig: Abschaltung",
+        "weight": 3
+      },
+      {
+        "visual": "Twist scene: the background flips from cold blue to a deep warm violet gradient. The cross-section battery from before sits at center, now with its casing turned transparent, and it is full of glowing orange energy cubes, still stacked in the cathode and anode like stored crates. A dramatic zoom-in on the full block of crates. A thin label line points to them. A big lock icon built from simple geometry sits on the exit gate at the battery's edge, with a small slow arrow showing that the cubes can only trickle out. Sparkles gently float inside the cells, and the whole battery pulses softly every second.",
+        "text": "Die Energie ist noch da!",
+        "weight": 3
+      },
+      {
+        "visual": "An isometric jacket pocket made of tidy geometric blocks in warm orange fabric colour, an opening on top. The phone block drops slowly into the pocket from above, following a curved path with a soft shadow. As it settles, warm red-orange waves ripple outward from the pocket onto the surrounding platform and the background gradient turns from blue to warm peach. Inside a small cut-away window, the thick electrolyte turns back to light blue, and the ion spheres speed up again, streaming smoothly. A thin label points to the recovered flow. A battery gauge icon above the pocket climbs from low to a higher fill. The camera slowly pulls back, with warm particles rising.",
+        "text": "Warm wird alles wieder flüssig",
+        "weight": 3
+      },
+      {
+        "visual": "Isometric cross-section of the battery in the cold, with the casing transparent. The ions flow through the electrolyte and small orange heat sparks appear along the resistance zone where the flow is narrow, as friction. The sparks spread out as soft orange glow gradually warming the inner layers, shown as a colour change from blue to amber on the electrode blocks. A thin cause-effect arrow runs from current flowing to heat produced to flow easier, forming a small loop. A tiny thermometer icon on the side rises step by step. The camera slowly orbits a few degrees, with small heat shimmer particles rising.",
+        "text": "Der Strom heizt von innen",
+        "weight": 3
+      },
+      {
+        "visual": "Final tip scene, isometric, calm gradient from blue to soft teal. Left: the phone block sits nestled in a geometric jacket inner pocket, with a green check badge made of simple shapes. Right: a charger cable plugged into a frozen phone block covered in frost and snow, with a red cross badge. A cut-away window on the frozen phone shows a metallic silver spike-like layer of tiny lithium crystals growing on the anode surface like needles, with a thin label line pointing to it. The two groups are separated by a thin diagonal line. The camera slowly pans from the good side to the bad one, with gentle pulse on the badges, snow particles drifting, and a final soft glow around a question mark symbol.",
+        "text": "Warm tragen, nie eiskalt laden",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Dein Handy zeigt noch dreißig Prozent und geht draußen im Winter plötzlich aus. Wo sind die Prozente hin? Die Antwort kommt gleich – und sie überrascht dich. Ein Akku hat zwei Seiten: Anode und Kathode. Dazwischen schwimmen winzige Lithium-Ionen durch eine Flüssigkeit, den Elektrolyt. Beim Entladen wandern sie von der einen zur anderen Seite – und genau dabei fließt Strom für dein Handy. Jetzt wird es kalt. Der Elektrolyt wird zähflüssiger, fast wie Honig im Kühlschrank. Die Ionen kommen nur noch langsam voran. Auch an den Grenzflächen der Elektroden laufen die chemischen Reaktionen träger ab. Die Folge: Der innere Widerstand steigt. Stell dir einen Schlauch vor, der halb zugedrückt ist. Dein Handy zieht Strom, aber der Akku kann nicht schnell genug liefern, und die Spannung bricht ein. Fällt sie unter eine Grenze, schaltet das Handy sich ab – zur Sicherheit. Und jetzt der Twist: Die Energie ist gar nicht weg! Sie steckt noch im Akku, kommt nur nicht schnell genug heraus. Steck das Handy in die warme Jackentasche, und der Akku erholt sich – oft zeigt das Handy dann wieder deutlich mehr an. Der Strom selbst erwärmt den Akku sogar ein bisschen von innen. Mein Tipp: Handy nah am Körper tragen, und nie eiskalt laden, denn dabei kann sich Lithium als Metall ablagern und den Akku schädigen. Wann ist dir dein Handy zuletzt in der Kälte ausgegangen?",
+    "created": "2026-12-23T01:58:03+00:00",
+    "updated": "2026-12-23T02:59:46+00:00",
+    "prewrite": true,
+    "outro": "Als Nächstes: Warum wird dein Handy beim Laden warm? Folge mir!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_d8f4091a30",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Warum wird das Handy beim Laden warm und wo entsteht die Wärme in Ladekabel, Netzteil und Akku?",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-23T01:58:03+00:00",
-    "updated": "2026-12-23T01:58:03+00:00"
+    "created": "2026-12-23T02:59:46+00:00",
+    "updated": "2026-12-23T02:59:46+00:00"
   }
 ]
