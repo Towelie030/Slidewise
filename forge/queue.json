@@ -1896,9 +1896,14 @@
     ],
     "voiceover": "Du liegst im Bett – und dein Kopf arbeitet einfach weiter? Mails, Aufgaben, das Gespräch von heute Mittag. Warum schaltet er nicht ab? Bleib kurz bei mir, am Ende kommt ein überraschender Trick. Offene Aufgaben mag unser Gehirn nicht. Psychologen sprechen vom Zeigarnik-Effekt: Unerledigtes bleibt gern im Kopf hängen, wie ein Tab, der im Hintergrund weiterläuft. Studien deuten darauf hin, dass ein klarer Abschluss hilft. Dafür gibt es ein kleines Feierabend-Ritual, drei Schritte, zwei Minuten. Schritt eins: Schreib auf, was morgen als Erstes ansteht. Nur drei Dinge, nicht mehr. Schritt zwei: Such dir einen kleinen Satz zum Abschließen. Zum Beispiel: Für heute ist es genug. Schritt drei: Mach etwas Körperliches, das den Tag beendet. Licht dimmen, Laptop zuklappen, Hände waschen. Und jetzt du, mach kurz mit. Atme vier Sekunden ein – und sechs Sekunden aus. Noch einmal. Spür, wie deine Schultern sinken. Jetzt kommt die Überraschung. In einer kleinen Studie schliefen Menschen schneller ein, wenn sie Aufgaben für morgen aufschrieben – und nicht, wenn sie Erledigtes notierten. Nicht das Abhaken beruhigt, sondern das Abgeben. Dein Kopf muss sich nichts mehr merken, weil es auf dem Papier sicher liegt. Ein Tipp zum Ausprobieren, kein Wundermittel. Welche drei Dinge schreibst du heute Abend auf?",
     "created": "2026-12-23T19:11:59+00:00",
-    "updated": "2026-12-23T19:13:20+00:00",
+    "updated": "2026-12-23T19:35:32+00:00",
     "outro": "Folg mir für morgen: Warum ein Morgenlicht-Moment deinen Tag leichter startet.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-23T19:35:32+00:00"
+    }
   }
 ]
