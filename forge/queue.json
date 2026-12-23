@@ -2224,10 +2224,15 @@
     ],
     "voiceover": "Vier Geldfallen halten dich arm, und die gefährlichste davon hast du wahrscheinlich noch nie gesehen. Ich zeige sie dir der Reihe nach. Die vierte kostet am meisten, und sie steht in keiner Rechnung. Falle eins: vergessene Abos. Beispielrechnung: fünf Abos, je zehn Euro im Monat. Das sind fünfzig Euro im Monat. Und sechshundert Euro im Jahr, für Dinge, die du kaum noch nutzt. Falle zwei: teure Schulden. Beispielrechnung: tausend Euro im Dispo bei zwölf Prozent Zinsen. Das sind hundertzwanzig Euro im Jahr, nur fürs Leihen. Dieses Geld arbeitet nicht für dich, sondern gegen dich. Falle drei: kein Puffer. Ohne Rücklage wird jede Reparatur zum Kredit. Geht die Waschmaschine kaputt, vielleicht fünfhundert Euro, zahlst du plötzlich Zinsen auf etwas, das gestern noch funktioniert hat. Oft heißt es, drei Monatsausgaben seien ein guter Anfang. Und jetzt der Dreh: Die vierte Falle ist keine Zahl. Es ist das Wegschauen. Die meisten können nicht sagen, wohin ihr Geld letzten Monat geflossen ist. Nicht aus Dummheit, sondern aus Unbehagen. Dabei reichen zehn Minuten im Monat. Du findest die Abos, siehst die Zinsen und weißt, wie dünn dein Puffer ist. Merk dir: Was du nicht zählst, zählt gegen dich. Das ist keine Anlageberatung, nur ein Blick auf Gewohnheiten. Wann hast du zuletzt wirklich auf deine Kontoauszüge geschaut?",
     "created": "2026-12-23T22:42:55+00:00",
-    "updated": "2026-12-23T22:44:43+00:00",
+    "updated": "2026-12-23T23:37:01+00:00",
     "outro": "Morgen: Was aus hundert Euro im Monat wird. Folg mir dafür.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-23T23:37:01+00:00"
+    }
   },
   {
     "id": "q_8b01fa31fa",
