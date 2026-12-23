@@ -825,11 +825,16 @@
     ],
     "voiceover": "Dein Handy weiß auf wenige Meter genau, wo du stehst – und sendet dafür nichts ins All. Wie geht das? Das Geheimnis ist eine Uhr – und am Ende verrate ich, warum Einstein dein Navi rettet. Rund zwanzigtausend Kilometer über dir kreisen etwa dreißig Satelliten. Jeder sendet ununterbrochen eine winzige Nachricht: Hier bin ich, und genau jetzt ist es diese Uhrzeit. Dein Handy hört nur zu. Das Signal ist Bruchteile einer Sekunde unterwegs – und je weiter weg der Satellit, desto später kommt es an. Das Signal reist mit Lichtgeschwindigkeit. Also rechnet das Handy: Laufzeit mal Lichtgeschwindigkeit ergibt die Entfernung. Ein Satellit allein heißt: irgendwo auf einer riesigen Kugel. Zwei ergeben einen Kreis, drei nur noch zwei Punkte – einer davon liegt im Weltall. Doch die Handyuhr ist billig und geht ein bisschen falsch. Schon eine Tausendstelsekunde Fehler wäre dreihundert Kilometer daneben. Darum nimmt es einen vierten Satelliten dazu und rechnet den Uhrenfehler gleich mit aus, bis sich alles in einem Punkt trifft. Und jetzt Einstein: Wegen Tempo und Abstand zur Erde gehen die Atomuhren der Satelliten im Vergleich zu uns jeden Tag um rund achtunddreißig Millionstelsekunden vor. Ohne Korrektur wärst du nach einem Tag etwa zehn Kilometer daneben. Also: Satelliten senden Zeit, dein Handy rechnet Strecken. Kein Internet nötig. Hättest du gedacht, dass dein Navi im Kern eine Uhr ist?",
     "created": "2026-12-23T00:35:30+00:00",
-    "updated": "2026-12-23T01:58:03+00:00",
+    "updated": "2026-12-23T02:36:50+00:00",
     "outro": "Morgen: Warum dein Handyakku im Winter plötzlich schlappmacht – folge uns!",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-23T02:36:50+00:00"
+    }
   },
   {
     "id": "q_51f6b9b31e",
