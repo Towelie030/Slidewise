@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-23T03:49:38+00:00",
+ "updated": "2026-12-23T04:45:24+00:00",
  "error": null,
  "profile": {
-  "display_name": "TechHow_",
-  "follower_count": 0,
+  "follower_count": 1,
   "following_count": 1,
-  "likes_count": 8,
+  "likes_count": 11,
   "open_id": "-000yi0Gk8KfZF3ccf5QyCamlfel336rqaMm",
   "username": "techhow_",
   "video_count": 3,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=325f0947&x-expires=1798167600&x-signature=E%2FwtX5fUOz2EKPb%2FTgvMQGzR6Tk%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a"
+  "avatar_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=1315fa00&x-expires=1798171200&x-signature=mPOmm5G7SPw6u%2BoW1vHQlsHLFRI%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "display_name": "TechHow_"
  },
  "history": [
   {
@@ -142,49 +142,49 @@
   },
   {
    "date": "2026-12-23",
-   "followers": 0,
-   "likes": 8,
+   "followers": 1,
+   "likes": 11,
    "videos": 3,
    "following": 1,
-   "views": 301
+   "views": 374
   }
  ],
  "videos": [
   {
-   "title": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC ",
-   "video_description": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC ",
-   "view_count": 2,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oQ50pDKQIAmJXkBEuDQEx0ONSE8RQgFnrrBf2f~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_f6f48e68&x-expires=1798081200&x-signature=6mOiaGTNirbdC0JWkKpAZg1Ih2M%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722340204132060449",
+   "view_count": 41,
    "create_time": 1797997460,
    "id": "7722340204132060449",
-   "like_count": 0,
-   "share_count": 0,
+   "like_count": 1,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7722340204132060449?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "video_description": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC ",
    "comment_count": 0,
-   "share_url": "https://www.tiktok.com/@techhow_/video/7722340204132060449?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d"
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oQ50pDKQIAmJXkBEuDQEx0ONSE8RQgFnrrBf2f~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_993dd7d2&x-expires=1798084800&x-signature=%2BdNLs3gn1Gll3rEun7MuxAM4C1M%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722340204132060449",
+   "share_count": 0,
+   "title": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC "
   },
   {
-   "video_description": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR ",
-   "view_count": 155,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oM2I3gFV5EDrO6BAeFFgffEBWrIyjTwGMY9iFD~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_d61e7ba7&x-expires=1798081200&x-signature=uSYvwylAQEwVRRanjga2ozRAgR4%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722292159348575527&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
-   "like_count": 5,
-   "share_count": 0,
    "share_url": "https://www.tiktok.com/@techhow_/video/7722292159348575527?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR ",
    "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oM2I3gFV5EDrO6BAeFFgffEBWrIyjTwGMY9iFD~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_d90a0819&x-expires=1798084800&x-signature=rPvAAf0g5n%2BGqXaB%2BPqI8%2BECHo0%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722292159348575527&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "create_time": 1797986268,
-   "id": "7722292159348575527"
+   "share_count": 0,
+   "view_count": 174,
+   "id": "7722292159348575527",
+   "like_count": 6,
+   "title": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR ",
+   "video_description": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR "
   },
   {
-   "video_description": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ ",
-   "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oUD0NivEiIIEQbKjwrfzxNfARkICrBmSDBJbBt~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_fe2d5140&x-expires=1798081200&x-signature=NvREe7vqxOrz6HRVu9yMy0fi9OM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722280999710625057",
-   "share_count": 0,
    "share_url": "https://www.tiktok.com/@techhow_/video/7722280999710625057?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ ",
-   "create_time": 1797983664,
    "id": "7722280999710625057",
-   "like_count": 3,
-   "view_count": 144
+   "like_count": 4,
+   "share_count": 0,
+   "video_description": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ ",
+   "view_count": 159,
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oUD0NivEiIIEQbKjwrfzxNfARkICrBmSDBJbBt~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_84462e5a&x-expires=1798084800&x-signature=mvdjCygOeNMVGUCcjI4Yii%2BL%2B70%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722280999710625057",
+   "create_time": 1797983664
   }
  ],
  "matches": {},
