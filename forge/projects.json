@@ -124,7 +124,7 @@
     "niche": "Positive Psychologie: Gewohnheiten, Dankbarkeit, Stressabbau, Selbstwert. Struktur: Hook (alltägliches Problem), einfache Erklärung („Studien deuten darauf hin“), 3 kleine Schritte, Mini-Übung zum Mitmachen, Frage plus Follow-Aufruf. Optik Soft Sunrise: Creme (#FFF6EC), Pfirsich (#FFB38A), Salbeigrün (#9DBFA5), weiche Formen, ruhige Bewegungen. Stimme sanft, warm, beruhigend. Pflicht: keine Heil- oder Therapieversprechen, keine Diagnosen, nur „Tipps“. Outro-Frage z. B. „Wofür bist du heute dankbar? Folg mir für tägliche Mind-Tipps.“ Themen-Tags: #motivation #psychologie #selbstliebe. Beispielthemen: 3 winzige Gewohnheiten für ein glücklicheres Gehirn; warum Dankbarkeit wirkt; die 2-Minuten-Regel gegen Überforderung; aufhören, zu viel zu grübeln.",
     "style": "",
     "per_day": 2,
-    "color": "#ffb38a",
+    "color": "#ff6a1a",
     "active": false,
     "accounts": {
       "tt": "S3",
@@ -136,7 +136,7 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-23T02:32:43.000Z",
+    "updated": "2026-12-23T02:59:14.268Z",
     "times": [],
     "bot_on": false,
     "gen_req": null,
