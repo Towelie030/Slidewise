@@ -1698,5 +1698,181 @@
       "at": "2026-12-23T05:24:19+00:00",
       "auto": true
     }
+  },
+  {
+    "id": "q_a780b3db0a",
+    "project": "p_reichkopf01",
+    "title": "Was dein Kauf wirklich kostet",
+    "status": "approved",
+    "invented": true,
+    "hook": "Dieser Kauf kostet dich nicht 150 Euro. Er kostet etwas ganz anderes.",
+    "scenes": [
+      {
+        "visual": "Pure black vertical frame. In the center a thin white line drawing of a sneaker, about 60 percent of frame width, drawn stroke by stroke in the first second. Beside it a huge white price number 150 with a euro sign counts up quickly from zero and lands with a small pulse. Then a thin white question mark outline grows over the price and the number breaks into thin white line fragments that drift apart. Slow push-in on the sneaker, tiny white dust particles float upward, a faint white line circle pulses behind the shoe. Strictly black and white, no grey gradients.",
+        "text": "150 € ... oder?",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Hard wipe from left to right reveals a white line stick figure standing at a simple white line workbench, seen full body with a correctly drawn head, torso, two arms with five-fingered hands and legs. Above the figure a large white clock icon with a thin hand turning steadily. On the right a huge white label 15 € per hour slides in with a small bar underneath that fills in one second. Slow camera push toward the figure, small white sparks around the hands as the figure works, the clock hand ticks in loops. Black background only, white lines only.",
+        "text": "Beispielrechnung: 15 € netto pro Stunde",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Center of frame: a row of ten white outlined clock icons in two rows of five, stacked vertically. They light up one after another, each filling with solid white every 0.4 seconds, while a huge white counter above counts from 0 to 10 and ends with the word Stunden. At the bottom the thin white sneaker outline shrinks and sits on a white line equals sign next to the counter. The camera slowly pushes in on the final clock, which pulses once. A thin white bar under the counter fills to the right in sync. Pure black and white.",
+        "text": "150 € = 10 Stunden Arbeit",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Wipe up. Top half: a thin white line drawing of a jacket with a huge white 200 € above it. Below it a row of one hundred tiny white tick marks drawn in a grid that fills quickly from left to right, like a counter. A big white division line appears and the result 2 € per wear grows large in the middle with a pulse. Slow downward camera pan to the lower half. A faint white line outline of a hanger swings gently. Strictly black and white with thin lines and no grey.",
+        "text": "Lektion 2: Preis durch Nutzung",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Split frame divided by a thin white vertical line. Left: a thin line cheap t-shirt icon with the number 50 € above, five small white tick marks appear one by one. Right: the jacket icon from before with 200 € and a dense row of tick marks. At the bottom of the left side a huge white 10 € per wear counts up from 0 and shakes slightly, while the right shows 2 € calmly. Two white bars grow upward from the bottom, the left bar taller. Slow push-in on the left bar. Black and white only.",
+        "text": "Billig ist nicht immer günstig",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Hard wipe. A white line stick figure, drawn complete with head, torso, arms, five-fingered hands and legs, sits at a thin line desk and writes on a notepad with a white pen held in one hand. On the notepad a short list line appears. Next to the figure a huge white 48 slowly counts down to 0 inside a thin white circle that empties like a timer ring. Gentle camera push-in, the pen moves in small loops, a faint white clock icon ticks in the background. Strictly black and white.",
+        "text": "Lektion 3: 48 Stunden warten",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Over the notepad drawn in white line art, the written list items fade out one by one, each dissolving into small white particles that rise upward, leaving only one item shining with a thin white underline. The countdown ring from before closes with a soft pulse. A thin white check mark outline draws itself next to the remaining item. Slow zoom toward the remaining item. Background pure black, only white lines and particles, no grey gradients.",
+        "text": "Echte Wünsche bleiben",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Total silence feeling: the frame goes nearly empty, only a thin white line horizontal and a small white dot. Then tension builds: a thin white phone icon with screen, bezel and side button appears in the center, large, showing three simple white outlined app tiles with small play, music and cloud symbols. Slowly a thin white crack-like line pulses behind it. The camera does a slow push-in on the screen. Small white particles tremble around it. Strictly black and white.",
+        "text": "Jetzt wird es unbequem",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Large phone screen in white line art showing a subscription list with three rows, each with a small icon and a huge white 12 € on the right. The numbers multiply: a white line calendar icon flips twelve pages quickly, and a huge white counter counts up from 12 to 144 € with a pulse at the end. A thin white bar below grows from left to right alongside the counter. Camera pushes dramatically into the number 144. Faint white particles fall like coins. Pure black and white.",
+        "text": "Abo: 12 € × 12 = 144 €",
+        "weight": 4,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Hard wipe. Eleven white outlined clock icons in a grid fill with solid white one after another every 0.3 seconds, but the tenth is nearly full, labelled by a huge white counter counting to 9,6 Stunden. Beneath it a white line stick figure, complete with arms, hands and legs, sits slumped at a desk, the clock icons floating above its head. Slow camera pull-back reveals the figure small in a big black space. A thin white line loop circles around the clock pulsing like a heartbeat. Black and white only.",
+        "text": "Fast 10 Stunden. Jedes Jahr.",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Center: a thin white coin outline on the left and a thin white hourglass outline on the right. The coin spins and returns to the stick figure's open hand (a whole figure with five-fingered hand, arm and body), while the hourglass trickles white particles downward and cannot return, the sand keeps falling. A thin white arrow loops back from the coin and a crossed line stops the hourglass arrow. Slow push-in on the hourglass. Strictly black and white with thin lines.",
+        "text": "Geld kommt zurück. Zeit nicht.",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Black frame with a huge white quote typed in the center, set in clean bold white lettering over three lines, growing in with a gentle fade up. A thin white line underlines it from left to right. Below it a thin white clock and coin icon pair slowly rotates. Slow push-in, small white particles drift upward, a thin white frame line pulses once at the end. After a beat the quote shrinks and a large white question mark outline appears below. Strictly black and white.",
+        "text": "Jeder Preis ist ein Stück Lebenszeit.",
+        "weight": 4,
+        "sfx": "whoosh"
+      }
+    ],
+    "voiceover": "Dieser Kauf kostet dich nicht hundertfünfzig Euro. Er kostet dich etwas ganz anderes. Gleich zeige ich dir, was. Lektion eins: Rechne Preise in Lebenszeit um. Beispielrechnung: Du verdienst fünfzehn Euro netto pro Stunde. Sneaker für hundertfünfzig Euro? Das sind zehn Stunden Arbeit. Mehr als ein ganzer Arbeitstag, für ein Paar Schuhe. Lektion zwei: Teile den Preis durch die Nutzung. Eine Jacke für zweihundert Euro, hundertmal getragen, kostet zwei Euro pro Tragen. Ein Fünfzig-Euro-Teil, fünfmal getragen, zehn Euro pro Tragen. Billig ist nicht immer günstig. Lektion drei: Die Wartezeit. Schreib auf, was du kaufen willst, und warte achtundvierzig Stunden. Viele Wünsche lösen sich in dieser Zeit einfach auf. Ein Wunsch, der bleibt, ist ein echter Wunsch. Aber jetzt kommt der Teil, der wehtut. Nicht die großen Käufe sind das Problem. Es sind die kleinen, die sich wiederholen. Ein Abo für zwölf Euro im Monat? Hundertvierundvierzig Euro im Jahr. Fast zehn Stunden deines Lebens, jedes Jahr, ohne dass du je darüber nachdenkst. Geld kannst du zurückverdienen. Zeit nicht. Merk dir: Jeder Preis ist ein Stück deiner Lebenszeit. Was würdest du heute nicht mehr kaufen, wenn du es in Stunden sähst?",
+    "created": "2026-12-23T19:11:59+00:00",
+    "updated": "2026-12-23T19:12:39+00:00",
+    "outro": "Folg mir – morgen zeige ich, was Reiche nie kaufen.",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_fb70177c48",
+    "project": "p_kopfhoch01",
+    "title": "Kopf-Feierabend: So schaltet dein Gehirn abends ab",
+    "status": "approved",
+    "invented": true,
+    "hook": "Du liegst im Bett – und dein Kopf arbeitet einfach weiter?",
+    "scenes": [
+      {
+        "visual": "Vertical full frame, soft watercolor wash on textured cream paper (#FFF6EC). A loosely inked silhouette of a person lies in bed in the lower third, seen from the side, eyes open, with a peach (#FFB38A) night blanket. Above the head, many small sage-green and peach watercolor thought bubbles bloom one after another, each with loose ink doodles of an envelope, a checkmark list and a clock. They drift upward slowly and softly pulse. A slow push-in toward the head. Paint splashes bloom at the edges, tiny dust particles float. A faint pale moon glows in the top corner and breathes slowly.",
+        "text": "Kopf an. Bett an.",
+        "weight": 2,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Cross-dissolve from the bedroom into a close view of the thought bubbles. The bubbles now overlap like wet watercolor blooms, bleeding into each other in peach and sage green. Loose ink doodles inside: a mail envelope, a speech bubble, a small to-do note. They circle slowly around a soft round head silhouette in the center. One question mark made of paint drips fades in above, wobbling gently. Camera slowly drifts upward. Soft glowing particles rise like fireflies. Calm, breathing rhythm, paper texture visible.",
+        "text": "Warum schaltet er nicht ab?",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "A round, loosely inked head silhouette in profile in the center, cream and peach washes. Inside the head, a row of sage-green browser-tab shapes with rounded corners, drawn like watercolor cards, one after another slowly pop open, stacking until nine are open. A few small peach dots pulse on each tab as if running in the background. Behind the head, a pale sun disc stays low on the horizon. Slow push-in, tabs gently sway. Ink drips and tiny blooms appear at the edges.",
+        "text": "Offene Aufgaben bleiben hängen",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "The open tabs inside the head slowly fade out one by one, closing with soft watercolor fades. From the lower edge a sage-green hill rises and a gentle peach sunrise glows behind it. A hand-drawn calendar-sized card shaped like a rounded note slides to the center, with three loose ink lines on it. Beside it a small clock with a soft ring that fills clockwise in peach to mark two minutes. Everything moves slowly and calmly; paint blooms spread under the card. Floating dust glimmers in the warm light.",
+        "text": "3 Schritte, 2 Minuten",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Close-up on a cream paper notebook lying on a wooden desk, drawn in loose ink and watercolor. A whole, correctly drawn hand with five fingers, thumb, palm and wrist, coming from a sleeved arm in sage green, holds a pencil and writes three short lines. Next to each line a peach number bloom appears one by one: one, two, three, each popping with a gentle pulse. A small leaf sprout grows from the notebook corner. Slow camera push-in on the page. Warm glow from the top, small paint splashes at the edges, drifting dust.",
+        "text": "1. Drei Dinge für morgen",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "The notebook dissolves into a soft round moon-like circle in peach on a sage-green watercolor night sky. In the center a small speech bubble shaped like a cloud shows a loose ink drawing of a closed door with a tiny heart. Around it, wavy brush strokes in cream appear and gently circle like a calm breath. A little sprout with two leaves grows from the bottom edge and unfolds slowly. Camera floats slowly upward. Soft glowing particles pulse in rhythm. Paper texture and ink outlines stay visible.",
+        "text": "2. Ein Abschluss-Satz",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "A cozy desk scene, loosely inked. A whole, correctly drawn hand with five fingers, attached to an arm in a peach sleeve, slowly closes a laptop with a screen, bezel and keys, and the glowing sage-green screen light fades. Next to it a lamp shaped like a soft sun dims from bright peach to a gentle glow, its halo shrinking. In the background a window shows an evening sky, a watercolor sunset bleeding into cream. Slow pan left to right. Tiny bloom splashes and floating particles keep the scene alive, with calm movement.",
+        "text": "3. Ein Körper-Signal",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Full-screen calm breathing exercise. In the center a large soft watercolor circle in peach with sage-green bleeding edges slowly grows for four seconds while a counter in the upper area shows large number shapes counting one to four, then shrinks slowly over six seconds counting down. A small step indicator with three dots at the bottom lights one dot per round. Behind the circle, a cream-colored sun rises very slowly, ink-line rays pulse in sync. Leaves sprout around the circle and sway. Paint blooms spread at each peak. No hard cuts, only breathing motion.",
+        "text": "Ein … vier. Aus … sechs.",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "The breathing circle splits into two small watercolor pages. On the left a sage-green notebook page with three loose ink lines for tomorrow, glowing and slightly pulsing. On the right a peach page with crossed-out lines, drawn faded and dull. A soft ink question mark appears between them, then a golden-peach glow sweeps over the left page and a small crown-like sparkle blooms. Camera slow dramatic zoom-in on the left page. A sleeping silhouette in a tiny bed sits in the lower corner, with floating Z shapes rising. Paint splashes bloom at the edges.",
+        "text": "Aufschreiben schlägt Abhaken",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Close-up of the head silhouette in profile, cream and peach washes. Inside, a heavy bundle of knotted sage-green threads gently unravels and floats out as a smooth ribbon, landing on a notebook page beside the head. The notebook glows softly and a lock-like heart seal appears on it. The head's inside becomes light and spacious, filled with a warm peach sunrise glow. Slow pull-out, calm pulsing. Little leaves grow out of the notebook edge. Watercolor blooms and ink drips decorate the edges, dust glimmers.",
+        "text": "Abgeben beruhigt",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "A quiet night landscape in soft watercolor. Sage-green hills, a large peach crescent moon, and a small window house with a warm cream light glowing. On the windowsill a small plant slowly grows a new leaf. A slim gentle label shape in cream, drawn like a paper tag, hangs from a branch and sways with an ink sprig, signalling a small tip. Slow parallax camera drift, stars twinkle softly in tiny peach dots. Paint blooms spread in the sky. Everything breathes calmly.",
+        "text": "Ein Tipp zum Ausprobieren",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "The final scene shows a sunrise over soft sage-green hills in watercolor, with a big peach sun rising slowly and cream clouds blooming. In the foreground a notebook lies open on a small table, with three empty lines. Three small peach sparkles appear one after another over the empty lines, pulsing gently, as if inviting someone to fill them in. A whole hand with five fingers, attached to an arm, enters from the side and holds a pencil over the page. Slow push-in, leaves sway, particles float upward.",
+        "text": "Welche drei Dinge heute Abend?",
+        "weight": 2,
+        "sfx": "pop"
+      }
+    ],
+    "voiceover": "Du liegst im Bett – und dein Kopf arbeitet einfach weiter? Mails, Aufgaben, das Gespräch von heute Mittag. Warum schaltet er nicht ab? Bleib kurz bei mir, am Ende kommt ein überraschender Trick. Offene Aufgaben mag unser Gehirn nicht. Psychologen sprechen vom Zeigarnik-Effekt: Unerledigtes bleibt gern im Kopf hängen, wie ein Tab, der im Hintergrund weiterläuft. Studien deuten darauf hin, dass ein klarer Abschluss hilft. Dafür gibt es ein kleines Feierabend-Ritual, drei Schritte, zwei Minuten. Schritt eins: Schreib auf, was morgen als Erstes ansteht. Nur drei Dinge, nicht mehr. Schritt zwei: Such dir einen kleinen Satz zum Abschließen. Zum Beispiel: Für heute ist es genug. Schritt drei: Mach etwas Körperliches, das den Tag beendet. Licht dimmen, Laptop zuklappen, Hände waschen. Und jetzt du, mach kurz mit. Atme vier Sekunden ein – und sechs Sekunden aus. Noch einmal. Spür, wie deine Schultern sinken. Jetzt kommt die Überraschung. In einer kleinen Studie schliefen Menschen schneller ein, wenn sie Aufgaben für morgen aufschrieben – und nicht, wenn sie Erledigtes notierten. Nicht das Abhaken beruhigt, sondern das Abgeben. Dein Kopf muss sich nichts mehr merken, weil es auf dem Papier sicher liegt. Ein Tipp zum Ausprobieren, kein Wundermittel. Welche drei Dinge schreibst du heute Abend auf?",
+    "created": "2026-12-23T19:11:59+00:00",
+    "updated": "2026-12-23T19:13:20+00:00",
+    "outro": "Folg mir für morgen: Warum ein Morgenlicht-Moment deinen Tag leichter startet.",
+    "auto": true,
+    "autoflow": true
   }
 ]
