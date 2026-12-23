@@ -1795,14 +1795,14 @@
     ],
     "voiceover": "Dieser Kauf kostet dich nicht hundertfünfzig Euro. Er kostet dich etwas ganz anderes. Gleich zeige ich dir, was. Lektion eins: Rechne Preise in Lebenszeit um. Beispielrechnung: Du verdienst fünfzehn Euro netto pro Stunde. Sneaker für hundertfünfzig Euro? Das sind zehn Stunden Arbeit. Mehr als ein ganzer Arbeitstag, für ein Paar Schuhe. Lektion zwei: Teile den Preis durch die Nutzung. Eine Jacke für zweihundert Euro, hundertmal getragen, kostet zwei Euro pro Tragen. Ein Fünfzig-Euro-Teil, fünfmal getragen, zehn Euro pro Tragen. Billig ist nicht immer günstig. Lektion drei: Die Wartezeit. Schreib auf, was du kaufen willst, und warte achtundvierzig Stunden. Viele Wünsche lösen sich in dieser Zeit einfach auf. Ein Wunsch, der bleibt, ist ein echter Wunsch. Aber jetzt kommt der Teil, der wehtut. Nicht die großen Käufe sind das Problem. Es sind die kleinen, die sich wiederholen. Ein Abo für zwölf Euro im Monat? Hundertvierundvierzig Euro im Jahr. Fast zehn Stunden deines Lebens, jedes Jahr, ohne dass du je darüber nachdenkst. Geld kannst du zurückverdienen. Zeit nicht. Merk dir: Jeder Preis ist ein Stück deiner Lebenszeit. Was würdest du heute nicht mehr kaufen, wenn du es in Stunden sähst?",
     "created": "2026-12-23T19:11:59+00:00",
-    "updated": "2026-12-23T19:29:32+00:00",
+    "updated": "2026-12-23T19:29:58+00:00",
     "outro": "Folg mir – morgen zeige ich, was Reiche nie kaufen.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-23T19:29:32+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-23T19:29:58+00:00"
     }
   },
   {
