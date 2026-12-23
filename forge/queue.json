@@ -1007,7 +1007,154 @@
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-23T03:02:33+00:00",
-    "updated": "2026-12-23T03:02:33+00:00"
+    "created": "2026-12-23T02:59:46+00:00",
+    "updated": "2026-12-23T02:59:46+00:00"
+  },
+  {
+    "id": "q_bfc832a737",
+    "project": "p_plottwist01",
+    "title": "Um 3:03 Uhr klingelt es – Teil 1",
+    "status": "approved",
+    "invented": true,
+    "hook": "Jede Nacht um drei Uhr drei klingelt es. Niemand steht da.",
+    "scenes": [
+      {
+        "visual": "Vertical night corridor in heavy rain-like haze. Foreground: a dark apartment door as a silhouette, a round doorbell button glowing magenta in the middle, with a cyan neon tube flickering on the wall to the right. Wet floor reflects both colours in streaks. Fog layers drift slowly left to right at two speeds. At second one the bell pulses, sending three magenta ripple rings outward. An analog clock with glowing cyan hands sits above the door, its minute hand snapping onto the three. Camera makes a fast push-in on the bell, with a short magenta glitch flash at the end. Rain streaks run across the whole frame, and bloom particles float upward.",
+        "text": "Jede Nacht. 3:03 Uhr.",
+        "weight": 2
+      },
+      {
+        "visual": "Dark bedroom seen from above-behind, deep navy. A person-shaped silhouette, with head, shoulders and both arms, sits upright in bed. A pale cyan glow from a window shows rain on the glass, and a magenta neon sign outside colours the curtain edge. In the lower third, a small label plate fades in to mark the story as fiction. Camera does a slow push-in on the silhouette. Fog drifts across the bed. A small digital clock shape on the nightstand blinks softly in magenta. Slow rain droplets slide down the window in the background. Dust particles glow in the light beam. At the end a faint cyan pulse runs through the room, like a heartbeat.",
+        "text": "Fiktive Story · KI-erstellt",
+        "weight": 2
+      },
+      {
+        "visual": "Wide establishing shot of an old four-storey city building at night in heavy rain. Silhouette facade with rows of dark windows, one on the third floor glowing warm magenta. Opposite, a kiosk with a flickering cyan and magenta neon tube sign casts coloured light onto the wet street, which mirrors everything. Layers of fog slide between building and viewer with parallax. Camera starts low and tilts slowly upward along the facade to the third-floor window. Rain streaks cross the frame in two depths. Small moving car-light streaks in magenta glide across the wet street in the foreground, adding life. Bloom softens all neon edges.",
+        "text": "Neue Wohnung. Dritter Stock.",
+        "weight": 2
+      },
+      {
+        "visual": "Narrow hallway in dark navy with one cyan neon tube on the ceiling. Left: a silhouette of an elderly woman with a full body, a head with hair bun, shoulders, both arms hanging down, standing in a spotlight cone. Right: a smaller silhouette of the newcomer carrying a box with both hands. A chat bubble pops up beside the elderly woman, left-aligned, magenta outline, with three typing dots that bounce first and then turn into the message. The camera slowly pushes in on the woman's face silhouette. Fog creeps along the floor. Wet floor reflections shimmer. Light dust floats in the spotlight. A short soft glitch shakes the frame on the last second.",
+        "text": "„Schläfst du gut?“",
+        "weight": 2
+      },
+      {
+        "visual": "Interior night scene of a dark flat's door from inside. A silhouette of a person in pyjamas, with the whole body, stands behind the door and has one hand with five fingers on the handle, arm fully visible. A doorbell sound is shown as three magenta ripple rings that expand through the room and shake the fog. Over the door a cyan neon clock tube blinks to the three. The person yanks the door open: the view cuts to the empty hallway outside, lit by a flickering cyan lamp, with rain-wet reflections on the floor. A quick zoom-in on the empty hallway with a short magenta glitch flash. Fog swirls after the opening. Dust particles drift.",
+        "text": "Tür auf. Nichts.",
+        "weight": 2
+      },
+      {
+        "visual": "Three door silhouettes side by side, each a vertical rectangle with a glowing magenta bell button, arranged in a row that fills the vertical frame as a stack of three panels. Above each panel a crescent moon in a different position of the sky, with rain behind. In each panel the bell pulses with magenta rings, and each time the same cyan clock hands snap to the three. The panels appear one after another every second with a pop, then all three pulse in sync. Camera slowly pushes in on the middle panel. Fog layers and rain run through all panels. A faint cyan scan line sweeps down once. Reflections flicker on the floor under each door.",
+        "text": "Jede Nacht. Auf die Minute.",
+        "weight": 2
+      },
+      {
+        "visual": "Large smartphone, drawn completely with rounded body, bezel, camera dot and side buttons, held in the centre by a silhouette hand with five fingers, thumb, palm and wrist, connected to an arm. The screen shows a dark chat window: on the right a magenta bubble from the user, on the left a cyan-outlined bubble from the landlord. Typing dots bounce first, then the answer bubble pops in with a bounce. The camera pushes in slowly on the screen. Behind the phone blurred neon rain city bokeh in magenta and cyan. Light rain streaks cross the foreground. At the end, a small magenta glitch flashes on the reply bubble and a cable icon with a cross mark appears next to it.",
+        "text": "„Seit Jahren abgeklemmt.“",
+        "weight": 2
+      },
+      {
+        "visual": "Close-up of a hallway wall opposite the apartment door at night. A silhouette hand with five fingers and a wrist, attached to an arm and a shoulder in a dark hoodie, presses a small black camera, a cube with a round cyan lens, against the wall. A cyan beam in the shape of a cone shoots from the lens across the hallway towards the door, lighting dust and fog particles. The door at the end shows the magenta bell glow. A small red-magenta record dot starts blinking on the camera. Camera does a slow orbit around the hand. Rain sounds as streaks on a window at the side. Wet floor reflects the cone of light. A short bloom pulse as the lens activates.",
+        "text": "Kamera auf die Tür.",
+        "weight": 2
+      },
+      {
+        "visual": "Large smartphone fully drawn, centred, showing a night-vision style video in cyan and navy tones: an empty hallway with the door at the far end. Over the footage a magenta record dot blinks. At the door, a doorbell ring pulse appears while nobody is near it. Then the door handle slowly lowers, shown from the hallway side, with a magenta glow along the handle. Camera makes a dramatic zoom-in on the handle in two seconds, then a hard magenta glitch flash and horizontal scan-line distortion. Around the phone, fog and rain streaks move, and neon bloom pulses on the phone bezel. The footage frame jitters slightly to feel unsettling.",
+        "text": "Die Klinke geht runter. Von innen.",
+        "weight": 3
+      },
+      {
+        "visual": "Dark bedroom, close and tense. A silhouette of a person sitting on the edge of the bed, with head, torso, both arms, holding a smartphone in both hands, five fingers on each side visible. The phone screen glows cyan and shows a chat: a left-aligned bubble from an unknown number appears with bouncing typing dots first, then pops up as one message, plus a small contact tag below. A second, smaller bubble pops in just after. The camera slowly pushes in on the screen. Magenta neon from outside flickers across the curtains. Rain on the window glass. At the end the phone screen flashes magenta twice and a thin glitch line crosses the frame.",
+        "text": "„Mach auch heute nicht auf.“",
+        "weight": 3
+      },
+      {
+        "visual": "Final shot: the apartment door in the dark hallway, centred, with its magenta bell glowing and the cyan neon tube above. A silhouette of the person stands in front of it, full body, arms by their sides, in a spotlight cone. The picture slowly pushes in, then freezes mid-motion, rain stopped in the air. The screen flickers: horizontal glitch bars in magenta and cyan, brightness stutter three times, with scan lines and a slight colour split. Fog layers stand still. At the very end a soft CRT shutdown flicker closes the frame to a thin magenta line, then black navy.",
+        "text": "Teil 2 auf meinem Profil",
+        "weight": 2
+      }
+    ],
+    "voiceover": "Jede Nacht um drei Uhr drei klingelt es bei mir – und niemand steht vor der Tür. Ich erzähle dir, warum ich nicht mehr schlafe. Und was meine Kamera gestern aufgenommen hat. Vor drei Wochen bin ich in eine Altbauwohnung gezogen. Dritter Stock, günstige Miete, draußen flackert die Neonreklame vom Kiosk. Beim Einzug stand meine Nachbarin im Flur, sah mich lange an und fragte leise: Schläfst du gut? Schon in der ersten Nacht klingelt es. Drei Uhr drei. Ich reiße die Tür auf – nichts. Nur der leere Flur und ein flackerndes Licht. Am nächsten Tag wieder. Und am übernächsten. Immer auf die Minute genau. Mein Vermieter sagt: Die Klingel ist seit Jahren abgeklemmt. Wie kann sie dann läuten? Also klebe ich eine kleine Kamera gegenüber an die Wand, direkt auf meine Tür gerichtet. Gestern Nacht, drei Uhr drei, klingelt es wieder. Am Morgen sehe ich mir die Aufnahme an. Der Flur ist leer. Niemand drückt die Klingel. Aber dann senkt sich die Türklinke. Langsam. Von innen. Von meiner Seite. Und in dem Moment vibriert mein Handy. Eine unbekannte Nummer. Nur ein Satz: Danke, dass du nie aufmachst. Mach es auch heute nicht. Der Absender heißt: Nachbarin, dritter Stock. Dabei habe ich ihr nie meine Nummer gegeben. Würdest du heute Nacht die Tür aufmachen?",
+    "created": "2026-12-23T03:03:08+00:00",
+    "updated": "2026-12-23T03:04:09+00:00",
+    "outro": "Teil 2 verrät, wer um drei Uhr drei klingelt. Folg mir!",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_bad917a2b9",
+    "project": "p_kopfhoch01",
+    "title": "Warum bleibt der eine kritische Satz hängen?",
+    "status": "approved",
+    "invented": true,
+    "hook": "Zehn nette Worte, ein kritisches – und nur eins bleibt hängen.",
+    "scenes": [
+      {
+        "visual": "Full-screen cream watercolor paper with visible grain. Ten soft peach blooms with loose ink outlines and tiny ink hearts appear one after another from the top, bleeding gently into the paper, arranged in a loose arc across the upper two thirds. After about four seconds, one single small blot of deep muted sage-grey wash lands in the lower middle with a soft splash and spreads slowly, its edges bleeding into the cream. The camera pushes in slowly toward the dark blot, which then pulses softly like a breath. Tiny peach and sage paint specks drift upward the whole time. A gentle sunrise glow in the top corner warms the paper. Everything moves slowly and dissolves, no hard edges.",
+        "text": "10 nette Worte. 1 kritisches.",
+        "weight": 3
+      },
+      {
+        "visual": "A side-profile head silhouette drawn with loose ink outline and a pale peach watercolor wash on cream textured paper, centered in the vertical frame. Inside the head, the small deep sage-grey blot from the previous scene hovers and slowly grows, while the ten peach blooms sit small and faded around the head's back edge. A big, loosely painted question mark of sage green bleeds in above the head, wobbles gently, and slowly pulses. The camera drifts slowly closer to the head. Soft paint blooms open behind it in peach and sage, small specks float upward like dust in morning light. The dark blot gently rotates in loops, as if replaying the same thought. Cross-fades in from the previous scene.",
+        "text": "Warum bleibt gerade der eine?",
+        "weight": 3
+      },
+      {
+        "visual": "A hand-painted old-fashioned balance scale in the middle of the cream watercolor paper, loose ink outline, brass-free, painted in sage green with a peach pivot ball. On the left pan sits one small but heavy dark sage-grey stone, on the right pan lie many light peach petals piled up. At first both pans hang level, then the stone sinks the left side down slowly while the petals rise, with a soft bounce and settling sway. Watercolor washes bloom around the pans where they move. The camera slowly pushes in to the tilted beam. Tiny peach specks float and a faint sunrise glow pulses behind the scale. Everything moves slowly and calmly.",
+        "text": "Negativitätsbias",
+        "weight": 4
+      },
+      {
+        "visual": "Scene in two soft halves that cross-fade into each other. First: on a pale peach hill painted in watercolor, a small ink-outlined stick-like figure silhouette (whole body, head, torso, arms, legs) stands in tall sage grass. The grass rustles in the foreground, the figure straightens and a small alert glow forms around its head. A slow sunrise rises behind the hill in peach and cream. Then the whole picture dissolves into a cozy evening room: a window with a soft peach sky, and a speech bubble from the morning drifts over a cushion, circling slowly like a small cloud. Camera slowly pulls back. Paint blooms, soft specks, no hard cuts.",
+        "text": "Früher Schutz, heute Grübeln",
+        "weight": 4
+      },
+      {
+        "visual": "The balance scale returns, but now gently levelling out. A small sage-green plant grows between the two pans, its stem curling up and its leaves unfolding with a slow breathing motion. The heavy dark stone stays on the left pan, no longer too big, while soft peach petals drift down one by one onto the right pan until the beam comes level with a calm swing. Watercolor washes in cream, peach and sage bleed gently around the scale. Three small sage seeds then appear in a row along the bottom, each lighting up with a faint peach glow in sequence. The camera slowly pushes in toward the level beam. Soft particles float. Sunrise glow warms the top of the frame.",
+        "text": "Dein Kopf ist nur zu eifrig",
+        "weight": 4
+      },
+      {
+        "visual": "A cozy evening window in loose ink outline and watercolor washes: a cream wall, a peach dusk sky outside. In the foreground on a small round table stands a plain sage-green mug with a thin curl of steam rising and spiralling slowly. As the steam rises, a small glowing peach orb (the good thing) forms out of it, floats upward and settles into a round glass jar painted in pale sage wash on a shelf behind. The jar gently lights up from within. The camera makes a slow push-in toward the jar. Paint blooms expand softly beneath the mug, tiny peach specks float upward. A faint number one shape formed by three sage brush strokes appears and fades in the corner. Calm breathing rhythm throughout.",
+        "text": "1 · Ein gutes Ding",
+        "weight": 3
+      },
+      {
+        "visual": "A large round ring in sage green watercolor with loose ink outline sits at the centre on cream textured paper, with ten small tick marks around it. Inside the ring a glowing peach bloom unfolds like a flower, petal by petal. A peach brush stroke fills the ring clockwise slowly, one tick after another, over about ten seconds, and the bloom glows more warmly as it fills. Gentle ripples of watercolor spread outward from the ring in peach and cream with each full beat. The camera slowly pushes in on the bloom's centre. A tiny phone-like rectangle with a swipe arrow sketched in faint grey at the edge drifts away and fades, showing no scrolling. Soft particles rise. Cross-fades in and out only.",
+        "text": "2 · Zehn Sekunden bleiben",
+        "weight": 3
+      },
+      {
+        "visual": "A cream notepad drawn with loose ink outline lies in the centre on a soft peach watercolor wash, with a few faint sage lines. From the lower right a whole arm in a soft sage-green sleeve enters the frame, with a complete correctly drawn hand: five fingers, thumb, palm and wrist, holding a pencil. The hand slowly draws a small peach sun with a smile-like curve on the notepad, line by line. Next to it a round speech bubble in pale sage wash appears, with a small peach heart pulsing inside, to show saying it out loud. Camera slowly pans downward across the notepad. Watercolor blooms and small specks drift gently. The hand moves slowly and calmly, then leaves.",
+        "text": "3 · Sagen oder aufschreiben",
+        "weight": 3
+      },
+      {
+        "visual": "Cream textured paper with a soft sunrise gradient from peach at the bottom to cream at the top. In the centre, a big round circle painted in watercolor, half peach and half sage, with a loose ink outline, grows slowly over four beats, bleeding edges softly outward, then shrinks slowly over six beats, repeating three times. A row of three small circles at the bottom fills one after another with peach paint, each time one breath finishes. A thin arc of light travels around the big circle as a gentle guide. The camera stays still, with only the slight scaling of the circle and a floating particle glow around it. Colours shift very slightly warmer when the circle is full. Slow, calm breathing rhythm.",
+        "text": "Atme mit: 4 ein, 6 aus",
+        "weight": 5
+      },
+      {
+        "visual": "A relaxed person-shaped silhouette seen from behind, drawn in loose ink outline with a soft peach watercolor wash, whole upper body with head, neck, shoulders and both arms hanging, centered in the frame in front of a pale sage landscape with a rising sun. At the start the shoulders sit high and tense near the neck, then slowly drop with each outward breath, while small sage-green leaves sprout from the silhouette's outline and unfold. Soft peach ripples spread from the shoulders like warm light. The camera slowly pulls back to show the sun rising behind. Watercolor blooms and drifting specks fill the background. The breathing rhythm is shown by a gentle in-out swell of the whole picture, with no hard motion.",
+        "text": "Schultern weich lassen",
+        "weight": 3
+      },
+      {
+        "visual": "A calm garden on cream textured paper. In the centre, the small dark sage-grey blot from the beginning sits quietly like a round stone, not hidden, not growing. Right next to it a peach flower with a sage stem slowly grows and opens, taking the same amount of space. A soft ring of watercolor spreads around both, merging gently into a shared peach-and-sage bloom. The camera slowly pushes in, then softly lifts upward to show the whole little scene. Thin ink lines draw a gentle circle around both as a calm frame. Tiny particles float, with sunrise light sliding across the paper. The dark stone changes from sharp to softly rounded as the flower grows. Cross-fade only.",
+        "text": "Nicht wegdrücken – Platz geben",
+        "weight": 4
+      },
+      {
+        "visual": "A tiny sage-green seed rests in a small round pot, drawn in loose ink outline and watercolor washes on cream paper, in the lower centre. A soft peach watering can with a loose ink outline tilts from the upper left and pours a stream of glittering droplets that land on the soil with small ripples. The seed sprouts: a sage stem rises slowly, two leaves unfold, and a small peach bud forms at the top and opens into a glowing bloom just as a big sunrise fills the background in peach and cream. The camera slowly pushes upward along the stem toward the bloom. Paint blooms spread behind, warm specks float up like fireflies. The final frame holds calmly with a soft pulsing glow.",
+        "text": "Dein erstes gutes Ding heute?",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Du bekommst zehn nette Rückmeldungen und eine kritische – und woran denkst du abends? Genau, an die eine. Warum macht dein Kopf das? Gleich kommt ein Trick, der dreißig Sekunden dauert. Forscher nennen das Negativitätsbias. Studien deuten darauf hin, dass unser Gehirn Unangenehmes stärker gewichtet als Schönes. Früher war das sinnvoll: Wer die Gefahr bemerkte, kam eher nach Hause. Heute bleibt davon oft nur das Grübeln über einen Satz von heute Morgen. Dein Kopf macht seinen Job – nur eben ein bisschen zu eifrig. Du kannst ihm sanft ein Gegengewicht geben. Drei kleine Tipps. Eins: Such dir jeden Abend ein gutes Ding. Der Kaffee, der noch warm war, oder ein nettes Wort. Zwei: Bleib dabei. Lass das Schöne zehn Sekunden lang wirken, statt sofort weiterzuscrollen. Drei: Sag es laut oder schreib es in eine kurze Notiz. Und jetzt mach mit. Denk an einen schönen Moment von heute. Atme vier Sekunden ein, und sechs Sekunden aus. Noch zweimal. Spürst du, wie die Schultern weicher werden? Und jetzt das Überraschende: Du musst negative Gedanken gar nicht wegdrücken. Es reicht, dem Guten genauso viel Platz zu geben. Ein winziger Moment pro Tag – wie ein Samen, den du gießt. Das sind nur Tipps, keine Therapie. Welches gute Ding war heute dein erstes?",
+    "created": "2026-12-23T03:03:08+00:00",
+    "updated": "2026-12-23T03:05:16+00:00",
+    "outro": "Folg mir – morgen zeige ich dir die Zwei-Minuten-Regel gegen Überforderung.",
+    "auto": true,
+    "autoflow": true
   }
 ]
