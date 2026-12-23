@@ -67,10 +67,13 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-23T02:58:25.033Z",
+    "updated": "2026-12-23T02:58:35.516Z",
     "times": [],
     "bot_on": false,
-    "gen_req": null,
+    "gen_req": {
+      "id": "g_mxzjmph8pif9",
+      "at": "2026-12-23T02:58:35.516Z"
+    },
     "style_req": null,
     "style_wish": "",
     "look": "neon-noir",
