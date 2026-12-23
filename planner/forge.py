@@ -297,15 +297,15 @@ def main():
     #     höchstens so viele wie Zeit-Slots geplant sind, immer nur eine pro Lauf und Project (strikt nacheinander)
     inflight = {t[0]["id"] for t in todo}
     for p in projects.values():
-        if not (p.get("bot_on") and p.get("times")) or any(i["project"] == p["id"] for i, _ in todo):
+        if any(i["project"] == p["id"] for i, _ in todo):
             continue
         mine = [q for q in queue if q.get("project") == p["id"]]
         busy = any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine)
         part2 = next((q for q in mine if q.get("series") and q.get("status") == "idea" and not q.get("hold") and q["id"] not in taken | inflight), None)
-        if part2 and not busy:   # Teil 2 einer Serie wird immer direkt nach Teil 1 geschrieben (strikt nacheinander), auch ohne "vorproduzieren"
+        if part2 and not busy and p.get("auto_next", True):   # Teil 2 einer Serie wird immer direkt nach Teil 1 geschrieben (strikt nacheinander), auch ohne "vorproduzieren"
             taken.add(part2["id"]); part2["prewrite"] = True; todo.append((part2, None))
             continue
-        if not p.get("prefill"):
+        if not (p.get("bot_on") and p.get("times") and p.get("prefill")):
             continue   # sonst nur mit ausdrücklich eingeschaltetem "Videos vorproduzieren": ein Klick = ein Video
         target = min(STOCK_MAX, len(p["times"]))   # mindestens ein Tag vorproduziert (= Zahl der Zeit-Slots), nie mehr als STOCK_MAX
         if stock(p["id"], queue) >= target or any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine):

@@ -1001,7 +1001,8 @@
       "stage": "animation",
       "pct": 35,
       "at": "2026-12-23T03:08:06+00:00"
-    }
+    },
+    "teaser_done": true
   },
   {
     "id": "q_41232f6df1",
@@ -1084,7 +1085,8 @@
     "updated": "2026-12-23T03:04:09+00:00",
     "outro": "Teil 2 verrät, wer um drei Uhr drei klingelt. Folg mir!",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_bad917a2b9",
@@ -1161,5 +1163,139 @@
     "outro": "Folg mir – morgen zeige ich dir die Zwei-Minuten-Regel gegen Überforderung.",
     "auto": true,
     "autoflow": true
+  },
+  {
+    "id": "q_92e77bbda1",
+    "project": "p_plottwist01",
+    "title": "Das Klopfen um 3:12 Uhr – Teil2",
+    "status": "idea",
+    "teaser": true,
+    "series": true,
+    "prev": {
+      "title": "Das Klopfen um 3:12 Uhr – Teil 1",
+      "hook": "Jede Nacht um 3:12 klopft jemand dreimal an meine Wand.",
+      "voiceover": "Jede Nacht um zwölf nach drei klopft jemand dreimal an meine Wand. Und gestern Nacht habe ich zurückgeklopft. Was dann kam, hätte ich nie erwartet. Vor sechs Wochen bin ich in eine kleine Altbauwohnung gezogen. Dünne Wände, Regen am Fenster, und nebenan wohnt angeblich eine alte Dame, Frau Brandt. Gesehen habe ich sie nie. Aber jede Nacht, immer um zwölf nach drei: klopf, klopf, klopf. Ich kaufte Ohrstöpsel. Hat nichts gebracht. Dann hängte ich einen Zettel an ihre Tür: Bitte nachts leise sein. Am nächsten Morgen war der Zettel weg. Dafür lag in meinem Briefkasten ein Umschlag, mit nur einem Satz: Bitte hör nicht auf zuzuhören. Mir lief es eiskalt den Rücken runter. In der Nacht lag ich wach und starrte auf die Uhr. Drei Uhr zwölf. Klopf, klopf, klopf. Ich legte die Hand an die Wand und klopfte zurück. Stille. Dann – zwei leise Klopfer. Gleich morgens bin ich zur Hausverwaltung gerannt. Die Frau dort wurde blass. Frau Brandt ist vor vier Monaten ausgezogen. Die Wohnung steht leer. Zuhause habe ich ein Glas an die Wand gehalten. Und jemand flüsterte meinen Namen. Dann klopfte es. Nicht an der Wand – an meiner Tür. Dreimal. Was hättest du getan?",
+      "outro": "Teil 2 verrät, wer wirklich geklopft hat – folg mir dafür.",
+      "scenes": [
+        {
+          "visual": "Vertikaler Vollbild-Raum bei Nacht. Vorn eine raue dunkle Zimmerwand, links ein Bett als Silhouette, darauf eine sitzende Person mit klar gezeichnetem Oberkörper, Armen und Kopf. Im Hintergrund ein Fenster, an dem Regen herunterläuft, dahinter eine Nachtstadt mit magentafarbenen und cyanfarbenen Neonröhren, weicher Bloom, Nebelschichten. Oben an der Wand eine analoge Uhr, Zeiger auf zwölf nach drei. Nach einer Sekunde pulsieren dreimal magentafarbene Ringe aus der Wand, jeweils mit leichtem Kamera-Ruck und Glitch-Flash. Langsamer Push-in auf die Wand, Regentropfen laufen, Staubpartikel schweben im Neonlicht, Spiegelungen auf dem nassen Fensterbrett flackern.",
+          "text": "Jede Nacht. 3:12 Uhr."
+        },
+        {
+          "visual": "Dieselbe Schlafzimmer-Silhouette, Kamera fährt langsam seitlich. Die Person steht auf, ganze Gestalt mit zwei Armen und Händen sichtbar, und legt die flache Hand an die Wand. Auf der Wand bildet sich ein schwacher magentafarbener Handabdruck-Schimmer. Hinter dem Fenster Regen, Neonröhren in Cyan und Magenta verschwimmen im Nebel, Reflexe auf nassen Dächern. Über der Person schwebt ein großes, leuchtendes Fragezeichen aus Neonröhre, das flackert. Kleine Funkenpartikel steigen auf. Am Ende der Szene friert die Wand kurz ein, Rauschen läuft als dünne Glitch-Linie quer durchs Bild und leitet zur nächsten Szene über.",
+          "text": "Gestern habe ich zurückgeklopft."
+        },
+        {
+          "visual": "Dachlandschaft einer Nachtstadt im Regen, Weitwinkel, Hochformat. Vorn schwarze Silhouetten von Schornsteinen und Antennen, dahinter mehrere Nebelschichten mit Tiefenstaffelung, Neonröhren in Magenta und Cyan an Fassaden, Bloom und Spiegelungen auf nassen Dächern. In der Mitte formt sich aus dünnen Cyan-Neonlinien ein Chip-ähnliches Gehirn-Symbol mit einem kleinen Stift daneben, das sich Strich für Strich zeichnet, darunter pulsiert ein Rahmen wie ein Hinweisschild. Langsame Parallax-Fahrt, Regentropfen im Vordergrund, sanftes Flackern der Röhren. Am Ende rastet der Rahmen mit einem kurzen magentafarbenen Blitz ein.",
+          "text": ""
+        },
+        {
+          "visual": "Straßenschlucht im Regen. Eine alte Altbau-Fassade steht mittig, vier Stockwerke, erleuchtete Fenster in warmem Magenta und kaltem Cyan. Im Vordergrund geht eine Silhouette mit Umzugskarton durch einen Scheinwerferkegel, ganze Person mit Beinen, Armen, Kopf, Pfützen spiegeln das Neonlicht der gegenüberliegenden Bar-Röhren. Die Kamera schwenkt langsam an der Fassade hoch zu zwei nebeneinanderliegenden Fenstern: das linke leuchtet, das rechte ist dunkel mit einem schwachen Vorhang. Nebelschwaden ziehen vorbei, Regenfäden im Gegenlicht, kleine Wellenringe in den Pfützen, leichte Bloom-Pulsation der Neonröhren.",
+          "text": "Neue Wohnung. Dünne Wände."
+        },
+        {
+          "visual": "Querschnitt zweier Zimmer nebeneinander, getrennt durch eine dicke Wand in der Bildmitte, Hochformat. Links ein Bett mit liegender Silhouette, rechts ein dunkler Raum. Eine analoge Uhr über dem Bett springt auf zwölf nach drei. Dreimal pulsieren magentafarbene Schallringe aus der rechten Seite durch die Wand, mit je einem kleinen Glitch-Flash. Dann erscheinen zwei kleine Ohrstöpsel als Kapseln neben dem Kopf, doch die Ringe laufen unbeeindruckt hindurch. Im Hintergrund wechseln Mondphasen schnell, um mehrere Nächte anzudeuten. Regen am Fenster, Neonreflexe an der Decke, Fadenstaub im Lichtstrahl, Kamera fährt langsam heran.",
+          "text": "Klopf. Klopf. Klopf."
+        },
+        {
+          "visual": "Hausflur im Treppenhaus, Hochformat. Ein Fenster am Treppenabsatz lässt cyanfarbenes Neonlicht und Regenschatten auf den Boden fallen. Im Vordergrund eine Silhouette mit ganzem Körper, die ein weißes Papierblatt mit angedeuteten Schriftzeilen an eine dunkle Wohnungstür heftet, ein Arm mit Hand und fünf Fingern sichtbar am Blatt. Dann Überblendung: Morgendämmerung, die Tür ist leer, nur Klebestreifenreste glimmen. Schnitt auf einen Briefkasten aus Metall, aus dem ein Umschlag hervorlugt. Die Kamera fährt in den Schlitz. Fliegende Staubpartikel, Nebelhauch am Boden, nasse Fußspuren mit Magenta-Spiegelung, leises Röhrenflimmern.",
+          "text": "Zettel weg. Umschlag da."
+        },
+        {
+          "visual": "Nahaufnahme einer Chat-Oberfläche als Metapher für die Nachricht, Hochformat, dunkelblauer Nachthintergrund mit unscharfer Neonstadt und Regen. Links erscheint eine magentafarbene Chat-Blase mit drei springenden Tipp-Punkten, dann poppt sie auf und füllt sich mit Platzhalterlinien. Darunter kleine Absenderfläche als graue Silhouette ohne Gesicht. Dahinter ein geöffneter Umschlag, aus dem ein Papier schwebt und sich in die Blase auflöst. Die Blase pulsiert leicht, Kamera drückt langsam ein, Cyan-Neonröhren spiegeln sich im Bildschirmglas, Regentropfen perlen am Rand. Am Ende kurzer Glitch, die Blase zittert wie bei einem Schock.",
+          "text": "„Bitte hör nicht auf zuzuhören.“"
+        },
+        {
+          "visual": "Schlafzimmer bei Nacht, Totale, Hochformat. Eine Person liegt wach im Bett, ganze Silhouette mit Kopf, Schultern und Armen, die Augen als schwache Cyan-Lichtpunkte. Über ihr eine große analoge Uhr, Zeiger langsam auf zwölf nach drei. Die Kamera zoomt dramatisch in das Zifferblatt, die Zeiger rasten ein. Dreimal schlägt ein magentafarbener Schallring durch die Wand, jedes Mal Flash und Mini-Zoom. Draußen Regen, Neonröhren verschwimmen in Nebelschichten, nasse Dächer spiegeln. Staub tanzt im Lichtschein, die Bettdecke hebt sich minimal im Atemrhythmus, das Fenster beschlägt leicht.",
+          "text": "3:12. Wieder."
+        },
+        {
+          "visual": "Seitenansicht der Wand im Scheinwerferkegel. Eine Person steht in voller Gestalt mit Beinen, Rumpf, Kopf und gestrecktem Arm vor der Wand, die flache Hand mit fünf Fingern liegt auf der Mauer. Sie klopft dreimal, jedes Mal erscheint ein magentafarbener Ring, der sich durch die Wand ausbreitet. Danach Stille: das Bild bleibt eine Sekunde ruhig, nur Regen und Nebel. Dann antworten zwei kleine cyanfarbene Ringe von der anderen Seite, sehr schwach. Bei der Antwort schneller Zoom-in plus magentafarbener Glitch-Flash. Neonröhren draußen flackern, Reflexe auf dem Boden pulsieren, Staub fliegt auf.",
+          "text": "Zwei leise Klopfer. Zurück."
+        },
+        {
+          "visual": "Büro der Hausverwaltung, Hochformat. Hinter einem Tresen steht die Silhouette einer Angestellten, ganze Figur, im Scheinwerferlicht, rechts ein Schlüsselbrett mit vielen kleinen Haken. Vorn links die Silhouette der Mieterin. Darüber Chat-Blasen im Wechsel links und rechts mit Platzhalterlinien, Tipp-Punkte, dann popt die Antwort auf. Eine Schlüsselkarte wird vom Brett gehoben, ein einzelner Schlüssel glüht magenta und pendelt. Als die Angestellte blass wird, entsättigt ihr Teil des Bildes kurz zu Grau, dann Flash und schneller Zoom. Regen am Bürofenster, Cyan-Neonreflexe auf dem Tresen, Nebelhauch an der Tür.",
+          "text": "Frau Brandt? Ausgezogen. Vor vier Monaten."
+        },
+        {
+          "visual": "Querschnitt durch die Wand, Hochformat. Links das Zimmer der Erzählerin mit Silhouette in ganzer Gestalt, die ein Trinkglas mit dem Rand an die Wand drückt, das Ohr am Glasboden, Arm und Hand korrekt gezeichnet. Rechts der leere Nachbarraum, nur ein Fenster mit Regen und Neonlicht, Staub in der Luft. Aus dem Glas laufen cyanfarbene Schallwellen in den Raum und formen dort langsam eine hohe, schmale menschliche Silhouette aus Nebel. Die Silhouette neigt den Kopf. Ein Flüstern wird als kleine pulsierende Wellenlinie gezeigt. Kamera schiebt sich langsam zwischen die Räume, Magenta-Glitch läuft über die Wand.",
+          "text": "Jemand flüsterte meinen Namen."
+        },
+        {
+          "visual": "Wohnungstür von innen, frontal, Hochformat. Eine dunkle Holztür mit Türspion, der magenta glimmt, daneben ein Kettenriegel. Im Hintergrund die Erzählerin als Silhouette im Scheinwerfer, ganz sichtbar, wie sie langsam zurückweicht. Unter der Tür fällt cyanfarbenes Neonlicht des Flurs durch den Spalt, Nebel kriecht herein. Dreimal klopft es: jede Erschütterung lässt die Tür kurz vibrieren, magentafarbener Flash, Zoom auf den Spion. Nach dem dritten Schlag friert das Bild ein, dann flackert der Bildschirm mit Rauschstreifen, Bildzeilen verschieben sich, Regen bleibt als eingefrorene Linien stehen und das Bild geht aus.",
+          "text": "Teil 2 auf meinem Profil"
+        }
+      ]
+    },
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-23T03:12:00+00:00",
+    "updated": "2026-12-23T03:12:00+00:00"
+  },
+  {
+    "id": "q_44b6bf5871",
+    "project": "p_plottwist01",
+    "title": "Um 3:03 Uhr klingelt es – Teil2",
+    "status": "idea",
+    "teaser": true,
+    "series": true,
+    "prev": {
+      "title": "Um 3:03 Uhr klingelt es – Teil 1",
+      "hook": "Jede Nacht um drei Uhr drei klingelt es. Niemand steht da.",
+      "voiceover": "Jede Nacht um drei Uhr drei klingelt es bei mir – und niemand steht vor der Tür. Ich erzähle dir, warum ich nicht mehr schlafe. Und was meine Kamera gestern aufgenommen hat. Vor drei Wochen bin ich in eine Altbauwohnung gezogen. Dritter Stock, günstige Miete, draußen flackert die Neonreklame vom Kiosk. Beim Einzug stand meine Nachbarin im Flur, sah mich lange an und fragte leise: Schläfst du gut? Schon in der ersten Nacht klingelt es. Drei Uhr drei. Ich reiße die Tür auf – nichts. Nur der leere Flur und ein flackerndes Licht. Am nächsten Tag wieder. Und am übernächsten. Immer auf die Minute genau. Mein Vermieter sagt: Die Klingel ist seit Jahren abgeklemmt. Wie kann sie dann läuten? Also klebe ich eine kleine Kamera gegenüber an die Wand, direkt auf meine Tür gerichtet. Gestern Nacht, drei Uhr drei, klingelt es wieder. Am Morgen sehe ich mir die Aufnahme an. Der Flur ist leer. Niemand drückt die Klingel. Aber dann senkt sich die Türklinke. Langsam. Von innen. Von meiner Seite. Und in dem Moment vibriert mein Handy. Eine unbekannte Nummer. Nur ein Satz: Danke, dass du nie aufmachst. Mach es auch heute nicht. Der Absender heißt: Nachbarin, dritter Stock. Dabei habe ich ihr nie meine Nummer gegeben. Würdest du heute Nacht die Tür aufmachen?",
+      "outro": "Teil 2 verrät, wer um drei Uhr drei klingelt. Folg mir!",
+      "scenes": [
+        {
+          "visual": "Vertical night corridor in heavy rain-like haze. Foreground: a dark apartment door as a silhouette, a round doorbell button glowing magenta in the middle, with a cyan neon tube flickering on the wall to the right. Wet floor reflects both colours in streaks. Fog layers drift slowly left to right at two speeds. At second one the bell pulses, sending three magenta ripple rings outward. An analog clock with glowing cyan hands sits above the door, its minute hand snapping onto the three. Camera makes a fast push-in on the bell, with a short magenta glitch flash at the end. Rain streaks run across the whole frame, and bloom particles float upward.",
+          "text": "Jede Nacht. 3:03 Uhr."
+        },
+        {
+          "visual": "Dark bedroom seen from above-behind, deep navy. A person-shaped silhouette, with head, shoulders and both arms, sits upright in bed. A pale cyan glow from a window shows rain on the glass, and a magenta neon sign outside colours the curtain edge. In the lower third, a small label plate fades in to mark the story as fiction. Camera does a slow push-in on the silhouette. Fog drifts across the bed. A small digital clock shape on the nightstand blinks softly in magenta. Slow rain droplets slide down the window in the background. Dust particles glow in the light beam. At the end a faint cyan pulse runs through the room, like a heartbeat.",
+          "text": "Fiktive Story · KI-erstellt"
+        },
+        {
+          "visual": "Wide establishing shot of an old four-storey city building at night in heavy rain. Silhouette facade with rows of dark windows, one on the third floor glowing warm magenta. Opposite, a kiosk with a flickering cyan and magenta neon tube sign casts coloured light onto the wet street, which mirrors everything. Layers of fog slide between building and viewer with parallax. Camera starts low and tilts slowly upward along the facade to the third-floor window. Rain streaks cross the frame in two depths. Small moving car-light streaks in magenta glide across the wet street in the foreground, adding life. Bloom softens all neon edges.",
+          "text": "Neue Wohnung. Dritter Stock."
+        },
+        {
+          "visual": "Narrow hallway in dark navy with one cyan neon tube on the ceiling. Left: a silhouette of an elderly woman with a full body, a head with hair bun, shoulders, both arms hanging down, standing in a spotlight cone. Right: a smaller silhouette of the newcomer carrying a box with both hands. A chat bubble pops up beside the elderly woman, left-aligned, magenta outline, with three typing dots that bounce first and then turn into the message. The camera slowly pushes in on the woman's face silhouette. Fog creeps along the floor. Wet floor reflections shimmer. Light dust floats in the spotlight. A short soft glitch shakes the frame on the last second.",
+          "text": "„Schläfst du gut?“"
+        },
+        {
+          "visual": "Interior night scene of a dark flat's door from inside. A silhouette of a person in pyjamas, with the whole body, stands behind the door and has one hand with five fingers on the handle, arm fully visible. A doorbell sound is shown as three magenta ripple rings that expand through the room and shake the fog. Over the door a cyan neon clock tube blinks to the three. The person yanks the door open: the view cuts to the empty hallway outside, lit by a flickering cyan lamp, with rain-wet reflections on the floor. A quick zoom-in on the empty hallway with a short magenta glitch flash. Fog swirls after the opening. Dust particles drift.",
+          "text": "Tür auf. Nichts."
+        },
+        {
+          "visual": "Three door silhouettes side by side, each a vertical rectangle with a glowing magenta bell button, arranged in a row that fills the vertical frame as a stack of three panels. Above each panel a crescent moon in a different position of the sky, with rain behind. In each panel the bell pulses with magenta rings, and each time the same cyan clock hands snap to the three. The panels appear one after another every second with a pop, then all three pulse in sync. Camera slowly pushes in on the middle panel. Fog layers and rain run through all panels. A faint cyan scan line sweeps down once. Reflections flicker on the floor under each door.",
+          "text": "Jede Nacht. Auf die Minute."
+        },
+        {
+          "visual": "Large smartphone, drawn completely with rounded body, bezel, camera dot and side buttons, held in the centre by a silhouette hand with five fingers, thumb, palm and wrist, connected to an arm. The screen shows a dark chat window: on the right a magenta bubble from the user, on the left a cyan-outlined bubble from the landlord. Typing dots bounce first, then the answer bubble pops in with a bounce. The camera pushes in slowly on the screen. Behind the phone blurred neon rain city bokeh in magenta and cyan. Light rain streaks cross the foreground. At the end, a small magenta glitch flashes on the reply bubble and a cable icon with a cross mark appears next to it.",
+          "text": "„Seit Jahren abgeklemmt.“"
+        },
+        {
+          "visual": "Close-up of a hallway wall opposite the apartment door at night. A silhouette hand with five fingers and a wrist, attached to an arm and a shoulder in a dark hoodie, presses a small black camera, a cube with a round cyan lens, against the wall. A cyan beam in the shape of a cone shoots from the lens across the hallway towards the door, lighting dust and fog particles. The door at the end shows the magenta bell glow. A small red-magenta record dot starts blinking on the camera. Camera does a slow orbit around the hand. Rain sounds as streaks on a window at the side. Wet floor reflects the cone of light. A short bloom pulse as the lens activates.",
+          "text": "Kamera auf die Tür."
+        },
+        {
+          "visual": "Large smartphone fully drawn, centred, showing a night-vision style video in cyan and navy tones: an empty hallway with the door at the far end. Over the footage a magenta record dot blinks. At the door, a doorbell ring pulse appears while nobody is near it. Then the door handle slowly lowers, shown from the hallway side, with a magenta glow along the handle. Camera makes a dramatic zoom-in on the handle in two seconds, then a hard magenta glitch flash and horizontal scan-line distortion. Around the phone, fog and rain streaks move, and neon bloom pulses on the phone bezel. The footage frame jitters slightly to feel unsettling.",
+          "text": "Die Klinke geht runter. Von innen."
+        },
+        {
+          "visual": "Dark bedroom, close and tense. A silhouette of a person sitting on the edge of the bed, with head, torso, both arms, holding a smartphone in both hands, five fingers on each side visible. The phone screen glows cyan and shows a chat: a left-aligned bubble from an unknown number appears with bouncing typing dots first, then pops up as one message, plus a small contact tag below. A second, smaller bubble pops in just after. The camera slowly pushes in on the screen. Magenta neon from outside flickers across the curtains. Rain on the window glass. At the end the phone screen flashes magenta twice and a thin glitch line crosses the frame.",
+          "text": "„Mach auch heute nicht auf.“"
+        },
+        {
+          "visual": "Final shot: the apartment door in the dark hallway, centred, with its magenta bell glowing and the cyan neon tube above. A silhouette of the person stands in front of it, full body, arms by their sides, in a spotlight cone. The picture slowly pushes in, then freezes mid-motion, rain stopped in the air. The screen flickers: horizontal glitch bars in magenta and cyan, brightness stutter three times, with scan lines and a slight colour split. Fog layers stand still. At the very end a soft CRT shutdown flicker closes the frame to a thin magenta line, then black navy.",
+          "text": "Teil 2 auf meinem Profil"
+        }
+      ]
+    },
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-23T03:12:00+00:00",
+    "updated": "2026-12-23T03:12:00+00:00"
   }
 ]
