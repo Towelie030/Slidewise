@@ -1019,11 +1019,16 @@
     ],
     "voiceover": "Hoch über dir kreisen Satelliten, und keiner weiß, dass es dich gibt. Trotzdem findet dein Handy dich auf wenige Meter genau. Wie? Die Antwort hat mit einer Uhr zu tun. Rund um die Erde fliegen etwa einunddreißig GPS-Satelliten, in gut zwanzigtausend Kilometern Höhe. Jeder hat eine Atomuhr an Bord. Und jeder funkt unaufhörlich: Ich bin Satellit Nummer so und so, und es ist genau jetzt diese Uhrzeit. Dein Handy hört zu. Das Signal ist etwa siebzig Millisekunden unterwegs. Aus der Verspätung rechnet das Handy: Zeit mal Lichtgeschwindigkeit ist gleich Entfernung. Ein Satellit allein sagt nur: Du bist irgendwo auf einer riesigen Kugel um mich. Der zweite macht daraus einen Kreis. Der dritte lässt zwei Punkte übrig, einer liegt im Weltall. Den streicht das Handy. Warum dann vier Satelliten? Die Uhr im Handy ist billig, schon ein winziger Fehler, und du stehst kilometerweit daneben. Der vierte Satellit korrigiert sie. Und jetzt kommt das Verrückte: Dein Handy sendet dabei gar nichts. Kein Signal nach oben, kein Internet nötig. Die Satelliten sprechen, dein Handy lauscht nur. Dein Handy misst also nur Verspätungen, und daraus entsteht dein blauer Punkt. Wo hast du heute zuletzt navigiert?",
     "created": "2026-12-23T02:59:46+00:00",
-    "updated": "2026-12-23T04:34:38+00:00",
+    "updated": "2026-12-23T04:38:52+00:00",
     "outro": "Als Nächstes: Wie bezahlt dein Handy kontaktlos, nur durch Antippen? Folge mir!",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-23T04:38:52+00:00"
+    }
   },
   {
     "id": "q_bfc832a737",
