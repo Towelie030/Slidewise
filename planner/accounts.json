@@ -55,10 +55,7 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 1000,
-    "batches": {},
-    "direkt": [
-      "q 02425e3aef"
-    ]
+    "batches": {}
   },
   "S4": {
     "name": "",
