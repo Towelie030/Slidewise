@@ -5,7 +5,7 @@
   },
   "S1": {
     "name": "",
-    "enabled": false,
+    "enabled": true,
     "post_times": [],
     "rotation": true,
     "is_aigc": true,
