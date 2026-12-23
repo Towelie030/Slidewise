@@ -847,91 +847,167 @@
   {
     "id": "q_51f6b9b31e",
     "project": "p_mxcd0b6g55nt",
-    "title": "Warum dein Akku in der Kälte schlappmacht",
+    "title": "Warum dein Handy bei Kälte plötzlich ausgeht",
     "status": "approved",
     "teaser": true,
-    "hook": "Dreißig Prozent – und das Handy geht trotzdem aus?",
+    "hook": "Dreißig Prozent Akku – und das Handy geht aus?",
     "scenes": [
       {
-        "visual": "Smooth blue-to-teal gradient background, clean isometric 30-degree view. A tidy geometric smartphone (rounded body, dark bezel, side buttons, bright screen) stands on a small isometric snowy platform block with soft shadow. The screen shows a large battery icon with a thirty percent fill in orange. Light snowflake particles drift diagonally across the frame. In the first second the screen glows, then flickers twice and fades to black, the battery icon shrinking to a tiny blinking outline. The camera starts wide and does a slow push-in toward the dark screen. A thin cold-blue glow pulses around the phone edges, and a faint frost pattern creeps in from the platform corners. Snow particles keep moving gently the whole time.",
+        "visual": "Isometrische Ansicht (30 Grad) auf ein vollständig gezeichnetes Smartphone mit Display, Rahmen und seitlichen Tasten. Es steht schräg auf einer weichen, hellen Eisfläche vor einem Farbverlauf von Dunkelblau nach Türkis. Auf dem Display steht eine große, einfache Akkuanzeige mit dreißig Prozent und einem grünen Balken. Zu Beginn sinken langsam kleine Schneeflocken als weiche Polygone von oben nach unten. Nach etwa zwei Sekunden flackert der Balken, das Display wird schlagartig schwarz, und ein kleiner Schatten legt sich über das Gerät. Die Kamera schiebt sich während der Szene langsam heran und endet in einer dramatischen Nahaufnahme auf dem schwarzen Display. Sanft pulsierende Lichtpunkte im Hintergrund halten die Szene lebendig.",
         "text": "30 Prozent – und aus?",
-        "weight": 2
+        "weight": 3
       },
       {
-        "visual": "Same gradient background, isometric view. The black phone sits centered on the platform. Above it a thin-lined battery gauge diagram floats: ten small rounded blocks stacked in a row, three glowing orange, seven faint outline blocks. One by one the three orange blocks lift off as small glowing cubes and drift upward, leaving the gauge empty, then a large geometric question mark made of soft-shaded cubes assembles above the phone. A thin label line points from the question mark to the gauge. Camera slowly orbits a few degrees to the right. Small sparkles circle the question mark, and a gentle pulse runs through the empty gauge blocks every second.",
-        "text": "Wo sind die Prozente hin?",
-        "weight": 2
+        "visual": "Das schwarze Smartphone aus der letzten Szene schwebt isometrisch in der Bildmitte. Die Rückseite klappt wie ein Deckel nach oben, und der Akku fährt als flacher, rechteckiger Block in Explosionsansicht nach oben heraus. Darunter bleiben Platine und Gehäuse sichtbar, in dezenten Grautönen. Um den Akku kreist ein dünner leuchtender Ring. Über dem Akku erscheint ein großes, geometrisches Fragezeichen, das langsam auf- und abschwebt. Eine dünne Linie mit Punkt zeigt auf den Akku. Der Hintergrund bleibt ein sanfter blauer Verlauf, kleine Schneeflocken treiben leicht durchs Bild. Die Kamera macht eine ruhige Drehfahrt um etwa zehn Grad und zoomt am Ende auf die Akkuoberfläche.",
+        "text": "Die Antwort steckt im Akku",
+        "weight": 3
       },
       {
-        "visual": "Dark teal gradient background. The phone fades away and a flat battery cell appears in the center, then explodes outward in an isometric exploded view along a diagonal axis: a grey metal casing lifts off, below it a copper-coloured anode layer with graphite pattern, a thin translucent separator sheet, and a cathode layer in violet. Between the layers a pale blue translucent slab represents the electrolyte. Thin leader lines with small dots point to each part, leaving room for labels. Each layer slides apart with a soft ease over about two seconds, with soft shadows. Tiny blue dots (lithium ions) rest on the anode like seeds. Camera does a slow push-in on the stack, with a gentle floating bob of the layers.",
+        "visual": "Aufgeschnittener Akku in isometrischer Explosionsansicht. Die Bauteile fahren nacheinander auseinander: links ein dunkelblauer Block als Anode, rechts ein orangefarbener Block als Kathode, in der Mitte ein dünnes, halbtransparentes Trennblatt. Der Raum dazwischen ist mit einer glasklaren, hellblauen Flüssigkeit gefüllt, dem Elektrolyt, mit sanft wogender Oberfläche. Dünne Linien mit kleinen Punkten führen zu leeren Beschriftungsfeldern. Jedes Bauteil leuchtet kurz auf, wenn die Linie es erreicht. Winzige gelbe Kugeln, die Lithium-Ionen, liegen dicht gepackt in der Anode. Der Hintergrund ist ein ruhiger Farbverlauf in Lila und Blau. Die Kamera fährt langsam von oben nach vorn und zeigt die Schichten klar nebeneinander.",
         "text": "Anode, Kathode, Elektrolyt",
+        "weight": 4
+      },
+      {
+        "visual": "Gleicher isometrischer Akkuquerschnitt, jetzt im warmen Zustand, ein kleines Thermometersymbol am Rand zeigt Zimmertemperatur in Grün. Viele gelbe Kugeln lösen sich aus der Anode und wandern zügig als gleichmäßiger Strom durch den klaren Elektrolyt zur orangefarbenen Kathode. Parallel läuft eine Leitung außen um den Akku herum zu einem kleinen isometrischen Smartphone. Auf der Leitung wandern leuchtende Punkte, die Elektronen, in die gleiche Richtung. Das Smartphone-Display geht an und zeigt ein einfaches Symbol mit Blitz. Dicke Pfeile markieren die Richtung der Ionen. Kleine Lichtfunken laufen hinter den Kugeln her. Die Kamera schwenkt langsam entlang der Leitung vom Akku zum Handy.",
+        "text": "Wandernde Ionen = Strom",
+        "weight": 4
+      },
+      {
+        "visual": "Derselbe Akkuquerschnitt. Von oben fallen Schneeflocken auf die Szene, ein isometrisches Thermometer links fällt von Grün über Hellblau auf Dunkelblau, ein Raureif-Effekt aus Eiskristallen wandert über die Kanten des Akkus. Der Elektrolyt verändert sich sichtbar. Aus der klaren, wogenden Flüssigkeit wird eine dickere, milchig-blaue Masse mit trägen, langsamen Wellen, ähnlich wie Honig. Die gelben Ionenkugeln, eben noch schnell, bewegen sich nur noch zäh und mit kleinen Rucklern. Einige bleiben hängen und wackeln leicht. Ein dünner Linienpfeil beschriftet die Flüssigkeit. Der Hintergrund wird kälter, ein Verlauf von Blau nach Eisgrau. Die Kamera zoomt langsam auf die zähe Flüssigkeit.",
+        "text": "Kälte macht den Elektrolyt zäh",
+        "weight": 4
+      },
+      {
+        "visual": "Dramatische Nahaufnahme auf die Oberfläche der orangefarbenen Elektrode, als isometrisches Gitter aus geometrischen Würfeln mit kleinen offenen Einlässen dargestellt. Von links nähern sich gelbe Ionenkugeln und stauen sich langsam vor den Einlässen, wie eine Schlange vor einem Eingang. Pro Sekunde schaffen es nur wenige hinein, jede Aufnahme wird von einem kleinen blassblauen Aufleuchten begleitet, das schwach und zeitverzögert wirkt. Im Vergleich dazu zeigt ein kleiner Einschub rechts oben in Warm-Orange, wie viele Ionen im warmen Zustand gleichzeitig hineinströmen. Eiskristalle bilden sich leicht an den Rändern. Der Hintergrund bleibt ein Verlauf in kaltem Blau. Die Kamera fährt langsam seitlich an der Warteschlange entlang.",
+        "text": "Reaktionen laufen langsamer",
         "weight": 3
       },
       {
-        "visual": "Same exploded battery, now compressed into a clean cross-section: anode on the left, cathode on the right, electrolyte channel between them, shown as isometric blocks. Many small glowing blue spheres (lithium ions) travel in streams from the anode through the separator to the cathode, moving at a lively steady pace. At the top, an orange wire leaves the cathode, runs to a small isometric phone icon and back to the anode. Small yellow dots travel along the wire as electric current, and the phone icon lights up. Thin arrows show cause and effect: ions move, so current flows. Camera slowly pans along the wire from battery to phone, ion trails shimmer.",
-        "text": "Ionen wandern = Strom",
-        "weight": 3
-      },
-      {
-        "visual": "The same cross-section, but the background gradient shifts from teal to icy blue and a big geometric snowflake drops in from above. Frost crystals spread over the casing edges. The electrolyte block changes colour from pale clear blue to a thicker, deeper, honey-like tone, shown with a slow wavy texture and a few slow-rising bubbles. A small honey jar icon with a thin leader line appears at the side as a comparison, with a fridge-like cold block next to it. A thermometer icon on the left drops its level, its liquid turning blue. The camera pushes in on the electrolyte as it thickens, while snow particles drift in the foreground.",
-        "text": "Kälte: Elektrolyt wird zäh",
-        "weight": 3
-      },
-      {
-        "visual": "Close-up isometric view of the electrode surface: a graphite anode block with a layered, tidy grid pattern at the left, the thick electrolyte as a slow wavy blue-gold slab in the middle. The blue ion spheres now move sluggishly, crawling forward with small stops, while in the earlier scene they raced. A few ions queue up in front of the anode surface like cars in a jam, with small cooling-blue sparks as reactions flicker slowly. A thin line labels the surface where ions must enter. A small speedometer icon shows its needle dropping from high to low. The camera slowly dollies along the surface, with slow shimmer in the background.",
-        "text": "Ionen kommen kaum voran",
-        "weight": 3
-      },
-      {
-        "visual": "Metaphor diagram in isometric style: a transparent pipe runs diagonally from a glowing battery block at the lower left to a phone block at the upper right. In the warm state, shown first for one second, the pipe is wide and many yellow dots flow through easily. Then a pair of geometric clamps squeeze the pipe in the middle while the colour turns icy blue; the flow narrows, and the dots bunch up behind the squeeze. A thin leader line labels the squeezed part as internal resistance. A cause-effect arrow runs from the clamps to a small voltage gauge on the phone side, whose needle sags. The camera slowly pushes in on the squeeze point, with small pulses around the clamps.",
+        "visual": "Isometrisches Diagramm des Akkus als Block mit Anschlusspolen oben. Im Inneren wächst zwischen Anode und Kathode ein grauer, gestreifter Widerstandsblock, der sich von klein zu groß aufbläht, mit einer dünnen Beschriftungslinie. Daneben steht ein großes Spannungsmessgerät mit Zeiger und Skala in Grün, Gelb und Rot. Wenn der Widerstandsblock wächst, sinkt der Zeiger deutlich nach unten. Ein dicker Ursache-Wirkung-Pfeil führt vom Block zum Messgerät. Am Pol hängt ein Handy-Symbol, das kräftig Strom zieht; leuchtende Punkte laufen schnell auf der Leitung, doch vor dem Widerstandsblock stauen sie sich und werden schwächer. Zarte Wärmeflimmer-Linien steigen vom Block auf. Die Kamera zoomt vom Akku auf das Messgerät.",
         "text": "Innerer Widerstand steigt",
-        "weight": 3
+        "weight": 4
       },
       {
-        "visual": "An isometric chart platform: a flat tile with a thin-lined voltage curve drawn as a glowing line over a grid. A horizontal red dashed line marks the shutdown threshold. The curve first runs high and steady, then a pulse of load on the phone icon at the right edge makes the curve dip sharply and cross below the red line. At the crossing a small red shield icon lights up, the phone block next to the chart turns dark, and a power symbol made of simple geometry fades out. Leader lines label the threshold as safety limit. A tiny snowflake drifts down beside the curve. The camera slowly pans across the chart from left to right, with a soft glow pulsing at the crossing point.",
-        "text": "Spannung zu niedrig: Abschaltung",
-        "weight": 3
+        "visual": "Isometrisches Diagramm auf einer schwebenden, leicht gekippten Glasplatte. Eine horizontale rote Linie markiert die Mindestspannung, die das Handy braucht, mit einer dünnen Beschriftungslinie. Eine grüne Kurve läuft zunächst gleichmäßig von links nach rechts, dann stürzt sie wegen eines kleinen Lastspitzen-Symbols, einem Blitzwürfel, steil nach unten und durchbricht die rote Linie. An der Stelle blitzt ein kleines rotes Warnzeichen auf. Rechts davon steht ein isometrisches Smartphone, dessen Display in dem Moment ausgeht, ein Schutzschild-Symbol erscheint kurz darüber. Dahinter ziehen Schneeflocken vorbei. Der Hintergrund ist ein ruhiger Verlauf in Dunkelblau. Die Kamera folgt der Kurve von links nach rechts und endet am Handy.",
+        "text": "Spannung unter der Grenze",
+        "weight": 4
       },
       {
-        "visual": "Twist scene: the background flips from cold blue to a deep warm violet gradient. The cross-section battery from before sits at center, now with its casing turned transparent, and it is full of glowing orange energy cubes, still stacked in the cathode and anode like stored crates. A dramatic zoom-in on the full block of crates. A thin label line points to them. A big lock icon built from simple geometry sits on the exit gate at the battery's edge, with a small slow arrow showing that the cubes can only trickle out. Sparkles gently float inside the cells, and the whole battery pulses softly every second.",
-        "text": "Die Energie ist noch da!",
-        "weight": 3
+        "visual": "Twist-Szene mit hellerem, überraschend warmem Hintergrundverlauf von Violett nach Gold. Der Akku wird als durchsichtiger isometrischer Tank dargestellt, im Inneren ein deutlich sichtbarer, golden leuchtender Füllstand bei etwa einem Drittel, mit sanft wogender Oberfläche. Davor erscheint ein großes schwarzes Handy, das aus ist, mit einem roten Aus-Symbol. Ein dicker Pfeil mit Beschriftungslinie zeigt vom Tank auf das Handy und trägt ein durchgestrichenes Zeichen für Leer. Eine kleine Schranke aus Streifen sperrt den Weg zwischen Tank und Handy. Funken tanzen im Tank, die Energie ist noch da. Die Kamera macht einen kurzen dramatischen Zoom auf den leuchtenden Füllstand und löst sich wieder.",
+        "text": "Der Akku ist gar nicht leer!",
+        "weight": 4
       },
       {
-        "visual": "An isometric jacket pocket made of tidy geometric blocks in warm orange fabric colour, an opening on top. The phone block drops slowly into the pocket from above, following a curved path with a soft shadow. As it settles, warm red-orange waves ripple outward from the pocket onto the surrounding platform and the background gradient turns from blue to warm peach. Inside a small cut-away window, the thick electrolyte turns back to light blue, and the ion spheres speed up again, streaming smoothly. A thin label points to the recovered flow. A battery gauge icon above the pocket climbs from low to a higher fill. The camera slowly pulls back, with warm particles rising.",
-        "text": "Warm wird alles wieder flüssig",
-        "weight": 3
+        "visual": "Isometrische Szene: Eine glatte, person-förmige Silhouette in einer dicken Winterjacke steht seitlich, die Hand steckt in der Jackentasche, ein Handy ragt halb heraus. Schnitt in die Tasche als Querschnitt: Das Handy wird von warmem orangefarbenem Glühen umhüllt, ein Thermometer steigt von Blau auf Orange. Im Akku-Inneren löst sich die zähe Flüssigkeit wieder in klares Hellblau, die gelben Ionen flitzen zügig zur Kathode. Auf dem Handy-Display springt die Anzeige von null auf wieder fünfzehn Prozent. Dünne Linien beschriften das Handy und die Wärme. Weiche Wärmewellen steigen auf. Die Kamera fährt langsam vom Mann zum Akku-Querschnitt.",
+        "text": "Aufwärmen bringt Prozente zurück",
+        "weight": 4
       },
       {
-        "visual": "Isometric cross-section of the battery in the cold, with the casing transparent. The ions flow through the electrolyte and small orange heat sparks appear along the resistance zone where the flow is narrow, as friction. The sparks spread out as soft orange glow gradually warming the inner layers, shown as a colour change from blue to amber on the electrode blocks. A thin cause-effect arrow runs from current flowing to heat produced to flow easier, forming a small loop. A tiny thermometer icon on the side rises step by step. The camera slowly orbits a few degrees, with small heat shimmer particles rising.",
-        "text": "Der Strom heizt von innen",
-        "weight": 3
+        "visual": "Isometrischer Querschnitt eines Akkus, dieses Mal wieder in Kälte, bläulicher Hintergrund. Das Handy hängt an einem Ladekabel, ein Blitz-Symbol pulsiert. Gelbe Ionen strömen in die dunkelblaue Anode, kommen aber wegen der Kälte nicht mehr schnell genug hinein. An der Oberfläche der Anode sammeln sich dadurch silbrig glänzende, kleine Spitzen aus metallischem Lithium, die wie Kristalle nachwachsen. Ein rotes Warnschild mit Ausrufezeichen blinkt daneben, eine Beschriftungslinie zeigt auf die Ablagerung. Ein kleines Akku-Symbol rechts verliert in einem Zeitraffer langsam an Größe, als Zeichen für dauerhafte Schädigung. Die Kamera zoomt auf die silbrigen Spitzen und fährt dann wieder zurück.",
+        "text": "Kalt laden schadet dem Akku",
+        "weight": 4
       },
       {
-        "visual": "Final tip scene, isometric, calm gradient from blue to soft teal. Left: the phone block sits nestled in a geometric jacket inner pocket, with a green check badge made of simple shapes. Right: a charger cable plugged into a frozen phone block covered in frost and snow, with a red cross badge. A cut-away window on the frozen phone shows a metallic silver spike-like layer of tiny lithium crystals growing on the anode surface like needles, with a thin label line pointing to it. The two groups are separated by a thin diagonal line. The camera slowly pans from the good side to the bad one, with gentle pulse on the badges, snow particles drifting, and a final soft glow around a question mark symbol.",
-        "text": "Warm tragen, nie eiskalt laden",
+        "visual": "Abschlussszene: Eine verschneite isometrische Miniaturlandschaft aus geometrischen Würfelbäumen und kleinen Hügeln mit weichen Schatten. In der Mitte steht das Handy aufrecht, auf dem Display ein ruhiger Akkubalken und ein großes Fragezeichen. Um das Handy kreisen kleine Schneeflocken und ein kleines Thermometer-Symbol. Das Fragezeichen pulsiert sanft. Ein leuchtender Ring läuft einmal um den Boden. Der Hintergrund ist ein weicher Verlauf von Dunkelblau zu Türkis. Die Kamera fährt langsam heraus und zeigt die ganze Landschaft aus erhöhter isometrischer Perspektive, am Ende bleibt das Bild kurz stehen, damit der Betrachter über die Frage nachdenken kann.",
+        "text": "Wie lange hält deins durch?",
         "weight": 3
       }
     ],
-    "voiceover": "Dein Handy zeigt noch dreißig Prozent und geht draußen im Winter plötzlich aus. Wo sind die Prozente hin? Die Antwort kommt gleich – und sie überrascht dich. Ein Akku hat zwei Seiten: Anode und Kathode. Dazwischen schwimmen winzige Lithium-Ionen durch eine Flüssigkeit, den Elektrolyt. Beim Entladen wandern sie von der einen zur anderen Seite – und genau dabei fließt Strom für dein Handy. Jetzt wird es kalt. Der Elektrolyt wird zähflüssiger, fast wie Honig im Kühlschrank. Die Ionen kommen nur noch langsam voran. Auch an den Grenzflächen der Elektroden laufen die chemischen Reaktionen träger ab. Die Folge: Der innere Widerstand steigt. Stell dir einen Schlauch vor, der halb zugedrückt ist. Dein Handy zieht Strom, aber der Akku kann nicht schnell genug liefern, und die Spannung bricht ein. Fällt sie unter eine Grenze, schaltet das Handy sich ab – zur Sicherheit. Und jetzt der Twist: Die Energie ist gar nicht weg! Sie steckt noch im Akku, kommt nur nicht schnell genug heraus. Steck das Handy in die warme Jackentasche, und der Akku erholt sich – oft zeigt das Handy dann wieder deutlich mehr an. Der Strom selbst erwärmt den Akku sogar ein bisschen von innen. Mein Tipp: Handy nah am Körper tragen, und nie eiskalt laden, denn dabei kann sich Lithium als Metall ablagern und den Akku schädigen. Wann ist dir dein Handy zuletzt in der Kälte ausgegangen?",
+    "voiceover": "Dreißig Prozent Akku – und plötzlich ist das Handy aus. Warum passiert das ausgerechnet im Winter? Die Antwort steckt tief im Akku, und sie ist anders, als du denkst. Bleib dran, das Ende überrascht dich. Zuerst: Was steckt da drin? Ein Lithium-Ionen-Akku hat zwei Seiten: Anode und Kathode. Dazwischen schwimmt eine Flüssigkeit, der Elektrolyt. Beim Entladen wandern winzige Lithium-Ionen von der einen Seite zur anderen – und dabei fließt Strom durch dein Handy. Jetzt kommt die Kälte. Der Elektrolyt wird zäher, ungefähr wie Honig. Die Ionen kommen nur noch mühsam voran. Auch an den Elektroden laufen die chemischen Reaktionen langsamer ab. Die Folge: Der innere Widerstand steigt. Der Akku muss mehr Kraft aufwenden, und seine Spannung bricht unter Last ein – besonders, wenn das Handy gerade viel braucht. Und jetzt der Clou: Der Akku ist gar nicht leer! Die Energie steckt noch drin. Aber die Spannung fällt unter die Grenze, die das Handy braucht, also schaltet es sich ab, um den Akku zu schützen. Wärmst du das Handy in der Hosentasche wieder auf, flitzen die Ionen wieder, und plötzlich sind wieder Prozente da. Mein Tipp: Trag das Handy nah am Körper. Und lade es nicht, wenn es eiskalt ist – dabei kann sich metallisches Lithium ablagern, das den Akku dauerhaft schädigt. Wie schnell gibt dein Handy im Winter auf?",
     "created": "2026-12-23T01:58:03+00:00",
-    "updated": "2026-12-23T02:59:46+00:00",
+    "updated": "2026-12-23T03:02:33+00:00",
     "prewrite": true,
-    "outro": "Als Nächstes: Warum wird dein Handy beim Laden warm? Folge mir!",
+    "outro": "Als Nächstes: Wie dein Handy eigentlich weiß, wo du bist.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true
   },
   {
-    "id": "q_d8f4091a30",
+    "id": "q_371c47b4fc",
+    "project": "p_plottwist01",
+    "title": "Das Klopfen um 3:12 Uhr – Teil 1",
+    "status": "approved",
+    "invented": true,
+    "hook": "Jede Nacht um 3:12 klopft jemand dreimal an meine Wand.",
+    "scenes": [
+      {
+        "visual": "Vertikaler Vollbild-Raum bei Nacht. Vorn eine raue dunkle Zimmerwand, links ein Bett als Silhouette, darauf eine sitzende Person mit klar gezeichnetem Oberkörper, Armen und Kopf. Im Hintergrund ein Fenster, an dem Regen herunterläuft, dahinter eine Nachtstadt mit magentafarbenen und cyanfarbenen Neonröhren, weicher Bloom, Nebelschichten. Oben an der Wand eine analoge Uhr, Zeiger auf zwölf nach drei. Nach einer Sekunde pulsieren dreimal magentafarbene Ringe aus der Wand, jeweils mit leichtem Kamera-Ruck und Glitch-Flash. Langsamer Push-in auf die Wand, Regentropfen laufen, Staubpartikel schweben im Neonlicht, Spiegelungen auf dem nassen Fensterbrett flackern.",
+        "text": "Jede Nacht. 3:12 Uhr.",
+        "weight": 2
+      },
+      {
+        "visual": "Dieselbe Schlafzimmer-Silhouette, Kamera fährt langsam seitlich. Die Person steht auf, ganze Gestalt mit zwei Armen und Händen sichtbar, und legt die flache Hand an die Wand. Auf der Wand bildet sich ein schwacher magentafarbener Handabdruck-Schimmer. Hinter dem Fenster Regen, Neonröhren in Cyan und Magenta verschwimmen im Nebel, Reflexe auf nassen Dächern. Über der Person schwebt ein großes, leuchtendes Fragezeichen aus Neonröhre, das flackert. Kleine Funkenpartikel steigen auf. Am Ende der Szene friert die Wand kurz ein, Rauschen läuft als dünne Glitch-Linie quer durchs Bild und leitet zur nächsten Szene über.",
+        "text": "Gestern habe ich zurückgeklopft.",
+        "weight": 1
+      },
+      {
+        "visual": "Dachlandschaft einer Nachtstadt im Regen, Weitwinkel, Hochformat. Vorn schwarze Silhouetten von Schornsteinen und Antennen, dahinter mehrere Nebelschichten mit Tiefenstaffelung, Neonröhren in Magenta und Cyan an Fassaden, Bloom und Spiegelungen auf nassen Dächern. In der Mitte formt sich aus dünnen Cyan-Neonlinien ein Chip-ähnliches Gehirn-Symbol mit einem kleinen Stift daneben, das sich Strich für Strich zeichnet, darunter pulsiert ein Rahmen wie ein Hinweisschild. Langsame Parallax-Fahrt, Regentropfen im Vordergrund, sanftes Flackern der Röhren. Am Ende rastet der Rahmen mit einem kurzen magentafarbenen Blitz ein.",
+        "text": "Fiktive Geschichte. KI-erzählt.",
+        "weight": 2
+      },
+      {
+        "visual": "Straßenschlucht im Regen. Eine alte Altbau-Fassade steht mittig, vier Stockwerke, erleuchtete Fenster in warmem Magenta und kaltem Cyan. Im Vordergrund geht eine Silhouette mit Umzugskarton durch einen Scheinwerferkegel, ganze Person mit Beinen, Armen, Kopf, Pfützen spiegeln das Neonlicht der gegenüberliegenden Bar-Röhren. Die Kamera schwenkt langsam an der Fassade hoch zu zwei nebeneinanderliegenden Fenstern: das linke leuchtet, das rechte ist dunkel mit einem schwachen Vorhang. Nebelschwaden ziehen vorbei, Regenfäden im Gegenlicht, kleine Wellenringe in den Pfützen, leichte Bloom-Pulsation der Neonröhren.",
+        "text": "Neue Wohnung. Dünne Wände.",
+        "weight": 3
+      },
+      {
+        "visual": "Querschnitt zweier Zimmer nebeneinander, getrennt durch eine dicke Wand in der Bildmitte, Hochformat. Links ein Bett mit liegender Silhouette, rechts ein dunkler Raum. Eine analoge Uhr über dem Bett springt auf zwölf nach drei. Dreimal pulsieren magentafarbene Schallringe aus der rechten Seite durch die Wand, mit je einem kleinen Glitch-Flash. Dann erscheinen zwei kleine Ohrstöpsel als Kapseln neben dem Kopf, doch die Ringe laufen unbeeindruckt hindurch. Im Hintergrund wechseln Mondphasen schnell, um mehrere Nächte anzudeuten. Regen am Fenster, Neonreflexe an der Decke, Fadenstaub im Lichtstrahl, Kamera fährt langsam heran.",
+        "text": "Klopf. Klopf. Klopf.",
+        "weight": 3
+      },
+      {
+        "visual": "Hausflur im Treppenhaus, Hochformat. Ein Fenster am Treppenabsatz lässt cyanfarbenes Neonlicht und Regenschatten auf den Boden fallen. Im Vordergrund eine Silhouette mit ganzem Körper, die ein weißes Papierblatt mit angedeuteten Schriftzeilen an eine dunkle Wohnungstür heftet, ein Arm mit Hand und fünf Fingern sichtbar am Blatt. Dann Überblendung: Morgendämmerung, die Tür ist leer, nur Klebestreifenreste glimmen. Schnitt auf einen Briefkasten aus Metall, aus dem ein Umschlag hervorlugt. Die Kamera fährt in den Schlitz. Fliegende Staubpartikel, Nebelhauch am Boden, nasse Fußspuren mit Magenta-Spiegelung, leises Röhrenflimmern.",
+        "text": "Zettel weg. Umschlag da.",
+        "weight": 3
+      },
+      {
+        "visual": "Nahaufnahme einer Chat-Oberfläche als Metapher für die Nachricht, Hochformat, dunkelblauer Nachthintergrund mit unscharfer Neonstadt und Regen. Links erscheint eine magentafarbene Chat-Blase mit drei springenden Tipp-Punkten, dann poppt sie auf und füllt sich mit Platzhalterlinien. Darunter kleine Absenderfläche als graue Silhouette ohne Gesicht. Dahinter ein geöffneter Umschlag, aus dem ein Papier schwebt und sich in die Blase auflöst. Die Blase pulsiert leicht, Kamera drückt langsam ein, Cyan-Neonröhren spiegeln sich im Bildschirmglas, Regentropfen perlen am Rand. Am Ende kurzer Glitch, die Blase zittert wie bei einem Schock.",
+        "text": "„Bitte hör nicht auf zuzuhören.“",
+        "weight": 3
+      },
+      {
+        "visual": "Schlafzimmer bei Nacht, Totale, Hochformat. Eine Person liegt wach im Bett, ganze Silhouette mit Kopf, Schultern und Armen, die Augen als schwache Cyan-Lichtpunkte. Über ihr eine große analoge Uhr, Zeiger langsam auf zwölf nach drei. Die Kamera zoomt dramatisch in das Zifferblatt, die Zeiger rasten ein. Dreimal schlägt ein magentafarbener Schallring durch die Wand, jedes Mal Flash und Mini-Zoom. Draußen Regen, Neonröhren verschwimmen in Nebelschichten, nasse Dächer spiegeln. Staub tanzt im Lichtschein, die Bettdecke hebt sich minimal im Atemrhythmus, das Fenster beschlägt leicht.",
+        "text": "3:12. Wieder.",
+        "weight": 3
+      },
+      {
+        "visual": "Seitenansicht der Wand im Scheinwerferkegel. Eine Person steht in voller Gestalt mit Beinen, Rumpf, Kopf und gestrecktem Arm vor der Wand, die flache Hand mit fünf Fingern liegt auf der Mauer. Sie klopft dreimal, jedes Mal erscheint ein magentafarbener Ring, der sich durch die Wand ausbreitet. Danach Stille: das Bild bleibt eine Sekunde ruhig, nur Regen und Nebel. Dann antworten zwei kleine cyanfarbene Ringe von der anderen Seite, sehr schwach. Bei der Antwort schneller Zoom-in plus magentafarbener Glitch-Flash. Neonröhren draußen flackern, Reflexe auf dem Boden pulsieren, Staub fliegt auf.",
+        "text": "Zwei leise Klopfer. Zurück.",
+        "weight": 3
+      },
+      {
+        "visual": "Büro der Hausverwaltung, Hochformat. Hinter einem Tresen steht die Silhouette einer Angestellten, ganze Figur, im Scheinwerferlicht, rechts ein Schlüsselbrett mit vielen kleinen Haken. Vorn links die Silhouette der Mieterin. Darüber Chat-Blasen im Wechsel links und rechts mit Platzhalterlinien, Tipp-Punkte, dann popt die Antwort auf. Eine Schlüsselkarte wird vom Brett gehoben, ein einzelner Schlüssel glüht magenta und pendelt. Als die Angestellte blass wird, entsättigt ihr Teil des Bildes kurz zu Grau, dann Flash und schneller Zoom. Regen am Bürofenster, Cyan-Neonreflexe auf dem Tresen, Nebelhauch an der Tür.",
+        "text": "Frau Brandt? Ausgezogen. Vor vier Monaten.",
+        "weight": 3
+      },
+      {
+        "visual": "Querschnitt durch die Wand, Hochformat. Links das Zimmer der Erzählerin mit Silhouette in ganzer Gestalt, die ein Trinkglas mit dem Rand an die Wand drückt, das Ohr am Glasboden, Arm und Hand korrekt gezeichnet. Rechts der leere Nachbarraum, nur ein Fenster mit Regen und Neonlicht, Staub in der Luft. Aus dem Glas laufen cyanfarbene Schallwellen in den Raum und formen dort langsam eine hohe, schmale menschliche Silhouette aus Nebel. Die Silhouette neigt den Kopf. Ein Flüstern wird als kleine pulsierende Wellenlinie gezeigt. Kamera schiebt sich langsam zwischen die Räume, Magenta-Glitch läuft über die Wand.",
+        "text": "Jemand flüsterte meinen Namen.",
+        "weight": 3
+      },
+      {
+        "visual": "Wohnungstür von innen, frontal, Hochformat. Eine dunkle Holztür mit Türspion, der magenta glimmt, daneben ein Kettenriegel. Im Hintergrund die Erzählerin als Silhouette im Scheinwerfer, ganz sichtbar, wie sie langsam zurückweicht. Unter der Tür fällt cyanfarbenes Neonlicht des Flurs durch den Spalt, Nebel kriecht herein. Dreimal klopft es: jede Erschütterung lässt die Tür kurz vibrieren, magentafarbener Flash, Zoom auf den Spion. Nach dem dritten Schlag friert das Bild ein, dann flackert der Bildschirm mit Rauschstreifen, Bildzeilen verschieben sich, Regen bleibt als eingefrorene Linien stehen und das Bild geht aus.",
+        "text": "Teil 2 auf meinem Profil",
+        "weight": 3
+      }
+    ],
+    "voiceover": "Jede Nacht um zwölf nach drei klopft jemand dreimal an meine Wand. Und gestern Nacht habe ich zurückgeklopft. Was dann kam, hätte ich nie erwartet. Aber von vorn – diese Geschichte ist komplett erfunden und KI-erzählt. Vor sechs Wochen bin ich in eine kleine Altbauwohnung gezogen. Dünne Wände, Regen am Fenster, und nebenan wohnt angeblich eine alte Dame, Frau Brandt. Gesehen habe ich sie nie. Aber jede Nacht, immer um zwölf nach drei: klopf, klopf, klopf. Ich kaufte Ohrstöpsel. Hat nichts gebracht. Dann hängte ich einen Zettel an ihre Tür: Bitte nachts leise sein. Am nächsten Morgen war der Zettel weg. Dafür lag in meinem Briefkasten ein Umschlag, mit nur einem Satz: Bitte hör nicht auf zuzuhören. Mir lief es eiskalt den Rücken runter. In der Nacht lag ich wach und starrte auf die Uhr. Drei Uhr zwölf. Klopf, klopf, klopf. Ich legte die Hand an die Wand und klopfte zurück. Stille. Dann – zwei leise Klopfer. Gleich morgens bin ich zur Hausverwaltung gerannt. Die Frau dort wurde blass. Frau Brandt ist vor vier Monaten ausgezogen. Die Wohnung steht leer. Zuhause habe ich ein Glas an die Wand gehalten. Und jemand flüsterte meinen Namen. Dann klopfte es. Nicht an der Wand – an meiner Tür. Dreimal. Was hättest du getan?",
+    "created": "2026-12-23T03:00:14+00:00",
+    "updated": "2026-12-23T03:01:29+00:00",
+    "outro": "Teil 2 verrät, wer wirklich geklopft hat – folg mir dafür.",
+    "auto": true,
+    "autoflow": true
+  },
+  {
+    "id": "q_41232f6df1",
     "project": "p_mxcd0b6g55nt",
-    "title": "Warum wird das Handy beim Laden warm und wo entsteht die Wärme in Ladekabel, Netzteil und Akku?",
+    "title": "Wie GPS im Handy funktioniert und woher das Handy weiß, wo du gerade bist.",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-23T02:59:46+00:00",
-    "updated": "2026-12-23T02:59:46+00:00"
+    "created": "2026-12-23T03:02:33+00:00",
+    "updated": "2026-12-23T03:02:33+00:00"
   }
 ]
