@@ -1277,7 +1277,7 @@
     "id": "q_44b6bf5871",
     "project": "p_plottwist01",
     "title": "Um 3:03 Uhr klingelt es – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
     "series": true,
     "prev": {
@@ -1332,11 +1332,87 @@
         }
       ]
     },
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Ich weiß jetzt, wer um drei Uhr drei klingelt.",
+    "scenes": [
+      {
+        "visual": "Vertical frame, dark navy hallway at night in rain-haze. A closed apartment door in silhouette, its round bell button glowing magenta. Above it a cyan neon clock tube shows the hands on the three and flickers. At second one the bell pulses and three magenta ripple rings spread out and shake the fog. Then a fast dramatic push-in on the bell, ending in a short magenta glitch flash. Wet floor mirrors both colours in streaks. Two fog layers drift left to right at different speeds. Rain streaks cross the frame and bloom particles float upward. The ripples fade into a calm glow as the camera settles.",
+        "text": "Wer klingelt um 3:03 Uhr?",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Daylight-grey wet morning in the old building, still in the night-city look: a stairwell in deep navy with a cyan neon tube on the ceiling. A full-body silhouette of the narrator, head, shoulders, both arms, stands in front of a neighbour door on the third floor. The door glows magenta along its edges, then opens slowly by itself, and an elderly woman silhouette with hair bun, whole body, steps into the spotlight cone. Camera pushes in slowly between the two. Fog creeps along the floor, rain drips on a window at the side, dust floats in the light. The wet floor reflects the magenta glow.",
+        "text": "Dritter Stock. Sie wartet schon.",
+        "weight": 3,
+        "sfx": "knock"
+      },
+      {
+        "visual": "Chat-bubble scene over a blurred neon rain-city background. Left, a cyan-outlined bubble with three bouncing typing dots turns into the question, then on the right a magenta bubble pops in with a bounce. Both bubbles sit in the centre of the vertical frame, large, with a small round silhouette avatar next to each. The camera drifts slowly upward along the bubbles. Light rain streaks cross the foreground, magenta and cyan bokeh pulses softly behind. At the end the elderly woman's bubble gets a gentle glow and a soft glitch shift.",
+        "text": "„Warum klingelt es jede Nacht?“",
+        "weight": 2,
+        "sfx": "typing"
+      },
+      {
+        "visual": "Kitchen interior as dark navy silhouette. On the wall hangs an old cable running up to a small brass bell, drawn completely with a mount and clapper, glowing magenta at its rim. The cable runs along the wall, then disappears into a hole, with a cyan dotted line showing it continues through the wall toward the next apartment. The bell swings slightly and gives off small magenta ripples. Camera starts on the bell and slowly follows the cable along the wall, parallax with foreground dust and a fog layer. A cyan neon tube from the street flickers through the window. Wet window reflections shimmer.",
+        "text": "Ein Kabel. Durch die Wand.",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Split vertical composition in silhouette style. Top: the elderly woman silhouette, full body, holding a framed picture shape of a young man, head and shoulders drawn, glowing softly cyan. Bottom: a floor plan cut-away of two neighbouring flats, her kitchen and the narrator's bedroom, joined by the magenta dotted cable through the wall. The name Jonas appears as a magenta glow on the frame edge as a bell icon. Camera slowly pushes in on the picture, then pans down to the cut-away. Fog drifts across, rain streaks run behind, bloom pulses on the cable.",
+        "text": "Jonas. Ihr Sohn.",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Dark bedroom cross-section from above-behind. A silhouette of a young man in pyjamas with head, torso and both arms stretched forward, walking like in sleep, legs complete, moves slowly toward a door. A cyan neon clock tube on the wall snaps to the three with a pulse. Behind the door the stairwell is drawn with a broken railing, a magenta warning glow on the cracked rail. The man silhouette reaches the door, camera pushes in with growing tension, then a short magenta flash. Fog swirls near the floor, rain streaks the window, dust glows in a beam.",
+        "text": "Er schlafwandelte. Jede Nacht.",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Stairwell seen from above in a tall vertical shot: spiral stairs in navy silhouette, a broken railing section glowing magenta with a gap. At the top, a silhouette of a sleepwalking figure with arms outstretched stands at the edge. From the side, a thin cable is pulled by a silhouette hand with five fingers, attached to a wrist and an arm leading back into a lit flat window. At each pull a brass bell icon rings with magenta ripple rings and the figure stops and sways. Camera slowly tilts down the stairwell. Fog layers in the depth, wet steps reflecting neon, rain sound as streaks on the window.",
+        "text": "Jede Nacht zieht sie an der Schnur.",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Large smartphone, fully drawn with rounded body, bezel, camera dot and side buttons, held centred by a silhouette hand with five fingers, thumb, palm and wrist, attached to an arm. The screen replays the night-vision clip in cyan and navy: the empty hallway, the door at the end, the handle lowering. The footage pauses, then a magenta ring highlights the handle and a pair of silhouette hand shapes fades in over the handle, belonging to the narrator's own pyjama silhouette stepping into frame. Dramatic zoom-in on the handle, hard magenta glitch flash, scan-line distortion. Fog and rain streaks move around the phone.",
+        "text": "Die Hand auf der Klinke: deine.",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Close two-shot in silhouette: the narrator sits at the kitchen table, full upper body, shoulders trembling slightly, both hands visible on the table. The elderly woman silhouette sits opposite and slowly lays her hand with five fingers over theirs, wrist and arm fully visible. A warm magenta glow spreads between the two hands and a soft cyan pulse runs through the room like a calm heartbeat. Camera pushes in slowly on the joined hands. Rain on the window glass, fog on the floor, neon bokeh outside the window, dust in the light.",
+        "text": "„Ich hatte Angst, dass es klappt.“",
+        "weight": 4,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Large smartphone fully drawn, centred on a dark bedside table, showing the old chat: the message from the neighbour appears again, left-aligned cyan bubble with a soft glow, and below it a new magenta bubble pops in on the right with a small heart icon replaced by a check mark. Typing dots bounce first. The camera pushes slowly in on the screen. Behind, blurred neon rain city bokeh. A thin magenta glitch line crosses once and fades. Rain streaks run across the foreground and the phone bezel pulses with a gentle bloom.",
+        "text": "„Danke, dass du nie aufmachst.“",
+        "weight": 3,
+        "sfx": "message"
+      },
+      {
+        "visual": "Apartment door seen from inside in a dark hallway, silhouette style. A new horizontal bolt, a heavy metal bar with a magenta glowing handle, slides slowly across the door and clicks into its bracket, with a small magenta pulse ring. A silhouette of the narrator, full body, stands beside it in a spotlight cone, arms relaxed at the sides. The cyan neon clock tube above flickers to the three, the bell glows and the bell rings softly with three gentle ripples, now friendly. Camera pulls slowly back, fog drifts, rain streaks, wet floor reflections shimmer.",
+        "text": "Riegel vor der Tür. Sie klingelt weiter.",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Final shot: the building from outside at night in rain, the third-floor window glowing warm magenta, the neighbour's window next to it glowing cyan, joined by a thin glowing line like the cable through the wall. The kiosk neon sign flickers below on the wet street. Camera slowly pulls back and upward with parallax fog layers and rain in two depths. Car-light streaks glide along the street. Bloom pulses softly on the two windows, then the picture settles into a calm hold and the neon fades slightly toward navy.",
+        "text": "Hättest du ihr verziehen?",
+        "weight": 2,
+        "sfx": "reveal"
+      }
+    ],
+    "voiceover": "Ich weiß jetzt, wer um drei Uhr drei klingelt. Und warum sich meine Türklinke bewegt. Am Morgen stehe ich vor der Tür meiner Nachbarin. Sie öffnet sofort, als hätte sie gewartet. Ich frage nur: Warum klingelt es jede Nacht? Sie sagt leise: Komm rein. In ihrer Küche hängt ein altes Kabel mit einem kleinen Messingglöckchen. Es verschwindet in der Wand, direkt Richtung meiner Wohnung. Das war die Klingel von Jonas, sagt sie. Mein Sohn. Er hat früher in deiner Wohnung gewohnt. Und er ist geschlafwandelt. Jede Nacht um drei Uhr drei. Einmal stand er schon im Treppenhaus, am kaputten Geländer. Seitdem ziehe ich jede Nacht an dieser Schnur. Damit er aufwacht. Er ist längst ausgezogen. Aber ich habe nie aufgehört. Und dann kam jemand Neues. Dann sagt sie den Satz, der mir den Boden wegzieht: Die Klinke auf deinem Video – die hast du selbst gedrückt. Du schlafwandelst auch. Ich sitze da, und mir zittern die Hände. Sie legt ihre darüber. Ich wollte nur, dass du aufwachst, bevor du die Tür öffnest. Danke, dass du nie aufmachst, habe ich geschrieben. Weil ich jede Nacht Angst hatte, dass es diesmal klappt. Heute Nacht schiebt der Vermieter einen Riegel vor meine Tür. Hättest du ihr verziehen, dass sie nie ein Wort gesagt hat?",
     "created": "2026-12-23T03:12:00+00:00",
-    "updated": "2026-12-23T03:12:00+00:00"
+    "updated": "2026-12-23T19:09:56+00:00",
+    "outro": "Was im Zettel in der Brotdose stand, erfährst du in Teil 1. Folg mir!",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_5b1bc3c055",
