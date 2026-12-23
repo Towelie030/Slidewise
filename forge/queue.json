@@ -2319,14 +2319,14 @@
     ],
     "voiceover": "Warum denkst du ausgerechnet im Bett an alles, was du noch erledigen musst? Das ist kein Zufall, und gleich zeige ich dir einen winzigen Trick, der helfen kann. Erst mal: Stell dir deinen Kopf wie einen Korb vor. Jede Aufgabe, die du nicht zu Ende bringst, bleibt darin liegen und leuchtet ein bisschen. Die Psychologin Bluma Zeigarnik hat schon vor fast hundert Jahren beobachtet, dass wir unerledigte Dinge besser im Gedächtnis behalten als erledigte. Das nennt man Zeigarnik-Effekt. Studien deuten darauf hin, dass offene Aufgaben unsere Gedanken immer wieder anstupsen, gerade wenn es ruhig wird. Hier sind drei kleine Tipps. Erstens: Schreib auf, was dich beschäftigt. Einfach alles, ungeordnet, auf Papier. Zweitens: Setz neben jede Aufgabe ein Wann. Morgen früh, Freitag, nach dem Mittagessen. Ein konkreter Zeitpunkt ist wie ein kleines Versprechen an dich selbst. Drittens: Lass los. Klapp das Heft zu und sag dir: Das ist gut aufgehoben. Und jetzt probier es gleich mit. Atme vier Sekunden ein, während der Kreis wächst. Und vier Sekunden aus, während er kleiner wird. Noch einmal. Und jetzt kommt das Überraschende: Forschende berichten, dass oft schon ein Plan reicht, damit sich offene Aufgaben weniger aufdringlich anfühlen. Du musst sie gar nicht erledigen, nur sortieren. Dein Kopf darf sich dann ein bisschen ausruhen. Probier es heute Abend aus. Und sag mir: Wofür bist du heute dankbar?",
     "created": "2026-12-23T22:42:55+00:00",
-    "updated": "2026-12-23T23:44:33+00:00",
+    "updated": "2026-12-23T23:51:57+00:00",
     "outro": "Folg mir, morgen zeige ich, wie du Grübeln stoppst.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-23T23:44:33+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-23T23:51:57+00:00"
     }
   },
   {
