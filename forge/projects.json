@@ -147,8 +147,11 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-23T22:25:37.412Z",
-    "times": [],
+    "updated": "2026-12-23T22:42:50.373Z",
+    "times": [
+      "03:45",
+      "03:45"
+    ],
     "bot_on": false,
     "gen_req": {
       "id": "g_my0pbipwvqcl",
