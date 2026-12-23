@@ -1132,7 +1132,7 @@
     "id": "q_92e77bbda1",
     "project": "p_plottwist01",
     "title": "Das Klopfen um 3:12 Uhr – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
     "series": true,
     "prev": {
@@ -1191,12 +1191,87 @@
         }
       ]
     },
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Dreimal klopfte es an meiner Tür. Und dann sah ich, wer davor stand.",
+    "scenes": [
+      {
+        "visual": "Vertikales Vollbild, Wohnungstür von innen, frontal, dunkles Holz mit leuchtendem Türspion in Magenta und einem Kettenriegel. Im Vordergrund steht die Erzählerin als komplette Silhouette im Scheinwerferkegel, Kopf, Schultern, Arme und Beine sichtbar, und weicht einen Schritt zurück. Unter der Tür fällt cyanfarbenes Neonlicht durch den Spalt, Nebel kriecht über den nassen Boden und spiegelt Magenta. Dreimal schlägt es: Bei jedem Schlag vibriert die Tür, ein magentafarbener Flash blitzt auf und die Kamera ruckt näher. Danach ein schneller, dramatischer Zoom auf den Spion. Regenfäden am Flurfenster, Staubpartikel im Neonlicht, die Röhren flackern leicht.",
+        "text": "Dreimal. An meiner Tür.",
+        "weight": 3,
+        "sfx": "knock"
+      },
+      {
+        "visual": "Der Blick durch den Türspion: ein runder, leicht verzerrter Fisheye-Ausschnitt füllt das Hochformat, die Ränder sind dunkel und verschwommen. Im Flur steht eine schlanke jugendliche Silhouette, ganzer Körper mit Kopf, Schultern, Armen und Beinen, nass vom Regen, die Schultern leicht hochgezogen. Hinter ihr ein Fenster mit Regen, Neonröhren in Magenta und Cyan verschwimmen im Nebel. Von der Decke tropft Wasser, kleine Wellenringe in einer Pfütze. Die Silhouette hebt langsam die Arme, beide Hände offen, als wolle sie zeigen, dass sie nichts Böses will. Langsamer Push-in, Bloom pulsiert, Regenschleier ziehen durchs Bild, am Ende ein kurzes Glitch-Flackern.",
+        "text": "Wer bist du?",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Chat-Oberfläche als Dialog-Darstellung, Hochformat, unscharfe Nachtstadt mit Regen und Neonbokeh im Hintergrund. Rechts eine cyanfarbene Blase der Erzählerin mit den Platzhalterlinien, darunter eine Tipp-Punkte-Blase links in Magenta, die dreimal hüpft und dann aufpoppt. Die Blase füllt sich mit zwei Zeilen großer Schrift, und danach schiebt sich eine zweite Blase unter die erste. Ein kleines Absenderfeld zeigt eine graue Silhouette ohne Gesicht. Kamera schiebt langsam ein, die Blasen pulsieren sanft im Rhythmus eines Herzschlags. Beim Wort Oma Glitch-Flash in Magenta und kurzer Zoom. Regentropfen laufen am Bildschirmrand, Neonreflexe wandern über die Fläche.",
+        "text": "„Frau Brandt ist meine Oma.“",
+        "weight": 3,
+        "sfx": "message"
+      },
+      {
+        "visual": "Straßenschlucht im Regen, Hochformat. Mittig ein modernes Pflegeheim als hell erleuchteter Block mit vielen Fenstern in warmem Magenta. Im Vordergrund geht eine gebückte alte Silhouette mit Gehstock, komplett gezeichnet mit Beinen, Armen und Kopf, an der Hand einer Pflegekraft-Silhouette durch den Scheinwerferkegel. Links im Hintergrund ein Altbau mit einem einzigen dunklen Fenster. Ein Kalenderblatt flattert durchs Bild und zeigt eine Vier aus Neonlinien. Pfützen spiegeln Röhren in Cyan und Magenta, Nebelschwaden ziehen vorbei, die Kamera fährt langsam seitlich von der Altbau-Fassade zum Heim. Regenfäden im Gegenlicht, kleine Wellenringe, sanfte Bloom-Pulsation.",
+        "text": "Oma: seit vier Monaten im Pflegeheim.",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Leere Altbauwohnung bei Nacht, Hochformat. Auf einem nackten Dielenboden steht ein einzelner Schlafsack, daneben ein Rucksack und ein Schlüsselbund mit kleinem magentafarbenem Anhänger. Im Vordergrund sitzt Emil als vollständige Silhouette mit Kopf, Rumpf, beiden Armen und angezogenen Knien am Boden und hält den Schlüssel in der Hand mit fünf Fingern. Im Hintergrund durch das Fenster Regen und Nachtstadt mit Neonröhren in Cyan und Magenta. Links verblasst eine zweite, größere Silhouette, die mit erhobenem Arm streitet, und löst sich im Nebel auf. Langsamer Push-in, Staub tanzt im Neonlicht, Reflexe auf den nassen Fensterscheiben flackern.",
+        "text": "Kein Bett. Nur ihr Schlüssel.",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Querschnitt durch die dicke Wand zwischen zwei Zimmern, Hochformat. Links das Zimmer der Erzählerin mit Bett, rechts die leere Wohnung, beide als Silhouettenräume mit Regenfenstern und Neonlicht. Von rechts schlagen dreimal magentafarbene Schallringe durch die Wand, bei jedem Schlag poppt eine kleine Neonziffer auf: eins, zwei, drei. Dann antworten von links zwei cyanfarbene Ringe, die in die rechte Seite hinüberlaufen. Beide Ringarten treffen sich in der Wandmitte und formen kurz ein leuchtendes Herz aus Neonlinie. Kamera fährt sanft an der Wand entlang, Nebel am Boden, Staubpartikel, Bloom pulsiert im Takt der Ringe.",
+        "text": "Drei Klopfer: Bist du da? Zwei: Ich bin da.",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Rechte Wohnung, Emil als vollständige Silhouette liegt im Schlafsack auf dem Boden, Augen als schwache Cyan-Lichtpunkte, eine Hand mit fünf Fingern an der Wand. Über ihm eine große analoge Uhr, Zeiger rasten auf zwölf nach drei ein. Hinter ihm blättern Kalenderseiten in schneller Folge davon, sechs Wochen als sechs Neonbalken, die sich nacheinander füllen. Dreimal pulsiert ein magentafarbener Ring aus seiner Hand durch die Wand, jedes Mal Flash und Mini-Zoom, doch zurück kommt nur Stille als flache Linie. Regen am Fenster, Neonröhren verschwimmen im Nebel, Atemwölkchen steigen auf, die Kamera schiebt sich langsam heran.",
+        "text": "Sechs Wochen. Keine Antwort.",
+        "weight": 4,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Dieselbe Wand im Querschnitt, Hochformat, diesmal im Moment der Antwort. Rechts liegt Emil, hebt den Kopf, beide Arme sichtbar, die flache Hand an der Wand. Links die Erzählerin als Silhouette, die ihre Hand an die Wand legt. Zwei kleine cyanfarbene Ringe wandern von links durch die Wand, treffen seine Hand und bringen die Wand zum Aufleuchten. Dramatischer, schneller Zoom-in auf seine Hand, magentafarbener Glitch-Flash über das ganze Bild, dann kurz Stille und Regen. Danach legt er die Stirn an die Wand und seine Schultern beben. Neonröhren draußen flackern, Staub fliegt auf, Reflexe auf dem Boden pulsieren warm.",
+        "text": "Bis gestern.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Hausflur im Treppenhaus, Hochformat, cyanfarbenes Neonlicht fällt durchs Fenster, Regenschatten wandern über den Boden. Vorn Emil als ganze Silhouette, der ein weißes Papierblatt von einer dunklen Wohnungstür abzieht, ein Arm mit Hand und fünf Fingern deutlich am Blatt. Er knüllt es nicht, sondern faltet es sorgsam zusammen. Überblendung auf einen Tisch im Neonlicht, auf dem ein Umschlag liegt, ein Stift schreibt einen Satz aus leuchtenden Linien. Dann gleitet der Umschlag in einen Metall-Briefkasten. Nebel am Boden, Staub im Lichtstrahl, nasse Fußspuren mit Magenta-Spiegelung, die Röhren flimmern leise.",
+        "text": "Er schämte sich. Also schrieb er.",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Nahaufnahme eines Klingelschilds an einer Wand im Hausflur, Hochformat. Ein metallenes Schild mit mehreren Klingelknöpfen und Platzhalterstrichen, einer davon glimmt magenta. Daneben die Silhouette von Emil, ganzer Körper im Scheinwerfer, der den Finger an einer vollständig gezeichneten Hand auf das Schild richtet. Aus dem Schild steigen cyanfarbene Flüsterwellen als kleine pulsierende Linien auf und formen einen Nebelhauch. Kamera schiebt langsam ein, Regen prasselt gegen das Flurfenster, Neonreflexe wandern über das Metall, Staub schwebt im Lichtkegel. Am Ende ein leises Röhrenflackern, die Wellen beruhigen sich zu einer geraden Linie.",
+        "text": "Mein Name? Stand am Klingelschild.",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Wohnungstür von innen, Hochformat, dann Schnitt in die Küche. Die Erzählerin als ganze Silhouette schiebt mit einer Hand die Kette zurück, die Tür schwingt auf, Emil steht im Neonlicht des Flurs, Regentropfen perlen an seiner Jacke. Weicher Wechsel: Am Küchentisch sitzen beide, zwei dampfende Tassen mit aufsteigenden Magenta-Dampfschwaden. Draußen hellt sich der Nachthimmel von Nachtblau langsam zu einem schwachen Rosa auf, die Neonröhren verblassen. Kamera fährt langsam vom Tisch ans Fenster, Regen wird dünner, Nebel löst sich, warme Bloom-Wellen pulsieren sanft, Lichtpartikel steigen auf.",
+        "text": "Kette ab. Tee bis zum Morgen.",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Chat-Oberfläche als Telefonat-Darstellung, Hochformat, im Hintergrund eine weiche Nachtstadt, die im Morgengrauen verblasst. Oben links eine magentafarbene Blase der Oma mit Tipp-Punkten, die aufpoppt, dann eine cyanfarbene Blase der Erzählerin rechts. Darunter schwebt eine große Neon-Sprechblase mit einem Herz-Symbol. Unten sitzen zwei Silhouetten, Emil und die Erzählerin, komplett gezeichnet, nebeneinander auf einem Sofa, ein Arm über Emils Schulter. Kamera drückt langsam ein, Regen versiegt, die Neonröhren dimmen. Am Ende friert das Bild kurz ein, ein sanftes magentafarbenes Aufleuchten, dann wechselt es zur Schlusskarte.",
+        "text": "Hättest du die Tür aufgemacht?",
+        "weight": 5,
+        "sfx": "message"
+      }
+    ],
+    "voiceover": "Dreimal Klopfen an meiner Tür. Ich kam kaum zum Atmen. Durch den Spion sah ich einen Jungen, nass vom Regen, vielleicht neunzehn. Ich ließ die Kette dran und fragte: Wer bist du? Er flüsterte: Emil. Frau Brandt ist meine Oma. Ich war völlig sprachlos. Er erzählte alles. Seine Oma ist vor vier Monaten ins Pflegeheim gezogen. Er hatte Streit mit seinem Vater und kein Bett, nur ihren Schlüssel. Also schlief er heimlich in der leeren Wohnung. Früher hatten die beiden ein Zeichen: Dreimal klopfen heißt: Bist du da? Zweimal zurück heißt: Ich bin da. Jede Nacht um zwölf nach drei hat seine Oma so nach ihm geschaut. Also klopfte er, sechs Wochen lang, und niemand antwortete. Bis gestern. Den Zettel hatte er abgehängt, weil er sich schämte. Den Umschlag schrieb er, weil er nicht wusste, wie er sonst fragen sollte. Und mein Name? Stand am Klingelschild. Ich nahm die Kette ab. Wir tranken Tee, bis es hell wurde. Am Morgen riefen wir im Pflegeheim an. Seine Oma weinte und sagte nur: Ich wusste, dass jemand antwortet. Er schläft jetzt auf meinem Sofa, bis wir eine Lösung haben. Hättest du die Tür aufgemacht?",
     "created": "2026-12-23T03:12:00+00:00",
-    "updated": "2026-12-23T04:31:30.425Z",
-    "go": true
+    "updated": "2026-12-23T04:33:12+00:00",
+    "outro": "Wer saß ungeladen am Tisch? Folg mir für die nächste Story.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_44b6bf5871",
