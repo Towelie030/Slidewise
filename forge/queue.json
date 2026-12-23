@@ -915,16 +915,16 @@
     ],
     "voiceover": "Dreißig Prozent Akku – und plötzlich ist das Handy aus. Warum passiert das ausgerechnet im Winter? Die Antwort steckt tief im Akku, und sie ist anders, als du denkst. Bleib dran, das Ende überrascht dich. Zuerst: Was steckt da drin? Ein Lithium-Ionen-Akku hat zwei Seiten: Anode und Kathode. Dazwischen schwimmt eine Flüssigkeit, der Elektrolyt. Beim Entladen wandern winzige Lithium-Ionen von der einen Seite zur anderen – und dabei fließt Strom durch dein Handy. Jetzt kommt die Kälte. Der Elektrolyt wird zäher, ungefähr wie Honig. Die Ionen kommen nur noch mühsam voran. Auch an den Elektroden laufen die chemischen Reaktionen langsamer ab. Die Folge: Der innere Widerstand steigt. Der Akku muss mehr Kraft aufwenden, und seine Spannung bricht unter Last ein – besonders, wenn das Handy gerade viel braucht. Und jetzt der Clou: Der Akku ist gar nicht leer! Die Energie steckt noch drin. Aber die Spannung fällt unter die Grenze, die das Handy braucht, also schaltet es sich ab, um den Akku zu schützen. Wärmst du das Handy in der Hosentasche wieder auf, flitzen die Ionen wieder, und plötzlich sind wieder Prozente da. Mein Tipp: Trag das Handy nah am Körper. Und lade es nicht, wenn es eiskalt ist – dabei kann sich metallisches Lithium ablagern, das den Akku dauerhaft schädigt. Wie schnell gibt dein Handy im Winter auf?",
     "created": "2026-12-23T01:58:03+00:00",
-    "updated": "2026-12-23T03:24:29+00:00",
+    "updated": "2026-12-23T03:25:00+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Wie dein Handy eigentlich weiß, wo du bist.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-23T03:24:29+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-23T03:25:00+00:00"
     }
   },
   {
