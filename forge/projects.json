@@ -46,7 +46,8 @@
     "voice_id": "el_achmed_de",
     "auto_approve": false,
     "auto_next": true,
-    "direction": "Isometrische Diagramme und Querschnitte: Bauteile fahren auseinander (Explosionsansicht), Signale als wandernde Punkte entlang von Leitungen, Beschriftungen mit dünnen Linien. Pro Szene ein Bauteil im Fokus, klare Ursache-Wirkung-Pfeile."
+    "direction": "Isometrische Diagramme und Querschnitte: Bauteile fahren auseinander (Explosionsansicht), Signale als wandernde Punkte entlang von Leitungen, Beschriftungen mit dünnen Linien. Pro Szene ein Bauteil im Fokus, klare Ursache-Wirkung-Pfeile.",
+    "music": "tech"
   },
   {
     "id": "p_plottwist01",
@@ -82,7 +83,8 @@
     "voice_id": "el_narrator_de",
     "auto_approve": false,
     "auto_next": false,
-    "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert."
+    "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert.",
+    "music": "mystery"
   },
   {
     "id": "p_reichkopf01",
@@ -119,7 +121,8 @@
     "auto_approve": false,
     "auto_next": false,
     "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt.",
-    "prefill": false
+    "prefill": false,
+    "music": "wealth"
   },
   {
     "id": "p_kopfhoch01",
@@ -155,6 +158,7 @@
     "voice_id": "el_lola_de",
     "auto_approve": false,
     "auto_next": false,
-    "direction": "Weiche, runde Formen in Creme, Pfirsich und Salbeigrün. Langsame, atmende Bewegungen (sanftes Wachsen, Schweben, Pulsieren), Sonne geht auf, Blätter und Pflanzen wachsen. Mini-Übung: Schritt-für-Schritt-Anzeige mit Zähler (Einatmen/Ausatmen als wachsender Kreis). Keine harten Schnitte, nur Überblenden."
+    "direction": "Weiche, runde Formen in Creme, Pfirsich und Salbeigrün. Langsame, atmende Bewegungen (sanftes Wachsen, Schweben, Pulsieren), Sonne geht auf, Blätter und Pflanzen wachsen. Mini-Übung: Schritt-für-Schritt-Anzeige mit Zähler (Einatmen/Ausatmen als wachsender Kreis). Keine harten Schnitte, nur Überblenden.",
+    "music": "motivation"
   }
 ]

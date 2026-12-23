@@ -1,0 +1,36 @@
+name: Audio library
+
+# Erzeugt EINMAL die Soundeffekte und Hintergrundmusik (ElevenLabs) nach forge/audio/. Nur manuell starten (kostet Credits, vorhandene Dateien werden übersprungen).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-lib
+  cancel-in-progress: false
+
+jobs:
+  lib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Bibliothek erzeugen
+        working-directory: planner
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python audio_lib.py
+      - name: Speichern
+        run: |
+          git config user.name "slidewise"
+          git config user.email "slidewise@users.noreply.github.com"
+          git add -A forge/audio
+          git diff --cached --quiet || git commit -m "Audio library [skip ci]"
+          git pull --rebase -q -X theirs || true
+          git push || true

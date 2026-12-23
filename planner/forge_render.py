@@ -103,7 +103,7 @@ def render_one(item, proj):
 
     from forge import look_of
     lk = dict(look_of(proj)); lk["direction"] = proj.get("direction", "")
-    sc = [{"text": s.get("text", ""), "visual": s.get("visual", ""), "weight": s.get("weight"), "start": tm[i][0], "dur": tm[i][1]}
+    sc = [{"text": s.get("text", ""), "visual": s.get("visual", ""), "weight": s.get("weight"), "start": tm[i][0], "dur": tm[i][1], "sfx": s.get("sfx", "")}
           for i, s in enumerate(scenes)]
 
     wm = proj.get("watermark") or {}
@@ -127,6 +127,12 @@ def render_one(item, proj):
     out = HFD / "out" / f"{iid}.mp4"
     out.parent.mkdir(exist_ok=True)
     forge_hf.render(JOB, out)
+    try:
+        import forge_mix
+        note = forge_mix.mix(out, sc, proj.get("music") or "")
+        print(f"[{iid}] Audio: {note or 'nichts gemischt (Bibliothek fehlt oder keine Effekte)'}", flush=True)
+    except Exception as e:
+        print(f"[{iid}] Audio-Mix übersprungen: {e}", flush=True)
     return out
 
 

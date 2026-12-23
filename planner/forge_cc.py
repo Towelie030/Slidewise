@@ -40,6 +40,8 @@ Sense and realism (most important):
 - Anatomy: never draw a body part alone. A finger always belongs to a complete, well-proportioned hand (palm, five fingers, thumb, wrist) attached to an arm or character; build hands as clean SVG with proper joints, not blobs or sausages. If you cannot draw a hand convincingly, use a simple pointer/ripple/glow marker instead of a hand.
 - Devices: when the scene is about a phone/screen/app, draw the whole device with a large, readable display showing the relevant simplified UI, and zoom to it while it is explained; cut away to diagrams or close-ups in other scenes so it is not on screen all the time.
 - LAYERING (z-order, strict): give every object an explicit z-index and keep this stack in every scene: background < devices/props/diagrams < characters and hands < foreground accents < subtitles < watermark < cover overlay. A hand or arm is ALWAYS in front of the thing it touches or holds (a finger tip may overlap a screen, never disappear behind its bezel). Build a hand as ONE <g> with parts in fixed back-to-front order (arm/wrist, palm, fingers, thumb on top), one consistent skin colour with a single outline, no gaps, no cut-off or doubled parts, no part drawn outside its group; animate the group as a whole (translate/rotate the group, only fingertips bend slightly). Never let two objects fight for the same z-index or cross through each other by accident.
+- CHAT MESSAGES: whenever a scene shows a message, chat or text typed on a phone, build a real chat UI (rounded bubbles, sender left/right, typing indicator with three bouncing dots first), and TYPE the actual message text letter by letter into the bubble (typewriter, deterministic, 25-40 characters per second, then the bubble settles). The text must be the real words of the story, taken from the scene's "visual" description or the voiceover (plan.words), in plan.lang, never lorem ipsum or empty bubbles. Messages must be fully legible (large type, high contrast, inside the safe margins) and shown long enough to read.
+- SOUND: the sound effects (scene.sfx) and the background music are mixed in afterwards by another tool. Do NOT add any <audio> element except the voiceover and do not try to create sounds. Time the visual beat of a scene (pop, knock, impact, message arriving) at the scene start, because scene.sfx plays there.
 - Follow the scene order and the scene "visual" description faithfully; keep the story logical and the transitions motivated.
 
 Process:
@@ -64,7 +66,7 @@ def compose(job, props, look):
     job = Path(job)
     plan = {"look": {"name": look.get("name", ""), "description": look.get("prompt", ""), "direction": look.get("direction", "")}, "color": props["color"],
             "title": props.get("title", ""), "duration": props["duration"], "voice": props["voice"], "watermark": props["watermark"],
-            "scenes": [{k: s.get(k) for k in ("start", "dur", "visual", "weight")} for s in props["scenes"]],
+            "scenes": [{k: s.get(k) for k in ("start", "dur", "visual", "weight", "sfx")} for s in props["scenes"]],
             "words": props.get("words") or [], "lang": "German" if props.get("lang") == "de" else "English", "outro": props.get("outro")}
     (job / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     ref = {"color": props["color"], "duration": min(props["duration"], 6.0), "voice": props["voice"], "watermark": props["watermark"],
