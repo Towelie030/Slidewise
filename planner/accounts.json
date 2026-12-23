@@ -55,10 +55,7 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 1000,
-    "batches": {},
-    "direkt": [
-      "paint mix v3"
-    ]
+    "batches": {}
   },
   "S4": {
     "name": "",
