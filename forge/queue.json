@@ -2646,7 +2646,7 @@
     "id": "q_13a992da51",
     "project": "p_plottwist01",
     "title": "Der Zettel in der Brotdose – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
     "series": true,
     "prev": {
@@ -2709,11 +2709,83 @@
         }
       ]
     },
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Wer lächelte in meiner Küche? Jetzt weiß ich es.",
+    "scenes": [
+      {
+        "visual": "Full-screen vertical night city in heavy rain, navy background (#0A0F24), two fog layers, magenta and cyan neon tubes blurred into soft bloom. Inside a dark apartment, a bedroom door frames a long hallway. At first the frame is frozen like the last image of part one, then the glitch lines snap away and the picture starts moving. A tall male silhouette, complete body with head, shoulders, arms and hands with five fingers, stands in cold cyan light at the end of the hallway. A woman silhouette sits upright in bed in the foreground, blanket gripped in her hand. Slow push-in, rain streaks on the window, magenta particles rise, neon reflections shimmer on the wet-looking floor.",
+        "text": "Wer lächelte in meiner Küche?",
+        "weight": 2,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Medium shot in the same neon rain look. The tall silhouette steps forward into a magenta neon edge-light and lifts both hands, palms open, five fingers each, attached to arms, in a calming gesture. Behind him a second identical silhouette shape, drawn as a faint cyan mirror outline, slides out from him and settles beside him. The two outlines match exactly and pulse together softly. The woman in bed leans back. Fog drifts sideways, rain runs down the window glass, a quick zoom-in on the two matching outlines ends with a short magenta flash and glitch.",
+        "text": "Ben. Toms Zwillingsbruder.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Close-up top-down on a bed blanket in dark navy. A hand with five fingers, wrist and sleeved forearm of a male silhouette places a small key with a glowing magenta outline on the fabric. A cyan neon tube lights it from the side, bloom around the metal. A second, older key shape drawn as a ghost trail flies in from the left, like a memory from years ago, and merges with it. The key pulses twice. Rain drops slide across a window in the blurred background, fog drifts, magenta sparks float up. Slow push-in on the key.",
+        "text": "Tom gab ihm den Schlüssel",
+        "weight": 2,
+        "sfx": "click"
+      },
+      {
+        "visual": "Cutaway diagram in the neon look. On the left a complete lunchbox with clips, lid open, bread and cheese as clean flat shapes. A thin magenta powder-like stream of tiny particles trickles from a hand with five fingers, attached to an arm of a male silhouette, onto the cheese and dissolves. On the right a calendar strip with many small moon icons fills one by one, and a woman silhouette sleeps deeply in bed, with slow breathing glow. Camera pans from left to right, rain streaks, cyan bloom pulses with each moon.",
+        "text": "Seit Wochen im Essen",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Wide night shot. A male silhouette sits hunched at a desk in front of an open laptop, glowing cyan, the only light in the dark room. His hands with five fingers each type fast on the keyboard. Behind him through the window, rainy skyline in fog with magenta neon signs as pure shapes. Above the laptop, paper contract sheets as simple rectangles with magenta stamp marks appear one after another, float up and line up in a row. In the background a bed with the sleeping woman silhouette. Slow parallax push-in, rain on glass, glow flickers.",
+        "text": "Verträge in meinem Namen",
+        "weight": 3,
+        "sfx": "typing"
+      },
+      {
+        "visual": "Flashback montage in the neon rain look. A male silhouette (Ben) stands at the kitchen door, sees the other silhouette at the laptop, steps back into the shadows. Then a hand with five fingers on an arm writes loopy magenta strokes on small white paper notes, folds them and slides them into the lunchbox. Two paper notes float side by side and glow. A cyan neon tube flickers. Quick cut-like wipes between the images, each lasting about two seconds, camera pushes in on the last note. Rain streaks, fog layers drift.",
+        "text": "Die Zettel waren eine Warnung",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Phone shown large and complete in vertical frame, with rounded body, thin bezel, side buttons, held by a hand with five fingers and wrist. The screen shows the night-vision-like kitchen live view in navy and cyan. The silhouette turns toward the lens and its stylised young man's face smiles with a glowing thin magenta curve, now gentle rather than threatening, and a small calm cyan halo appears around it. A small camera icon on screen pulses to show someone is watching. Neon reflections on the glass, slow push-in, rain blurs behind.",
+        "text": "Das Lächeln sollte beruhigen",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "Phone large and complete on a dark chat screen. Left bubble from Tom appears after three typing dots: bars of text and a magenta exclamation icon. Then the screen splits: the chat on one side, and on the other the same live view icon with a small eye symbol glowing, revealing Tom watches the same feed. A second phone silhouette far away in a rain-soaked street, held in a hand with five fingers, shows the same kitchen picture. Dramatic fast zoom-in on the eye symbol, magenta glitch and flash, scan lines tear the frame. Rain freezes for half a second, then resumes.",
+        "text": "Tom schaute die ganze Zeit zu",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Dark hallway in navy with fog, seen from inside the apartment. The front door at the end has a glowing key turning in its lock, small magenta sparks around it. Two silhouettes in the foreground, a man and a woman, complete bodies, his hand with five fingers grabs her hand, run toward a back door with a green-free cyan exit glow. Camera follows with a quick pan, then the back door opens to heavy rain and neon city bloom. Raindrops splash, fog swirls behind them, the door handle turns slowly in the background.",
+        "text": "Der Schlüssel dreht sich",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Outdoor night street in heavy rain. Red-free police-style flashing lights drawn as alternating cyan and magenta glows on wet asphalt, reflections streaking. Two silhouettes stand under a neon-lit awning, the woman holding a phone to her ear. In a small inset window, a hallway shows Tom's silhouette, complete body, holding the lunchbox in his hand, caught in a harsh cyan spotlight, two officer silhouettes beside him. The lunchbox glows slightly like evidence. Slow push-in, rain, fog layers moving, bloom pulses on the beat.",
+        "text": "Die Dose war der Beweis",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Calm final shot at dawn. Woman silhouette sits by an open window in her apartment, a mug in her hands, five fingers each, sky behind the skyline turning from navy to soft magenta and cyan glow, rain slowing to a drizzle. On the table, the old lunchbox is closed with clips, empty and clean. The key outline from before dissolves into small glowing particles. Fog lifts slowly, neon signs dim. Slow pull-back, drops on the window glass shimmer, soft bloom in the light.",
+        "text": "Hättest du Ben geglaubt?",
+        "weight": 2,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Wer lächelte in meiner Küche? Ich saß wie versteinert im Bett, da stand er im Flur. Tom. Aber nicht Tom. Er hob die Hände und flüsterte: Bitte nicht schreien. Ich bin Ben, Toms Zwillingsbruder. Tom hatte nie einen Bruder erwähnt. Ben legte einen Schlüssel auf die Decke. Den hatte Tom ihm vor Jahren gegeben. Dann erzählte er alles. Tom mischte seit Wochen etwas in mein Essen, damit ich nachts tief schlafe. In diesen Nächten saß er an meinem Laptop und schloss Verträge in meinem Namen ab. Ben hatte es entdeckt und mir die Zettel gelegt, weil er mich warnen wollte, ohne dass Tom es merkt. Sein Lächeln in der Küche? Er wusste, dass ich zuschaue, und wollte mich beruhigen. Und Toms Nachricht? Schau nicht hin, das bin nicht ich. Tom hatte die ganze Zeit mein Livebild mitgesehen. Genau da hörten wir es: einen Schlüssel in der Wohnungstür. Ben packte meine Hand, wir sind durch den Hinterausgang geflohen, und draußen im Regen hab ich die Polizei gerufen. Sie fanden Tom im Flur, die Brotdose in der Hand. Die Dose war der Beweis, die Verträge wurden gestoppt. Heute schlafe ich wieder ruhig. Hättest du Ben geglaubt?",
     "created": "2026-12-24T01:08:37+00:00",
-    "updated": "2026-12-24T01:08:37+00:00"
+    "updated": "2026-12-24T01:10:21+00:00",
+    "prewrite": true,
+    "outro": "Als Nächstes: Der Hochzeitsgast, den niemand eingeladen hat. Teil 1 auf meinem Profil.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_a75dc01829",
@@ -2783,5 +2855,17 @@
     "voiceover": "",
     "created": "2026-12-24T01:08:37+00:00",
     "updated": "2026-12-24T01:08:37+00:00"
+  },
+  {
+    "id": "q_90986e91b0",
+    "project": "p_plottwist01",
+    "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T01:10:21+00:00",
+    "updated": "2026-12-24T01:10:21+00:00"
   }
 ]
