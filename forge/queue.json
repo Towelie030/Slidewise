@@ -2535,16 +2535,16 @@
     ],
     "voiceover": "Wer lächelte in meiner Küche? Ich saß wie versteinert im Bett, da stand er im Flur. Tom. Aber nicht Tom. Er hob die Hände und flüsterte: Bitte nicht schreien. Ich bin Ben, Toms Zwillingsbruder. Tom hatte nie einen Bruder erwähnt. Ben legte einen Schlüssel auf die Decke. Den hatte Tom ihm vor Jahren gegeben. Dann erzählte er alles. Tom mischte seit Wochen etwas in mein Essen, damit ich nachts tief schlafe. In diesen Nächten saß er an meinem Laptop und schloss Verträge in meinem Namen ab. Ben hatte es entdeckt und mir die Zettel gelegt, weil er mich warnen wollte, ohne dass Tom es merkt. Sein Lächeln in der Küche? Er wusste, dass ich zuschaue, und wollte mich beruhigen. Und Toms Nachricht? Schau nicht hin, das bin nicht ich. Tom hatte die ganze Zeit mein Livebild mitgesehen. Genau da hörten wir es: einen Schlüssel in der Wohnungstür. Ben packte meine Hand, wir sind durch den Hinterausgang geflohen, und draußen im Regen hab ich die Polizei gerufen. Sie fanden Tom im Flur, die Brotdose in der Hand. Die Dose war der Beweis, die Verträge wurden gestoppt. Heute schlafe ich wieder ruhig. Hättest du Ben geglaubt?",
     "created": "2026-12-24T01:08:37+00:00",
-    "updated": "2026-12-24T01:39:22+00:00",
+    "updated": "2026-12-24T01:39:45+00:00",
     "prewrite": true,
     "outro": "Als Nächstes: Der Hochzeitsgast, den niemand eingeladen hat. Teil 1 auf meinem Profil.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-24T01:39:22+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-24T01:39:45+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/der-zettel-in-der-brotdose-teil-2_q_13a992da51.mp4",
     "handoff": "S1",
