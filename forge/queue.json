@@ -2442,7 +2442,7 @@
     "id": "q_f6979b6ec8",
     "project": "p_reichkopf01",
     "title": "Vier Geldfallen, die dich arm halten",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Vier Geldfallen halten dich arm. In drei steckst du schon.",
     "scenes": [
@@ -2521,14 +2521,22 @@
     ],
     "voiceover": "Vier Geldfallen halten dich arm. In drei davon steckst du wahrscheinlich schon. Die vierte ist die gefährlichste, und die kommt ganz zum Schluss. Falle eins: Abos. Zwölf kleine Abos, jedes neun Euro im Monat. Fühlt sich nach nichts an. Beispielrechnung: hundertacht Euro im Monat, eintausendzweihundertsechsundneunzig Euro im Jahr. Für Dinge, die du kaum nutzt. Falle zwei: Ratenkauf. Du siehst nur noch die Rate, nicht mehr den Preis. Beispielrechnung: tausend Euro Kredit bei zwölf Prozent Zinsen im Jahr. Das sind einhundertzwanzig Euro dafür, dass du nicht warten wolltest. Falle drei: kein Puffer. Dann geht die Waschmaschine kaputt, und du zahlst mit Schulden. Faustregel: drei Monatsausgaben zur Seite legen. Beispielrechnung: bei achtzehnhundert Euro Ausgaben im Monat sind das fünftausendvierhundert Euro. Klingt viel? Dann fang mit fünfzig Euro an. Jetzt denkst du: kündigen, sparen, Puffer bauen. Aber das ist nicht der Kern. Die Fallen sind gar nicht das Problem. Das Problem ist: Du siehst sie nie. Falle vier: nicht hinschauen. Die Gewohnheit dagegen ist simpel. Einmal im Monat, zehn Minuten, jede Zahl aufschreiben. Das sind zwei Stunden im Jahr. Was du nicht misst, kannst du nicht ändern. Das ist eine Gewohnheit, keine Anlageberatung. Merk dir: Sichtbar ist besiegbar. Welche Falle hat dich schon erwischt?",
     "created": "2026-12-23T22:45:46+00:00",
-    "updated": "2026-12-24T00:15:37+00:00",
+    "updated": "2026-12-24T00:15:41+00:00",
     "outro": "Morgen: Warum Reiche ihre Geldgespräche anders führen. Folg mir für tägliche Geld-Lektionen.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-24T00:15:37+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-24T00:15:41+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/vier-geldfallen-die-dich-arm-halten_q_f6979b6ec8.mp4",
+    "handoff": "S2",
+    "posted": {
+      "acc": "S2",
+      "label": "S2",
+      "at": "2026-12-24T00:15:41+00:00",
+      "auto": true
     }
   },
   {
