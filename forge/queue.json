@@ -3036,7 +3036,7 @@
     ],
     "voiceover": "Mein Vater zeigte nicht auf meinen Mann. Er zeigte auf meinen Schwiegervater. Das Mikrofon knackte. Im Saal war es totenstill. Und Papa sagte: Vor zwanzig Jahren habe ich für diesen Mann gearbeitet. Ich wusste, dass er Geld aus der Firma zog – viel Geld. Als ich es melden wollte, drohte er mir. Mit meiner Familie. Mit dir, Mäuschen. Also bin ich gegangen. Ohne ein Wort, damit euch nichts passiert. Mein Schwiegervater wurde grau im Gesicht. Er stand auf, wollte etwas sagen – und setzte sich wieder. Ich konnte kaum atmen. Trau ihm nicht, hatte auf dem Foto gestanden. Ich hatte es auf meinen Mann bezogen. Falsch. Ich sah zu meinem Mann. Er zitterte. Und dann sagte er leise: Ich wusste es. Seit einem Jahr. Ich habe deinen Vater gesucht, Monate lang. Ich habe ihn gefunden. Ich habe den Stuhl an Tisch sieben dazugestellt. Ich wollte dir diesen Tag nicht nehmen – und dir trotzdem deinen Vater zurückgeben. Darum war er so blass. Er hatte Angst, dass ich ihn hasse. Ich nahm Papas Hand. Dann die meines Mannes. Der Schwiegervater verließ den Saal, und die Unterlagen liegen heute bei einem Anwalt. Er hat mir zwanzig Jahre gestohlen. Und mein Mann hat sie mir zurückgebracht – mit einem Geheimnis. Hättest du ihm verziehen?",
     "created": "2026-12-24T02:19:26+00:00",
-    "updated": "2026-12-24T19:20:59+00:00",
+    "updated": "2026-12-24T19:44:28+00:00",
     "series": true,
     "prev": {
       "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
@@ -3100,9 +3100,9 @@
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "done",
-      "pct": 100,
-      "at": "2026-12-24T19:20:59+00:00"
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T19:44:28+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/der-hochzeitsgast-den-niemand-eingeladen_q_a267fdef3e.mp4",
     "handoff": "S1",
