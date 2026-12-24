@@ -123,9 +123,10 @@ const fArchived = q => !!(q.posted && typeof ST !== "undefined" && ST.paths?.has
 const fSent = q => !!(q.status === "done" && q.posted && typeof ST !== "undefined" && (ST.posted?.[q.posted.acc] || []).some(e => e.id === q.id && e.status !== "FAILED" && !String(e.status || "").startsWith("PROCESSING")));
 function fPostedView() {
   const list = FG.queue.filter(q => fHanded(q) && !fArchived(q)).sort((a, b) => (b.posted?.at || "").localeCompare(a.posted?.at || ""));
+  const groups = [...FG.projects.map(p => [p.name || "–", list.filter(q => q.project === p.id)]), ["Ohne Project", list.filter(q => !fProj(q.project))]].filter(g => g[1].length);   // je Project ein Abschnitt, neueste zuerst
   return `<div class="hero"><div><h1>Posted</h1><p>Videos, die Autoforge an Slidewise übergeben hat. Gepostet wird dort, zu den Zeiten des Accounts. Status siehst du in Slidewise.</p></div></div>
-  <div class="section-h"><h2>Übergeben</h2><span class="count">${list.length}</span></div>
-  ${list.length ? `<div class="fvids">${list.map(fVidCard).join("")}</div>` : `<div class="panel empty">Noch nichts übergeben. Sobald ein Video per Post-Button (oder automatisch) in die Queue eines Accounts gelegt wurde, liegt es hier.</div>`}`;
+  ${list.length ? groups.map(([name, vids]) => `<div class="section-h"><h2>${esc(name)}</h2><span class="count">${vids.length}</span></div>
+  <div class="fvids">${vids.map(fVidCard).join("")}</div>`).join("") : `<div class="panel empty">Noch nichts übergeben. Sobald ein Video per Post-Button (oder automatisch) in die Queue eines Accounts gelegt wurde, liegt es hier.</div>`}`;
 }
 function fVidCard(q) {
   const p = fProj(q.project);
