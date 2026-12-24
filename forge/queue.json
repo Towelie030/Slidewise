@@ -3220,11 +3220,16 @@
     ],
     "voiceover": "Jemand sagt dir: „Das hast du toll gemacht.“ Und du sagst sofort: „Ach, war doch nichts.“ Kennst du das? Gleich zeige ich dir einen kleinen Trick, damit ein Kompliment endlich ankommt – und am Ende wartet eine Übung, die kaum eine Minute dauert. Warum wehren wir Lob eigentlich ab? Viele tun es aus Bescheidenheit. Oder weil es sich ungewohnt anfühlt. Studien deuten darauf hin, dass unser Kopf negative Dinge schneller speichert als positive. Das Lob rutscht also einfach durch. Schritt eins: Halt kurz inne. Kein „Ach, das war nichts“. Einfach eine Sekunde Pause. Schritt zwei: Sag nur „Danke“. Ohne Erklärung, ohne Aber. Das ist alles. Und jetzt der Dreh, mit dem kaum jemand rechnet: Ein Kompliment abzuwehren fühlt sich für den anderen oft an, als würdest du sein Geschenk zurückgeben. Wer Danke sagt, schenkt zurück. Schritt drei: Schreib den Satz auf. Ein Zettel, eine Notiz im Handy. So sammelst du Beweise statt Zweifel. Jetzt du. Denk an das letzte Lob, das du bekommen hast. Atme vier Sekunden ein und sechs Sekunden aus, und hör den Satz dabei noch einmal. Lass ihn ruhig ein bisschen bleiben. Welches Kompliment nimmst du heute mit?",
     "created": "2026-12-24T03:06:39+00:00",
-    "updated": "2026-12-24T03:09:11+00:00",
+    "updated": "2026-12-24T03:25:09+00:00",
     "outro": "Folg mir – morgen zeige ich dir, wie du \"Nein\" sanft sagst.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T03:25:09+00:00"
+    }
   },
   {
     "id": "q_56c6ec8edd",
