@@ -3463,11 +3463,16 @@
     ],
     "voiceover": "Jemand bittet dich um etwas, und dein Mund sagt Ja, obwohl alles in dir Nein ruft? Bleib dran. Ich zeige dir drei freundliche Sätze, und der dritte ist mein Liebling. Warum fällt uns das so schwer? Studien deuten darauf hin, dass wir ein Nein oft mit Ablehnung verwechseln. Wir wollen gemocht werden, also sagen wir lieber Ja. Dabei kann ein Nein ganz weich sein. Erster Satz: Danke, dass du an mich denkst. So würdigst du den Menschen, ohne dich selbst zu verbiegen. Zweiter Satz: Gerade schaffe ich das leider nicht. Kurz und ehrlich. Eine lange Rechtfertigung brauchst du nicht. Dritter Satz: Wie wäre es stattdessen nächste Woche? Du schließt die Tür nicht, du stellst sie nur auf Kipp. Und jetzt das Überraschende: Oft wirkt ein freundliches Nein sogar respektvoller als ein genervtes Ja. Probier es gleich aus. Atme ein, eins, zwei, drei, vier. Und langsam aus, vier, drei, zwei, eins. Sag jetzt leise einen der drei Sätze vor dich hin und spür, wie er sich anfühlt. Das ist nur ein Tipp zum Üben. Jedes sanfte Nein ist auch ein Ja zu dir. Zu wem möchtest du heute sanft Nein sagen?",
     "created": "2026-12-24T03:09:11+00:00",
-    "updated": "2026-12-24T19:04:06+00:00",
+    "updated": "2026-12-24T19:31:30+00:00",
     "outro": "Morgen zeige ich dir, wie du aufhörst, dich ständig zu vergleichen.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T19:31:30+00:00"
+    }
   },
   {
     "id": "q_5629560f5a",
