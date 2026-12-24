@@ -3121,5 +3121,182 @@
         }
       ]
     }
+  },
+  {
+    "id": "q_1761485df0",
+    "project": "p_kopfhoch01",
+    "title": "Kompliment annehmen: Drei kleine Schritte",
+    "status": "approved",
+    "invented": true,
+    "hook": "Du bekommst ein Lob – und winkst sofort ab?",
+    "scenes": [
+      {
+        "visual": "Full-screen watercolor wash on textured cream paper (#FFF6EC), peach and sage blooms bleeding softly at the edges. Centre: a loosely inked, round-headed person silhouette in sage green with a peach scarf, drawn with wobbly ink outlines. From the left a peach speech bubble blooms like spilled paint and floats toward the figure. The figure's whole arm, with a complete five-fingered hand, rises and waves the bubble away in a slow, soft arc. Camera: slow push-in on the figure. Small paint splashes drift upward like pollen. A pale sun disc glows faintly behind the horizon and breathes gently.",
+        "text": "Lob? Ach, war nichts.",
+        "weight": 2,
+        "sfx": "pop"
+      },
+      {
+        "visual": "The watercolor scene flows by cross-dissolve into a wide, calm landscape. A large peach sun rises slowly behind soft sage hills, its edges bleeding into the cream paper. In the foreground a closed gift box in loose ink lines, with a sage ribbon and a small question mark made of paint blobs above it. The box pulses gently, as if it were breathing. A thin dotted path of tiny peach dots leads from the lower edge of the frame up to the box and appears dot by dot over the scene. Slow vertical parallax: the hills move slower than the grass blades in front. Floating light specks rise.",
+        "text": "Gleich: ein kleiner Trick",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Close view of a round-headed sage-green figure holding a peach gift in outstretched hands. A whole arm and hand are visible, with correct proportions. The gift is wrapped in watercolor washes. The figure pulls the gift toward its chest, then pushes it away again, in slow, hesitant movements, repeated twice. Behind the figure sits a soft cream cloud with a few small peach thought blobs drifting upward and fading. The background is a pale peach wash with visible paper grain. Camera drifts slowly to the right. At the end, a faint sage ripple expands from the gift and fades out.",
+        "text": "Warum wehren wir ab?",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "Cross-section illustration of a rounded head in profile, drawn with loose ink lines on cream paper. Inside, a soft brain shape in sage watercolor. Two streams of drops flow in from the left: dark, muted grey-green drops (negative) stick to the brain wall like glue and spread as small blooms; bright peach drops (positive) slide down and slip straight through, leaving only a thin trail. Camera pushes in slowly onto the spot where the drops stick. A small sun symbol glows in the corner and pulses. Light dust particles drift. Everything is moving calmly, in a slow tempo.",
+        "text": "Studien deuten darauf hin",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "A large sage-green leaf shape in watercolor fills the centre, ink veins drawn loosely. A large soft numeral 1 appears at the top in peach paint, bleeding slightly at its edges. Below, the round-headed figure holds its whole hand, with five fingers and a thumb, calmly against its chest, eyes closed. A small circular clock face next to it fills slowly with a peach wash, one second of pause. The figure's mouth-line stays still. Slow breathing pulse: the leaf grows slightly and shrinks again. Background cream with a sage bloom in the corner. Gentle push-in, small petals falling.",
+        "text": "1: Kurz innehalten",
+        "weight": 2,
+        "sfx": "pop"
+      },
+      {
+        "visual": "A tall peach-coloured sprout grows from the lower centre, two sage leaves unfolding as it rises in slow motion. A large numeral 2 in sage paint appears at the top. In the middle, a round-headed figure lifts its head, smiling, one hand placed on its chest. A big, soft speech bubble in peach blooms from its mouth, containing a simple heart shape (no text). Around the bubble a ring of gentle concentric watercolor ripples expands and fades. Camera: slow push-in at heart height. Soft light rays from a rising sun in the upper corner pulse gently on the paper grain.",
+        "text": "2: Einfach „Danke“",
+        "weight": 2,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Two round-headed figures face each other, one in sage green, one in peach, with a wide gap between them on a cream background. The sage figure holds out a small gift with both hands; the peach figure's whole arm pushes it back, and the gift slides back with a small bump, and the sage figure's shoulders drop slightly. Then slow rewind effect: the peach figure takes the gift, and a big warm peach bloom of paint spreads between the two, like a rising sun with petals. Both figures lean toward each other. Camera pans slowly from one to the other. Splashes sparkle.",
+        "text": "Zurückgeben oder annehmen?",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "A cream notebook page in loose ink and watercolour, lying slightly tilted on textured paper. A large numeral 3 in peach paint is at the top. A pencil in a whole hand (five fingers, thumb, wrist, arm in a sage sleeve) moves from the right, writing wavy lines that form a short sentence as abstract squiggles, with a small heart at the end. One after another, three little sage stars bloom beside the lines like collected proof, each pulsing once. A jar in the background fills slowly with tiny peach stars. Camera slowly moves down the page. Warm light falls from the corner.",
+        "text": "3: Aufschreiben",
+        "weight": 3,
+        "sfx": "typing"
+      },
+      {
+        "visual": "Soft wide scene: a calm sage hillside at dawn, a lone round-headed figure sits cross-legged on the grass, seen from behind in loose ink lines. Above its head a thought cloud in pale peach shows a small, abstract speech bubble with a heart, glowing warm. The sun slowly rises behind the hills, painting peach and cream blooms across the sky. A few sage leaves sway gently on stalks in the foreground. Camera: very slow push-in towards the figure. Floating dots of light drift upward, like fireflies, with calm pulses.",
+        "text": "Jetzt du: Denk an dein letztes Lob",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Centre of the frame: a big soft circle of peach watercolor, with a sage ring around it, on cream paper. The circle slowly grows for four seconds while a counter in the upper corner counts 1, 2, 3, 4 (drawn as dots filling one by one, no text); then it slowly shrinks for six seconds with six sage dots filling in. A small round-headed figure sits below, shoulders lifting and falling in time with the circle. Inside the circle a tiny heart glows faintly. Soft ripples radiate with each phase. The background colour shifts gently from peach to sage and back. Leaves sway slowly.",
+        "text": "Ein 4 – Aus 6",
+        "weight": 4,
+        "sfx": "tension"
+      },
+      {
+        "visual": "The sun is fully risen, large and round, painted in peach and cream with a halo of soft rings, its edges bleeding into the sky. A wide meadow in sage green in the foreground: small flowers open one by one, each with a heart-shaped centre in peach. A round-headed figure stands with both arms open wide (complete arms and hands, five fingers each), face lifted to the light, calm and open. Camera pulls back slowly and rises until the whole landscape shimmers. Petals and light specks float upward in the breeze; the sun pulses gently. Everything dissolves softly into cream at the end.",
+        "text": "Welches Kompliment nimmst du mit?",
+        "weight": 2,
+        "sfx": "reveal"
+      }
+    ],
+    "voiceover": "Jemand sagt dir: „Das hast du toll gemacht.“ Und du sagst sofort: „Ach, war doch nichts.“ Kennst du das? Gleich zeige ich dir einen kleinen Trick, damit ein Kompliment endlich ankommt – und am Ende wartet eine Übung, die kaum eine Minute dauert. Warum wehren wir Lob eigentlich ab? Viele tun es aus Bescheidenheit. Oder weil es sich ungewohnt anfühlt. Studien deuten darauf hin, dass unser Kopf negative Dinge schneller speichert als positive. Das Lob rutscht also einfach durch. Schritt eins: Halt kurz inne. Kein „Ach, das war nichts“. Einfach eine Sekunde Pause. Schritt zwei: Sag nur „Danke“. Ohne Erklärung, ohne Aber. Das ist alles. Und jetzt der Dreh, mit dem kaum jemand rechnet: Ein Kompliment abzuwehren fühlt sich für den anderen oft an, als würdest du sein Geschenk zurückgeben. Wer Danke sagt, schenkt zurück. Schritt drei: Schreib den Satz auf. Ein Zettel, eine Notiz im Handy. So sammelst du Beweise statt Zweifel. Jetzt du. Denk an das letzte Lob, das du bekommen hast. Atme vier Sekunden ein und sechs Sekunden aus, und hör den Satz dabei noch einmal. Lass ihn ruhig ein bisschen bleiben. Welches Kompliment nimmst du heute mit?",
+    "created": "2026-12-24T03:06:39+00:00",
+    "updated": "2026-12-24T03:09:11+00:00",
+    "outro": "Folg mir – morgen zeige ich dir, wie du \"Nein\" sanft sagst.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_56c6ec8edd",
+    "project": "p_kopfhoch01",
+    "title": "Sanft Nein sagen: Drei freundliche Sätze, wenn dir etwas zu viel wird",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T03:09:11+00:00",
+    "updated": "2026-12-24T03:09:11+00:00"
+  },
+  {
+    "id": "q_5629560f5a",
+    "project": "p_kopfhoch01",
+    "title": "Fünf Sinne, ein ruhiger Moment",
+    "status": "approved",
+    "invented": true,
+    "hook": "Dein Kopf rast und kommt einfach nicht zur Ruhe?",
+    "scenes": [
+      {
+        "visual": "Full-screen cream paper (#FFF6EC) with visible texture. In the middle a loose ink-outlined head silhouette in profile, filled with peach (#FFB38A) watercolor. Inside the head, many thin sage-green and peach scribble loops spin quickly like a tangled yarn ball, bleeding softly at the edges. Small paint splashes pop around the head and pulse. The camera does a slow push-in toward the head. In the last second the scribbles slow slightly and a soft peach bloom spreads behind the head. Background washes drift gently in pastel peach and sage, with floating dust-like paint specks.",
+        "text": "Dein Kopf rast?",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "The head silhouette slowly shrinks to the lower left while a big soft sun rises from the bottom of the frame as a peach watercolor circle with a loose ink outline. Five small sage-green leaves unfold in a row above it, one after another, each with a tiny question mark made of ink line that fades away. Washes of cream and peach bleed into each other behind. Slow breathing pulse of the sun, drifting specks of paint. Camera slowly pans upward following the sun.",
+        "text": "Ein winziger Trick",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Cross-section diagram on textured paper: the head silhouette in the center, drawn in loose ink. Inside, a big noisy peach cloud of scribbles on the top half. From below, a calm sage-green watercolor wave rises and gently pushes the cloud to the edge, making it smaller and paler. Small icons of an eye, a hand, an ear sit around the head and glow softly in turn. Colors bleed softly. Slow zoom-in on the cloud shrinking. Floating specks and soft pulses keep it alive.",
+        "text": "Studien deuten darauf hin",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Five large watercolor numbers as ink-outlined round blobs, shown by color only as dots: five small circles in a row at the top, peach filled, then four, three, two, one stacked below them in shrinking rows, in sage green and cream, forming a soft countdown pyramid. Dots appear one by one with a gentle grow-in, each with a small bloom ring. Camera slowly pushes in. Background washes drift. A sage leaf grows from the side and sways.",
+        "text": "5 – 4 – 3 – 2 – 1",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "A cozy watercolor room scene: a window with sage-green curtains, a peach cup on a wooden table, a bit of pastel sky outside with a rising sun. Five soft glowing rings appear one after another around the window, the cup, the sky, a plant, a lamp, each with a gentle pulse. A large stylized eye drawn in loose ink opens in the corner and blinks slowly. Camera slow pan from left to right with parallax between foreground table and background window. Drifting dust specks.",
+        "text": "5 Dinge sehen",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "A complete figure silhouette in loose ink sits on a chair, drawn with whole arms and hands (five fingers each) resting on the lap, bare feet on the floor. Four soft peach glowing spots appear one by one: feet on the ground, fabric on the sleeve, hands warming, the back against the chair. Small wavy warm lines rise from each spot. Sage-green wash behind, cream paper texture. Camera slowly pushes in from the feet up to the hands. Gentle pulsing and floating specks.",
+        "text": "4 Dinge fühlen",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "A calm window view in watercolor: a distant car as a soft peach shape, a humming lamp, and the figure's silhouette in profile with a visible ear. Three sets of sage-green and peach concentric sound waves ripple in from the left, right and from the figure's chest, one after another, each wave fading into the paper. Small floating music-like swirls drift. Camera slowly drifts sideways with parallax. Soft color blooms pulse in rhythm with the waves.",
+        "text": "3 Geräusche hören",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Two watercolor flowers in peach and sage with soft swirling scent ribbons rising from them toward a loose ink nose-and-face profile of the figure. Then a round peach slice of a fruit, shown as a juicy half circle with a sparkle, appears at the bottom, with a small bloom. The ribbons wind gently like smoke, slowly fading into paper. Camera slow tilt up from the fruit to the flowers. Floating petals and specks keep motion alive.",
+        "text": "2 Düfte, 1 Geschmack",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "The noisy peach scribble cloud returns above the head silhouette, but this time it does not vanish. It stays small and floats gently to the side like a little cloud while the head, in the middle, glows calm sage green with a peach sun behind it. A thin ink arrow of attention moves from the cloud to a steady glowing circle. Dramatic slow zoom-in on the calm center. Soft blooms spread outward and washes settle into creamy pastel.",
+        "text": "Gedanken dürfen bleiben",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Mini exercise: a big soft peach circle in the center of cream paper with a loose ink outline. Counter in the corner as a simple ink-drawn dot row. The circle slowly grows large while a sage-green watercolor ring expands around it, then softly shrinks back, repeating twice with a gentle glow. A sage leaf unfolds on one side with each inhale and folds with each exhale. Background washes in peach and sage breathe in rhythm. Camera very slowly pulls back.",
+        "text": "Ein … und aus",
+        "weight": 4,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Sunrise finale: a big peach sun rises over soft sage-green hills painted in watercolor washes, cream sky blending into peach. Plants and small leaves grow in the foreground and sway. The calm head silhouette sits small at the bottom looking at the sun, its inside filled with warm light. Soft paint blooms spread across the sky, specks float up like light. Camera slow push-in toward the sun, gently fading toward the end.",
+        "text": "Was siehst du gerade?",
+        "weight": 3,
+        "sfx": "reveal"
+      }
+    ],
+    "voiceover": "Dein Kopf rast und kommt einfach nicht zur Ruhe? Ich zeige dir einen winzigen Trick, und das Überraschendste daran verrate ich dir erst am Schluss. Studien deuten darauf hin: Wenn du deine Aufmerksamkeit bewusst auf deine Sinne lenkst, treten kreisende Gedanken oft ein Stück in den Hintergrund. Dein Gehirn ist nämlich ziemlich schlecht darin, ganz laut zu grübeln und gleichzeitig genau hinzuspüren. Der Trick heißt fünf, vier, drei, zwei, eins. Das ist ein Tipp zum Ausprobieren, keine Behandlung. Zuerst: Such dir fünf Dinge, die du siehst. Ein Fenster, eine Tasse, ein Stück Himmel. Dann vier Dinge, die du fühlst. Deine Füße auf dem Boden, den Stoff an deinem Arm, die Wärme deiner Hände. Jetzt drei Geräusche. Vielleicht ein Auto draußen, ein leises Summen, dein eigener Atem. Zum Schluss zwei Düfte und ein Geschmack. Auch wenn du sie dir nur vorstellst, zählt das. Jetzt kommt die Überraschung: Du musst die Gedanken gar nicht wegdrücken. Sie dürfen bleiben. Du gibst deiner Aufmerksamkeit nur einen ruhigeren Platz zum Ausruhen. Probier es gleich mit mir. Atme ein, während der Kreis wächst, und atme langsam aus. Noch einmal. Na, wie fühlt sich dein Kopf jetzt an? Was hast du gerade gesehen, das dir vorher gar nicht aufgefallen ist?",
+    "created": "2026-12-24T03:06:39+00:00",
+    "updated": "2026-12-24T03:11:41+00:00",
+    "outro": "Folg mir, morgen zeige ich dir, wie Dankbarkeit dein Gehirn trainiert.",
+    "auto": true,
+    "autoflow": true
   }
 ]
