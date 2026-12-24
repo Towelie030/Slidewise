@@ -2689,15 +2689,15 @@
     ],
     "voiceover": "Mara steht in der Tür, den Schlüssel noch in der Hand. Sie sieht den Umschlag und wird blass. Ich flüstere nur ein Wort: Warum? Sie setzt sich auf den Flurboden. „Weißt du noch, als ich vor zwei Jahren meinen Job verlor?“ Ich nicke. „Du hast gesagt, der Vermieter wartet schon. Er hat nie gewartet. Du hast ein Jahr lang meinen Anteil bezahlt, heimlich.“ Mir wird heiß. Ich hatte gehofft, sie merkt es nie. „Ein Kontoauszug hat mich verraten“, sagt sie. „Ich wollte dir alles zurückgeben, aber du hättest nie Geld genommen. Also habe ich ein Jahr lang deine Miete übernommen. Und jede Überweisung von dir sofort zurückgeschickt, damit du nichts merkst.“ Ich kann nicht sprechen. Mara zeigt auf den Umschlag. „Mach ihn auf.“ Darin liegt ein alter Zettel, geknickt und vergilbt. Ich erkenne die Handschrift sofort. Es ist meine eigene. Sagen Sie Mara niemals, warum ich das tue. Das habe ich damals dem Hausverwalter aufgeschrieben. Er hat ihn aufgehoben und ihr gegeben. Der Satz in ihrem Karton war nie ihrer. Sie hat ihn nur abgeschrieben, um mich zu spiegeln. Ich weine und lache gleichzeitig. Wir halten uns ewig fest. Und die Miete? Die teilen wir jetzt. Wirklich. Hättest du das Geld angenommen?",
     "created": "2026-12-24T01:08:37+00:00",
-    "updated": "2026-12-24T02:52:42+00:00",
+    "updated": "2026-12-24T02:57:29+00:00",
     "outro": "Hinter der Tür der Nachbarin wartet ein Geheimnis. Folg mir für die nächste Story.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "video",
-      "pct": 65,
-      "at": "2026-12-24T02:52:42+00:00"
+      "stage": "upload",
+      "pct": 94,
+      "at": "2026-12-24T02:57:29+00:00"
     }
   },
   {
