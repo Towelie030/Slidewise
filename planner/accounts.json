@@ -22,7 +22,20 @@
     "follow_cta": true,
     "viral_hashtags": true,
     "follower_ziel": 1000,
-    "batches": {}
+    "batches": {},
+    "video_reihenfolge": [
+      "q_13a992da51",
+      "q_021436e4c2",
+      "q_371c47b4fc",
+      "q_44b6bf5871",
+      "q_7a6aef34b0",
+      "q_7ff93f1e61",
+      "q_90986e91b0",
+      "q_92e77bbda1",
+      "q_a75dc01829",
+      "q_bfc832a737",
+      "q_c83ddb755d"
+    ]
   },
   "S2": {
     "name": "",
