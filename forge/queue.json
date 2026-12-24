@@ -2899,7 +2899,7 @@
     ],
     "voiceover": "Auf dem Foto war ich. Und mein Mann hatte es drei Jahre lang versteckt. Warum, erfährst du gleich. Ich stand im Regen, in Hamburg, ohne es zu wissen. Jonas, was ist das? Er schloss die Augen. Dann sagte er leise: Ich hab dich damals gefunden. Am Bahnhof lagst du bewusstlos am Boden. Ich rief den Krankenwagen und blieb, bis sie kamen. Dann bin ich gegangen. Sein Bruder lachte kalt. Und ich habe alles fotografiert, als Beweis. Ich wollte Geld dafür. Jonas warf mich raus, aus seinem Leben. Deshalb gab es mich nie. Ich fragte: Und warum jetzt? Weil ich pleite bin, sagte er. Jonas nahm mir das Foto und drehte es um. Auf der Rückseite stand in seiner Handschrift: Ich finde dich. Datiert auf den Tag in Hamburg. Er hatte mich ein ganzes Jahr gesucht. Nicht, um mir etwas zu verschweigen. Sondern aus Angst, ich halte ihn für unheimlich. Der Bruder ging, ohne Geld, ohne Applaus. Mir liefen die Tränen. Ich sagte: Du hast mir geholfen, und mir nie etwas davon erzählt? Er nickte nur. Ich nahm seine Hand, die nicht mehr zitterte. Wir tanzten zu unserem Lied, während draußen der Regen fiel. Manche Geheimnisse sind keine Lügen. Sie sind Liebe, die sich nicht traut. Hättest du ihm verziehen?",
     "created": "2026-12-24T02:16:46+00:00",
-    "updated": "2026-12-24T04:46:26+00:00",
+    "updated": "2026-12-24T04:46:51+00:00",
     "series": true,
     "prev": {
       "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
@@ -2963,9 +2963,9 @@
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-24T04:46:26+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-24T04:46:51+00:00"
     }
   },
   {
