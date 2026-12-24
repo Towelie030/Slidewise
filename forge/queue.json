@@ -3055,11 +3055,16 @@
     ],
     "voiceover": "Drei Wochen nach Omas Beerdigung leuchtet mein Handy auf. Absender: Oma. Eine Sprachnachricht, zwölf Sekunden lang. Mein Herz schlägt bis zum Hals, aber ich drücke auf Abspielen. Es ist ihre Stimme. Leise, fast flüsternd. Sie sagt: Mia, wenn du das hörst, bin ich nicht mehr da. Du musst etwas wissen, bevor Papa es dir erzählt. Dann bricht die Nachricht ab. Ich rufe die Nummer an. Nichts. Nur Rauschen. Dabei liegt ihr Handy doch seit dem Krankenhaus bei Papa. Also fahre ich mitten in der Nacht zu seinem Haus. Im Wohnzimmer brennt noch Licht. Durch das Fenster sehe ich ihn am Tisch sitzen, Omas Handy in der Hand. Er tippt wie wild. Und er sieht nicht traurig aus. Er sieht panisch aus. Ich schreibe ihm: Bist du noch wach? Seine Antwort kommt sofort: Nein, schlaf gut, mein Schatz. Dabei sitzt er direkt vor mir. Plötzlich leuchtet Omas Handy auf seinem Tisch auf. Papa starrt darauf, wird kreideweiß und löscht etwas. Aber es summt wieder. Und wieder. Er wirft das Handy in die Schublade. Und in dem Moment kommt bei mir eine neue Nachricht an. Von Oma. Nur ein Satz: Der Schlüssel liegt unter dem Blumentopf. Geh in den Keller. Im Haus geht das Licht aus. Und Schritte kommen zur Tür. Würdest du in den Keller gehen?",
     "created": "2026-12-24T02:17:20+00:00",
-    "updated": "2026-12-24T02:20:14+00:00",
+    "updated": "2026-12-24T03:13:24+00:00",
     "outro": "Wer wartet im Keller? Teil 2 auf meinem Profil.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T03:13:24+00:00"
+    }
   },
   {
     "id": "q_4f73f7c1fa",
