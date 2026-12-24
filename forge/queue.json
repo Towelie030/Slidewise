@@ -3501,11 +3501,16 @@
     ],
     "voiceover": "Sparen, was am Monatsende übrig bleibt? Das funktioniert nicht. Und ich zeige dir, warum. Bleib dran, denn am Ende kommt der Trick, der die Reihenfolge komplett umdreht. Erstens: Es bleibt nie etwas übrig. Ausgaben dehnen sich aus, bis sie das Einkommen komplett füllen. Beispielrechnung: Du verdienst zweitausendvierhundert Euro netto. Am Monatsende stehen da null Euro Rest. Nicht, weil du verschwendest, sondern weil jeder Euro, der da ist, ausgegeben wird. Zweitens: Dreh die Reihenfolge um. Am Zahltag gehen zuerst zehn Prozent weg, also zweihundertvierzig Euro, auf ein eigenes Konto. Erst danach lebst du vom Rest. Beispielrechnung: Zweihundertvierzig Euro mal zwölf Monate sind zweitausendachthundertachtzig Euro in einem Jahr. Ohne Zinsen, ohne Tricks. Drittens: Nimm dich selbst aus der Entscheidung. Ein Dauerauftrag am Tag nach dem Gehalt. Jede Entscheidung kostet Willenskraft, und Willenskraft ist abends schnell leer. Was automatisch läuft, musst du nicht jeden Monat neu gewinnen. Aber jetzt kommt das Überraschende. Der Betrag ist gar nicht das Wichtigste. Selbst zehn Euro im Monat bauen etwas auf, das dir sonst fehlt: die Gewohnheit. Wer klein anfängt und nie aufhört, schlägt den, der groß plant und nie startet. Das ist keine Anlageberatung, nur ein Prinzip. Merk dir: Wer sich zuletzt bezahlt, bekommt nie etwas ab. Zahl dich zuerst. Welchen Betrag überweist du dir als Erstes?",
     "created": "2026-12-24T03:59:20+00:00",
-    "updated": "2026-12-24T04:02:01+00:00",
+    "updated": "2026-12-24T04:39:08+00:00",
     "outro": "Folg mir – morgen zeige ich, warum Schulden nicht gleich Schulden sind.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T04:39:08+00:00"
+    }
   },
   {
     "id": "q_8009293c5e",
