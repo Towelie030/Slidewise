@@ -2622,21 +2622,21 @@
     ],
     "voiceover": "Die Liste ist so lang, dass du lieber gar nicht anfängst? Bleib kurz da. Ich zeige dir einen Trick, der nur zwei Minuten dauert – und warum genau diese zwei Minuten so klug sind, verrate ich dir gleich. Wenn alles gleichzeitig auf dich einprasselt, sieht dein Kopf nur einen Berg. Studien deuten darauf hin, dass große, vage Aufgaben mehr Stress auslösen als kleine, klare. Schritt eins: Such dir die Aufgabe aus, vor der du dich am meisten drückst. Nur eine. Schritt zwei: Mach sie winzig. Nicht „Wohnung aufräumen“, sondern „ein Glas in die Spülmaschine stellen“. Schritt drei: Stell dir einen Timer auf zwei Minuten. Mehr musst du nicht. Wirklich nicht. Probier es gleich mit. Atme ein, während der Kreis wächst – eins, zwei, drei, vier. Und aus, ganz langsam. Dann such dir deine winzige Aufgabe. Und jetzt kommt der Teil, den viele überraschend finden. Der Trick ist gar nicht die Aufgabe, sondern der Anfang. Oft ist nämlich der erste Schritt das Schwerste. Und hast du einmal losgelegt, machst du häufig von selbst weiter. Und wenn nicht? Dann hast du trotzdem etwas geschafft. Kleine Erfolge fühlen sich gut an und machen den nächsten Anfang leichter. Also: eine Aufgabe, winzig gemacht, zwei Minuten. Das ist alles. Welche winzige Aufgabe startest du heute? Schreib sie mir in die Kommentare.",
     "created": "2026-12-23T22:45:46+00:00",
-    "updated": "2026-12-24T00:42:30+00:00",
+    "updated": "2026-12-24T00:42:36+00:00",
     "outro": "Morgen: warum Dankbarkeit wirkt. Folg mir für tägliche Mind-Tipps.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-24T00:42:30+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-24T00:42:36+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/zwei-minuten-gegen-den-berg-im-kopf_q_8ece5043f8.mp4",
     "handoff": "S3",
     "posted": {
       "acc": "S3",
       "label": "S3",
-      "at": "2026-12-24T00:27:10+00:00",
+      "at": "2026-12-24T00:42:36+00:00",
       "auto": true
     }
   }
