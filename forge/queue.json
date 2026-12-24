@@ -2826,7 +2826,7 @@
     "id": "q_7a6aef34b0",
     "project": "p_plottwist01",
     "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 2",
-    "status": "approved",
+    "status": "done",
     "teaser": true,
     "hook": "Auf dem Foto war ich. Mein Mann hatte es drei Jahre versteckt.",
     "scenes": [
@@ -2899,7 +2899,7 @@
     ],
     "voiceover": "Auf dem Foto war ich. Und mein Mann hatte es drei Jahre lang versteckt. Warum, erfährst du gleich. Ich stand im Regen, in Hamburg, ohne es zu wissen. Jonas, was ist das? Er schloss die Augen. Dann sagte er leise: Ich hab dich damals gefunden. Am Bahnhof lagst du bewusstlos am Boden. Ich rief den Krankenwagen und blieb, bis sie kamen. Dann bin ich gegangen. Sein Bruder lachte kalt. Und ich habe alles fotografiert, als Beweis. Ich wollte Geld dafür. Jonas warf mich raus, aus seinem Leben. Deshalb gab es mich nie. Ich fragte: Und warum jetzt? Weil ich pleite bin, sagte er. Jonas nahm mir das Foto und drehte es um. Auf der Rückseite stand in seiner Handschrift: Ich finde dich. Datiert auf den Tag in Hamburg. Er hatte mich ein ganzes Jahr gesucht. Nicht, um mir etwas zu verschweigen. Sondern aus Angst, ich halte ihn für unheimlich. Der Bruder ging, ohne Geld, ohne Applaus. Mir liefen die Tränen. Ich sagte: Du hast mir geholfen, und mir nie etwas davon erzählt? Er nickte nur. Ich nahm seine Hand, die nicht mehr zitterte. Wir tanzten zu unserem Lied, während draußen der Regen fiel. Manche Geheimnisse sind keine Lügen. Sie sind Liebe, die sich nicht traut. Hättest du ihm verziehen?",
     "created": "2026-12-24T02:16:46+00:00",
-    "updated": "2026-12-24T04:59:05+00:00",
+    "updated": "2026-12-24T04:59:13+00:00",
     "series": true,
     "prev": {
       "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
@@ -2963,9 +2963,17 @@
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-24T04:59:05+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-24T04:59:13+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/der-hochzeitsgast-den-niemand-eingeladen_q_7a6aef34b0.mp4",
+    "handoff": "S1",
+    "posted": {
+      "acc": "S1",
+      "label": "S1",
+      "at": "2026-12-24T04:59:13+00:00",
+      "auto": true
     }
   },
   {
