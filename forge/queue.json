@@ -2992,13 +2992,92 @@
     "id": "q_a267fdef3e",
     "project": "p_plottwist01",
     "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Mein Vater zeigte nicht auf meinen Mann. Sondern auf jemand anderen.",
+    "scenes": [
+      {
+        "visual": "Hochformat, Festsaal bei Nacht im Regen. Auf der kleinen Bühne steht die große Silhouette des Vaters im Gegenlicht, das Mikrofon auf dem Ständer. Sein ausgestreckter Arm samt vollständiger Hand mit fünf Fingern zeigt quer durch den Saal. Der Zeigestrahl wird als dünne magentafarbene Neonlinie sichtbar und schwenkt an der kreideweißen Bräutigam-Silhouette vorbei zu einer breiten, älteren Männersilhouette am Ehrentisch. Die Kamera folgt der Linie in einem schnellen Schwenk, dann Zoom-in mit magentafarbenem Glitch-Flash. Hinten Neonröhren in Magenta und Cyan, Nebelschichten, Regen am hohen Fenster, glimmende Lichtpartikel, Gästesilhouetten erstarren mit erhobenen Gläsern.",
+        "text": "Nicht auf den Bräutigam.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Totale des Saals, Vogelperspektive. Alle Gäste sind stille dunkle Umrisse an runden Tischen, nur ein Scheinwerferkegel liegt auf dem Vater am Mikrofon. Ein kleines Mikrofon-Neonsymbol knackt: ein Funkenblitz in Cyan, dann verstummen alle Lichter bis auf das Magenta der Röhren an der Decke, die leise zittern. Die Kamera sinkt langsam herab und schiebt über die Tische, Nebel kriecht über den nassen glänzenden Boden, Pfützenreflexe. Regentropfen laufen als leuchtende Linien über das Fenster. Eine feine, pulsierende Schallwelle breitet sich vom Mikrofon als Ring aus und verebbt in Stille.",
+        "text": "Totenstill.",
+        "weight": 2,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Metapher-Szene: Eine Neon-Linienzeichnung eines Bürogebäudes bei Nacht im Regen, magenta Konturen auf Nachtblau. Aus dem Gebäude fließen kleine leuchtende Münzen als Cyan-Partikel in einen dunklen Sack, den eine Silhouette im Anzug hält (ganze Gestalt mit Armen und Händen). Eine zweite, schmalere Silhouette im Mantel (der Vater) steht daneben und hebt mahnend die ganze Hand. Die große Silhouette dreht sich zu ihm, ihr Schatten wächst als Magenta-Umriss über die Wand, dahinter drei winzige Figuren: Frau, Kind, Mädchen. Kamera schiebt langsam heran, Nebel zieht durch, flackernde Reklamelichter, Regen fällt dichter.",
+        "text": "Geld aus der Firma. Und Drohungen.",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Nachtstraße im Regen, Vogelperspektive wechselt in Seitenansicht: Die Silhouette des Vaters im Mantel geht mit einem Koffer allein die nasse Straße entlang, von hinten, immer kleiner werdend. Hinter ihm bleibt ein beleuchtetes Fenster mit zwei kleinen Silhouetten, Frau und Kind, die ihm nachsehen. Neonschilder in Magenta und Cyan spiegeln sich in Pfützen, jeder Schritt lässt die Spiegelung wellen. Die Kamera zieht langsam zurück, zwei Nebelschichten ziehen unterschiedlich schnell, ein Straßenlaternenkegel erlischt nach dem anderen. Am Ende bleibt nur das leuchtende Fenster klein im Dunkeln, Regentropfen funkeln als Partikel.",
+        "text": "Er ging, um uns zu schützen.",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Der Schwiegervater als breite Silhouette am Ehrentisch, im Scheinwerfer von oben. Sein Randlicht wechselt von warmem Magenta zu fahlem Grau-Cyan. Er stemmt sich mit beiden Händen (je fünf Finger, Handgelenke, Arme) auf die Tischplatte, erhebt sich halb, sein Mund öffnet sich als heller Strich, dann sinkt er wieder auf den Stuhl zurück. Sektgläser vor ihm beginnen zu zittern, Neonlicht bricht darin. Die Kamera schneidet zweimal schnell zwischen seinem Gesicht-Umriss und dem Vater am Mikrofon hin und her. Nebel um seine Beine, Neonröhren flackern, ein feiner magentafarbener Riss läuft über das Bild.",
+        "text": "Er setzte sich wieder.",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Nahbild auf das Foto aus Teil 1, groß im Bild: Neon-Linienbild des Kindes auf den Schultern des Mannes, davor ein Neonpfeil. Das Foto dreht sich um, die Rückseite zeigt in leuchtendem Magenta „Trau ihm nicht“. Ein Magenta-Pfeil, der zuvor auf den Bräutigam zeigte, löst sich in Funken auf und schwenkt als neuer Cyan-Pfeil zum Schwiegervater. Die Hand der Braut, vollständig mit fünf Fingern, Handgelenk und Arm, hält das Foto und zittert leicht. Die Kamera schiebt langsam heran, Regenreflexe laufen über das Bild, Partikel steigen auf, ein sanftes Pulsieren im Bloom.",
+        "text": "Ich hatte den Falschen verdächtigt.",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Zweierbild: Braut links, Bräutigam rechts, beide als Silhouetten im Scheinwerfer an Tisch sieben, der Fremde sitzt unscharf im Hintergrund. Der Bräutigam zittert, sein fahles Weiß-Cyan-Randlicht flackert, seine Hände (fünf Finger, Handgelenke) pressen sich zusammen. Neben ihm poppt eine große Chat-Blase in Cyan auf, mit Tippen-Punkten davor: „Ich wusste es. Seit einem Jahr.“ Die Blase zittert, ein kurzer magentafarbener Glitch-Flash teilt das Bild in Streifen und setzt es wieder zusammen. Schneller Zoom-in auf die Blase, Regen am Fenster, Nebel am Boden, funkelnde Lichtpunkte.",
+        "text": "„Ich wusste es. Seit einem Jahr.“",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Rückblick als flackernde Neon-Linienzeichnung: Der Bräutigam als Silhouette sitzt nachts an einem Schreibtisch, vor ihm ein großer Laptop-Bildschirm mit einer vereinfachten Landkarte und leuchtenden Suchpunkten, die sich langsam zu einem einzigen pulsierenden Magenta-Punkt verdichten. Kalenderblätter blättern als Neonschild vorbei, Monate leuchten und erlöschen. Hinter dem Fenster Regen auf Nachtstadt, Cyan-Lichter, Nebelschichten. Die Kamera schiebt von der Seite auf den Bildschirm, bis der Punkt das ganze Bild füllt und aufleuchtet. Dann Schnitt: Er hält ein Handy mit Chatfenster, Tippen-Punkte erscheinen. Bloom, Partikel.",
+        "text": "Monatelang gesucht.",
+        "weight": 4,
+        "sfx": "typing"
+      },
+      {
+        "visual": "Draufsicht auf den Festsaal als Raster aus Neon-Kreisen. Eine Hand (voll ausgebildet mit fünf Fingern, Handgelenk und Anzugärmel) stellt nachts einen kleinen leuchtenden Stuhl an Tisch sieben dazu. Der Stuhl poppt auf, ein leeres Kärtchen daneben flackert in Magenta. Der Zähler oben links springt von 120 auf 121 und pulsiert einmal. Kamera sinkt langsam herab und zoomt auf den Stuhl, der warm zu glühen beginnt, die Linien wechseln sanft von Cyan zu Magenta. Regen läuft als Spiegelung über das große Fenster, Nebel schwebt über dem Boden, kleine Lichtpartikel wie Glühwürmchen.",
+        "text": "Der Stuhl war sein Werk.",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Nahes Zweierbild von Braut und Bräutigam als Silhouetten im Scheinwerfer, Regen am Fenster dahinter. Das kalte Weiß-Cyan im Randlicht des Bräutigams wird langsam wieder zu warmem Magenta. Eine große Sprechblase in Magenta erscheint: „Ich wollte dir deinen Vater zurückgeben.“ Sie poppt auf und zerfällt in glühende Funken. Die Braut legt ihre vollständig gezeichnete Hand (fünf Finger, Handgelenk, Arm) an seine Wange-Kontur, sie zittert. Kamera schiebt langsam heran, weicher Bloom, Neonröhren pulsieren ruhig im Takt eines Herzschlags. Nebelschichten ziehen vorbei.",
+        "text": "Er hatte Angst, dass ich ihn hasse.",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "Drei Silhouetten dicht beieinander im Scheinwerferkegel: Vater, Braut, Bräutigam. Zwei Hände (je fünf Finger, Handgelenke, Arme) greifen ineinander, die Braut hält die ihres Vaters und dann die ihres Mannes; ein Magenta-Lichtfaden verbindet die Hände wie ein Band. Die Kamera kreist langsam um die Gruppe, im Hintergrund wirbeln unscharfe Gästesilhouetten applaudierend, Neonröhren in Magenta und Cyan funkeln, Regen am Fenster lässt nach. Lichtpartikel steigen warm nach oben, der kalte Cyan-Ton weicht einem weichen Magenta-Glühen, Nebel löst sich auf.",
+        "text": "Drei Hände. Eine Familie.",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Der Saaleingang bei Nacht. Die breite Silhouette des Schwiegervaters verlässt allein den Saal durch die große Tür, die hinter ihm in schwarzes Regenwetter fällt. Eine Neon-Linienzeichnung einer Aktenmappe leuchtet in Magenta und gleitet in die Hand einer kleinen Anwalts-Silhouette mit Waage-Symbol. Die Kamera zieht langsam zurück und hebt sich, die nasse Straße spiegelt Magenta und Cyan, der Regen wird feiner. Dann blendet das Bild auf den Vater und die Braut am Tisch, ruhig und warm im Scheinwerfer. Zuletzt zählt ein Neonschild „20“ rückwärts bis zur Null und erlischt sanft.",
+        "text": "Zwanzig Jahre zurück.",
+        "weight": 3,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Letztes Bild: die Braut als Silhouette von hinten zwischen zwei Männersilhouetten, Vater und Bräutigam, im Scheinwerfer auf einer nassen Straße vor der Nachtstadt, Regen, Neonröhren in Magenta und Cyan, weicher Bloom, Nebelschichten mit Parallaxe. Über der Gruppe steigt langsam eine große leuchtende Frage-Silhouette aus Nebel und Lichtpartikeln auf, Magenta mit Cyan-Rand. Die Kamera zieht ganz langsam zurück, die Gruppe wird klein vor der riesigen Stadt. Pfützen spiegeln die Lichter, Tropfen funkeln. Am Ende pulsiert der Neonschein einmal ruhig, dann blendet das Bild weich aus.",
+        "text": "Hättest du ihm verziehen?",
+        "weight": 3,
+        "sfx": "pop"
+      }
+    ],
+    "voiceover": "Mein Vater zeigte nicht auf meinen Mann. Er zeigte auf meinen Schwiegervater. Das Mikrofon knackte. Im Saal war es totenstill. Und Papa sagte: Vor zwanzig Jahren habe ich für diesen Mann gearbeitet. Ich wusste, dass er Geld aus der Firma zog – viel Geld. Als ich es melden wollte, drohte er mir. Mit meiner Familie. Mit dir, Mäuschen. Also bin ich gegangen. Ohne ein Wort, damit euch nichts passiert. Mein Schwiegervater wurde grau im Gesicht. Er stand auf, wollte etwas sagen – und setzte sich wieder. Ich konnte kaum atmen. Trau ihm nicht, hatte auf dem Foto gestanden. Ich hatte es auf meinen Mann bezogen. Falsch. Ich sah zu meinem Mann. Er zitterte. Und dann sagte er leise: Ich wusste es. Seit einem Jahr. Ich habe deinen Vater gesucht, Monate lang. Ich habe ihn gefunden. Ich habe den Stuhl an Tisch sieben dazugestellt. Ich wollte dir diesen Tag nicht nehmen – und dir trotzdem deinen Vater zurückgeben. Darum war er so blass. Er hatte Angst, dass ich ihn hasse. Ich nahm Papas Hand. Dann die meines Mannes. Der Schwiegervater verließ den Saal, und die Unterlagen liegen heute bei einem Anwalt. Er hat mir zwanzig Jahre gestohlen. Und mein Mann hat sie mir zurückgebracht – mit einem Geheimnis. Hättest du ihm verziehen?",
     "created": "2026-12-24T02:19:26+00:00",
-    "updated": "2026-12-24T02:19:26+00:00",
+    "updated": "2026-12-24T05:44:15+00:00",
     "series": true,
     "prev": {
       "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
@@ -3055,7 +3134,12 @@
           "text": "„Er ist nicht, wer er vorgibt zu sein.“"
         }
       ]
-    }
+    },
+    "prewrite": true,
+    "outro": "Die nächste Story ist über eine Kollegin, die nie nach Hause ging. Folg mir!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_021436e4c2",
@@ -3556,5 +3640,17 @@
     "voiceover": "",
     "created": "2026-12-24T04:05:24+00:00",
     "updated": "2026-12-24T04:05:24+00:00"
+  },
+  {
+    "id": "q_a9cb29da82",
+    "project": "p_plottwist01",
+    "title": "Die Kollegin, die jeden Abend als Letzte ging – Teil 1",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T05:44:15+00:00",
+    "updated": "2026-12-24T05:44:15+00:00"
   }
 ]
