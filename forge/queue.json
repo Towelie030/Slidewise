@@ -2139,7 +2139,8 @@
       "label": "S1",
       "at": "2026-12-23T23:36:59+00:00",
       "auto": true
-    }
+    },
+    "teaser_done": true
   },
   {
     "id": "q_753032a411",
@@ -2436,7 +2437,8 @@
       "label": "S1",
       "at": "2026-12-24T00:06:50+00:00",
       "auto": true
-    }
+    },
+    "teaser_done": true
   },
   {
     "id": "q_f6979b6ec8",
@@ -2639,5 +2641,147 @@
       "at": "2026-12-24T00:42:36+00:00",
       "auto": true
     }
+  },
+  {
+    "id": "q_13a992da51",
+    "project": "p_plottwist01",
+    "title": "Der Zettel in der Brotdose – Teil 2",
+    "status": "idea",
+    "teaser": true,
+    "series": true,
+    "prev": {
+      "title": "Der Zettel in der Brotdose – Teil 1",
+      "hook": "In meiner Brotdose lag ein Zettel, und ich wohne allein.",
+      "voiceover": "Heute Morgen lag ein Zettel in meiner Brotdose, und ich wohne allein. Ich packe sie jeden Abend selbst, stelle sie in den Kühlschrank, fertig. Den Schlüssel hat nur ich. Dachte ich. Auf dem Zettel stand ein einziger Satz: Iss das nicht. Ich hab die Dose angestarrt. Das Brot sah normal aus, der Käse auch. Aber die Schrift war ordentlich, mit kleinen Schleifen. Nicht meine. Also hab ich meinem Freund Tom geschrieben. Er antwortete sofort: Bestimmt ein Scherz aus dem Büro. Ein Scherz? Ich arbeite von zuhause. Ich hab das Brot weggeworfen. Am nächsten Morgen: der nächste Zettel. Diesmal stand da: Er weiß, dass du es weißt. Ich wusste gar nichts. Mir wurde kalt. Ich hab eine Kamera in die Küche gestellt und bin ins Bett. Mitten in der Nacht hab ich das Livebild geöffnet. Die Küchentür ging auf. Jemand kam rein, ganz ruhig, mit einem Schlüssel. Er nahm die Dose aus dem Kühlschrank und drehte sich zur Kamera um. Es war Tom. Und er lächelte. Im selben Moment vibrierte mein Handy. Nachricht von Tom: Schau nicht hin. Das bin nicht ich. Aber wer lächelt dann in meiner Küche? Hättest du ihm geglaubt?",
+      "outro": "Teil 2 auf meinem Profil: Wer lächelte in Noras Küche?",
+      "scenes": [
+        {
+          "visual": "Full-screen vertical night city in heavy rain, deep navy background (#0A0F24). Far skyline silhouettes in two fog layers, magenta and cyan neon tubes blur into soft bloom. In the foreground a rain-streaked window frame with a lit kitchen behind it. On a counter sits a complete, believable rectangular lunchbox with snap clips, lid slightly open, and a small folded paper peeks out, glowing faintly magenta. Rain drops run down the glass in slow loops. Camera starts wide and does a slow push-in on the lunchbox over about 4 seconds, neon reflections shimmer on the wet window, fog drifts sideways, magenta particles rise like sparks.",
+          "text": "Ein Zettel. In meiner Brotdose."
+        },
+        {
+          "visual": "Interior silhouette scene in the same neon rain look. A woman silhouette (full body, clearly drawn, head, shoulders, two arms, hands with five fingers) stands at a kitchen counter and packs the lunchbox with bread and cheese, shown as simple flat shapes. A cyan neon tube lights her from the side. She closes the lid, clicks both clips, walks to a fridge, opens it (cold cyan light spills on the wet-looking floor), places the box, closes it. A single key icon with a glowing outline floats in the foreground and then is the only one, one copy, pulsing softly. Slow pan right, rain sounds visualised as streaks on the window behind.",
+          "text": "Nur ich habe den Schlüssel"
+        },
+        {
+          "visual": "Extreme close-up on a folded white paper note held open by a complete hand with five fingers, attached to a wrist and forearm of a silhouetted woman. Dark navy background, magenta neon edge-light on the paper, soft bloom. The handwriting is represented as neat looping magenta strokes, not readable letters, with small curls. The paper trembles slightly. Rain-wet reflections of neon pulse beneath on the table. Fast dramatic zoom-in on the strokes at the end, a short magenta glitch flash and horizontal scan-line tear on the last beat. Fog layers drift behind, drops of rain fall past a window in the background.",
+          "text": "„Iss das nicht.“"
+        },
+        {
+          "visual": "Top-down view of the lunchbox open on a dark wet-looking table in the neon rain mood: a sandwich of two bread slices and cheese drawn as simple clean shapes, a small apple beside it. A cyan light tube above makes a halo of bloom. Three small magnifier-like glow circles appear one after another over bread, cheese and apple, each pulsing and showing a green-free neutral tick in cyan: everything looks normal. Then a magenta question-mark shape grows slowly beside the loopy handwriting strokes of the note, which sits to the side and does not match the neat strokes of a smaller sample from her own shopping list drawn as angular scribbles. Slow push-in, rain streaks.",
+          "text": "Nicht meine Schrift"
+        },
+        {
+          "visual": "Phone shown large and complete in vertical frame: rounded body, thin bezel, notch, side buttons, held by a hand with five fingers and a wrist, silhouetted. Screen shows a dark chat app with navy background. Magenta bubble on the right (her message, three typing dots first, then it pops in), grey-blue bubble on the left from Tom appears after a typing-dots pulse. Bubbles are simplified lines of text-like bars. Neon reflections on screen glass, rain on a window blurred behind. Camera slowly pushes toward the screen, bubbles pop one by one every 1.5 seconds.",
+          "text": "Tom: „Bestimmt ein Büro-Scherz“"
+        },
+        {
+          "visual": "Wide shot: a silhouetted woman at a desk by a rain-covered window, laptop open, glowing cyan. Behind her, the night city skyline in fog layers with magenta neon signs as pure shapes with no readable letters. A big calendar shape on the wall flips pages quickly (months passing), with a small office building icon crossed out in magenta. She turns her head slowly toward the viewer. The laptop glow flickers, rain streaks fall, light reflections slide across the desk. Slow parallax: foreground desk moves faster than the skyline. End with a small magenta pulse around her head silhouette.",
+          "text": "Ich arbeite von zuhause"
+        },
+        {
+          "visual": "The lunchbox falls in slow motion into a dark trash bin lid opening, drawn as a simple can silhouette under a cyan street light in the rain, drops splashing in bloom. Cut by whoosh-like horizontal wipe to morning: a window with pale-magenta dawn glow behind skyline silhouettes, the refilled lunchbox on the counter with a new folded note glowing. A large clock face spins its hands quickly one full turn, fog slides. The note is unfolded by a complete hand with five fingers connected to an arm, short magenta glitch on the unfolding. Camera pushes in on the note.",
+          "text": "Am nächsten Morgen: Zettel Nummer zwei"
+        },
+        {
+          "visual": "Full-screen large typography-like composition made from shapes only: the note strokes enlarge, filling the vertical frame in glowing magenta handwriting curves over a navy gradient with rain streaks and fog. Two silhouette heads appear in profile on left and right, facing each other with an eye shape between them drawn as a cyan glowing eye that opens slowly. The eye's pupil follows the viewer and pulses like a heartbeat. Camera slow push-in, then a quick zoom on the eye with a brief magenta flash and glitch at the end. Raindrops freeze mid-fall for a half second and resume.",
+          "text": "„Er weiß, dass du es weißt.“"
+        },
+        {
+          "visual": "Bedroom and kitchen in cutaway: top, a small compact phone on a tripod shape, complete with lens, standing on a shelf and aiming at the kitchen, with a small blinking red-magenta record light. Bottom, a silhouetted woman in bed under a blanket, a bedside lamp glowing cyan, and her phone held in a hand with five fingers. Time-lapse feeling: the window behind goes from dusk blue to deep night, neon signs flicker. The moon-less sky is replaced by neon glow in fog. Slow push-in towards her face silhouette, her eyes open as a small cyan glint.",
+          "text": "Ich stelle eine Kamera auf"
+        },
+        {
+          "visual": "Phone shown large and complete, vertical, held in a hand with five fingers and a wrist, showing a night-vision-like live view in navy and cyan tones of the kitchen. The kitchen door slowly opens, a tall silhouette steps in calmly holding a small key shape that glows magenta. It opens the fridge: cold cyan light floods the scene. The figure takes the lunchbox and writes with one arm, with a hand showing five fingers, then stops. Rain on the window behind. Slow zoom into the screen. Small timestamp bar shown as abstract digits-free line at the top.",
+          "text": "Jemand kommt mit Schlüssel rein"
+        },
+        {
+          "visual": "Close-up on the phone screen: the silhouette in the kitchen turns slowly toward the camera lens. Its face is revealed as a clean stylised figure of a young man, simple shapes (jaw, hair, shoulders) lit by cyan fridge light, with a wide smile drawn as a glowing thin magenta curve. Dramatic fast zoom-in onto the smile, then a magenta glitch and white-magenta flash, scan lines tearing the picture for a moment. Rain drops hit the window behind the phone, bloom flares pulse on the beat, fog drifts across the frame.",
+          "text": "Es war Tom. Er lächelt."
+        },
+        {
+          "visual": "The phone in her hand lights up with an incoming chat bubble on the left side of a dark chat screen, shown large: three typing dots pulse, then the message pops in as bars of text and a small exclamation icon in magenta. The sender avatar is a simple circle silhouette. Behind the phone, the woman's silhouette in bed, frightened, shoulders raised, blanket in her fist (a complete hand with five fingers). Heartbeat-like pulses of magenta glow around the phone. Camera slow push-in, neon rain reflects on the window and bounces across the bubbles.",
+          "text": "Tom: „Das bin nicht ich.“"
+        },
+        {
+          "visual": "Final shot: dark apartment kitchen seen through the open bedroom door at the end of a long hallway, in navy with fog layers. At the far end, a tall silhouette stands in the cyan fridge light, face turned toward the viewer, a magenta neon tube flickering. Rain on the windows. Slow push-in down the hallway, a quick final zoom on the silhouette, then the image freezes. The screen flickers with magenta glitch lines, a rolling horizontal tear, tiny static particles, and the picture stays frozen with a faint pulsing glow.",
+          "text": "Wer steht in meiner Küche?"
+        }
+      ]
+    },
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T01:08:37+00:00",
+    "updated": "2026-12-24T01:08:37+00:00"
+  },
+  {
+    "id": "q_a75dc01829",
+    "project": "p_plottwist01",
+    "title": "Die Miete, die ich nie zahlte – Teil 2",
+    "status": "idea",
+    "teaser": true,
+    "series": true,
+    "prev": {
+      "title": "Die Miete, die ich nie zahlte – Teil 1",
+      "hook": "Meine Mitbewohnerin zahlte ein Jahr lang heimlich meine Miete.",
+      "voiceover": "Meine Mitbewohnerin hat ein Jahr lang heimlich meine Miete bezahlt. Und ich habe es nur durch einen Brief erfahren. Ich bin Lena und wohne seit zwei Jahren mit Mara zusammen. Jeden Ersten überweise ich ihr meinen Anteil, sie zahlt den Vermieter. Letzten Dienstag liegt ein Brief der Hausverwaltung im Flur. Mara ist im Urlaub, also mache ich ihn auf. Da steht: Wir bestätigen, dass Ihr Zimmer seit zwölf Monaten von Frau Hoffmann bezahlt wird. Danke für die pünktliche Zahlung. Ich lese es dreimal. Zwölf Monate? Ich habe doch jeden Monat überwiesen! Mein Herz rast. Hat Mara mein Geld behalten? Ich öffne meine Bank-App und scrolle durch die Monate. Da ist meine Überweisung. Und direkt darunter, am selben Tag, ein Eingang von Mara. Gleicher Betrag. Verwendungszweck: Rückzahlung. Zwölf Mal. Ich hatte die Benachrichtigungen ausgeschaltet. Aber warum? Ich gehe in ihr Zimmer, die Tür ist nie abgeschlossen. Auf dem Schreibtisch steht ein Schuhkarton, beschriftet mit meinem Namen. Darin liegt ein Zettel in ihrer Handschrift: Sag ihr niemals, warum ich das tue. Darunter ein Umschlag, adressiert an mich. Da dreht sich ein Schlüssel in der Wohnungstür. Mara. Eine Woche zu früh. Was hättest du jetzt getan?",
+      "outro": "Wie reagiert Lena? Folg mir für Teil 2.",
+      "scenes": [
+        {
+          "visual": "Schock-Eröffnung, Nachtstadt im Regen. Im Vordergrund die Silhouette einer jungen Frau im Scheinwerferkegel, von hinten, ganzer Körper mit Armen, Händen und Kapuzenjacke, sie steht auf nassem Asphalt. Dahinter Hochhaus-Silhouetten in Nachtblau, zwei Nebelschichten ziehen langsam durch. Magenta- und Cyan-Neonröhren spiegeln sich als zitternde Streifen in den Pfützen. Regentropfen fallen in feinen Linien, kleine Ringe auf dem Boden. Die Kamera startet weit und macht einen schnellen Zoom-in auf die Figur, am Ende des Zooms ein kurzer Magenta-Flash mit leichtem Glitch (zwei versetzte Farbkanäle für 0,2 Sekunden). Weiches Bloom um alle Neonlichter, die Neonröhre über ihr flackert einmal.",
+          "text": "Ein Jahr heimlich bezahlt"
+        },
+        {
+          "visual": "Langsamer Schwenk über eine Altbau-Fassade bei Regen, Silhouette-Stil. Drei hohe Fenster, im mittleren Fenster glimmt warmes Magenta-Licht, dahinter zeichnen sich zwei Figurenumrisse ab, jeweils mit Kopf, Schultern und Armen, die an einem Tisch sitzen. Im Vordergrund eine Straßenlaterne mit Cyan-Neonring, Regen fällt schräg durch ihren Lichtkegel. Nebelschichten gleiten hinter dem Haus. Auf dem nassen Gehweg spiegelt sich das Fenster als zittrige Magenta-Fläche. Die Kamera schiebt sich langsam auf das Fenster zu, Parallax: Laterne bewegt sich schneller als das Haus. Kleine Bloom-Pulse im Takt eines ruhigen Herzschlags.",
+          "text": "Lena und Mara, zwei Jahre WG"
+        },
+        {
+          "visual": "Chat-Szene auf dunklem Nachtblau-Hintergrund mit verschwommenen Neonlichtern und Regentropfen auf einer Scheibe. Ein großes Smartphone mit Bildschirm, Rahmen und Seitentasten steht mittig, Chatfenster gut lesbar. Rechts erscheint eine magentafarbene Blase, Tippen-Punkte laufen, dann poppt sie auf: Überweisung gesendet. Links antwortet eine cyanfarbene Blase: Alles klar, Vermieter bezahlt. Darunter wiederholt sich das Muster dreimal schneller, mit Kalenderblättern, die oben mit Datum erster eines Monats nach oben wegrutschen. Leichter Push-in der Kamera, Glow an jeder neuen Blase.",
+          "text": "Jeden Ersten: Anteil überweisen"
+        },
+        {
+          "visual": "Flur einer Altbauwohnung als Silhouetten-Szene. Im Vordergrund ein schmaler Holzboden mit Neonschimmer von Magenta durch ein Fenster in der Tür, am Boden liegt ein weißer Briefumschlag mit Fensterfeld, im Lichtkegel hell hervorgehoben. Eine Hand an einem Arm einer Frauen-Silhouette greift von rechts ins Bild, fünf Finger, Daumen, Handgelenk, hebt den Brief auf. Hinter ihr verschwommen eine Garderobe und ein Koffer-Umriss, draußen Regen am Fenster. Die Kamera kippt langsam nach unten und folgt dem Brief nach oben. Staubpartikel glitzern im Neonlicht.",
+          "text": "Ein Brief von der Hausverwaltung"
+        },
+        {
+          "visual": "Großaufnahme eines geöffneten Briefs auf dunkler Fläche, Neonglanz von oben. Das Papier zeigt vereinfachte Textzeilen als helle Balken, eine Zeile leuchtet magenta hervor: zwölf Monate bezahlt von Frau Hoffmann. Eine weibliche Silhouette beugt sich von links über das Blatt, Arme und Hände halten das Papier an den Rändern. Die Kamera zoomt langsam auf die magentafarbene Zeile, die Balken pulsieren einmal. Hintergrund: Regen auf Fensterglas, Cyan-Lichtbokeh, Nebel zieht durch. Kleine Glitch-Streifen laufen kurz über das Papier.",
+          "text": "Zwölf Monate bezahlt?!"
+        },
+        {
+          "visual": "Innenansicht des Kopfes als Metapher in Silhouette: Eine Frauen-Silhouette im Profil steht still, im Kopf-Bereich leuchten Zahlen von eins bis zwölf als Neonziffern, die wild durcheinander kreisen. Ein Herz-Symbol in Magenta auf Brusthöhe pulsiert immer schneller, jeder Puls sendet einen Ring aus Bloom. Hintergrund Nachtstadt im Regen, Nebel, Cyan-Neonschilder. Die Kamera zittert leicht und zoomt Stück für Stück ein. Am Ende friert das Herz für einen Moment, ein kurzer Flash.",
+          "text": "Hat sie mein Geld behalten?"
+        },
+        {
+          "visual": "Großes Smartphone im Fokus, Bildschirm gut lesbar: eine Kontoliste mit Zeilen. Neonbokeh und Regentropfen dahinter. Eine Hand mit Arm und Ärmel einer Silhouette hält das Gerät, Daumen scrollt von unten nach oben. Zeile eins: rote Zahl, ausgehende Überweisung an Mara. Direkt darunter am selben Datum eine grüne Zahl, gleicher Betrag, Eingang von Mara, Verwendungszweck Rückzahlung. Beide Zeilen leuchten abwechselnd magenta und cyan. Das Muster wiederholt sich beim Scrollen zwölf Mal, ein Zähler oben rechts springt bis zwölf. Push-in auf die letzten beiden Zeilen.",
+          "text": "Gleiche Summe. Gleicher Tag."
+        },
+        {
+          "visual": "Schock-Moment: Die Kontoliste friert ein, die Kamera macht einen schnellen Zoom-in auf das Wort Rückzahlung, begleitet von einem Magenta-Flash und Glitch (Farbkanäle versetzt, horizontale Störstreifen). Dahinter das Handy in der Hand, Regen und Neon verwischen. Danach beruhigt sich das Bild, Nebel zieht ruhig durch, eine Cyan-Neonröhre flackert. Die Frauen-Silhouette im Hintergrund wendet langsam den Kopf zu einer Tür am Ende des Flurs, Lichtstreifen fällt unter der Türritze hervor. Der Moment endet mit sanftem Bloom-Pulsieren.",
+          "text": "Zwölf Mal."
+        },
+        {
+          "visual": "Zimmerinnenraum als Silhouetten-Szene, Nachtblau mit Neonlicht von draußen durch Regen auf der Scheibe. Eine Frauen-Silhouette in voller Gestalt schiebt eine Tür auf, Arm, Hand und Finger an der Klinke. Im Raum ein Schreibtisch, eine Stehlampe mit Magenta-Schein und auf dem Tisch ein Schuhkarton mit leuchtender Beschriftung in Cyan als Neon-Etikett. Die Kamera schiebt sich langsam wie ein Dolly vorwärts durch die Türöffnung, Staub schwebt im Lichtstrahl. Nebelschwaden kriechen am Boden entlang. Der Schuhkarton pulsiert sanft.",
+          "text": "Ein Karton mit meinem Namen"
+        },
+        {
+          "visual": "Nahaufnahme des offenen Schuhkartons auf dem Schreibtisch, von oben. Zwei Hände einer Silhouette mit Armen, je fünf Finger, heben einen gelben Zettel heraus, darunter liegt ein zweiter dicker Umschlag mit dem Neon-Namen Lena. Der Zettel hat handschriftähnliche Linien als helle Striche, eine Zeile leuchtet magenta. Glow auf dem Papier, Regenschatten gleiten über die Fläche, weil das Fenster nass ist. Die Kamera dreht sich leicht, Parallax zwischen Karton und Hintergrund. Cyan-Lichtreflex wandert über den Tisch.",
+          "text": "„Sag ihr niemals, warum.“"
+        },
+        {
+          "visual": "Ruhige Totale des Flurs mit der Frauen-Silhouette in der Mitte, den Umschlag fest in beiden Händen. Am Ende des Flurs die Wohnungstür mit Milchglas, dahinter schiebt sich eine zweite Silhouette in den Neonschein. Ein Schlüsselbund-Schatten dreht sich im Schloss, ein Cyan-Lichtstreifen wandert durch das Glas. Die Kamera zieht langsam zurück, sodass der Flur länger wirkt. Herzschlag-Pulse im Bloom, Regen trommelt am Fenster, Nebel kriecht über den Boden.",
+          "text": "Ein Schlüssel dreht sich"
+        },
+        {
+          "visual": "Cliffhanger-Bild: Die Tür öffnet sich einen Spalt, Magenta-Neonlicht fällt als scharfer Streifen auf Lena, die erstarrt mit dem Umschlag steht. Das Bild friert ein, der Bildschirm flackert: horizontale Störstreifen, Bildrauschen, kurze Farbverschiebung in Magenta und Cyan, Scanlines, ein letzter Glitch, dann Abdunklung ins Nachtblau. Im Hintergrund bleibt die Regenstadt als eingefrorenes Standbild sichtbar, Regentropfen hängen still. Zum Schluss pulsiert nur noch ein kleiner Magenta-Glow.",
+          "text": "Teil 2 auf meinem Profil"
+        }
+      ]
+    },
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T01:08:37+00:00",
+    "updated": "2026-12-24T01:08:37+00:00"
   }
 ]

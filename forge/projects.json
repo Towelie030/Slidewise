@@ -85,7 +85,7 @@
     "voice": "m",
     "voice_id": "el_narrator_de",
     "auto_approve": false,
-    "auto_next": false,
+    "auto_next": true,
     "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert.",
     "music": "mystery",
     "prefill": false

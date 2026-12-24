@@ -285,6 +285,13 @@ def pick_item(pid, queue, chats, taken):
     return None
 
 
+PART1 = re.compile(r"(teil|part)(\s*)1\s*$", re.I)
+
+
+def part2_title(title):
+    return PART1.sub(r"\g<1>\g<2>2", title.strip())
+
+
 def main():
     projects = {p["id"]: p for p in read("projects.json", [])}
     styles = read("styles.json", {})   # Look-Vorschaubilder pro Project
@@ -333,7 +340,7 @@ def main():
         mine = [q for q in queue if q.get("project") == p["id"]]
         busy = any(q.get("status") == "approved" and not q.get("video_url") and (q.get("render") or {}).get("stage") != "error" for q in mine)
         part2 = next((q for q in mine if q.get("series") and q.get("status") == "idea" and not q.get("hold") and q["id"] not in taken | inflight), None)
-        if part2 and not busy and p.get("auto_next", True):   # Teil 2 einer Serie wird immer direkt nach Teil 1 geschrieben (strikt nacheinander), auch ohne "vorproduzieren"
+        if part2 and not busy:   # Teil 2 einer Serie wird immer direkt nach Teil 1 geschrieben (strikt nacheinander), unabhängig von "Folgethema merken" und "vorproduzieren"
             taken.add(part2["id"]); part2["prewrite"] = True; todo.append((part2, None))
             continue
         if not (p.get("bot_on") and p.get("times") and p.get("prefill")):
@@ -418,11 +425,14 @@ def main():
             item["autoflow"] = True   # vom Bot angestoßen (Zeit-Slot, Jetzt erstellen, Folgethema): kein Approve, läuft bis zur Übergabe durch
         ptitles.setdefault(item["project"], []).append(item["title"])
         nt = (data.get("next_topic") or "").strip()
-        if nt and not item.get("teaser_done") and pr.get("auto_next", True):   # im Outro angekündigtes Thema: wird das nächste Video
+        part1 = bool(PART1.search(item["title"]))
+        if part1 and not re.search(r"(teil|part)\s*2", nt, re.I):
+            nt = part2_title(item["title"])   # Teil 1 bekommt immer seinen Teil 2, auch wenn Claude ihn nicht als next_topic nennt
+        if nt and not item.get("teaser_done") and (part1 or pr.get("auto_next", True)):   # im Outro angekündigtes Thema: wird das nächste Video
             item["teaser_done"] = True
             tq = {"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
                   "teaser": True, "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()}
-            if re.search(r"(teil|part)\s*1\s*$", item["title"].strip(), re.I) and re.search(r"(teil|part)\s*2", nt, re.I):
+            if part1:
                 tq["series"] = True   # Teil 2 derselben Story: kennt Teil 1 und wird direkt danach geschrieben
                 tq["prev"] = {"title": item["title"], "hook": item["hook"], "voiceover": item["voiceover"], "outro": item.get("outro", ""),
                               "scenes": [{"visual": sc["visual"], "text": sc["text"]} for sc in item["scenes"]]}
