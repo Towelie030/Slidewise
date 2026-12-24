@@ -132,8 +132,9 @@ def build_prompt(project, item, chat, titles=()):
     if prev:
         lines += ["", "Previous part (this script is its direct continuation, Part 2 of the same story):",
                   json.dumps(prev, ensure_ascii=False)]
-    if not item.get("title") and titles:
-        lines += ["", "Topics this channel already has or has already posted (do NOT repeat or closely resemble ANY of them, not even with a different angle or title): " + " | ".join(titles)]
+    if titles:   # immer mitgeben, auch bei vorgegebener Idea: sonst schlägt "next_topic" alte Themen wieder vor
+        lines += ["", "Topics this channel already has or has already posted. " + ("" if item.get("title") else "Your idea must NOT repeat or closely resemble ANY of them, not even with a different angle or title. ")
+                  + "\"next_topic\" must NOT repeat or closely resemble ANY of them either (only exception: Part 2 of this very story):", *[f"- {t}" for t in titles]]
     if item.get("hook") or item.get("scenes") or item.get("voiceover"):
         lines += ["", "Current script (revise it according to the owner's latest message):",
                   json.dumps({k: item.get(k) for k in ("title", "hook", "scenes", "voiceover", "outro")}, ensure_ascii=False)]
@@ -141,6 +142,35 @@ def build_prompt(project, item, chat, titles=()):
         lines += ["", "Conversation with the owner so far (oldest first):"]
         lines += [f"{'Owner' if m['role'] == 'user' else 'You'}: {m['text']}" for m in chat[-12:]]
     return "\n".join(x for x in lines if x is not None)
+
+
+STOPWORDS = set("aber alle auch beim dass dein deine deinem deinen diese dieser doch eine einem einen einer einfach erklärt funktioniert nicht oder sich teil trotzdem über warum weiß wenn wird woher your what when does this that with part works".split())
+
+
+def _words(t):
+    return {w for w in re.findall(r"[a-zäöüß0-9]{4,}", t.lower()) if w not in STOPWORDS}
+
+
+def repeats(topic, known):
+    """Ist topic inhaltlich schon in known? Erst Wortvergleich, dann eine kurze Frage an Claude übers Abo. Gibt das alte Thema zurück, sonst ""."""
+    if not topic or not known: return ""
+    a = _words(topic)
+    for k in known:
+        b = _words(k.split(" – Hook: ")[0])
+        if min(len(a), len(b)) >= 2 and len(a & b) / min(len(a), len(b)) >= 0.75: return k
+    tok = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()
+    if not tok or not shutil.which("claude"): return ""
+    q = ("A video channel must never cover the same thing twice. New topic:\n" + topic + "\n\nExisting topics:\n" + "\n".join(f"{i}. {k}" for i, k in enumerate(known, 1))
+         + "\n\nDoes the new topic have the same core subject, explanation or story premise as one of the existing topics, even if worded differently? "
+           "Sharing only the general niche does not count. Answer with ONLY the number of that existing topic, or 0 if there is none.")
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+    try:
+        p = subprocess.run(["claude", "-p", "--model", MODEL, "--max-turns", "1", "--output-format", "text"], input=q, env=env, capture_output=True, text=True, timeout=180)
+        m = re.fullmatch(r"\D*(\d+)\D*", p.stdout.strip())
+        n = int(m.group(1)) if p.returncode == 0 and m else 0
+        return known[n - 1] if 0 < n <= len(known) else ""
+    except Exception as e:
+        print("[Themen-Check] übersprungen:", str(e)[:150], flush=True); return ""
 
 
 def _ask_abo(system, prompt):
@@ -376,7 +406,7 @@ def main():
     runs_changed = runs_changed_pre
     ptitles = {}   # alle Themen pro Project (ohne Grenze); nur endgültig gelöschte dürfen wiederkehren
     for q in queue:
-        if q.get("title"): ptitles.setdefault(q.get("project"), []).append(q["title"])
+        if q.get("title"): ptitles.setdefault(q.get("project"), []).append(q["title"] + (f" – Hook: {q['hook']}" if q.get("hook") else ""))
     touched = set()
     for item, mark in todo[:MAX_PER_RUN]:
         if spent.get(today, 0) >= settings["daily_limit"]:
@@ -391,8 +421,23 @@ def main():
         autoflow = bool(mark) or bool(item.get("teaser")) or bool(item.get("invented")) or bool(item.get("autoflow")) or bool(item.pop("prewrite", False))
         invented = bool(item.get("invented")) and not item.get("title")
         chat = chats.get(item["id"], []) if invented else chats.setdefault(item["id"], [])
+        known = [t for t in ptitles.setdefault(item["project"], []) if not item.get("title") or t.split(" – Hook: ")[0] != item["title"]]
         try:
-            data, cost = ask_claude(projects[item["project"]], item, chat, ptitles.setdefault(item["project"], []))
+            cost, tabu = 0, list(known)
+            for attempt in range(3):   # wiederholt sich das Thema oder das Folgethema, schreibt Claude neu
+                data, c = ask_claude(projects[item["project"]], item, chat, tabu)
+                cost += c
+                if data["kind"] != "script": break
+                new, nxt = data["title"].strip(), (data.get("next_topic") or "").strip()
+                dup = repeats(f"{new} – Hook: {data['hook']}", known) if invented else ""
+                dup_next = "" if PART1.search(new) else repeats(nxt, known + [f"{new} – Hook: {data['hook']}"])
+                if not dup and not dup_next: break
+                print(f"Wiederholung erkannt: {new if dup else nxt} = {dup or dup_next}", flush=True)
+                tabu += [new] if dup else [nxt]
+            if data["kind"] == "script" and dup:
+                raise RuntimeError(f"kein neues Thema gefunden (zu ähnlich zu „{dup.split(' – Hook: ')[0]}“)")
+            if data["kind"] == "script" and dup_next:
+                data["next_topic"] = ""   # lieber kein Folgethema als ein wiederholtes
         except Exception as e:
             print(f"{item.get('title') or 'neue Idea'}: Fehler {e}")
             status["problems"].append({"type": "error", "item": item["id"], "text": f"„{item.get('title') or 'neue Idea'}“: {e}"[:300]})

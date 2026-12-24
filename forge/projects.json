@@ -126,7 +126,7 @@
     "voice": "m",
     "voice_id": "el_lucius_de",
     "auto_approve": false,
-    "auto_next": false,
+    "auto_next": true,
     "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt.",
     "prefill": false,
     "music": "wealth"
@@ -167,7 +167,7 @@
     "voice": "f",
     "voice_id": "el_lola_de",
     "auto_approve": false,
-    "auto_next": false,
+    "auto_next": true,
     "direction": "Weiche, runde Formen in Creme, Pfirsich und Salbeigrün. Langsame, atmende Bewegungen (sanftes Wachsen, Schweben, Pulsieren), Sonne geht auf, Blätter und Pflanzen wachsen. Mini-Übung: Schritt-für-Schritt-Anzeige mit Zähler (Einatmen/Ausatmen als wachsender Kreis). Keine harten Schnitte, nur Überblenden.",
     "music": "motivation",
     "prefill": false
