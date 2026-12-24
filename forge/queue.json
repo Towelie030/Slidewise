@@ -3328,9 +3328,14 @@
     ],
     "voiceover": "Dein Kopf rast und kommt einfach nicht zur Ruhe? Ich zeige dir einen winzigen Trick, und das Überraschendste daran verrate ich dir erst am Schluss. Studien deuten darauf hin: Wenn du deine Aufmerksamkeit bewusst auf deine Sinne lenkst, treten kreisende Gedanken oft ein Stück in den Hintergrund. Dein Gehirn ist nämlich ziemlich schlecht darin, ganz laut zu grübeln und gleichzeitig genau hinzuspüren. Der Trick heißt fünf, vier, drei, zwei, eins. Das ist ein Tipp zum Ausprobieren, keine Behandlung. Zuerst: Such dir fünf Dinge, die du siehst. Ein Fenster, eine Tasse, ein Stück Himmel. Dann vier Dinge, die du fühlst. Deine Füße auf dem Boden, den Stoff an deinem Arm, die Wärme deiner Hände. Jetzt drei Geräusche. Vielleicht ein Auto draußen, ein leises Summen, dein eigener Atem. Zum Schluss zwei Düfte und ein Geschmack. Auch wenn du sie dir nur vorstellst, zählt das. Jetzt kommt die Überraschung: Du musst die Gedanken gar nicht wegdrücken. Sie dürfen bleiben. Du gibst deiner Aufmerksamkeit nur einen ruhigeren Platz zum Ausruhen. Probier es gleich mit mir. Atme ein, während der Kreis wächst, und atme langsam aus. Noch einmal. Na, wie fühlt sich dein Kopf jetzt an? Was hast du gerade gesehen, das dir vorher gar nicht aufgefallen ist?",
     "created": "2026-12-24T03:06:39+00:00",
-    "updated": "2026-12-24T03:11:41+00:00",
+    "updated": "2026-12-24T03:36:51+00:00",
     "outro": "Folg mir, morgen zeige ich dir, wie Dankbarkeit dein Gehirn trainiert.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T03:36:51+00:00"
+    }
   }
 ]
