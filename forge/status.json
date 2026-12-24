@@ -1,4 +1,10 @@
 {
-  "updated": "2026-12-24T03:06:39+00:00",
-  "problems": []
+  "updated": "2026-12-24T03:59:20+00:00",
+  "problems": [
+    {
+      "type": "error",
+      "item": "q_d32b39139d",
+      "text": "„neue Idea“: kein neues Thema gefunden (zu ähnlich zu „Mehr Gehalt, trotzdem pleite? Lifestyle-Inflation“)"
+    }
+  ]
 }

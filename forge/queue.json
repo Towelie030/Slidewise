@@ -2826,13 +2826,80 @@
     "id": "q_7a6aef34b0",
     "project": "p_plottwist01",
     "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Auf dem Foto war ich. Mein Mann hatte es drei Jahre versteckt.",
+    "scenes": [
+      {
+        "visual": "Frozen-then-moving continuation of the hall: the bride silhouette in a long dress and veil stands in a magenta spotlight, holding the photo up in both hands, each drawn with five fingers, thumb and wrist, attached to arms. The photo is large in the centre of the vertical frame, showing a simple drawn woman silhouette in a coat on a rainy street under a cyan neon sign. The dark hall and rain-streaked windows blur behind her. A magenta glitch flash hits at 1 second, then the camera slowly pushes in on the photo. Rain drips down the glass, fog drifts along the floor, and bloom pulses softly around the neon tubes.",
+        "text": "Auf dem Foto war ich.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "The photo floats out of the bride's hands into the centre of the frame and slowly rotates to a hidden side. Behind it, a night street in Hamburg style: tall dark building silhouettes, cyan neon signs, magenta reflections across a wet road. A small woman silhouette in a coat walks through heavy rain under a streetlamp cone, her steps rippling in puddles. A calendar shape in the corner flips backwards three times, with page tiles fluttering, to show three years ago. Fog layers slide left to right, rain streaks fall diagonally, and the camera drifts slowly forward.",
+        "text": "Drei Jahre versteckt.",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Two-shot in a cold cyan spotlight: bride silhouette on the left, groom silhouette on the right, facing each other in the dark hall, rain windows with blurred magenta neon behind them. The bride holds the photo out toward him with a whole arm and hand, five fingers visible. A big chat bubble pops in above her in magenta: 'Jonas, was ist das?' The groom's silhouette lowers his head and his shoulders sink. The camera pushes slowly toward his face. Small ripples pulse from the bubble, and fog creeps across the floor between them.",
+        "text": "„Jonas, was ist das?“",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Flashback scene in a rainy train station at night, drawn as silhouettes. In the foreground, a woman silhouette in a coat lies on the wet platform under a flickering cyan neon sign, rain bouncing off the ground. A male silhouette kneels beside her and holds a phone up to his ear, the glowing screen drawing a small light circle. In the background a blue ambulance light pulses in the fog, growing brighter, with magenta reflections on puddles. The camera makes a slow push-in from above at an angle. Steam and rain particles drift, and the platform lights flicker.",
+        "text": "Er rief den Krankenwagen.",
+        "weight": 4,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "The male silhouette stands up from the platform as paramedic silhouettes rush in, and he steps back into the fog, getting smaller and fading, while the woman silhouette is lifted onto a stretcher in a bright magenta spotlight. His shape turns and walks away along a long wet corridor of neon signs, his reflection stretching in the puddles. A small cyan question mark made of light rises and dissolves above his head. The camera tracks backward slowly, with parallax pillars sliding past. Rain falls constantly, with glowing dust in the beams.",
+        "text": "Dann bin ich gegangen.",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Back in the hall, the grey-suited brother silhouette steps into a cold cyan spotlight and laughs, shoulders shaking, his outline glitching slightly. A drawn old camera object floats beside him, complete with lens, body and a small flash that fires a magenta flash across the frame. Photo rectangles pop out of the camera and scatter into the fog. Behind him, the bride and groom silhouettes stand small and still. The camera pushes in slowly on the brother. Rain streaks the windows, and bloom pulses around the neon tubes.",
+        "text": "„Ich wollte Geld dafür.“",
+        "weight": 4,
+        "sfx": "tension"
+      },
+      {
+        "visual": "A chat-style dialogue over the dark hall. A magenta bubble on the left pops in: 'Und warum jetzt?' Typing dots appear on the right in cyan, then the bubble: 'Weil ich pleite bin.' Behind the bubbles, the brother silhouette shrinks slightly while the groom silhouette grows larger in a magenta rim light, a visual showing power shifting. A small coin shape drawn in cyan outline cracks and falls away in the lower corner. The camera pushes slowly toward the last bubble. Rain runs down the windows, with soft float motion on the bubbles and fog below.",
+        "text": "„Weil ich pleite bin.“",
+        "weight": 3,
+        "sfx": "message"
+      },
+      {
+        "visual": "The groom silhouette takes the photo and slowly turns it over in a big, clear close-up at the centre of the vertical frame, held by a whole hand with five fingers, thumb and wrist attached to his arm. On the back appears a glowing magenta line of scribble strokes, like handwriting without readable letters, plus a small date stamp shape. As the line draws itself stroke by stroke, a bloom flash pulses and a slow dramatic zoom-in fills the frame with it. A cyan heartbeat line ripples through the glow. Rain particles drift past, and the neon outlines flicker softly.",
+        "text": "Rückseite: „Ich finde dich.“",
+        "weight": 5,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "A fast montage in neon silhouettes: the groom silhouette walks through night streets in the rain, pausing under cyan signs, looking at faces on a crowded crossing, each passing person a dark outline. A calendar strip of twelve small tiles flips quickly across the lower third, month by month, glowing magenta. The photo hovers in the corner like a compass. Camera glides sideways in parallax with foreground rain streaks, mid-ground walkers and background skyline. The street reflections shimmer. At the end, he stops in front of a lit window with a woman silhouette inside, soft bloom washing over him.",
+        "text": "Ein Jahr lang gesucht.",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "In the hall, the brother silhouette turns and walks toward the glowing exit door and disappears into the fog, leaving the chair at table twelve empty under a dimming spotlight that fades. In the foreground, the bride silhouette wipes her cheek with a whole hand, five fingers, and small glowing tear drops fall and ripple in a reflection. The groom steps beside her and takes her hand, drawn completely with fingers interlocked. Their hands stop trembling, shown by the small ripples calming. Camera slow pull-back, rain softening on the windows, warm magenta light returning.",
+        "text": "Er nickte nur.",
+        "weight": 4,
+        "sfx": ""
+      },
+      {
+        "visual": "The bride and groom silhouettes dance slowly in the middle of the hall under a single warm magenta spotlight, her veil swaying, the round tables dim and blurred around them. Outside the tall windows, the neon city glows in cyan and magenta through falling rain, with reflections in wet puddles. Soft light dots float like slow snow in the beam. The camera circles gently around the couple, then rises up and out through the window to the skyline. Fog drifts at the bottom. At the end the frame holds still, bloom pulsing quietly like a heartbeat.",
+        "text": "Hättest du ihm verziehen?",
+        "weight": 5,
+        "sfx": "reveal"
+      }
+    ],
+    "voiceover": "Auf dem Foto war ich. Und mein Mann hatte es drei Jahre lang versteckt. Warum, erfährst du gleich. Ich stand im Regen, in Hamburg, ohne es zu wissen. Jonas, was ist das? Er schloss die Augen. Dann sagte er leise: Ich hab dich damals gefunden. Am Bahnhof lagst du bewusstlos am Boden. Ich rief den Krankenwagen und blieb, bis sie kamen. Dann bin ich gegangen. Sein Bruder lachte kalt. Und ich habe alles fotografiert, als Beweis. Ich wollte Geld dafür. Jonas warf mich raus, aus seinem Leben. Deshalb gab es mich nie. Ich fragte: Und warum jetzt? Weil ich pleite bin, sagte er. Jonas nahm mir das Foto und drehte es um. Auf der Rückseite stand in seiner Handschrift: Ich finde dich. Datiert auf den Tag in Hamburg. Er hatte mich ein ganzes Jahr gesucht. Nicht, um mir etwas zu verschweigen. Sondern aus Angst, ich halte ihn für unheimlich. Der Bruder ging, ohne Geld, ohne Applaus. Mir liefen die Tränen. Ich sagte: Du hast mir geholfen, und mir nie etwas davon erzählt? Er nickte nur. Ich nahm seine Hand, die nicht mehr zitterte. Wir tanzten zu unserem Lied, während draußen der Regen fiel. Manche Geheimnisse sind keine Lügen. Sie sind Liebe, die sich nicht traut. Hättest du ihm verziehen?",
     "created": "2026-12-24T02:16:46+00:00",
-    "updated": "2026-12-24T02:16:46+00:00",
+    "updated": "2026-12-24T04:05:24+00:00",
     "series": true,
     "prev": {
       "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
@@ -2889,7 +2956,12 @@
           "text": "Teil 2 auf meinem Profil"
         }
       ]
-    }
+    },
+    "prewrite": true,
+    "outro": "Wer meinen Schreibtisch plötzlich besetzte, erfährst du im nächsten Video. Folg mir!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_5ef2b4eb74",
@@ -3345,5 +3417,118 @@
       "at": "2026-12-24T04:05:20+00:00",
       "auto": true
     }
+  },
+  {
+    "id": "q_ff7ef337a4",
+    "project": "p_reichkopf01",
+    "title": "Warum Sparen am Monatsende scheitert",
+    "status": "approved",
+    "invented": true,
+    "hook": "Sparen, was übrig bleibt? Das funktioniert nicht. Hier ist der Grund.",
+    "scenes": [
+      {
+        "visual": "Pure black full frame. Center: a huge white outlined sentence-free symbol, a thin-line open wallet icon, about 40 percent of frame width, drawn stroke by stroke in the first second. Inside it a single thin-line coin hovers and slowly spins. Below, a white stick figure (round head, torso, two arms, two legs, drawn complete) stands small and looks up at the wallet, one hand rubbing its chin. Slow push-in on the wallet. Tiny white dust particles drift upward. At the end of the scene the wallet icon pulses once and a thin white question mark draws itself next to the figure's head. Strictly black and white, no grey gradients.",
+        "text": "Was übrig bleibt?",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Hard wipe from left. Black background. A white thin-line door with a keyhole fills the centre, a thick white horizontal bar slowly slides across it like a lock. In the lower third a white stick figure with complete body and both hands holds a small key outline towards the keyhole but stops short. Above the door a white line arrow curves from the top down towards a second, smaller closed door in the distance, hinting at an answer later. Slow zoom-in on the keyhole, a soft white pulse ring expands from it every two seconds. Fine white particles float. Only white on pure black.",
+        "text": "Die Auflösung kommt gleich",
+        "weight": 1,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Wipe up. Huge white number 2400 in the centre of the vertical frame, set in thin heavy sans-serif look, with a small white line icon of a coin stack beneath it. A thin white horizontal bar under the number is full width. Over about five seconds the number counts down quickly to 0 while the bar shrinks from right to left in steps. Small white outline coins fly out of the stack at the sides, left and right, and disappear off screen. Camera slowly pushes in on the number. When it reaches 0 the number blinks once. Small white label line at the bottom marks it as example. Black and white only.",
+        "text": "Beispielrechnung: 2.400 € netto",
+        "weight": 3,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Hard cut. Black background. A thin white line drawing of a funnel-free simple diagram: a large white rectangle outline labelled by length only, the container for income, with a thinner inner rectangle that grows outwards until it touches the outer edges. A white stick figure, full body, stands to the right and pushes the inner rectangle outwards with both hands, like inflating it. Small line icons float into the rectangle: a coffee cup, a bag, a phone, each popping in every second. At the end the rectangle is completely filled white-outlined and a big white zero appears. Camera slow pan upward. Pure black and white.",
+        "text": "Ausgaben füllen jeden Platz",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Wipe from right. Black background, centre-top a white line drawing of a paycheck sheet with a coin icon. From it a white thin pipe runs downward and splits in two: a short left pipe leading to a small box with a lock icon, and a long right pipe leading to a big open box. Animated white dots flow: first, ten percent of the dots go left into the lock box, then the rest go right. The small box fills with a white bar rising in about two seconds. A white stick figure stands beside the pipes pointing to the left box with an outstretched arm and a full hand. Big white 10 percent counter on top. Slow push-in, pulsing glow lines on pipes in white only.",
+        "text": "Zuerst dich, dann der Rest",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Hard wipe. Pure black. Large white numbers stacked in the centre: 240 multiplied by 12, drawn in a calculator-like thin font. A row of twelve thin white vertical bars at the bottom, each bar appears one after another every half second like months of a calendar, each the same height, and together they build up a staircase of stacked blocks. As each bar lands, the counter above jumps up in steps: 240, 480, and so on until the huge white number 2880 fills the screen. A small white line icon of a calendar flips pages in the corner. Camera slowly pushes in on the final number. Caption marks it as an example calculation, without interest. White on black only.",
+        "text": "Beispielrechnung: 240 € × 12 = 2.880 €",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Wipe up. Black background. A white thin-line calendar page showing a single highlighted square, the day after payday, in the centre. From it a white arrow curves into a line-drawn bank icon with a repeating circular arrow symbol over it, indicating a standing order. A white stick figure, complete body, sits relaxed on the right side with arms crossed and legs stretched, while the arrow loop keeps running by itself with small white coins travelling along the loop path. Slow parallax: the loop in the foreground, soft thin lines in the background. A small white check mark draws at the end of each loop cycle. Pure black and white.",
+        "text": "Dauerauftrag statt Disziplin",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Hard cut. Black. A big white outline battery icon in the centre, vertical frame, filled with white bars. A white stick figure, complete body, stands at the left side wiping its forehead. Over about six seconds the battery drains bar by bar from morning to evening; a thin white sun icon on top left becomes a crescent moon at the right. Small white line icons of decisions, question marks, float out of the figure's head and into the battery, each one draining a bar. At the end the battery is nearly empty and flashes. A second, tiny battery next to a loop icon stays full. Pure black and white, no colour.",
+        "text": "Entscheidungen kosten Willenskraft",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Strong wipe from both sides meeting in the middle. Black background. The huge white word-free shape of a lightning crack line splits the screen vertically for a moment, then closes. In the centre a gigantic white number 10 appears with a small euro sign, with the large 2880 from before shrinking away behind it, as if the assumption flips. A white stick figure, whole body, stands in front, one hand raised palm open towards the number, shrugging slightly. Dramatic slow zoom-in on the number 10. White shockwave ring pulses outwards once. Fine white particles scatter. Strictly black and white.",
+        "text": "Der Betrag ist nicht das Wichtigste",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Wipe up. Black background. A white thin-line seedling icon in a small pot at the bottom centre, drawn in white outline only. Beside it, a row of twelve small white bars, growing one at a time like steps; each bar is slightly taller by a tiny amount, all labelled by a small calendar icon. In the left foreground a white stick figure, complete with arms and hands, places a small outlined coin into the pot every second. Above the scene a white line shows a straight rising staircase path, while on the right a second figure stands still at the foot of a giant outlined plan sheet, never moving. Slow camera tilt up along the staircase. White on pure black.",
+        "text": "Kleine Gewohnheit schlägt großen Plan",
+        "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Hard cut. Black background. Large white quotation marks drawn as thin lines open at the top, and a huge white quote fills the centre in bold white type look, appearing word by word every half second. Under the quote a thin white horizontal line draws itself from left to right. At the bottom a small white line icon of a coin stack sits next to a full-body stick figure who points a hand upward at the quote. At the very end a small white note line fades in: kein Anlagerat, nur ein Prinzip. Slow push-in on the quote, soft white pulse on the underline. Strictly black and white.",
+        "text": "Zahl dich zuerst.",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Wipe from left. Black background. A thin white outline of a transfer screen of a phone, with bezel, side buttons and a camera notch drawn completely, fills the middle of the frame. On the screen a simplified white line UI: a field marked with a blinking cursor, a white amount field, and a large outlined button. A white stick figure's whole hand, five fingers, thumb and wrist connected to an arm entering from the lower right, taps the field; the amount fills with white digits one by one. The button pulses. Slow push-in on the screen, tiny white particles around. At the end a big white question mark draws behind the phone. Black and white only.",
+        "text": "Welchen Betrag überweist du dir?",
+        "weight": 3,
+        "sfx": "typing"
+      }
+    ],
+    "voiceover": "Sparen, was am Monatsende übrig bleibt? Das funktioniert nicht. Und ich zeige dir, warum. Bleib dran, denn am Ende kommt der Trick, der die Reihenfolge komplett umdreht. Erstens: Es bleibt nie etwas übrig. Ausgaben dehnen sich aus, bis sie das Einkommen komplett füllen. Beispielrechnung: Du verdienst zweitausendvierhundert Euro netto. Am Monatsende stehen da null Euro Rest. Nicht, weil du verschwendest, sondern weil jeder Euro, der da ist, ausgegeben wird. Zweitens: Dreh die Reihenfolge um. Am Zahltag gehen zuerst zehn Prozent weg, also zweihundertvierzig Euro, auf ein eigenes Konto. Erst danach lebst du vom Rest. Beispielrechnung: Zweihundertvierzig Euro mal zwölf Monate sind zweitausendachthundertachtzig Euro in einem Jahr. Ohne Zinsen, ohne Tricks. Drittens: Nimm dich selbst aus der Entscheidung. Ein Dauerauftrag am Tag nach dem Gehalt. Jede Entscheidung kostet Willenskraft, und Willenskraft ist abends schnell leer. Was automatisch läuft, musst du nicht jeden Monat neu gewinnen. Aber jetzt kommt das Überraschende. Der Betrag ist gar nicht das Wichtigste. Selbst zehn Euro im Monat bauen etwas auf, das dir sonst fehlt: die Gewohnheit. Wer klein anfängt und nie aufhört, schlägt den, der groß plant und nie startet. Das ist keine Anlageberatung, nur ein Prinzip. Merk dir: Wer sich zuletzt bezahlt, bekommt nie etwas ab. Zahl dich zuerst. Welchen Betrag überweist du dir als Erstes?",
+    "created": "2026-12-24T03:59:20+00:00",
+    "updated": "2026-12-24T04:02:01+00:00",
+    "outro": "Folg mir – morgen zeige ich, warum Schulden nicht gleich Schulden sind.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_8009293c5e",
+    "project": "p_reichkopf01",
+    "title": "Gute Schulden, schlechte Schulden: der Unterschied, den fast niemand erklärt",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T04:02:01+00:00",
+    "updated": "2026-12-24T04:02:01+00:00"
+  },
+  {
+    "id": "q_862c178aa6",
+    "project": "p_plottwist01",
+    "title": "Der Schreibtisch, der plötzlich einem anderen gehörte – Teil 1",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T04:05:24+00:00",
+    "updated": "2026-12-24T04:05:24+00:00"
   }
 ]
