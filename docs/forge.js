@@ -130,7 +130,7 @@ function fPostedView() {
 }
 function fVidCard(q) {
   const p = fProj(q.project);
-  return `<button class="fvid" data-f="play" data-id="${esc(q.id)}">${q.video_url ? `<video src="${esc(q.video_url)}#t=0.5" poster="forge-thumbs/${esc(q.id)}.jpg" muted preload="metadata" playsinline></video>` : `<div class="fvid-ph">${icon("play")}</div>`}
+  return `<button class="fvid" data-f="play" data-id="${esc(q.id)}">${q.video_url ? `<video src="${esc(q.video_url)}#t=0.001" muted preload="auto" playsinline></video>` : `<div class="fvid-ph">${icon("play")}</div>`}
     <span class="fvid-play">${icon("play")}</span><span class="fvid-t"><b>${esc(q.title || "Ohne Titel")}</b><span>${esc(p?.name || "–")}</span></span></button>`;
 }
 /* Fortschritt bis Review: Stufen + Schätzung fürs Schreiben (~2 Min.) */

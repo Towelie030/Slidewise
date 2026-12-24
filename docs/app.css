@@ -1074,3 +1074,6 @@ body[data-plat="yt"] .stat.c-pink .k svg{background:color-mix(in srgb,#ff3b3b 16
 .fring svg{display:block}
 .fref-h .pill{margin-left:auto}
 .fref-h .btn[disabled]{opacity:.4;cursor:default;pointer-events:none;filter:grayscale(1)}
+
+.post .vmv{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:4px;justify-content:center;z-index:2}
+.post .vmv button{background:rgba(12,11,18,.78);color:#fff;border:0;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;backdrop-filter:blur(4px)}

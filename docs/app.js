@@ -211,6 +211,12 @@ function planItems(c) {   // Reihenfolge des Accounts: einzelne Batches + Gruppe
   if (activeGroup(c)) items.splice(Math.max(0, Math.min(+c.gruppe_pos || 0, items.length)), 0, {t: "g", k: c.gruppe});
   return items;
 }
+function vidOrder(c, list) {   // Videos eines Accounts nach der von Hans gesetzten Reihenfolge (video_reihenfolge), Rest dahinter in bisheriger Reihenfolge
+  const o = c.video_reihenfolge || []; if (!o.length) return list;
+  const idx = p => { const i = o.indexOf(p.id); return i < 0 ? 1e6 : i; };
+  const sorted = list.filter(p => p.video).sort((a, b) => idx(a) - idx(b)); let k = 0;
+  return list.map(p => p.video ? sorted[k++] : p);
+}
 function planPosts(c, list, scores, seed) {   // wie insights.plan_order
   if (!(c.direkt || []).length) return orderPosts(c, list, scores, seed);
   const out = [], used = new Set(), conf = c.batches || {};
@@ -231,13 +237,14 @@ function accState(acc) {
   const c = acc === LIB ? c0 : {...c0, batches: {...(ST.cfg[LIB]?.batches || {}), ...(c0.batches || {})}};
   const posted = (ST.posted[acc] || []).filter(p => p.status !== "FAILED");
   const runde = Math.max(1, ...posted.map(p => p.runde || 1)), sd = `${acc}-${runde}`;
-  const ready = planPosts(c, all.filter(p => p.images.length || p.video), null, sd), ordered = planPosts(c, all, null, sd);
+  const ready = vidOrder(c, planPosts(c, all.filter(p => p.images.length || p.video), null, sd)), ordered = vidOrder(c, planPosts(c, all, null, sd));
   const shown = new Set(ordered.map(p => p.id)), posts = [...ordered, ...all.filter(p => !shown.has(p.id))];
   const done = new Set(posted.filter(p => (p.runde || 1) === runde).map(p => p.id));
   let todo = ready.filter(p => !done.has(p.id)), nextRound = false;
   if (!todo.length && ready.length && c.rotation !== false) { todo = ready; nextRound = true; }
   const rr = nextRound ? runde + 1 : runde, win = rr >= 2 && c.gewinner_zuerst !== false;
   if (win || activeGroup(c) || (c.direkt || []).length) todo = planPosts(c, todo, win ? viewScores(acc) : null, `${acc}-${rr}`);
+  todo = vidOrder(c, todo);
   const now = tzNow(), hours = localHours(c);
   const today = posted.filter(p => tzNow(new Date(p.at)).date === now.date).length;
   // wie post.py due(): nur die letzte vergangene Uhrzeit (max. 3 h her), seitdem kein geplanter Post; nichts wird nachgeholt
@@ -286,6 +293,18 @@ const groupsFile = () => ({path: PL[PLAT].groups, b64: textToB64(JSON.stringify(
 const cfgText = () => JSON.stringify(Object.fromEntries(Object.entries(ST.cfg).map(([k, v]) => [D(k), v])), null, 2) + "\n";
 const cfgFile = () => ({path: PL[PLAT].cfg, b64: textToB64(cfgText())});
 function reBM() { if (ST.view === "content") render(); else if (ST.open) renderDrawer(); }
+async function moveVideo(acc, id, d, beforeId) {
+  const s = accState(acc), ids = s.posts.filter(p => p.video).map(p => p.id), i = ids.indexOf(id); if (i < 0) return;
+  ids.splice(i, 1);
+  if (beforeId) ids.splice(Math.max(0, ids.indexOf(beforeId)), 0, id);
+  else ids.splice(d === "first" ? 0 : Math.max(0, Math.min(ids.length, i + +d)), 0, id);
+  ST.cfg[acc].video_reihenfolge = ids;
+  await saveCfg(`Steuerzentrale: Video-Reihenfolge ${acc}`); toast("Reihenfolge gespeichert."); render(); if (ST.open === acc) renderDrawer();
+}
+let VDRAG = null;   // Videos per Ziehen umsortieren
+document.addEventListener("dragstart", e => { const t = e.target.closest?.("[data-vdrag]"); VDRAG = t ? t.dataset.vdrag : null; }, true);
+document.addEventListener("dragover", e => { if (VDRAG && e.target.closest?.("[data-vdrag]")) e.preventDefault(); });
+document.addEventListener("drop", e => { const t = VDRAG && e.target.closest?.("[data-vdrag]"); if (!t || t.dataset.vdrag === VDRAG) { VDRAG = null; return; } e.preventDefault(); const id = VDRAG; VDRAG = null; moveVideo(ST.open, id, 0, t.dataset.vdrag).catch(err => toast(err.message, true)); });
 async function saveCfg(msg) {
   await commit([cfgFile()], msg);
 }
@@ -804,7 +823,7 @@ function postTile(p, i, s) {
   const paused = (s.c.batches || {})[themeOf(p.id)]?.pausiert || hiddenThemes().has(themeOf(p.id)) || (activeGroup(s.c) && !(activeGroup(s.c).batches || []).includes(themeOf(p.id)));
   const st = paused ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#cfcbe0">Pausiert</span>` : p.pending ? `<span class="pill warn">Wird vorbereitet</span>` : isNext ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#b9adff;backdrop-filter:blur(4px)">Als Nächstes</span>` : sent ? `<span class="pill" style="background:rgba(12,11,18,.78);color:#5fe3ad;backdrop-filter:blur(4px)">${icon("check").replace("<svg", '<svg style="width:12px;height:12px"')} Gesendet</span>` : "";
   const img = p.images[0] ? `background-image:url('${rawUrl(p.images[0], ST.shas[p.images[0]])}')` : "";
-  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}"><div class="img" style="${img || (p.video && vidThumb(p) ? `background-image:url('${vidThumb(p)}')` : "")}">${p.video ? `<video src="${esc(vidUrl(p))}#t=0.5" poster="${esc(vidThumb(p))}" muted playsinline preload="metadata"></video><div class="vbadge">${icon("play")}Video</div>` : ""}${st ? `<div class="st">${st}</div>` : ""}
+  return `<div class="post ${paused ? "paused" : ""}" data-a="edit" data-id="${esc(p.id)}" ${p.video && !sent ? `draggable="true" data-vdrag="${esc(p.id)}"` : ""}><div class="img" style="${img || (p.video && vidThumb(p) ? `background-image:url('${vidThumb(p)}')` : "")}">${p.video ? `<video src="${esc(vidUrl(p))}#t=0.5" poster="${esc(vidThumb(p))}" muted playsinline preload="metadata"></video><div class="vbadge">${icon("play")}Video</div>` : ""}${st ? `<div class="st">${st}</div>` : ""}${p.video && !sent ? `<div class="vmv"><button data-a="vmove" data-id="${esc(p.id)}" data-d="first" title="An den Anfang">⇤</button><button data-a="vmove" data-id="${esc(p.id)}" data-d="-1" title="Früher posten">◀</button><button data-a="vmove" data-id="${esc(p.id)}" data-d="1" title="Später posten">▶</button></div>` : ""}
     ${p.images.length > 1 ? `<div class="n">${icon("layers")}${p.images.length}</div>` : ""}<div class="num">${i + 1}</div>
     ${p.lib ? `<span class="libtag" title="Aus der Bibliothek über die Gruppe">Gruppe</span>` : `<button class="tdel" data-a="tdel" data-id="${esc(p.id)}" title="Löschen (zweimal klicken)">${icon("trash")}</button>`}</div>
     ${p.video ? "" : `<div class="cap ${ST.paths.has(p.txt) ? "" : "none"}" data-cap="${esc(p.txt)}">${ST.paths.has(p.txt) ? "…" : "Caption wird automatisch erstellt"}</div>`}</div>`;
@@ -1145,6 +1164,9 @@ document.addEventListener("click", async e => {
   if (a === "bmark") { const B = DR.batch, k = +el.dataset.k; if (k) B.marks[B.sel] = k; else delete B.marks[B.sel]; B.sel = null; B.frozen = false; $("#queue").innerHTML = queueView(); return; }
   if (a === "qclear") { DR.queue = []; DR.batch = null; DR.touched = false; $("#queue").classList.remove("on"); $("#queue").innerHTML = ""; return; }
   if (a === "upload") return busy(el, () => doUpload(el));
+  if (a === "vmove") return busy(el, async () => {   // Reihenfolge der Videos: ganz nach vorn, eins früher, eins später
+    await moveVideo(ST.open, el.dataset.id, el.dataset.d);
+  });
   if (a === "edit") return openEdit(el.dataset.id);
   if (a === "mclose") return closeModal();
   if (a === "rapid") return rapidModal(acc);

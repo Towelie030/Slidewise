@@ -184,6 +184,9 @@ def post_one_video(account, cfg):
     sent = {p["id"] for p in posted if is_ok(p)}   # auch ältere Einträge ohne Video-Markierung
     todo = sorted((s for s in load_sets(account, cfg) if s.get("video") and s["id"] not in sent),
                   key=lambda s: (s["video"].get("at", ""), s["id"]))
+    wish = cfg.get("video_reihenfolge") or []   # von Hans in der Steuerzentrale festgelegte Reihenfolge, Rest nach Übergabezeit
+    if wish:
+        todo.sort(key=lambda s: wish.index(s["id"]) if s["id"] in wish else len(wish))
     if ONLY_THEME:
         todo = [s for s in todo if ONLY_THEME.lower() in s["id"].lower()]
     if not todo:

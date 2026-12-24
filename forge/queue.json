@@ -2876,18 +2876,6 @@
     }
   },
   {
-    "id": "q_5ef2b4eb74",
-    "project": "p_plottwist01",
-    "title": "Die geheime Tür der Nachbarin – Teil 1",
-    "status": "idea",
-    "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
-    "created": "2026-12-24T02:18:28+00:00",
-    "updated": "2026-12-24T02:18:28+00:00"
-  },
-  {
     "id": "q_a267fdef3e",
     "project": "p_plottwist01",
     "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 2",
@@ -3544,7 +3532,8 @@
     "scenes": [],
     "voiceover": "",
     "created": "2026-12-24T04:05:24+00:00",
-    "updated": "2026-12-24T04:05:24+00:00"
+    "updated": "2026-12-24T04:05:24+00:00",
+    "hold": true
   },
   {
     "id": "q_a9cb29da82",
@@ -3556,6 +3545,7 @@
     "scenes": [],
     "voiceover": "",
     "created": "2026-12-24T05:44:15+00:00",
-    "updated": "2026-12-24T05:44:15+00:00"
+    "updated": "2026-12-24T05:44:15+00:00",
+    "hold": true
   }
 ]
