@@ -296,15 +296,22 @@
   "q_a75dc01829": [
     {
       "role": "ai",
-      "text": "Teil 2 löst die Frage auf: Lena hatte Mara einst heimlich geholfen, und Mara gab es ihr zwölffach zurück.",
-      "at": "2026-12-24T02:15:54+00:00"
+      "text": "Teil 2 löst auf: Lena hatte damals heimlich Maras Miete gezahlt, und der Zettel im Karton stammte ursprünglich von Lena selbst.",
+      "at": "2026-12-24T02:18:28+00:00"
     }
   ],
   "q_90986e91b0": [
     {
       "role": "ai",
-      "text": "Teil 1 der Hochzeitsgast-Story mit Schock-Hook, Twist beim Bruder und Foto-Cliffhanger geschrieben; Teil 2 ist als nächstes Thema gesetzt.",
-      "at": "2026-12-24T02:16:46+00:00"
+      "text": "Teil 1 der Hochzeitsgast-Story mit offenem Cliffhanger geschrieben; Teil 2 wird als nächstes Thema vorgemerkt.",
+      "at": "2026-12-24T02:19:26+00:00"
+    }
+  ],
+  "q_021436e4c2": [
+    {
+      "role": "ai",
+      "text": "Neue Story mit Oma-Sprachnachricht und Papa als Verdächtigem, Teil 1 endet offen vor der Kellertür.",
+      "at": "2026-12-24T02:20:14+00:00"
     }
   ]
 }

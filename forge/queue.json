@@ -2618,85 +2618,79 @@
         }
       ]
     },
-    "hook": "Sie zahlte nicht aus Mitleid. Der wahre Grund brach mir das Herz.",
+    "hook": "Ich kannte die Handschrift auf dem Zettel. Es war meine eigene.",
     "scenes": [
       {
-        "visual": "Der Flur aus Teil 1, Nachtstadt im Regen sichtbar durch das Milchglas der Wohnungstür. Die Tür steht offen, Magenta-Neonlicht fällt als scharfer Streifen herein. In der Türöffnung die Silhouette von Mara, ganzer Körper mit Armen, Händen, Schultern, nass vom Regen, in einer Hand ein Koffer. Im Vordergrund Lena als Silhouette von hinten, den Umschlag in beiden Händen. Die Kamera macht einen schnellen Zoom-in auf Maras Gesicht, am Ende ein kurzer Magenta-Flash mit Glitch (Farbkanäle versetzt, 0,2 Sekunden). Regentropfen perlen von ihrer Jacke, Nebel kriecht über den Boden, Cyan-Neon flackert einmal, weiches Bloom überall.",
+        "visual": "Der Flur der Altbauwohnung als Silhouetten-Szene bei Regen. Im Vordergrund Lena als Ganzkörper-Silhouette mit Armen und Händen, die den Umschlag festhält, von hinten gesehen. Am Ende des Flurs steht die Wohnungstür offen, in der Öffnung Mara als zweite Silhouette im scharfen Magenta-Lichtstreifen, den Schlüsselbund in der Hand. Die Kamera startet weit und macht einen schnellen Zoom-in auf Mara, am Ende ein kurzer Magenta-Flash mit leichtem Glitch (Farbkanäle zwei Zehntelsekunden versetzt). Regen läuft am Flurfenster, Cyan-Neon spiegelt sich auf dem nassen Holzboden, Nebel kriecht am Boden entlang, Bloom pulsiert im Herzschlagtakt.",
         "text": "Mara steht in der Tür",
         "weight": 3,
         "sfx": "impact"
       },
       {
-        "visual": "Totale des Flurs in Silhouetten-Optik. Mara und Lena stehen sich gegenüber, ein Meter Abstand, beide mit Armen und Händen als vollständige Figuren. Mara wird blass: ihre Silhouette verliert Farbe, vom Magenta-Rand zu kaltem Cyan-Umriss. Zwischen ihnen schwebt der Umschlag im Lichtkegel, Staubpartikel glitzern. Die Kamera pendelt langsam zwischen den beiden hin und her wie ein Blick. Draußen hinter der Scheibe Regen und Neonschilder, Bloom pulsiert im Herzschlag-Takt. Ein Cyan-Lichtreflex wandert über den nassen Holzboden.",
-        "text": "Zwölf Monate, Mara? Warum?",
+        "visual": "Halbnahe Zweier-Szene im Flur: Mara als Silhouette im Lichtkegel, ihr Gesicht ist ein dunkler Umriss, die Schultern sinken, der Schlüsselbund hängt aus ihrer Hand. Ein blasser Cyan-Schimmer läuft über ihren Körper, als würde sie die Farbe verlieren. Lena steht gegenüber, der Umschlag zittert leicht in ihren Händen. Zwischen beiden schwebt ein großes Neon-Fragezeichen in Magenta, das langsam pulsiert und kleine Funken in den Regen verliert. Hintergrund: Fensterscheibe mit Regentropfen, verschwommene Stadtlichter, zwei Nebelschichten in Parallax. Kamera schiebt sich langsam zwischen die beiden.",
+        "text": "Warum, Mara?",
         "weight": 3,
         "sfx": "heartbeat"
       },
       {
-        "visual": "Küche der WG als Silhouetten-Szene. Ein kleiner Tisch mit zwei Stühlen, darüber eine Lampe mit Magenta-Schein. Mara sitzt, der Koffer steht am Boden neben ihr, ihre Hände liegen gefaltet auf dem Tisch, Arme und Schultern deutlich zu erkennen. Gegenüber setzt sich Lena. Zwischen ihnen liegt der geöffnete Umschlag. Im Fenster dahinter eine Regenstadt mit Hochhaus-Silhouetten, zwei Nebelschichten ziehen vorbei. Die Kamera schiebt sich langsam heran, Parallax zwischen Tisch und Fenster. Kleine Regenringe auf der Scheibe, Glow an der Lampe.",
-        "text": "„Ich wollte, dass du es nie erfährst.“",
-        "weight": 3,
-        "sfx": ""
+        "visual": "Mara sitzt als Ganzkörper-Silhouette mit angezogenen Knien auf dem Flurboden, Lena steht daneben. Hinter ihnen blendet eine Erinnerung ein: ein Chatfenster im Neonstil, das auf einem Smartphone mit Rahmen und Tasten gut lesbar ist. Eine cyanfarbene Blase links: Ich habe meinen Job verloren. Darunter, magenta rechts, nach Tippen-Punkten: Mach dir keine Sorgen, der Vermieter wartet. Die Blasen poppen nacheinander mit Glow auf. Rundherum Regen, Nebel und Bokeh. Die Kamera zieht langsam zurück, bis das Handy zur Erinnerungsblase im Raum schrumpft.",
+        "text": "Vor zwei Jahren",
+        "weight": 4,
+        "sfx": "message"
       },
       {
-        "visual": "Großaufnahme einer alten Quittung auf dem Küchentisch, von oben, Neonglanz von der Lampe. Das Papier zeigt vereinfachte Textzeilen als helle Balken und einen Stempel in Cyan. Eine Hand an einem Arm von Mara, fünf Finger, Daumen, Handgelenk, schiebt das Blatt zu Lena hinüber, deren Hand von der anderen Seite ins Bild kommt. Eine Zeile am unteren Rand glimmt magenta, verschwommen. Die Kamera dreht sich leicht, Staub schwebt im Licht, Regenschatten gleiten über das Papier. Nebel zieht am Rand durchs Bild.",
-        "text": "Eine alte Quittung",
-        "weight": 2,
-        "sfx": "click"
-      },
-      {
-        "visual": "Rückblende-Metapher in Silhouette. Ein Kalender mit drei Blättern fliegt von links nach rechts, jedes Blatt zeigt eine große Neonziffer: eins, zwei, drei. Darunter eine kleine Silhouette von Mara, ganzer Körper, sitzt zusammengesunken an einem Schreibtisch, ein leerer Geldbeutel liegt aufgeklappt vor ihr. Über ihr zerfällt ein Auftragsordner in Neonfunken. Hintergrund Regenstadt in dunklem Blau, Cyan-Schilder verschwommen. Die Kamera sinkt langsam nach unten, ein trauriger Blauton legt sich über das Magenta, Bloom wird gedämpft.",
-        "text": "Damals war ihr Auftrag weg",
-        "weight": 3,
-        "sfx": "whoosh"
-      },
-      {
-        "visual": "Eine Wand aus Neon-Geldscheinsymbolen und Kalenderblättern. Drei Münzen-Icons in Magenta schweben nacheinander von oben in einen leuchtenden Briefschlitz der Hausverwaltung, jedes Mal ein kleiner Bloom-Ring und ein Haken in Cyan. Daneben Maras Silhouette, ganzer Körper, steht erleichtert mit gesenktem Kopf vor einem Haus. Regentropfen fallen im Lichtkegel, eine Straßenlaterne flackert ruhig. Die Kamera fährt langsam seitlich an Haus, Silhouette und Briefschlitz entlang, Parallax mit Nebelschichten im Hintergrund.",
-        "text": "Drei Monate kam das Geld trotzdem",
-        "weight": 3,
-        "sfx": "coin"
-      },
-      {
-        "visual": "Wieder die Küche, Nahaufnahme der Quittung. Die Kamera zoomt schnell auf die letzte Zeile, in der ein Name als Neonschrift aufleuchtet, nur als abstrakte helle Linie ohne lesbare Schrift. Magenta-Flash und Glitch, Farbkanäle versetzt, horizontale Störstreifen. Im Hintergrund hebt Lena die Hand an die Brust, ihre Silhouette erstarrt, das Herz-Symbol in Magenta auf Brusthöhe setzt für einen Moment aus und leuchtet dann hell auf. Regen verstummt visuell, die Tropfen hängen kurz still in der Luft.",
-        "text": "Da stand mein Name",
-        "weight": 3,
-        "sfx": "impact"
-      },
-      {
-        "visual": "Rückblende in kühlem Cyan: Lena als Silhouette, ganzer Körper, steht nachts an einem Bankautomaten-Terminal mit leuchtendem Display. Ihre Hand mit fünf Fingern tippt, ein Neon-Haken erscheint, ein Lichtstrahl fährt von ihr zu einem Haus-Icon. Daneben ein Finger-an-den-Lippen-Symbol als Neonpiktogramm, aus einer ganzen Hand bestehend. Hintergrund Regenstadt, Nebel, Pfützen mit Reflexionen. Die Kamera zieht langsam zurück, das Bild verblasst am Rand zu Nachtblau, ein Bloom-Puls zeigt die Erinnerung.",
-        "text": "Ich hatte heimlich für sie gezahlt",
-        "weight": 3,
-        "sfx": "reveal"
-      },
-      {
-        "visual": "Zurück am Küchentisch: Mara lächelt, Tränen als kleine Magenta-Lichtpunkte laufen über ihre Silhouette im Gesicht-Bereich, Arme und Hände offen auf dem Tisch. Lena gegenüber, die Hand vor dem Mund. Die Lampe über ihnen pulsiert warm. Hinter der Scheibe Regen, Neon-Spiegelungen zittern in Pfützen. Die Kamera schiebt sich langsam zwischen beide, Fokus wechselt von Mara zu Lena. Ein zarter Cyan-Lichtschein wandert über den Tisch, Nebel zieht ruhig durch.",
-        "text": "Für mich war es alles",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Diagramm-Metapher auf Nachtblau: links ein kleiner Stapel mit drei leuchtenden Münzen in Cyan, rechts ein riesiger Stapel mit zwölf Münzen in Magenta. Ein Pfeil in Neon gleitet von rechts nach links und zurück zu Lena, jede Münze fliegt einzeln, Bloom-Ring bei jeder Landung. Im Hintergrund Maras und Lenas Silhouetten, ganze Körper, nebeneinander. Die Kamera zoomt langsam auf den großen Stapel, ein Zähler springt von eins bis zwölf. Regentropfen und Neonspiegelungen am unteren Bildrand.",
-        "text": "Drei Monate – zwölf zurück",
-        "weight": 3,
-        "sfx": "coin"
-      },
-      {
-        "visual": "Nahaufnahme des gelben Zettels aus Teil 1 auf dem Küchentisch, von oben. Zwei Hände, eine von Mara, eine von Lena, jeweils mit fünf Fingern, Handgelenk und Arm, berühren gleichzeitig den Zettel. Handschriftähnliche Linien als helle Striche, eine Zeile leuchtet magenta. Dann löst sich der Zettel in Neonfunken auf, die nach oben schweben. Regenschatten gleiten über den Tisch, Bloom pulsiert sanft. Die Kamera hebt sich langsam nach oben und folgt den Funken.",
-        "text": "„Sag ihr niemals, warum.“",
-        "weight": 3,
+        "visual": "Kontoauszug-Metapher: eine große Neon-Tabelle mit sechs Zeilen, die in Mara-Silhouette-Augenhöhe schwebt. Jede Zeile zeigt eine ausgehende Überweisung mit Lenas Namen, die Zeilen leuchten nacheinander magenta auf, ein Zähler läuft hoch bis zwölf. Davor die Silhouette von Mara im Profil, die den Kopf hebt, als würde sie die Zahlen lesen. Hintergrund: Nachtstadt im Regen, Cyan-Reklamen, Spiegelungen auf nasser Straße. Die Kamera fährt langsam an die letzte Zeile heran, ein kurzer Flash, wenn der Zähler zwölf erreicht. Funkenpartikel steigen auf.",
+        "text": "Du hast ein Jahr bezahlt",
+        "weight": 4,
         "sfx": "pop"
       },
       {
-        "visual": "Schlussbild: Mara und Lena umarmen sich als Silhouetten im warmen Lichtkegel der Küchenlampe, ganze Körper mit Armen, die sich umschließen. Durchs Fenster dahinter hört der Regen auf, Tropfen werden seltener, die Wolken reißen, Neonlichter der Stadt spiegeln sich ruhig in Pfützen. Nebelschichten lösen sich auf. Die Kamera zieht langsam zurück und hebt sich, bis die ganze Nachtstadt sichtbar wird, Magenta und Cyan im sanften Bloom. Kleine Lichtpunkte steigen auf wie Funken.",
-        "text": "Würdest du heimlich zahlen?",
+        "visual": "Nahaufnahme von Lenas Silhouette im Flur, ganzer Oberkörper mit Armen, die Hand am Hals. Über ihr formt sich ein Neon-Herz in Magenta, das flackert wie eine defekte Leuchtröhre. Im Hintergrund schwebt Maras Silhouette, sprechend, kleine Cyan-Wellen gehen von ihr aus wie Schall. Regen trommelt am Fenster, Nebel zieht durch den Lichtkegel. Die Kamera zittert minimal und zoomt langsam ein. Staubpartikel glitzern. Am Ende der Szene dunkelt der Hintergrund ab, nur das Herz bleibt leuchten.",
+        "text": "Ich hatte gehofft, sie merkt es nie",
         "weight": 3,
+        "sfx": ""
+      },
+      {
+        "visual": "Geldfluss-Diagramm im Neonstil auf nachtblauem Hintergrund mit Regentropfen. Links eine Lena-Silhouette-Ikone, rechts eine Mara-Ikone, in der Mitte ein Haus-Symbol der Hausverwaltung. Ein magentafarbener Pfeil läuft von Lena zu Mara, ein cyanfarbener Pfeil von Mara sofort zurück zu Lena, dann ein dritter Pfeil von Mara zum Haus. Die Pfeile laufen im Kreis, jede Runde schneller, kleine Münzpunkte wandern darauf. Zwölf Kalenderblätter blättern im Hintergrund durch. Kamera schiebt leicht ein, Bloom um alle Linien, Nebelschichten gleiten dahinter.",
+        "text": "Dein Geld ging sofort zurück",
+        "weight": 4,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Der Schuhkarton auf dem Schreibtisch in Maras Zimmer, Stehlampe mit Magenta-Schein, Regen am Fenster. Eine Hand an einem Arm von Mara, fünf Finger, Daumen, Handgelenk, deutet auf den Umschlag, den Lenas Hände daneben halten. Die Kamera fährt langsam auf den Umschlag zu, er pulsiert sanft in Cyan. Staub schwebt im Lichtstrahl, Nebelschwaden am Boden. Lenas Silhouette zögert, dann schiebt ein Daumen die Lasche auf, ein Lichtblitz strömt aus dem Spalt. Reflexe wandern über den Tisch.",
+        "text": "„Mach ihn auf.“",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Schock-Moment: Großaufnahme eines vergilbten, geknickten Zettels, der aus dem Umschlag gezogen wird, gehalten von Lenas Händen mit fünf Fingern je Hand. Handschriftähnliche Striche als helle Linien, eine Zeile leuchtet in Magenta. Die Kamera macht einen schnellen Zoom-in auf die Schrift, begleitet von Magenta-Flash und Glitch (versetzte Farbkanäle, horizontale Störstreifen). Danach friert das Bild für einen Moment ein, Regen und Neon verwischen dahinter. Im Hintergrund Lenas Silhouette, die erstarrt. Bloom pulsiert langsam.",
+        "text": "Das ist meine Handschrift",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Rückblende als Silhouetten-Szene mit leicht entsättigten Neonfarben: ein Büro der Hausverwaltung, ein Schreibtisch mit Lampe, ein Verwalter als Ganzkörper-Silhouette mit Anzug, der einen Zettel aus Lenas Hand nimmt. Lena gegenüber legt die Hand an die Lippen. Dann schneller Schnitt: Der Verwalter reicht den Zettel an Mara weiter, ihre Finger greifen zu. Regen auf dem Bürofenster, Cyan-Leuchtreklame spiegelt sich im Glas, Nebel zieht am Fenster vorbei. Die Kamera schwenkt mit dem Zettel von Hand zu Hand. Kleine Staubpartikel glitzern.",
+        "text": "Er gab ihn Mara",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Doppelbild: links der Zettel mit der Zeile in Lenas Schrift, rechts der Zettel aus dem Karton in Maras Schrift, beide leuchten magenta. Eine Neon-Linie verbindet die zwei Sätze, ein Spiegelsymbol in Cyan teilt die Mitte. Davor die Silhouetten von Lena und Mara, die sich ansehen. Die Kamera schiebt langsam zwischen die Zettel ein, die Linie pulsiert. Regentropfen laufen über die Szene wie über eine Scheibe, Nebelschichten bewegen sich in Parallax. Ein kurzer Flash, wenn sich die beiden Sätze überlagern.",
+        "text": "Sie hat mich gespiegelt",
+        "weight": 4,
         "sfx": "reveal"
+      },
+      {
+        "visual": "Finale in der Nachtstadt: Lena und Mara als Ganzkörper-Silhouetten umarmen sich im Flur im warmen Magenta-Scheinwerferkegel, Arme umeinander gelegt, Köpfe aneinander. Hinter ihnen das Fenster mit Regen, draußen Hochhaus-Silhouetten und Cyan-Neonschilder, Nebel zieht ruhig. Über ihnen entsteht ein Neon-Herz, das in kleine Funken zerfällt und im Regen nach oben steigt. Die Kamera zieht langsam zurück und hebt sich, bis die ganze Stadt sichtbar wird. Im Boden spiegelt sich das Paar in zittrigen Pfützen. Das Bild beruhigt sich, Bloom pulsiert sanft.",
+        "text": "Hättest du das Geld angenommen?",
+        "weight": 4,
+        "sfx": ""
       }
     ],
-    "voiceover": "Mara steht in der Tür, nass vom Regen, den Koffer in der Hand. Sie sieht den Umschlag in meinen Fingern und wird blass. Zwölf Monate, Mara? Warum? Sie stellt den Koffer ab. Setz dich, sagt sie leise. Ich wollte, dass du es nie erfährst. Ich öffne den Umschlag. Darin liegt eine alte Quittung der Hausverwaltung. Mara atmet tief durch. Als ich damals einzog, war mein Auftrag plötzlich weg. Ich konnte die Miete nicht zahlen und habe mich geschämt. Drei Monate lang kam das Geld trotzdem pünktlich an. Ich dachte, die Hausverwaltung hat Nachsicht. Dann habe ich die Quittung gefunden. Da stand ein Name. Mein Herz setzt aus. Es war meiner. Ich hatte damals heimlich Maras Anteil gezahlt, drei Monate lang, und es niemandem gesagt. Für mich war das nie der Rede wert. Mara lächelt, Tränen laufen ihr übers Gesicht. Für mich war es alles. Du hast mich nicht ausziehen lassen. Also habe ich dir ein ganzes Jahr zurückgegeben, nicht drei Monate. Und der Zettel? Sag ihr niemals, warum. Weil du es nie angenommen hättest. Ich will widersprechen, aber sie hat recht. Ich nehme sie in den Arm, und wir weinen beide. Draußen hört der Regen auf. Würdest du für jemanden heimlich bezahlen?",
+    "voiceover": "Mara steht in der Tür, den Schlüssel noch in der Hand. Sie sieht den Umschlag und wird blass. Ich flüstere nur ein Wort: Warum? Sie setzt sich auf den Flurboden. „Weißt du noch, als ich vor zwei Jahren meinen Job verlor?“ Ich nicke. „Du hast gesagt, der Vermieter wartet schon. Er hat nie gewartet. Du hast ein Jahr lang meinen Anteil bezahlt, heimlich.“ Mir wird heiß. Ich hatte gehofft, sie merkt es nie. „Ein Kontoauszug hat mich verraten“, sagt sie. „Ich wollte dir alles zurückgeben, aber du hättest nie Geld genommen. Also habe ich ein Jahr lang deine Miete übernommen. Und jede Überweisung von dir sofort zurückgeschickt, damit du nichts merkst.“ Ich kann nicht sprechen. Mara zeigt auf den Umschlag. „Mach ihn auf.“ Darin liegt ein alter Zettel, geknickt und vergilbt. Ich erkenne die Handschrift sofort. Es ist meine eigene. Sagen Sie Mara niemals, warum ich das tue. Das habe ich damals dem Hausverwalter aufgeschrieben. Er hat ihn aufgehoben und ihr gegeben. Der Satz in ihrem Karton war nie ihrer. Sie hat ihn nur abgeschrieben, um mich zu spiegeln. Ich weine und lache gleichzeitig. Wir halten uns ewig fest. Und die Miete? Die teilen wir jetzt. Wirklich. Hättest du das Geld angenommen?",
     "created": "2026-12-24T01:08:37+00:00",
-    "updated": "2026-12-24T02:15:54+00:00",
-    "outro": "Nächstes Mal: Die Nachbarin hat eine Tür, die es nicht geben dürfte.",
+    "updated": "2026-12-24T02:18:28+00:00",
+    "outro": "Hinter der Tür der Nachbarin wartet ein Geheimnis. Folg mir für die nächste Story.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true
@@ -2707,85 +2701,85 @@
     "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
     "status": "approved",
     "teaser": true,
-    "hook": "Auf meiner Hochzeit saß ein Gast, den niemand eingeladen hatte.",
+    "hook": "Auf meiner Hochzeit saß ein Mann, den niemand eingeladen hatte.",
     "scenes": [
       {
-        "visual": "Full-screen night city in heavy rain. In the foreground a tall wedding hall window glows warm magenta, its light smeared across a wet street below. In the middle ground, black skyscraper silhouettes with cyan neon tube signs flicker softly. Fog layers drift left to right between buildings. The camera starts wide and pushes slowly toward the hall window. Rain streaks fall diagonally, and puddles reflect the magenta glow in rippling circles. At about 1.5 seconds a sudden magenta glitch flash hits and the frame jumps closer to the window, where a single lonely silhouette of a man sits at a round table, lit by a spotlight. Bloom pulses gently around every neon tube.",
-        "text": "Ein Gast, den keiner kannte",
+        "visual": "Hochformat, Nachtstadt im Regen. Im Vordergrund die Silhouette einer Braut im weiten Kleid, von hinten, im Scheinwerferkegel auf nasser Straße. Dahinter Hochhaussilhouetten in Nachtblau, Neonröhren in Magenta und Cyan, weicher Bloom. Regenfäden fallen schräg, Pfützen spiegeln das Neonlicht. Zwei Nebelschichten ziehen mit Parallaxe unterschiedlich schnell. Erste Sekunde: Schwarz, dann blendet das Licht auf und die Kamera schiebt langsam heran. Gegen Ende der Szene erscheint hinten am Straßenrand klein eine zweite, dunkle Männersilhouette mit Mantel, die regungslos steht. Ein kurzer magentafarbener Glitch-Flash und ein schneller Zoom-in auf die Figur beim letzten Wort. Funkelnde Regentropfen als Partikel.",
+        "text": "Ein Gast. Nicht eingeladen.",
         "weight": 3,
         "sfx": "impact"
       },
       {
-        "visual": "Wide view of a wedding hall seen as a silhouette scene: round tables arranged in tidy rows, each with a small glowing place card drawn as a tiny cyan rectangle. A bride silhouette in a long dress with a veil stands at the front in a soft spotlight, next to a groom silhouette in a suit. Behind them tall windows show rain and blurred magenta neon outside. The camera glides slowly from left to right in parallax, foreground table edges moving faster than the background. Eighty small light dots pop in one after another over the tables and count up, then all pulse together once. Fog hangs low near the floor, and rain runs down the glass.",
-        "text": "80 Gäste. Alles perfekt.",
+        "visual": "Draufsicht auf einen festlich gedeckten, runden Tisch als Neon-Linienzeichnung auf nachtblauem Grund, Magenta- und Cyan-Röhrenlicht mit sanftem Bloom. Rundherum erscheinen nacheinander im Takt kleine Stühle mit Namenskärtchen, die aufpoppen und kurz magenta leuchten. Die Kamera zieht in einem langsamen Schwenk über viele solcher Tische, bis ein ganzer Saal als Raster aus leuchtenden Kreisen entsteht. Oben links zählt ein großes leuchtendes Zahlenfeld schnell hoch bis 120. Regen läuft als Spiegelung über ein großes Fenster am Bildrand, Nebel schwebt über dem Boden. Kleine Lichtpartikel schweben wie Glühwürmchen. Am Ende rastet die Zahl ein und pulsiert einmal.",
+        "text": "120 Gäste. 120 Karten.",
         "weight": 3,
         "sfx": "pop"
       },
       {
-        "visual": "The camera slowly pushes in across the hall toward the round table marked with a big glowing cyan number twelve on a standing sign. Seven chairs have guest silhouettes, but the last chair holds a man in a grey suit, drawn as a sharp silhouette with a faint grey rim light. In front of him the place-card spot is empty, shown as a blank dark rectangle that flickers. A magenta spotlight cone drops on him from above, with rain-like dust particles floating inside the beam. Other tables stay dim and blurred. The neon sign gives a slow pulse, and wet floor reflections shimmer under the table.",
-        "text": "Tisch 12. Kein Namensschild.",
+        "visual": "Eingang eines Festsaals bei Nacht. Vorn die Silhouette der Braut mit Sektglas, von der Seite, im magentafarbenen Neonschein. Im Hintergrund drängt eine Menge dunkler Silhouetten mit Gläsern, Nebelschichten dazwischen, draußen Regen am hohen Fenster mit Cyan-Reflexen. Ganz hinten steht abseits eine einzelne Männersilhouette in grauem Anzug mit altem Mantel überm Arm; eine zarte weiße Aureole hebt ihn ab. Die Kamera schiebt langsam von der Braut über ihre Schulter auf ihn zu, dabei verschwimmt der Vordergrund. Sein Kopf neigt sich langsam in ihre Richtung, ein schmales Lächeln wird als helle Linie sichtbar. Glühende Lichtpunkte flackern.",
+        "text": "Grauer Anzug. Ganz hinten.",
         "weight": 3,
-        "sfx": "tension"
+        "sfx": "whoosh"
       },
       {
-        "visual": "A close, large smartphone fills the centre of the vertical frame, shown completely with a thin bezel, a rounded screen and a side button, held by a whole hand with five fingers, thumb and wrist that belongs to an arm in a lace sleeve, the bride silhouette in the background. On the dark chat screen, a magenta bubble on the right types 'Wer ist der Mann an Tisch 12?' with three typing dots first. After a beat a grey bubble pops in on the left: 'Keine Ahnung, Schatz.' Then a shrug emoji appears. Behind the phone, blurred neon and rain streak across a window. Soft bloom surrounds the screen, and the screen reflection glints on the wet table.",
-        "text": "Mama: „Keine Ahnung.“",
-        "weight": 2,
+        "visual": "Chat-Ansicht auf einem großen, vollständig gezeichneten Smartphone (Rahmen, Notch, Seitentasten) vor unscharfer Neonstadt im Regen. Die Gruppe heißt „Hochzeit“. Eine Hand in Frauenarm-Silhouette hält das Handy. Zuerst erscheinen Tippen-Punkte links, dann poppt eine magentafarbene Blase rechts auf: „Wer ist der Mann hinten?“. Danach links eine cyanfarbene Blase vom Bräutigam: „Keine Ahnung.“ Darunter folgen nacheinander zwei weitere Blasen: Mutter „Bestimmt von seiner Seite“, Schwiegermutter „Bestimmt von deiner“. Jede Blase poppt mit kleinem Überschwingen. Die Kamera schiebt langsam auf das Display. Regenreflexe laufen über das Glas, ein sanfter Glow pulsiert.",
+        "text": "„Bestimmt von deiner Seite.“",
+        "weight": 4,
         "sfx": "message"
       },
       {
-        "visual": "Two-shot of a bride silhouette on the left and a groom silhouette on the right, standing face to face in a single cold cyan spotlight, with a dark hall and neon rain windows behind them. The groom's face is only a silhouette, but his posture shows tension: his shoulders drop. A drawn pale overlay slowly washes over his silhouette, turning from warm magenta to ghostly grey-blue, to show him turning pale. His hand, drawn fully as a hand with five fingers attached to his arm, holds a champagne glass that trembles, with tiny concentric ripples and small drops flying off. The camera slowly pushes in on the glass, then pulls back. Fog drifts across the floor.",
-        "text": "Er wurde blass.",
+        "visual": "Zurück im Saal, Vogelperspektive. Ein langer Zählstrahl in Cyan wandert über das Raster aus runden Tischen und hakt jeden Tisch mit einem kleinen Leuchtpunkt ab. Die Kamera sinkt dabei langsam hinunter. An Tisch sieben stoppt der Strahl, ein Leuchtpunkt fehlt: Dort steht ein Stuhl, der nicht in den Plan gehört, mit einem leeren Kärtchen davor, das magenta flackert. Die Silhouette des Mannes sitzt auf diesem Stuhl, die anderen Gäste sitzen nur als dunkle Umrisse rundherum. Neonröhren an der Decke summen, Nebel kriecht über die Tische. Ein leichter Zoom auf das leere Kärtchen, ein Zähler rechts zeigt 121, rot-magenta pulsierend.",
+        "text": "121 am Tisch.",
         "weight": 4,
-        "sfx": "heartbeat"
+        "sfx": "tension"
       },
       {
-        "visual": "The bride silhouette, in a long dress with a veil, walks alone through the hall toward table twelve. Tables slide past in parallax, dark and blurred, while the grey-suited man in the distance sits glowing under a magenta spotlight. Each step makes a small ripple in the wet floor reflection beneath her. The camera tracks her from behind at hip height, slowly pushing in. At the end of the scene the man turns his head toward her and a thin smile line lights in cyan on his silhouette face. Rain drips on the tall windows, and neon tubes flicker faintly overhead. Drifting fog slides between the table legs.",
-        "text": "Ich ging selbst hin.",
-        "weight": 3,
-        "sfx": "whoosh"
-      },
-      {
-        "visual": "Dialogue as large chat bubbles floating over a close silhouette scene of the bride and the grey-suited man facing each other across the table in a spotlight. A magenta bubble on the left pops in: 'Wer sind Sie?' followed by a cyan bubble on the right with typing dots, then the message: 'Frag deinen Mann, was er vor drei Jahren in Hamburg getan hat.' Bubbles have soft bloom glows and slight float motion. Behind them the rain-streaked window shows a blurred skyline with neon signs. The camera makes a slow push-in toward the cyan bubble, and the last words scale up slightly. A small pulse ring ripples from the bubble.",
-        "text": "„Frag deinen Mann.“",
-        "weight": 4,
-        "sfx": "typing"
-      },
-      {
-        "visual": "The bride silhouette in close-up from the side, her veil moving slightly, with the whole frame shifting colour from warm magenta to icy cyan to show the chill. Behind her, the groom silhouette steps into the frame from the right, soft and blurred, then sharpens as he arrives just behind her shoulder. His arm and hand, fully drawn with five fingers, hover but do not touch her shoulder. Small white breath puffs fade near her face. Rain on the glass behind them slows to a crawl for a moment. A bloom pulse follows a slow, quiet heartbeat rhythm. The camera pushes in slowly and the background fog darkens at the edges.",
-        "text": "„Bitte, nicht hier.“",
+        "visual": "Die Braut als Silhouette geht langsam durch den dunklen Saal auf Tisch sieben zu, Kamera folgt von hinten mit leichtem Wackeln, ihr Kleid schleift durch Nebel. Links und rechts ziehen Gästesilhouetten als unscharfe Streifen vorbei, Neonröhren in Magenta und Cyan spiegeln sich im nassen, glänzenden Boden. Ein Herzschlag-Puls als magentafarbener Ring pocht im Takt um ihre Brust und wird mit jedem Schritt größer. Die Hintergrundgeräusche scheinen zu verstummen: Die Gäste frieren als stehende Umrisse ein, nur sie und der sitzende Mann bleiben scharf. Am Ende schiebt die Kamera in ein Zwei-Personen-Bild, die Köpfe einander zugewandt, ein Scheinwerferkegel von oben.",
+        "text": "Wer sind Sie?",
         "weight": 3,
         "sfx": "heartbeat"
       },
       {
-        "visual": "Sudden fast zoom-in on the grey-suited man's silhouette as he stands up in a bright magenta spotlight, chair sliding back. A magenta glitch flash tears across the frame for a quarter of a second with horizontal slices shifting sideways. Behind him the bride and groom silhouettes appear small and frozen. A cyan neon outline traces beside the man's silhouette and then, a beat later, a second matching outline of the groom appears next to it, showing the resemblance. Both outlines pulse in sync. Rain on the windows freezes in mid-fall for one frame, then continues. Heavy bloom and deep fog fill the lower third.",
-        "text": "Sein Bruder. Den es nie gab.",
-        "weight": 4,
+        "visual": "Nahes Zweierbild, beide als Silhouetten im Scheinwerfer an Tisch sieben, Regentropfen laufen am Fenster dahinter. Der Mann hebt den Kopf, sein Gesicht bleibt ein dunkler Umriss mit hellem Rand. Neben der Braut erscheint eine große Chat-Blase in Magenta, so als wäre sie ein Untertitel: „Hallo, Mäuschen.“ Die Blase poppt auf, zittert kurz, ein Glitch-Flash in Magenta zerlegt das Bild in horizontale Streifen und setzt es wieder zusammen. Die Braut weicht einen Schritt zurück, ihre Hand fährt zum Mund; die Hand ist vollständig mit fünf Fingern, Handgelenk und Arm gezeichnet. Schneller Zoom-in auf die Blase, Funken im Bloom.",
+        "text": "„Hallo, Mäuschen.“",
+        "weight": 3,
         "sfx": "impact"
       },
       {
-        "visual": "Close-up of the man's arm, a complete arm with a sleeve, whole hand, five fingers, thumb and wrist, pulling a cream envelope from the inside pocket of his grey jacket. The envelope is large and clear in the middle of the vertical frame, tilted slightly, with a soft magenta rim light and a handwritten-style line drawn on it as simple scribble strokes (a name shape, no readable text). Light rain falls past it, and glowing dust drifts around the paper. The camera pushes slowly towards the scribble. Behind, the groom silhouette flinches and a faint glitch line crosses his outline. Cyan reflections slide across the wet table below.",
-        "text": "Mein Name. Seine Handschrift.",
+        "visual": "Metapher-Szene: Eine kleine, leuchtende Neon-Zeichnung einer Kinderhand, die zur Hand eines großen Mannes greift, beide als vollständige Arme in Silhouette von der Schulter an, vor Nachtstadt im Regen. Die Zeichnung flackert wie eine alte Leuchtreklame, magenta Linien auf nachtblauem Grund. Das Bild verblasst langsam, bis nur noch ein leerer Straßenrand mit Pfützen übrig ist. Ein Kalender-Neonschild blättert rückwärts, die Zahl 20 leuchtet auf und erlischt. Die Kamera zieht langsam zurück und senkt sich, Nebel schluckt die Szene. Regen fällt dichter, Partikel in Cyan steigen auf. Am Ende bleibt ein einsamer Lichtkegel auf dem nassen Boden.",
+        "text": "Mein Vater. Seit 20 Jahren fort.",
         "weight": 3,
-        "sfx": "whoosh"
+        "sfx": "heartbeat"
       },
       {
-        "visual": "The bride silhouette holds the envelope with both hands, fully drawn with five fingers each, and carefully opens the flap, which swings open with a small puff of magenta light. A photograph slides out and floats up into the centre of the frame, large and clear: a simple drawn photo of a woman silhouette in a wedding veil-free everyday coat standing on a rainy street under a neon sign, with a small date stamp shape in the corner. Camera dramatic zoom-in on the photo until it fills the screen. Then everything freezes, the screen flickers with magenta scanlines and static, and the image stutters twice, cutting to dark.",
-        "text": "Ein Foto. Von mir.",
+        "visual": "Rückkehr an den Tisch: Eine Hand mit Anzugärmel, vollständig mit Handgelenk und Arm gezeichnet, schiebt einen cremefarbenen Umschlag über die Tischplatte. Der Umschlag ist groß im Bild, mit einer kleinen Schrift-Silhouette in schwungvoller Handschrift als leuchtende Linie, die sich wie von selbst aufbaut. Daneben ein Sektglas, in dem sich Neonlicht bricht. Die Kamera fährt langsam heran, im Hintergrund unscharfe Gäste, draußen Regen am Fenster. Ein magentafarbener Glow pulsiert um den Umschlag, die Handschrift flackert kurz in Cyan. Die Hand der Braut greift mit fünf zitternden Fingern nach dem Umschlag und hebt ihn an, kleine Staubpartikel schweben im Scheinwerferlicht.",
+        "text": "Papas Handschrift.",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Extremes Nahbild auf den geöffneten Umschlag. Ein Foto gleitet heraus und füllt zwei Drittel des Bildes: ein Neon-Linienbild eines Kindes auf den Schultern eines Mannes, beide als Silhouetten vor Sonnenuntergang in Magenta. Die Kamera zoomt langsam auf das Foto. Dann dreht sich das Foto in einer sanften Flip-Bewegung um, die Rückseite wird sichtbar mit einer handgeschriebenen Zeile in leuchtender Magentaschrift. Die Zeile baut sich Buchstabe für Buchstabe auf. Hinten Nebel und Regenreflexe, Lichtpartikel steigen auf. Am Ende ein kurzer Flash und ein harter Zoom auf die letzten Worte.",
+        "text": "„Trau ihm nicht.“",
         "weight": 4,
         "sfx": "reveal"
       },
       {
-        "visual": "Frozen frame of the bride silhouette holding the photo in the hall, magenta spotlight on her, the hall dark and blurred behind her, rain frozen on the windows. The screen flickers: horizontal glitch bars slide through, RGB-split colour edges in magenta and cyan, and a soft vignette closes in. A small chat bubble pops up bottom right with three typing dots that never resolve. Bloom flares pulse slowly and the fog layers stand still. At the end, a last strong flicker, then a fade to deep night blue with a single glowing magenta neon line pulsing across the lower third, like a heartbeat monitor line flatlining into a soft glow.",
-        "text": "Teil 2 auf meinem Profil",
+        "visual": "Der Bräutigam als Silhouette im Smoking steht neben dem Tisch, der Scheinwerfer erfasst ihn von oben. Sein Umriss erblasst: Das Magenta seines Randlichts schaltet auf ein kaltes, fahles Weiß und Cyan. Seine Hände, jeweils mit fünf Fingern und Handgelenken, sinken langsam herab. Die Braut schaut zu ihm, Kamera wechselt in zwei schnellen Schnitten zwischen beiden. Im Hintergrund flackern die Neonröhren, ein leichtes Zittern geht durch das Bild, Regen trommelt gegen das Fenster. Nebel zieht dichter um seine Beine. Ein dünner Riss aus Magenta zieht sich einmal quer über den Bildschirm und verschwindet.",
+        "text": "Er war kreideweiß.",
         "weight": 3,
-        "sfx": ""
+        "sfx": "tension"
+      },
+      {
+        "visual": "Der Fremde steht auf, große Silhouette im Gegenlicht auf der kleinen Bühne des Saals, ein Mikrofon auf Ständer vor ihm, vollständige Hand mit fünf Fingern umfasst es. Hinter ihm eine Wand aus Neonröhren in Magenta und Cyan, davor sitzen die Gäste als stille Silhouetten mit erhobenen Gläsern. Die Kamera startet weit und schiebt dramatisch auf sein Gesicht zu. Regen draußen wird lauter, die Lichter flackern im Takt. Auf der letzten Silbe friert das Bild ein, ein Bildschirmflackern in Magenta und Cyan legt Streifen und Rauschen über alles, schwarze Balken oben und unten ziehen zu, dann ein harter Schnitt ins Dunkle.",
+        "text": "„Er ist nicht, wer er vorgibt zu sein.“",
+        "weight": 4,
+        "sfx": "impact"
       }
     ],
-    "voiceover": "Auf meiner Hochzeit saß ein Gast, den niemand eingeladen hatte. Und er kannte mein Geheimnis. Warte, bis du hörst, wie. Es war ein Samstag im Herbst. Achtzig Gäste, jeder Platz mit Namen, die Liste dreimal geprüft. Alles perfekt. Bis ich beim Anstoßen zu Tisch zwölf blickte. Dort saß ein Mann im grauen Anzug. Allein. Kein Namensschild. Ich fragte meine Mutter. Sie zuckte mit den Schultern. Ich fragte Jonas, meinen frischen Ehemann. Er wurde blass. Wirklich blass. Dann sagte er: Kenn ich nicht. Aber seine Hand zitterte. Ich bin nicht dumm. Ich ging selbst hin. Der Mann lächelte, als hätte er auf mich gewartet. Wer sind Sie, fragte ich. Er sagte ruhig: Frag deinen Mann, was er vor drei Jahren in Hamburg getan hat. Mir wurde kalt. Jonas stand schon hinter mir. Er flüsterte: Bitte, nicht hier. Dann sagte der Fremde: Ich bin sein Bruder. Der, den es angeblich nie gab. Er zog einen Umschlag aus der Jacke. Darauf stand mein Name, in Jonas' Handschrift. Meine Finger zitterten. Ich öffnete ihn. Darin lag ein Foto. Von mir. Aufgenommen vor drei Jahren, bevor ich Jonas überhaupt kannte. Was hättest du an meiner Stelle getan?",
+    "voiceover": "Auf meiner Hochzeit saß ein Mann, den niemand eingeladen hatte. Und er kannte meinen Spitznamen. Hundertzwanzig Gäste. Jeden Platz hatte ich selbst geplant. Jeder Stuhl, ein Kärtchen. Beim Empfang sah ich ihn zum ersten Mal. Grauer Anzug, alter Mantel überm Arm, ganz hinten. Er lächelte, als würde er auf etwas warten. Ich fragte meinen Mann. Schulterzucken. Meine Mutter sagte: Bestimmt einer von seiner Seite. Seine Mutter sagte: Bestimmt einer von deiner. Also zählte ich nach. Hundertzwanzig Karten, hundertzwanzig Gäste – und er saß an Tisch sieben, auf einem Stuhl, der gar nicht da sein sollte. Ich ging hin, mein Herz hämmerte. Wer sind Sie? Er sah mich an und flüsterte: Hallo, Mäuschen. Mäuschen. So hat mich nur ein Mensch genannt. Mein Vater. Und der ist seit zwanzig Jahren verschwunden. Er schob mir einen Umschlag zu. Mein Name stand drauf, in Papas Handschrift. Darin lag ein Foto: ich als Kind, auf den Schultern eines Mannes. Auf der Rückseite nur ein Satz: Trau ihm nicht. Ich drehte mich zu meinem Mann. Er war kreideweiß. Da stand der Fremde auf, nahm das Mikrofon und sagte: Bevor ihr anstoßt, muss ich euch etwas über den Bräutigam erzählen. Hättest du ihn reden lassen?",
     "created": "2026-12-24T01:10:21+00:00",
-    "updated": "2026-12-24T02:16:46+00:00",
-    "outro": "Was auf dem Foto steckt, erfährst du in Teil zwei. Folg mir!",
+    "updated": "2026-12-24T02:19:26+00:00",
+    "outro": "Teil 2 wartet auf meinem Profil – folg mir, dann erfährst du es.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true
@@ -2867,6 +2861,245 @@
         {
           "visual": "Frozen frame of the bride silhouette holding the photo in the hall, magenta spotlight on her, the hall dark and blurred behind her, rain frozen on the windows. The screen flickers: horizontal glitch bars slide through, RGB-split colour edges in magenta and cyan, and a soft vignette closes in. A small chat bubble pops up bottom right with three typing dots that never resolve. Bloom flares pulse slowly and the fog layers stand still. At the end, a last strong flicker, then a fade to deep night blue with a single glowing magenta neon line pulsing across the lower third, like a heartbeat monitor line flatlining into a soft glow.",
           "text": "Teil 2 auf meinem Profil"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q_5ef2b4eb74",
+    "project": "p_plottwist01",
+    "title": "Die geheime Tür der Nachbarin – Teil 1",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T02:18:28+00:00",
+    "updated": "2026-12-24T02:18:28+00:00"
+  },
+  {
+    "id": "q_a267fdef3e",
+    "project": "p_plottwist01",
+    "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 2",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T02:19:26+00:00",
+    "updated": "2026-12-24T02:19:26+00:00",
+    "series": true,
+    "prev": {
+      "title": "Der Hochzeitsgast, den niemand eingeladen hat – Teil 1",
+      "hook": "Auf meiner Hochzeit saß ein Mann, den niemand eingeladen hatte.",
+      "voiceover": "Auf meiner Hochzeit saß ein Mann, den niemand eingeladen hatte. Und er kannte meinen Spitznamen. Hundertzwanzig Gäste. Jeden Platz hatte ich selbst geplant. Jeder Stuhl, ein Kärtchen. Beim Empfang sah ich ihn zum ersten Mal. Grauer Anzug, alter Mantel überm Arm, ganz hinten. Er lächelte, als würde er auf etwas warten. Ich fragte meinen Mann. Schulterzucken. Meine Mutter sagte: Bestimmt einer von seiner Seite. Seine Mutter sagte: Bestimmt einer von deiner. Also zählte ich nach. Hundertzwanzig Karten, hundertzwanzig Gäste – und er saß an Tisch sieben, auf einem Stuhl, der gar nicht da sein sollte. Ich ging hin, mein Herz hämmerte. Wer sind Sie? Er sah mich an und flüsterte: Hallo, Mäuschen. Mäuschen. So hat mich nur ein Mensch genannt. Mein Vater. Und der ist seit zwanzig Jahren verschwunden. Er schob mir einen Umschlag zu. Mein Name stand drauf, in Papas Handschrift. Darin lag ein Foto: ich als Kind, auf den Schultern eines Mannes. Auf der Rückseite nur ein Satz: Trau ihm nicht. Ich drehte mich zu meinem Mann. Er war kreideweiß. Da stand der Fremde auf, nahm das Mikrofon und sagte: Bevor ihr anstoßt, muss ich euch etwas über den Bräutigam erzählen. Hättest du ihn reden lassen?",
+      "outro": "Teil 2 wartet auf meinem Profil – folg mir, dann erfährst du es.",
+      "scenes": [
+        {
+          "visual": "Hochformat, Nachtstadt im Regen. Im Vordergrund die Silhouette einer Braut im weiten Kleid, von hinten, im Scheinwerferkegel auf nasser Straße. Dahinter Hochhaussilhouetten in Nachtblau, Neonröhren in Magenta und Cyan, weicher Bloom. Regenfäden fallen schräg, Pfützen spiegeln das Neonlicht. Zwei Nebelschichten ziehen mit Parallaxe unterschiedlich schnell. Erste Sekunde: Schwarz, dann blendet das Licht auf und die Kamera schiebt langsam heran. Gegen Ende der Szene erscheint hinten am Straßenrand klein eine zweite, dunkle Männersilhouette mit Mantel, die regungslos steht. Ein kurzer magentafarbener Glitch-Flash und ein schneller Zoom-in auf die Figur beim letzten Wort. Funkelnde Regentropfen als Partikel.",
+          "text": "Ein Gast. Nicht eingeladen."
+        },
+        {
+          "visual": "Draufsicht auf einen festlich gedeckten, runden Tisch als Neon-Linienzeichnung auf nachtblauem Grund, Magenta- und Cyan-Röhrenlicht mit sanftem Bloom. Rundherum erscheinen nacheinander im Takt kleine Stühle mit Namenskärtchen, die aufpoppen und kurz magenta leuchten. Die Kamera zieht in einem langsamen Schwenk über viele solcher Tische, bis ein ganzer Saal als Raster aus leuchtenden Kreisen entsteht. Oben links zählt ein großes leuchtendes Zahlenfeld schnell hoch bis 120. Regen läuft als Spiegelung über ein großes Fenster am Bildrand, Nebel schwebt über dem Boden. Kleine Lichtpartikel schweben wie Glühwürmchen. Am Ende rastet die Zahl ein und pulsiert einmal.",
+          "text": "120 Gäste. 120 Karten."
+        },
+        {
+          "visual": "Eingang eines Festsaals bei Nacht. Vorn die Silhouette der Braut mit Sektglas, von der Seite, im magentafarbenen Neonschein. Im Hintergrund drängt eine Menge dunkler Silhouetten mit Gläsern, Nebelschichten dazwischen, draußen Regen am hohen Fenster mit Cyan-Reflexen. Ganz hinten steht abseits eine einzelne Männersilhouette in grauem Anzug mit altem Mantel überm Arm; eine zarte weiße Aureole hebt ihn ab. Die Kamera schiebt langsam von der Braut über ihre Schulter auf ihn zu, dabei verschwimmt der Vordergrund. Sein Kopf neigt sich langsam in ihre Richtung, ein schmales Lächeln wird als helle Linie sichtbar. Glühende Lichtpunkte flackern.",
+          "text": "Grauer Anzug. Ganz hinten."
+        },
+        {
+          "visual": "Chat-Ansicht auf einem großen, vollständig gezeichneten Smartphone (Rahmen, Notch, Seitentasten) vor unscharfer Neonstadt im Regen. Die Gruppe heißt „Hochzeit“. Eine Hand in Frauenarm-Silhouette hält das Handy. Zuerst erscheinen Tippen-Punkte links, dann poppt eine magentafarbene Blase rechts auf: „Wer ist der Mann hinten?“. Danach links eine cyanfarbene Blase vom Bräutigam: „Keine Ahnung.“ Darunter folgen nacheinander zwei weitere Blasen: Mutter „Bestimmt von seiner Seite“, Schwiegermutter „Bestimmt von deiner“. Jede Blase poppt mit kleinem Überschwingen. Die Kamera schiebt langsam auf das Display. Regenreflexe laufen über das Glas, ein sanfter Glow pulsiert.",
+          "text": "„Bestimmt von deiner Seite.“"
+        },
+        {
+          "visual": "Zurück im Saal, Vogelperspektive. Ein langer Zählstrahl in Cyan wandert über das Raster aus runden Tischen und hakt jeden Tisch mit einem kleinen Leuchtpunkt ab. Die Kamera sinkt dabei langsam hinunter. An Tisch sieben stoppt der Strahl, ein Leuchtpunkt fehlt: Dort steht ein Stuhl, der nicht in den Plan gehört, mit einem leeren Kärtchen davor, das magenta flackert. Die Silhouette des Mannes sitzt auf diesem Stuhl, die anderen Gäste sitzen nur als dunkle Umrisse rundherum. Neonröhren an der Decke summen, Nebel kriecht über die Tische. Ein leichter Zoom auf das leere Kärtchen, ein Zähler rechts zeigt 121, rot-magenta pulsierend.",
+          "text": "121 am Tisch."
+        },
+        {
+          "visual": "Die Braut als Silhouette geht langsam durch den dunklen Saal auf Tisch sieben zu, Kamera folgt von hinten mit leichtem Wackeln, ihr Kleid schleift durch Nebel. Links und rechts ziehen Gästesilhouetten als unscharfe Streifen vorbei, Neonröhren in Magenta und Cyan spiegeln sich im nassen, glänzenden Boden. Ein Herzschlag-Puls als magentafarbener Ring pocht im Takt um ihre Brust und wird mit jedem Schritt größer. Die Hintergrundgeräusche scheinen zu verstummen: Die Gäste frieren als stehende Umrisse ein, nur sie und der sitzende Mann bleiben scharf. Am Ende schiebt die Kamera in ein Zwei-Personen-Bild, die Köpfe einander zugewandt, ein Scheinwerferkegel von oben.",
+          "text": "Wer sind Sie?"
+        },
+        {
+          "visual": "Nahes Zweierbild, beide als Silhouetten im Scheinwerfer an Tisch sieben, Regentropfen laufen am Fenster dahinter. Der Mann hebt den Kopf, sein Gesicht bleibt ein dunkler Umriss mit hellem Rand. Neben der Braut erscheint eine große Chat-Blase in Magenta, so als wäre sie ein Untertitel: „Hallo, Mäuschen.“ Die Blase poppt auf, zittert kurz, ein Glitch-Flash in Magenta zerlegt das Bild in horizontale Streifen und setzt es wieder zusammen. Die Braut weicht einen Schritt zurück, ihre Hand fährt zum Mund; die Hand ist vollständig mit fünf Fingern, Handgelenk und Arm gezeichnet. Schneller Zoom-in auf die Blase, Funken im Bloom.",
+          "text": "„Hallo, Mäuschen.“"
+        },
+        {
+          "visual": "Metapher-Szene: Eine kleine, leuchtende Neon-Zeichnung einer Kinderhand, die zur Hand eines großen Mannes greift, beide als vollständige Arme in Silhouette von der Schulter an, vor Nachtstadt im Regen. Die Zeichnung flackert wie eine alte Leuchtreklame, magenta Linien auf nachtblauem Grund. Das Bild verblasst langsam, bis nur noch ein leerer Straßenrand mit Pfützen übrig ist. Ein Kalender-Neonschild blättert rückwärts, die Zahl 20 leuchtet auf und erlischt. Die Kamera zieht langsam zurück und senkt sich, Nebel schluckt die Szene. Regen fällt dichter, Partikel in Cyan steigen auf. Am Ende bleibt ein einsamer Lichtkegel auf dem nassen Boden.",
+          "text": "Mein Vater. Seit 20 Jahren fort."
+        },
+        {
+          "visual": "Rückkehr an den Tisch: Eine Hand mit Anzugärmel, vollständig mit Handgelenk und Arm gezeichnet, schiebt einen cremefarbenen Umschlag über die Tischplatte. Der Umschlag ist groß im Bild, mit einer kleinen Schrift-Silhouette in schwungvoller Handschrift als leuchtende Linie, die sich wie von selbst aufbaut. Daneben ein Sektglas, in dem sich Neonlicht bricht. Die Kamera fährt langsam heran, im Hintergrund unscharfe Gäste, draußen Regen am Fenster. Ein magentafarbener Glow pulsiert um den Umschlag, die Handschrift flackert kurz in Cyan. Die Hand der Braut greift mit fünf zitternden Fingern nach dem Umschlag und hebt ihn an, kleine Staubpartikel schweben im Scheinwerferlicht.",
+          "text": "Papas Handschrift."
+        },
+        {
+          "visual": "Extremes Nahbild auf den geöffneten Umschlag. Ein Foto gleitet heraus und füllt zwei Drittel des Bildes: ein Neon-Linienbild eines Kindes auf den Schultern eines Mannes, beide als Silhouetten vor Sonnenuntergang in Magenta. Die Kamera zoomt langsam auf das Foto. Dann dreht sich das Foto in einer sanften Flip-Bewegung um, die Rückseite wird sichtbar mit einer handgeschriebenen Zeile in leuchtender Magentaschrift. Die Zeile baut sich Buchstabe für Buchstabe auf. Hinten Nebel und Regenreflexe, Lichtpartikel steigen auf. Am Ende ein kurzer Flash und ein harter Zoom auf die letzten Worte.",
+          "text": "„Trau ihm nicht.“"
+        },
+        {
+          "visual": "Der Bräutigam als Silhouette im Smoking steht neben dem Tisch, der Scheinwerfer erfasst ihn von oben. Sein Umriss erblasst: Das Magenta seines Randlichts schaltet auf ein kaltes, fahles Weiß und Cyan. Seine Hände, jeweils mit fünf Fingern und Handgelenken, sinken langsam herab. Die Braut schaut zu ihm, Kamera wechselt in zwei schnellen Schnitten zwischen beiden. Im Hintergrund flackern die Neonröhren, ein leichtes Zittern geht durch das Bild, Regen trommelt gegen das Fenster. Nebel zieht dichter um seine Beine. Ein dünner Riss aus Magenta zieht sich einmal quer über den Bildschirm und verschwindet.",
+          "text": "Er war kreideweiß."
+        },
+        {
+          "visual": "Der Fremde steht auf, große Silhouette im Gegenlicht auf der kleinen Bühne des Saals, ein Mikrofon auf Ständer vor ihm, vollständige Hand mit fünf Fingern umfasst es. Hinter ihm eine Wand aus Neonröhren in Magenta und Cyan, davor sitzen die Gäste als stille Silhouetten mit erhobenen Gläsern. Die Kamera startet weit und schiebt dramatisch auf sein Gesicht zu. Regen draußen wird lauter, die Lichter flackern im Takt. Auf der letzten Silbe friert das Bild ein, ein Bildschirmflackern in Magenta und Cyan legt Streifen und Rauschen über alles, schwarze Balken oben und unten ziehen zu, dann ein harter Schnitt ins Dunkle.",
+          "text": "„Er ist nicht, wer er vorgibt zu sein.“"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q_021436e4c2",
+    "project": "p_plottwist01",
+    "title": "Omas letzte Sprachnachricht – Teil 1",
+    "status": "approved",
+    "invented": true,
+    "hook": "Drei Wochen nach Omas Beerdigung schreibt sie mir.",
+    "scenes": [
+      {
+        "visual": "Full-screen dark rainy night city in nightblue. Foreground: a hand with five fingers, attached to a visible forearm and a girl's silhouette in a hoodie, holds a smartphone with a full bezel and screen. The screen glows magenta and shows a lock-screen notification with a small round contact icon and a simple voice-message waveform. Middle: wet street with magenta and cyan neon tubes reflected in puddles. Background: skyscraper silhouettes in fog layers. Rain streaks fall constantly. Over 3 seconds the camera pushes slowly toward the screen. The notification pulses with a magenta glow twice and the bloom grows. At the end a quick magenta glitch flash hits the frame.",
+        "text": "Absender: Oma",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Close-up of the phone screen held in the silhouette's hand. A chat view appears: a left-aligned grey bubble with a play button, a flat waveform bar and the label 0:12. Typing dots pulse above it for one second. The thumb, on a complete hand, hovers over the play button, then taps. The play triangle becomes a pause icon and the waveform bars start to move in magenta. Behind the phone, rain-blurred cyan neon bokeh drifts slowly. Slow push-in on the waveform, small floating light particles rise upward, and a thin ring pulse spreads from the button at the tap.",
+        "text": "Zwölf Sekunden",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "The waveform fills the screen as a large abstract sound wave of magenta lines on nightblue. Behind it, the dark silhouette of an elderly woman with a bun appears in a spotlight cone, with fog swirling around her feet. The wave lines move in time with a whispering rhythm: small peaks, then larger ones. Chat subtitles appear as a big left-aligned bubble that types itself in: the quote of the message. Rain falls in front of the spotlight. Slow camera drift toward the silhouette, neon tubes flicker faintly at the edges.",
+        "text": "„Bevor Papa es dir erzählt…“",
+        "weight": 4,
+        "sfx": "message"
+      },
+      {
+        "visual": "The waveform stops abruptly mid-line. The lines freeze, then shatter into small magenta fragments that fall like rain. The phone screen now shows a red call icon and a dial pad with the contact name. The silhouette's hand presses call. The screen shows an empty ringing animation, then static noise as grey flickering lines. A small cyan error symbol blinks. Camera shakes slightly, a short glitch flash cuts the picture twice, and fog drifts across the lower third of the frame.",
+        "text": "Nur Rauschen",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "A simple 2D night street scene from above and the side: a small car silhouette with two glowing headlight cones drives along a wet road between tall dark apartment blocks. Neon signs in magenta and cyan reflect on the asphalt in long streaks. The car moves left to right with parallax: nearer lamp posts pass fast, distant skyline slowly. Rain streaks cross the beams. At the end the car stops in front of a small house whose one window glows warm yellow-magenta. Slow push-in toward the lit window.",
+        "text": "Sein Fenster brennt",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Through the glowing window frame, shown large and centered, a man's silhouette sits at a table, a full body from the waist up, with head, shoulders, two arms and two hands holding a small phone. A table lamp casts a cone of magenta light. Raindrops run down the foreground glass in front of us. His shoulders move jerkily as he types. The camera pushes slowly toward the window. Fog hugs the lower edge of the frame, neon reflections slide across the wet pane. A small heartbeat pulse glows at the edge of the vignette.",
+        "text": "Er tippt wie wild",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Split composition for a vertical frame: top half is the window with Papa's silhouette at his table, bottom half is a close-up of the girl's phone showing a chat. A right-aligned magenta bubble on her side reads the question, then typing dots appear on the left side, and a left grey bubble pops in with the answer. Between the two halves a thin cyan neon line pulses. The silhouette at the table clearly does not move his lips or turn his head. Rain falls over everything. The chat bubbles pop in one after the other, with slight bounce.",
+        "text": "„Nein, schlaf gut, Schatz.“",
+        "weight": 4,
+        "sfx": "send"
+      },
+      {
+        "visual": "Inside the room: the man's silhouette at the table with a second phone lying alone in the middle of the table. That phone lights up in intense magenta, the light spreading across the table and onto his face as a dark outline with wide eyes drawn as two small bright dots. The screen is filled with a stack of notifications that appear one after another with tiny pops. The man leans back sharply, his chair slides. A shockwave ring expands from the phone, the picture zooms quickly toward it, and a magenta glitch flash hits at the peak. Dust and light particles float.",
+        "text": "Omas Handy leuchtet",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Close-up of the man's full hand and arm swiping across the second phone's screen, deleting message bubbles. Each bubble shrinks and vanishes into magenta dust, but a new one pops in right behind it, faster each time. The speed ramps over about 5 seconds. A counter-like pulse of the phone glow quickens like a heartbeat. At the end his hand grabs the phone and drops it into an open wooden drawer; the drawer slides shut with a quick motion blur. Neon light flickers on the wall behind him, shadows jump.",
+        "text": "Er löscht alles",
+        "weight": 3,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Back to the girl outside in the rain: her silhouette in the hoodie stands in a street-lamp spotlight, a full body with both arms, her phone held in one hand with a visible five-finger grip. The phone lights up her face from below in magenta. On the large screen a new left-aligned chat bubble appears from Oma with a short text, typed in letter by letter. In the background the house glows. Rain and fog swirl, neon tubes hum with a soft bloom. Slow push-in toward the screen at the end.",
+        "text": "„Geh in den Keller.“",
+        "weight": 4,
+        "sfx": "message"
+      },
+      {
+        "visual": "Wide shot of the small house from outside in the rain. The warm window light goes out suddenly, the whole house turns into a black silhouette against the nightblue sky with a thin magenta rim light on its roof. The porch door slowly opens a crack, a thin cone of cyan light spills out. In the foreground the girl's silhouette stands small, and a shadow of long footsteps slides across the wet ground toward her. Fog rolls in, rain intensifies. A slow dramatic zoom-in on the dark door gap.",
+        "text": "Schritte an der Tür",
+        "weight": 3,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "The picture freezes mid-frame on the door gap and the girl's silhouette; rain drops hang in the air as frozen streaks. The screen flickers: horizontal glitch bars in magenta and cyan sweep across, the image jitters and a scanline wave rolls from top to bottom. Large centered question text area is kept clear for the subtitle. Neon bloom pulses slowly, the vignette darkens, then the frame flickers off to nightblue in the last second.",
+        "text": "Würdest du in den Keller gehen?",
+        "weight": 2,
+        "sfx": ""
+      }
+    ],
+    "voiceover": "Drei Wochen nach Omas Beerdigung leuchtet mein Handy auf. Absender: Oma. Eine Sprachnachricht, zwölf Sekunden lang. Mein Herz schlägt bis zum Hals, aber ich drücke auf Abspielen. Es ist ihre Stimme. Leise, fast flüsternd. Sie sagt: Mia, wenn du das hörst, bin ich nicht mehr da. Du musst etwas wissen, bevor Papa es dir erzählt. Dann bricht die Nachricht ab. Ich rufe die Nummer an. Nichts. Nur Rauschen. Dabei liegt ihr Handy doch seit dem Krankenhaus bei Papa. Also fahre ich mitten in der Nacht zu seinem Haus. Im Wohnzimmer brennt noch Licht. Durch das Fenster sehe ich ihn am Tisch sitzen, Omas Handy in der Hand. Er tippt wie wild. Und er sieht nicht traurig aus. Er sieht panisch aus. Ich schreibe ihm: Bist du noch wach? Seine Antwort kommt sofort: Nein, schlaf gut, mein Schatz. Dabei sitzt er direkt vor mir. Plötzlich leuchtet Omas Handy auf seinem Tisch auf. Papa starrt darauf, wird kreideweiß und löscht etwas. Aber es summt wieder. Und wieder. Er wirft das Handy in die Schublade. Und in dem Moment kommt bei mir eine neue Nachricht an. Von Oma. Nur ein Satz: Der Schlüssel liegt unter dem Blumentopf. Geh in den Keller. Im Haus geht das Licht aus. Und Schritte kommen zur Tür. Würdest du in den Keller gehen?",
+    "created": "2026-12-24T02:17:20+00:00",
+    "updated": "2026-12-24T02:20:14+00:00",
+    "outro": "Wer wartet im Keller? Teil 2 auf meinem Profil.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_4f73f7c1fa",
+    "project": "p_plottwist01",
+    "title": "Omas letzte Sprachnachricht – Teil 2",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T02:20:14+00:00",
+    "updated": "2026-12-24T02:20:14+00:00",
+    "series": true,
+    "prev": {
+      "title": "Omas letzte Sprachnachricht – Teil 1",
+      "hook": "Drei Wochen nach Omas Beerdigung schreibt sie mir.",
+      "voiceover": "Drei Wochen nach Omas Beerdigung leuchtet mein Handy auf. Absender: Oma. Eine Sprachnachricht, zwölf Sekunden lang. Mein Herz schlägt bis zum Hals, aber ich drücke auf Abspielen. Es ist ihre Stimme. Leise, fast flüsternd. Sie sagt: Mia, wenn du das hörst, bin ich nicht mehr da. Du musst etwas wissen, bevor Papa es dir erzählt. Dann bricht die Nachricht ab. Ich rufe die Nummer an. Nichts. Nur Rauschen. Dabei liegt ihr Handy doch seit dem Krankenhaus bei Papa. Also fahre ich mitten in der Nacht zu seinem Haus. Im Wohnzimmer brennt noch Licht. Durch das Fenster sehe ich ihn am Tisch sitzen, Omas Handy in der Hand. Er tippt wie wild. Und er sieht nicht traurig aus. Er sieht panisch aus. Ich schreibe ihm: Bist du noch wach? Seine Antwort kommt sofort: Nein, schlaf gut, mein Schatz. Dabei sitzt er direkt vor mir. Plötzlich leuchtet Omas Handy auf seinem Tisch auf. Papa starrt darauf, wird kreideweiß und löscht etwas. Aber es summt wieder. Und wieder. Er wirft das Handy in die Schublade. Und in dem Moment kommt bei mir eine neue Nachricht an. Von Oma. Nur ein Satz: Der Schlüssel liegt unter dem Blumentopf. Geh in den Keller. Im Haus geht das Licht aus. Und Schritte kommen zur Tür. Würdest du in den Keller gehen?",
+      "outro": "Wer wartet im Keller? Teil 2 auf meinem Profil.",
+      "scenes": [
+        {
+          "visual": "Full-screen dark rainy night city in nightblue. Foreground: a hand with five fingers, attached to a visible forearm and a girl's silhouette in a hoodie, holds a smartphone with a full bezel and screen. The screen glows magenta and shows a lock-screen notification with a small round contact icon and a simple voice-message waveform. Middle: wet street with magenta and cyan neon tubes reflected in puddles. Background: skyscraper silhouettes in fog layers. Rain streaks fall constantly. Over 3 seconds the camera pushes slowly toward the screen. The notification pulses with a magenta glow twice and the bloom grows. At the end a quick magenta glitch flash hits the frame.",
+          "text": "Absender: Oma"
+        },
+        {
+          "visual": "Close-up of the phone screen held in the silhouette's hand. A chat view appears: a left-aligned grey bubble with a play button, a flat waveform bar and the label 0:12. Typing dots pulse above it for one second. The thumb, on a complete hand, hovers over the play button, then taps. The play triangle becomes a pause icon and the waveform bars start to move in magenta. Behind the phone, rain-blurred cyan neon bokeh drifts slowly. Slow push-in on the waveform, small floating light particles rise upward, and a thin ring pulse spreads from the button at the tap.",
+          "text": "Zwölf Sekunden"
+        },
+        {
+          "visual": "The waveform fills the screen as a large abstract sound wave of magenta lines on nightblue. Behind it, the dark silhouette of an elderly woman with a bun appears in a spotlight cone, with fog swirling around her feet. The wave lines move in time with a whispering rhythm: small peaks, then larger ones. Chat subtitles appear as a big left-aligned bubble that types itself in: the quote of the message. Rain falls in front of the spotlight. Slow camera drift toward the silhouette, neon tubes flicker faintly at the edges.",
+          "text": "„Bevor Papa es dir erzählt…“"
+        },
+        {
+          "visual": "The waveform stops abruptly mid-line. The lines freeze, then shatter into small magenta fragments that fall like rain. The phone screen now shows a red call icon and a dial pad with the contact name. The silhouette's hand presses call. The screen shows an empty ringing animation, then static noise as grey flickering lines. A small cyan error symbol blinks. Camera shakes slightly, a short glitch flash cuts the picture twice, and fog drifts across the lower third of the frame.",
+          "text": "Nur Rauschen"
+        },
+        {
+          "visual": "A simple 2D night street scene from above and the side: a small car silhouette with two glowing headlight cones drives along a wet road between tall dark apartment blocks. Neon signs in magenta and cyan reflect on the asphalt in long streaks. The car moves left to right with parallax: nearer lamp posts pass fast, distant skyline slowly. Rain streaks cross the beams. At the end the car stops in front of a small house whose one window glows warm yellow-magenta. Slow push-in toward the lit window.",
+          "text": "Sein Fenster brennt"
+        },
+        {
+          "visual": "Through the glowing window frame, shown large and centered, a man's silhouette sits at a table, a full body from the waist up, with head, shoulders, two arms and two hands holding a small phone. A table lamp casts a cone of magenta light. Raindrops run down the foreground glass in front of us. His shoulders move jerkily as he types. The camera pushes slowly toward the window. Fog hugs the lower edge of the frame, neon reflections slide across the wet pane. A small heartbeat pulse glows at the edge of the vignette.",
+          "text": "Er tippt wie wild"
+        },
+        {
+          "visual": "Split composition for a vertical frame: top half is the window with Papa's silhouette at his table, bottom half is a close-up of the girl's phone showing a chat. A right-aligned magenta bubble on her side reads the question, then typing dots appear on the left side, and a left grey bubble pops in with the answer. Between the two halves a thin cyan neon line pulses. The silhouette at the table clearly does not move his lips or turn his head. Rain falls over everything. The chat bubbles pop in one after the other, with slight bounce.",
+          "text": "„Nein, schlaf gut, Schatz.“"
+        },
+        {
+          "visual": "Inside the room: the man's silhouette at the table with a second phone lying alone in the middle of the table. That phone lights up in intense magenta, the light spreading across the table and onto his face as a dark outline with wide eyes drawn as two small bright dots. The screen is filled with a stack of notifications that appear one after another with tiny pops. The man leans back sharply, his chair slides. A shockwave ring expands from the phone, the picture zooms quickly toward it, and a magenta glitch flash hits at the peak. Dust and light particles float.",
+          "text": "Omas Handy leuchtet"
+        },
+        {
+          "visual": "Close-up of the man's full hand and arm swiping across the second phone's screen, deleting message bubbles. Each bubble shrinks and vanishes into magenta dust, but a new one pops in right behind it, faster each time. The speed ramps over about 5 seconds. A counter-like pulse of the phone glow quickens like a heartbeat. At the end his hand grabs the phone and drops it into an open wooden drawer; the drawer slides shut with a quick motion blur. Neon light flickers on the wall behind him, shadows jump.",
+          "text": "Er löscht alles"
+        },
+        {
+          "visual": "Back to the girl outside in the rain: her silhouette in the hoodie stands in a street-lamp spotlight, a full body with both arms, her phone held in one hand with a visible five-finger grip. The phone lights up her face from below in magenta. On the large screen a new left-aligned chat bubble appears from Oma with a short text, typed in letter by letter. In the background the house glows. Rain and fog swirl, neon tubes hum with a soft bloom. Slow push-in toward the screen at the end.",
+          "text": "„Geh in den Keller.“"
+        },
+        {
+          "visual": "Wide shot of the small house from outside in the rain. The warm window light goes out suddenly, the whole house turns into a black silhouette against the nightblue sky with a thin magenta rim light on its roof. The porch door slowly opens a crack, a thin cone of cyan light spills out. In the foreground the girl's silhouette stands small, and a shadow of long footsteps slides across the wet ground toward her. Fog rolls in, rain intensifies. A slow dramatic zoom-in on the dark door gap.",
+          "text": "Schritte an der Tür"
+        },
+        {
+          "visual": "The picture freezes mid-frame on the door gap and the girl's silhouette; rain drops hang in the air as frozen streaks. The screen flickers: horizontal glitch bars in magenta and cyan sweep across, the image jitters and a scanline wave rolls from top to bottom. Large centered question text area is kept clear for the subtitle. Neon bloom pulses slowly, the vignette darkens, then the frame flickers off to nightblue in the last second.",
+          "text": "Würdest du in den Keller gehen?"
         }
       ]
     }
