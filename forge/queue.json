@@ -2791,15 +2791,15 @@
     ],
     "voiceover": "Auf meiner Hochzeit saß ein Mann, den niemand eingeladen hatte. Und er kannte meinen Spitznamen. Hundertzwanzig Gäste. Jeden Platz hatte ich selbst geplant. Jeder Stuhl, ein Kärtchen. Beim Empfang sah ich ihn zum ersten Mal. Grauer Anzug, alter Mantel überm Arm, ganz hinten. Er lächelte, als würde er auf etwas warten. Ich fragte meinen Mann. Schulterzucken. Meine Mutter sagte: Bestimmt einer von seiner Seite. Seine Mutter sagte: Bestimmt einer von deiner. Also zählte ich nach. Hundertzwanzig Karten, hundertzwanzig Gäste – und er saß an Tisch sieben, auf einem Stuhl, der gar nicht da sein sollte. Ich ging hin, mein Herz hämmerte. Wer sind Sie? Er sah mich an und flüsterte: Hallo, Mäuschen. Mäuschen. So hat mich nur ein Mensch genannt. Mein Vater. Und der ist seit zwanzig Jahren verschwunden. Er schob mir einen Umschlag zu. Mein Name stand drauf, in Papas Handschrift. Darin lag ein Foto: ich als Kind, auf den Schultern eines Mannes. Auf der Rückseite nur ein Satz: Trau ihm nicht. Ich drehte mich zu meinem Mann. Er war kreideweiß. Da stand der Fremde auf, nahm das Mikrofon und sagte: Bevor ihr anstoßt, muss ich euch etwas über den Bräutigam erzählen. Hättest du ihn reden lassen?",
     "created": "2026-12-24T01:10:21+00:00",
-    "updated": "2026-12-24T02:58:01+00:00",
+    "updated": "2026-12-24T03:09:09+00:00",
     "outro": "Teil 2 wartet auf meinem Profil – folg mir, dann erfährst du es.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-24T02:58:01+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-24T03:09:09+00:00"
     }
   },
   {
