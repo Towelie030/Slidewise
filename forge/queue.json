@@ -1854,11 +1854,16 @@
     ],
     "voiceover": "Kein Feuer, keine Heizplatte – und trotzdem ist dein Essen nach zwei Minuten dampfend heiß. Wie macht die Mikrowelle das? Das Geheimnis steckt in einem Bauteil: dem Magnetron. Und am Ende räume ich mit einem Mythos auf, den fast alle glauben. Das Magnetron wandelt Strom in unsichtbare Wellen um. Sie schwingen etwa zweikommafünf Milliarden Mal pro Sekunde. Ein Metallrohr führt die Wellen in den Garraum, wo ein kleiner Rührer sie verteilt. Essen besteht größtenteils aus Wasser. Und Wassermoleküle haben einen Plus- und einen Minuspol, wie winzige Magnete. Die Welle wechselt ständig die Richtung, und jedes Molekül dreht sich mit – milliardenfach pro Sekunde. Es stößt an seine Nachbarn, und diese Reibung ist Wärme. Darum bleibt der Teller fast kalt: Trockenes Porzellan hat kaum Wasser zum Mitwackeln. Und die Tür? Das Gitter hat Löcher, die viel kleiner sind als die Wellen. Sie prallen ab und bleiben drin. Und jetzt der Mythos: Von innen erhitzt sie gar nichts! Die Wellen dringen nur wenige Zentimeter ein. Der Kern wird erst heiß, weil die Wärme langsam nach innen wandert. Darum ist die Lasagne außen kochend und innen eiskalt. Kurz stehen lassen hilft. Welches Essen erwischt dich immer kalt?",
     "created": "2026-12-23T22:26:58+00:00",
-    "updated": "2026-12-24T19:02:27+00:00",
+    "updated": "2026-12-24T19:21:00+00:00",
     "outro": "Als Nächstes: Wie dein Touchscreen jede Berührung spürt. Folge uns!",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-24T19:21:00+00:00"
+    }
   },
   {
     "id": "q_7ff93f1e61",
