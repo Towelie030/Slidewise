@@ -1780,88 +1780,82 @@
   {
     "id": "q_cb96261613",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie ein Mikrowellenherd dein Essen wirklich erhitzt",
+    "title": "Wie eine Mikrowelle dein Essen erhitzt",
     "status": "approved",
     "teaser": true,
-    "hook": "Die Mikrowelle erhitzt dein Essen von innen? Fast alle glauben das – und liegen falsch.",
+    "hook": "Kein Feuer, keine Heizplatte – und trotzdem ist dein Essen heiß. Wie?",
     "scenes": [
       {
-        "visual": "Isometric 30-degree view of a tidy microwave oven standing on a pale counter tile, smooth blue-to-violet gradient background, soft shadows. The front door glows softly. A plate with a bowl of soup sits inside, visible through the glass. Slow push-in on the oven. A glowing orange arrow pointing from the centre of the soup outward pulses three times, then a red cross mark pops over the arrow and the arrow shatters into small particles. Thin leader lines point to the door and the bowl. Small light motes drift upward in the background, the oven bobs very slightly.",
-        "text": "Heiß von innen?",
+        "visual": "Clean isometric view (30 degrees) of a tidy cream-coloured microwave oven in the centre of a smooth deep-blue to teal gradient background. Inside the open cavity a white plate with a simple bowl of soup is visible, soft shadow beneath the oven. The bowl starts pale and slowly turns warm orange while small steam wisps rise in loops. Around the oven a flame icon and a stove-plate icon fade in on the left and right, then get crossed out by thin red lines, showing there is no fire and no hot plate. Slow camera push-in toward the bowl, tiny glowing particles drift upward in the background.",
+        "text": "Kein Feuer. Keine Heizplatte.",
         "weight": 2,
-        "sfx": "impact"
-      },
-      {
-        "visual": "Exploded isometric view: the microwave housing slides apart, the side wall lifts up and away, revealing the interior. At the rear sits a cylindrical metal tube with cooling fins, the magnetron, highlighted with a soft teal glow and a thin leader line to it. A plug cable runs from the oven to a wall socket on the left; small yellow dots travel along the cable into the tube. When the dots arrive, concentric translucent ring waves pulse out of the tube front. Camera pans slowly from the cable to the tube and pushes in on it.",
-        "text": "Das Magnetron",
-        "weight": 3,
         "sfx": "whoosh"
       },
       {
-        "visual": "Isometric cross-section of the tube connected to a rectangular metal channel (waveguide) leading up and into the cooking chamber. Wavy sine-shaped light ribbons in cyan travel along the channel, with small bright dots riding on the crests. A thin-line label bracket marks the distance between two crests. Beside it, a clean counter ticks fast with rolling digits suggesting billions per second, drawn as a simple dial with a needle vibrating quickly. The ribbons enter the chamber through an opening in the ceiling and spread out like a fan. Slow camera drift to the right, glow pulses along the channel.",
-        "text": "2,45 Milliarden Schwingungen pro Sekunde",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Isometric cut-away of the empty cooking chamber with shiny silver metal walls, a bowl of soup on a round glass turntable in the middle. Cyan wave lines shoot from the ceiling opening, hit the right wall, bounce like mirror reflections with a small flash at each hit, cross through the bowl, hit the back wall and bounce again. Three or four reflection paths are visible, drawn as thin glowing lines with travelling dots. Thin arrows show cause and effect: wall, bounce, food. Camera slowly orbits ten degrees. Light dust sparkles at each bounce point.",
-        "text": "Metallwände werfen Wellen zurück",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Close-up isometric view of the oven door, the glass panel with a fine metal mesh layer, shown as a grid of tiny round holes. A wave ribbon in cyan, drawn as a large sine wave, travels toward the mesh and slams against it with a small flash, then reflects back. Next to it a small ball, drawn tiny, rolls through a hole to compare sizes, with a thin double-headed arrow showing 'hole very small, wave very long'. A tiny green check pops beside the door, and a faint red shield glow lights up across the mesh. Slow push-in on the grid.",
-        "text": "Das Türgitter hält sie draußen",
-        "weight": 3,
-        "sfx": "click"
-      },
-      {
-        "visual": "Dramatic zoom into the soup bowl, transitioning to a magnified isometric diagram on a dark teal gradient. One large water molecule model floats in the centre: a red oxygen sphere with two smaller white hydrogen spheres, forming a V shape. A soft blue minus glow surrounds the oxygen side and a red plus glow surrounds the hydrogen side, with thin labelled leader lines. Around it, six smaller copies drift gently in a loose grid. Slow rotation, subtle breathing pulse of the glows. Camera pushes in on the central molecule while background bubbles drift upward.",
-        "text": "Wasser: plus und minus",
+        "visual": "The microwave turns into an exploded view: the outer casing slides up and back like a lifted lid, revealing the inside on a teal gradient background. One small dark-grey cylindrical part with copper fins at the back glows softly and pulses, and a thin leader line with a small circle points at it. Other parts (turntable, door, plate) float faintly in the background at low opacity. A question mark made of simple geometric shapes pops above the glowing part. Slow orbiting camera move of about 15 degrees, small sparkles pulse around the glowing part every second.",
+        "text": "Das Geheimnis: das Magnetron",
         "weight": 3,
         "sfx": "pop"
       },
       {
-        "visual": "Same molecule field. A wave ribbon in cyan sweeps through horizontally from left to right, shown as an electric field with arrows that flip direction rhythmically: right, left, right, left. All molecules swing back and forth in time with the arrows, like tiny compass needles, faster and faster. Where neighbours bump, small orange spark flashes and heat shimmer rings expand. A thermometer symbol on the right edge fills from blue to orange in steps. A thin arrow chain connects: wave flips, molecule turns, friction, heat. Camera holds, then slowly tilts down toward the thermometer.",
-        "text": "Drehen, reiben, Wärme",
-        "weight": 4,
+        "visual": "Close-up isometric cross-section of the magnetron: a round copper block with a visible ring of small chambers and a thin central rod. A thin cable brings electricity as small yellow dots travelling along the line from a plug at the bottom-left into the block. At the block, the dots turn into concentric violet wave rings that radiate outward, each ring a smooth expanding curve. A small counter made of geometric bars on the right flickers quickly to suggest billions of vibrations per second. Slow push-in on the block, the rings pulse in rhythm, thin leader lines with small circles label the parts without text.",
+        "text": "2,45 Milliarden Schwingungen pro Sekunde",
+        "weight": 3,
         "sfx": "reveal"
       },
       {
-        "visual": "Split isometric diagram. On the left, a tray of liquid water molecules, all spinning and bumping, glowing orange. On the right, an ice cube built from molecules locked in a rigid hexagon lattice, drawn with thin blue connecting bars, trembling only slightly. The same cyan wave ribbon hits both sides. The left side heats up with orange glow, the right stays icy blue with only a faint flicker. A frosty snowflake icon pops above the ice. A thin label line points to the lattice. Slow camera pan from left to right, snow sparkles drift.",
-        "text": "Eis bleibt lange kalt",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Isometric cross-section of a large round dumpling-like food ball, cut open like a cake slice, sitting on the turntable. Cyan wave arrows enter from all sides, but each one fades out after a short distance, shown by the arrow colour fading from bright cyan to nothing within a thin outer ring of the food. A bright orange ring appears only on the outer skin, labelled with a thin measuring bracket for a few centimetres. The centre stays cool blue. A red question mark inside the centre shatters. Camera does a slow dramatic push-in toward the cool centre.",
-        "text": "Nur ein paar Zentimeter tief",
-        "weight": 4,
-        "sfx": "tension"
-      },
-      {
-        "visual": "Same cross-section of the food ball. The hot orange outer ring now sends small glowing orange dots inward along thin arrows, step by step, like heat flowing through the food. The inner area changes colour slowly from blue to yellow to orange in concentric rings, spreading from the outside toward the centre. A small clock icon with a moving hand sits in the corner, showing time passing. A thin label line points to the arrows: Wärmeleitung. Subtle heat shimmer particles rise from the top. Camera slowly orbits.",
-        "text": "Die Wärme wandert nach innen",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Isometric top-down tilted view into the chamber. Over the floor, a heat map overlay of cyan standing-wave pattern shows glowing bright spots and dark spots in a pattern, like a soft checkerboard of bright and dim zones. A bowl with soup sits on a round glass turntable that rotates slowly; a curved arrow circles around it. As the plate rotates, the bowl passes over bright and dim spots, and its surface colour evens out from patchy orange and blue to a smooth warm orange. Thin labels: viel Energie, wenig Energie. Gentle glow pulses on bright spots.",
-        "text": "Der Drehteller gleicht Hotspots aus",
-        "weight": 3,
+        "visual": "Isometric cutaway of the microwave interior, side wall removed. A rectangular grey metal tube, the waveguide, leaves the magnetron and runs along the ceiling to a small fan-shaped metal stirrer made of four blades that spins slowly. The violet wave rings travel as moving dots along the tube, then hit the spinning stirrer and scatter in many directions into the cooking chamber, drawn as thin curved arrows with soft glow. A turntable with a plate is visible below. Background is a calm teal gradient with soft floor shadow. Camera slowly pans from the tube to the stirrer, arrows loop continuously.",
+        "text": "Hohlleiter und Rührer verteilen die Wellen",
+        "weight": 2,
         "sfx": "whoosh"
       },
       {
-        "visual": "Wide isometric overview of the whole microwave again on the soft gradient, side wall closed. Above it, a recap infographic floats in thin line style: a small wave icon, a water molecule icon, a thermometer, an outer ring heating a ball, each connected by a thin arrow chain in order. The red cross returns on the old 'heat from inside' arrow and this time stays, while a green check glows next to 'heat from outside inward'. The oven door opens with a tiny glow and steam rises in curling soft shapes. Slow pull-back, floating particles drift gently.",
-        "text": "Nicht von innen!",
+        "visual": "Isometric zoom into a piece of food, drawn as a rounded cube of orange-yellow material with a cut-open corner. Inside, dozens of tiny blue water molecules are shown as simple shapes: one big red-coloured sphere with two small white spheres attached, shaped like a mouse head. A thin leader line points to the red side with a plus symbol and to the white side with a minus symbol, as small icons. Molecules sit still in a loose grid, softly bobbing. The background is a smooth indigo gradient. Camera pushes in slowly, little pulses of light run through the molecules once.",
+        "text": "Wasser: ein winziger Magnet",
         "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Same molecule scene, now a large violet wave passes through the food cube from the left as a smooth sine line. With every up and down of the wave all molecules flip direction together, rotating back and forth like tiny compass needles, shown with curved arrows and a speed blur. Neighbouring molecules bump into each other, each bump releasing a small orange spark. The sparks accumulate and the food cube slowly changes colour from pale yellow to glowing orange-red, and a small thermometer icon on the right rises. Slight camera shake-free push-in, sparks flicker constantly, background gradient shifts warmer.",
+        "text": "Reibung = Wärme",
+        "weight": 4,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Isometric side-by-side of a white porcelain plate and the hot bowl of food on it, inside the chamber. The violet waves pass straight through the plate as faint rings without any effect, while in the food they cause orange sparks. A small thermometer next to the plate stays blue, one next to the food rises to red. A thin leader line from the plate points to a tiny empty molecule icon crossed out, suggesting there is no water to wobble. At the end a few thin orange arrows travel from food into plate, warming its edge slightly. Slow lateral pan, soft glow pulses at the food.",
+        "text": "Teller bleibt fast kalt",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "Isometric view of the microwave door, shown in an exploded layer view: the glass pane, and in front of it a thin grey metal mesh with many tiny round holes. Violet wave rings from inside travel toward the door as moving rings, hit the mesh and bounce back as reflected arrows, never getting through. A size comparison appears: one big wave ring as wide as a hand-drawn ruler segment, next to a tiny hole, with thin leader lines marking that the hole is far smaller. A small green shield icon pulses on the mesh. Camera slowly pushes toward the mesh, background cool blue gradient with soft shadows.",
+        "text": "Das Gitter hält die Wellen drin",
+        "weight": 3,
+        "sfx": "click"
+      },
+      {
+        "visual": "Dark dramatic gradient in deep purple. A large isometric cross-section of a cube of lasagne-like food, layered in red, yellow and beige, floating at the centre. A big red sign made of geometric shapes shows a house-like icon with an arrow pointing from the centre outward, a bold red X slams across it. Thin leader lines mark the centre of the cube. Camera dramatic zoom-in on the cube's core while a heartbeat-like pulse ripples through the background rings. A thin crack of light splits the screen and brightens, then settles.",
+        "text": "Mythos: von innen heizen?",
+        "weight": 2,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Isometric cross-section of the food cube again, with the violet waves entering from all sides as thin arrows. Only a thin outer layer, drawn as an orange-red shell about two centimetres deep with a thin measuring bracket and leader line, glows hot with many sparks. The inner core stays blue and cold. Then small orange arrows start travelling slowly from the hot shell toward the core, moving dots along the arrows, and the core gradually turns from blue to warm orange over the scene. A little clock icon in the corner spins forward. Slow push-in, particles drift along arrows.",
+        "text": "Wellen dringen nur Zentimeter ein",
+        "weight": 4,
         "sfx": "reveal"
+      },
+      {
+        "visual": "Isometric scene of a plate with a steaming slice of lasagne, cross-section cut open: the outside is glowing red and bubbling with tiny shimmering bubbles, the middle still ice-blue with small snowflake icons. A fork icon with a hand-drawn arm silhouette stirs the food, shown as a curved arrow, and the blue region shrinks as colours blend into warm orange. A clock icon next to the plate shows a short rest period, the hands moving quickly. A large floating question mark appears in the end above the plate on a soft sunset gradient background. Slow camera pull-back.",
+        "text": "Welches Essen bleibt bei dir kalt?",
+        "weight": 3,
+        "sfx": ""
       }
     ],
-    "voiceover": "Die Mikrowelle erhitzt dein Essen von innen? Fast alle glauben das – und liegen falsch. Warum, siehst du gleich. Zuerst: Hinter der Wand sitzt eine Röhre, das Magnetron. Sie macht aus Strom unsichtbare Mikrowellen. Das sind Funkwellen, die etwa zweikommavier Milliarden Mal pro Sekunde schwingen. Ein Metallkanal führt sie in den Garraum. Die Metallwände werfen sie zurück wie Spiegel. So rasen die Wellen kreuz und quer durch dein Essen. Und warum kommen sie nicht durch die Tür? Das Gitter hat Löcher, die viel kleiner sind als die Welle. Die bleibt draußen. Jetzt zum Essen. Wasser besteht aus winzigen Molekülen, auf einer Seite leicht positiv, auf der anderen leicht negativ geladen. Die Welle kippt ihre Richtung Milliarden Mal pro Sekunde – und die Moleküle drehen sich mit. Dabei reiben sie aneinander. Reibung ist Wärme. Deshalb bleibt gefrorenes Essen lange kühl: Im Eis sitzen die Moleküle fest und können sich kaum drehen. Aber jetzt der Dreh: Die Wellen dringen nur ein paar Zentimeter tief ein. Von innen heiß wird gar nichts! Die Mitte wird nur warm, weil die heiße Außenschicht ihre Wärme nach innen weitergibt. Und der Drehteller? Die Wellen bilden Stellen mit viel und wenig Energie. Er schiebt das Essen durch alle. Also nicht von innen, sondern überall ein Stück weit. Hast du das auch geglaubt?",
+    "voiceover": "Kein Feuer, keine Heizplatte – und trotzdem ist dein Essen nach zwei Minuten dampfend heiß. Wie macht die Mikrowelle das? Das Geheimnis steckt in einem Bauteil: dem Magnetron. Und am Ende räume ich mit einem Mythos auf, den fast alle glauben. Das Magnetron wandelt Strom in unsichtbare Wellen um. Sie schwingen etwa zweikommafünf Milliarden Mal pro Sekunde. Ein Metallrohr führt die Wellen in den Garraum, wo ein kleiner Rührer sie verteilt. Essen besteht größtenteils aus Wasser. Und Wassermoleküle haben einen Plus- und einen Minuspol, wie winzige Magnete. Die Welle wechselt ständig die Richtung, und jedes Molekül dreht sich mit – milliardenfach pro Sekunde. Es stößt an seine Nachbarn, und diese Reibung ist Wärme. Darum bleibt der Teller fast kalt: Trockenes Porzellan hat kaum Wasser zum Mitwackeln. Und die Tür? Das Gitter hat Löcher, die viel kleiner sind als die Wellen. Sie prallen ab und bleiben drin. Und jetzt der Mythos: Von innen erhitzt sie gar nichts! Die Wellen dringen nur wenige Zentimeter ein. Der Kern wird erst heiß, weil die Wärme langsam nach innen wandert. Darum ist die Lasagne außen kochend und innen eiskalt. Kurz stehen lassen hilft. Welches Essen erwischt dich immer kalt?",
     "created": "2026-12-23T22:26:58+00:00",
-    "updated": "2026-12-24T18:58:38+00:00",
-    "outro": "Als Nächstes: Wie dein Kühlschrank Wärme nach draußen pumpt. Folge mir!",
+    "updated": "2026-12-24T19:02:27+00:00",
+    "outro": "Als Nächstes: Wie dein Touchscreen jede Berührung spürt. Folge uns!",
     "auto": true,
     "autoflow": true,
     "teaser_done": true
@@ -3383,87 +3377,88 @@
     "title": "Sanft Nein sagen: Drei freundliche Sätze",
     "status": "approved",
     "teaser": true,
-    "hook": "Dir wird alles zu viel – und trotzdem sagst du wieder Ja?",
+    "hook": "Dein Mund sagt Ja, obwohl alles in dir Nein ruft?",
     "scenes": [
       {
-        "visual": "Vertikaler Aquarell-Hintergrund auf strukturiertem Papier: cremefarbene Fläche, in die von unten pfirsichfarbene Farbwolken einbluten. In der Mitte eine lockere Tusche-Strichfigur, eine runde Silhouette mit Kopf, Rumpf und zwei vollständigen Armen. Sie trägt einen wackeligen Stapel aus sechs weichen Aquarell-Kästchen in Pfirsich und Salbeigrün. Der Stapel schwankt langsam hin und her. Ein Kästchen nach dem anderen landet obenauf, jedes mit einem kleinen Farbspritzer. Die Kamera schiebt sich langsam heran. Winzige Farbpartikel schweben nach oben. Ganz am Ende nickt die Figur leicht, das ist das automatische Ja. Der Hintergrund atmet mit sanftem Farbpulsieren.",
-        "text": "Alles zu viel?",
+        "visual": "Full-screen cream (#FFF6EC) watercolor paper with visible grain. In the middle, a loose ink-outlined speech bubble in soft peach (#FFB38A) blooms outward like a wet wash. Inside it, a simple smiling mouth drawn in thin ink lines. Below it, a sage-green (#9DBFA5) heart shape sits at chest height on a simple person silhouette in soft outline. The heart pulses slowly and its edges tremble slightly, as if it wanted to say something else. A small peach splash blooms behind the bubble. Slow push-in toward the bubble over the whole scene. Tiny pastel specks drift upward like dust in morning light. At the end the bubble's colour bleeds gently into sage green at the edges. Everything breathes calmly, nothing moves hard.",
+        "text": "Ja sagen, Nein fühlen?",
         "weight": 3,
         "sfx": "pop"
       },
       {
-        "visual": "Weiche Überblendung: Der Kästchenstapel löst sich in Wasserfarbe auf und wird zu einer aufgehenden Aquarell-Sonne in Pfirsich, die über einem cremefarbenen Horizont aufsteigt. Davor schwebt eine große, weiche Sprechblase in Salbeigrün mit lockerer Tuschekontur. In der Blase zeichnen sich nacheinander drei kleine Kreise ab, die sich zu drei Blättern verwandeln und leicht wippen. Die Sonne wächst über etwa vier Sekunden langsam und strahlt zarte Lichtkränze aus. Die Kamera zoomt ruhig in die Blase. Kleine Farbblüten erscheinen an den Rändern und verlaufen nass ineinander. Das Bild vermittelt: Gleich kommt etwas Hilfreiches.",
-        "text": "Drei freundliche Sätze",
-        "weight": 3,
+        "visual": "The watercolor washes from the last scene dissolve slowly into a soft sunrise. A big round peach sun rises from the bottom edge of the vertical frame, with bleeding blooms of cream and pale yellow around it. Three small sage-green leaf shapes sprout on thin ink stems at the lower third, one after another about one second apart. Each leaf carries a tiny ink number, 1, 2 and 3, painted like a stamp. The third leaf is slightly larger and glows softly, as a hint at the favourite. Slow upward drift of the sun, gentle parallax of the paper texture, soft floating particles. Everything stays calm and warm.",
+        "text": "Drei Sätze. Der dritte ist mein Liebling.",
+        "weight": 2,
         "sfx": "whoosh"
       },
       {
-        "visual": "Auf cremefarbenem Papier steht links eine Strichfigur mit Kopf, Rumpf und beiden Armen. Rechts steht eine zweite, kleinere Figur. Zwischen ihnen schwebt ein großes, hartes, dunkel pfirsichfarbenes Aquarell-Wort-Symbol als Wolke mit Zacken, das die Ablehnung darstellen soll. Die linke Figur zieht sich ein Stück zurück, ihre Farbe wird blasser. Dann erscheint über ihrem Kopf eine kleine Gedankenwolke mit einem lächelnden Herz, das nach Gemocht-werden aussieht. Die Zacken der Wolke werden unruhig und pulsieren. Der Hintergrund bekommt am Rand ein sanftes salbeigrünes Bluten. Langsame Kamerafahrt von links nach rechts.",
-        "text": "Nein = Ablehnung?",
+        "visual": "Cream paper background. On the left, a loose ink figure silhouette in sage green stands with its head slightly bowed. On the right, a peach thought cloud grows slowly. Inside the cloud, a small heart and a small crossed-out heart appear in thin ink and trade places in a soft loop. A thin ink arrow leads from the figure to the cloud. Then a second small cloud labelled with a smiley face grows beside it, to show the wish to be liked. Watercolor blooms spread slowly behind both clouds. The camera drifts slowly from the left figure to the right clouds in a gentle pan. Petals float down quietly. At the end the two clouds merge into one soft shape, as if Nein and Ablehnung had been mixed up.",
+        "text": "Nein ist nicht gleich Ablehnung",
         "weight": 4,
         "sfx": ""
       },
       {
-        "visual": "Nahaufnahme eines weichen Aquarell-Herzens in Pfirsich, das in der Mitte schwebt. Rundherum kreisen langsam kleine Personen-Silhouetten als Tuschepunkte mit Köpfen und Schultern. Mehrere davon schieben das Herz sanft nach vorn, ein Ja nach dem anderen, dargestellt durch kleine grüne Häkchen aus Pinselstrichen. Dann dreht sich die Szene zu einer Abenddämmerung: Der Hintergrund wechselt von Creme zu einem müden, gedämpften Pfirsich-Lila-Hauch. Das Herz sinkt langsam nach unten, ein kleiner Farbtropfen fällt. Die Kamera sinkt mit. Ganz leise pulsierende Lichtpunkte im Hintergrund wirken wie Sterne.",
-        "text": "Abends: müde und genervt",
-        "weight": 3,
-        "sfx": "heartbeat"
-      },
-      {
-        "visual": "Neue Szene auf hellem Cremepapier: Eine große salbeigrüne Zahl Eins aus lockeren Pinselstrichen wächst von unten aus einem kleinen Pflänzchen heraus. Daneben öffnet sich eine große Aquarell-Sprechblase. Aus der Blase blühen nacheinander drei pfirsichfarbene Blüten, jede mit einem Herz in der Mitte. Eine kleine Strichfigur mit beiden Händen, korrekt gezeichnet mit fünf Fingern, hält die Blase wie ein Geschenk vor sich und verbeugt sich leicht. Warme Lichtstrahlen fallen von oben. Kleine Blütenblätter schweben herab. Die Kamera schiebt sich langsam in die Blase hinein. Alles bewegt sich ruhig und atmend.",
-        "text": "1: Danke, dass du an mich denkst.",
-        "weight": 3,
-        "sfx": "pop"
-      },
-      {
-        "visual": "Eine Überblendung führt zu einem Aquarell-Bild: Zwei weiche Hände, vollständige Hände mit Daumen, Fingern und Handgelenk an Armen einer Silhouette, halten eine große, schützende Salbei-Kugel. Die Kugel pulsiert sanft wie ein Atem. Darüber steht groß eine pfirsichfarbene Zwei aus Pinselstrichen. Im Hintergrund wächst ein Blatt nach dem anderen aus der Kugel, beruhigend und ruhig. Daneben löst sich eine kleine graue Wolke mit einem Fragezeichen auf, sie steht für überflüssige Ausreden. Sie zerfließt in Wasserfarbe. Die Kamera macht eine leichte Parallaxe, Vordergrundblätter bewegen sich schneller als der Hintergrund.",
-        "text": "2: Das schaffe ich gerade nicht.",
-        "weight": 3,
-        "sfx": ""
-      },
-      {
-        "visual": "Auf cremefarbenem Grund erscheint eine große salbeigrüne Drei, die sich wie ein Zweig verzweigt. Zwei Strichfiguren mit Köpfen, Rümpfen und Armen stehen sich gegenüber. Zwischen ihnen wächst eine kleine Brücke aus Aquarell-Pinselstrichen in Pfirsich. Sie entsteht von beiden Seiten nach innen. Auf der Brücke sitzt ein kleiner Kalender als Symbol, ein Rechteck mit weicher Kontur und einem gemalten Blatt statt einer Zahl. Daneben eine Mini-Waage, die ruhig ausbalanciert pendelt, weil ein Angebot nur freiwillig ist. Sonnenlicht blüht oben auf. Die Kamera zoomt langsam auf die Brücke.",
-        "text": "3: Vielleicht klappt es ein andermal.",
-        "weight": 3,
-        "sfx": "click"
-      },
-      {
-        "visual": "Dramatischer, aber sanfter Zoom: Der Hintergrund färbt sich von Creme zu einem warmen, leuchtenden Pfirsich, als ginge die Sonne ganz auf. Die zwei Strichfiguren von vorhin stehen sich gegenüber. Über der rechten Figur öffnet sich eine kleine Wolke, in der ein erleichtertes Lächeln aus Pinselstrichen entsteht, dazu ein Salbei-Häkchen. Zwischen beiden wächst eine große Blüte, die sich langsam öffnet. Die spitze, harte Wolke aus Szene drei wird rund und weich, dreht sich und wird zu einem Blatt. Farbspritzer explodieren sanft. Die Kamera schiebt sich in die Blüte. Alles pulsiert leicht.",
-        "text": "Oft ist Nein gar kein Streit",
-        "weight": 4,
-        "sfx": "impact"
-      },
-      {
-        "visual": "Ruhige Szene: Eine große Aquarell-Waage in Salbeigrün schwebt in der Mitte. Links in der Schale liegt ein kleiner Stein mit der Aufschrift als Symbol eines Fragezeichens, rechts blüht eine Pflanze. Die Waage pendelt sich langsam in die Mitte ein. Dahinter steht eine kleine Strichfigur mit Kopf, Rumpf und beiden Armen, die ruhig die Schultern lockert. Über ihr ein pfirsichfarbenes Geschenkband, das sich um ein weiches Herz legt. Dieses Herz zeigt Ehrlichkeit als Geschenk für beide Seiten. Goldene Staubpartikel steigen langsam auf. Die Kamera hebt sich sanft nach oben.",
-        "text": "Ehrlich = ein Geschenk",
+        "visual": "A large rounded card in soft cream with a loose peach ink border fills the middle of the frame, like a hand-painted greeting card. A sage-green watercolor wash blooms in from the corner. On the card appears a hand-drawn ink bouquet with a small sun, painted stroke by stroke over about two seconds. A big white-peach number 1 is painted in the top left corner as a wet-looking splash. Below the card two simple ink hands, each with five correctly drawn fingers, thumb and palm, belonging to arms that come in from the lower edges, hold the card gently. The card rises and falls slowly like breathing. Warm light particles drift around it. Slow push-in.",
+        "text": "1. Danke, dass du an mich denkst.",
         "weight": 3,
         "sfx": "reveal"
       },
       {
-        "visual": "Mini-Übung: Mittig ein großer, weicher Kreis in Salbeigrün mit Pfirsich-Rand, der langsam wächst. In der Mitte steht ein cremefarbener Zähler als Rund-Anzeige mit Pinselstrich-Ziffern, die von eins bis vier hochzählen. Auf dem Kreis erscheinen kleine Wellen. Der Kreis atmet ein: Er dehnt sich in etwa vier Sekunden, dabei färbt sich die Mitte heller. Darunter erscheint eine kleine, ruhige Sprechblase in Pfirsich mit drei Pünktchen. Aus dem Kreis steigen Blätter auf. Die Kamera bleibt fast still, nur ganz leichtes Schweben. Der Hintergrund bleibt creme mit zarten Farbverläufen.",
-        "text": "Einatmen … 1, 2, 3, 4",
+        "visual": "The first card slides out to the side and is replaced by a second card of the same shape, now in sage green with a peach edge. The big number 2 is painted as a splash in the corner. In the middle a round, calm ink face with closed, relaxed eyes and a small smile rests on a soft cushion shape. Next to it a loose ink hand, complete with five fingers and a wrist coming from a sleeve, gently pushes an oversized, heavy peach circle slowly to the side, as if putting down a bag. A soft shadow underneath the circle fades. Watercolor blooms grow and fade behind. Slow floating motion, slow zoom-in on the calm face. Small leaves sprout at the card's lower edge.",
+        "text": "2. Gerade schaffe ich das nicht.",
         "weight": 3,
-        "sfx": "tension"
+        "sfx": "whoosh"
       },
       {
-        "visual": "Der Kreis schrumpft nun sanft zusammen, Ausatmen, wieder mit sichtbarem Zähler von vier bis eins. Aus dem Kreis löst sich eine Sprechblase mit lockerem Pinselstrich, darin entstehen drei Blätter als Symbol des Satzes. Daneben steht eine Strichfigur mit Kopf, Rumpf und beiden Armen, die Schultern sinken in Zeitlupe leicht nach unten, eine pfirsichfarbene Wolke über ihr löst sich auf. Salbeigrüne Blüten wachsen aus dem Boden. Die Sonne im Hintergrund pulsiert warm. Kleine Staubpartikel sinken ruhig zu Boden. Die Kamera zieht ganz langsam zurück.",
-        "text": "Ausatmen … Schultern sinken",
+        "visual": "A cream background with a single large open wooden-style door painted in loose peach watercolor, rendered as a simple rounded shape with ink outlines. In front of it stands a small, clearly outlined sage-green speech bubble that is short and compact, next to a long, tangled grey-peach scribble line that shrinks and dissolves until it vanishes completely, showing that long justifications are not needed. Slowly the small bubble grows a little and glows softly. A gentle blur of washes moves in the background. Tiny dots float like dust in the sunlight coming through the door. Slow camera push-in toward the small bubble, calm and steady.",
+        "text": "Kurz reicht völlig.",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "A rounded door in peach watercolor, drawn with loose ink lines, stands in the middle of a cream frame. At first it is closed. A small sage-green ink hand with five clear fingers and a wrist, coming from a sleeve at the lower right, pushes the door very slowly into a slightly open position, leaving a thin golden-peach line of light in the gap. The big number 3 is painted as a splash in the corner. Next to the door a small calendar page with a simple ink circle around a day slowly appears and blooms in sage green. The light from the gap grows into a soft sunrise glow across the paper. Slow push-in toward the gap, particles float through the light.",
+        "text": "3. Wie wäre es nächste Woche?",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "A calm full-frame composition: two simple ink hands in a handshake-like gesture, each with five correct fingers and wrists coming from soft sleeves, rest on the left and right of a big round peach sun. On the left a heavy grey-peach, wrinkled bubble with an angry ink face shrinks and fades. On the right a small, round, sage-green bubble with a gentle smile grows larger and steadier, as if on a balance scale painted in loose lines. The scale tips slowly in favour of the friendly bubble. Watercolor blooms burst softly at the moment it tips. The camera performs a dramatic but slow zoom-in on the friendly bubble. Light particles glow around it.",
+        "text": "Freundlich wirkt oft respektvoller",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Cream background. In the centre a soft peach circle, watercolor-painted with blurry edges, sits as a breathing circle. A simple counter in ink numerals sits in the top third: 1, 2, 3, 4, painted as soft stamps that change one by one each second. During the inhale the circle grows slowly and smoothly to almost fill the width of the frame, and its colour turns from peach to a light cream-gold glow. Small sage-green leaves sprout along the circle's rim as it expands. At the lower edge a rising sun and a faint horizon painted in washes. Then the circle holds a short moment and begins to shrink slowly while the counter counts down 4, 3, 2, 1, and the leaves fold in softly. Calm, endless rhythm.",
+        "text": "Einatmen … 1, 2, 3, 4 … Ausatmen",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "The breathing circle from before continues to pulse gently in the background, now in sage green. In front of it, a simple relaxed person silhouette, painted loosely with ink and watercolor, with shoulders visibly lowered, sits in a calm pose with one hand, correctly drawn with five fingers, resting on the heart. A small peach speech bubble floats out of the mouth, empty at first, then slowly filled with a simple soft wave line representing a quietly spoken sentence. A tiny counter in the corner shows a big 1 of 3. Little petals fall around the figure. Slow camera drift around the figure, warm light from the upper right, steady and soothing.",
+        "text": "Sag einen Satz leise vor dich hin",
         "weight": 3,
         "sfx": ""
       },
       {
-        "visual": "Finale: Weite Aquarell-Landschaft im Sonnenaufgang. Cremefarbener Himmel, pfirsichfarbene Sonne am Horizont, sanfte salbeigrüne Hügel mit Pflanzen, die langsam wachsen. Im Vordergrund steht die kleine Strichfigur mit Kopf, Rumpf und beiden Armen von hinten, einen Arm entspannt gehoben, in Richtung Sonne. Über ihr formt sich eine weiche Wolke, in der ein kleines Fragezeichen aus Pinselstrichen sanft pulsiert. Kleine Vögel in lockeren Tuschestrichen ziehen von links nach rechts. Die Kamera hebt sich langsam und überblendet zu einer sanften Cremefläche für das Outro.",
-        "text": "Wozu sagst du sanft Nein?",
+        "visual": "A wide, bright sunrise scene, full frame, painted in flowing watercolor washes of cream, peach and sage. The sun rises slowly in the centre, large and round, with a soft bloom around it. On the lower third a small meadow of sage-green leaves and tiny peach flowers grows upward, stem by stem, each one opening slowly. In the foreground a simple ink heart with a small leaf sprouting on top pulses gently in rhythm with the sun. Ink birds painted with only a few strokes drift across the sky, slowly. Slow camera push-in with a soft parallax between sky, sun and meadow. Warm particles float upward like sparks of light.",
+        "text": "Jedes sanfte Nein ist ein Ja zu dir",
         "weight": 3,
-        "sfx": "whoosh"
+        "sfx": "reveal"
+      },
+      {
+        "visual": "A calm closing frame. The sunrise washes slow down and settle into a warm cream paper surface with a big, soft peach circle in the centre, like a gentle question mark made of light. Inside the circle, a loose ink silhouette of a person with relaxed posture looks toward the sun, outlined in sage green. Three small sage-green leaves from the earlier scenes float slowly from the three earlier cards toward the circle and settle at its edge as a small wreath. The circle breathes slowly with gentle pulses, light dots drift upwards and slowly fade. The camera makes a very slow pull-back so the whole picture seems to exhale. Everything fades softly into cream at the end.",
+        "text": "Zu wem sagst du heute sanft Nein?",
+        "weight": 2,
+        "sfx": ""
       }
     ],
-    "voiceover": "Dir wird gerade alles zu viel – und trotzdem sagst du wieder Ja? Bleib kurz bei mir. Ich zeige dir drei freundliche Sätze, mit denen Nein sagen leichter wird. Und am Ende wartet eine Überraschung. Warum fällt uns das so schwer? Studien deuten darauf hin, dass viele Menschen ein Nein mit Ablehnung verbinden. Wir wollen gemocht werden, also nicken wir. Und abends sind wir müde und ärgern uns. Satz eins: Danke, dass du an mich denkst. Du fängst mit Wertschätzung an. Das nimmt dem Nein die Härte. Satz zwei: Das schaffe ich gerade nicht. Kein langer Grund, keine Ausrede. Ein ehrlicher, ruhiger Satz reicht. Satz drei: Vielleicht klappt es ein andermal. Oder du bietest eine kleine Alternative an. Aber nur, wenn du das wirklich willst. Jetzt kommt die Wendung: Ein freundliches Nein ist oft kein Streit. Viele Menschen nehmen es erstaunlich gelassen auf – und manche sind sogar erleichtert, weil sie endlich wissen, woran sie sind. Dein Nein ist ehrlich, und das ist ein Geschenk für beide. Probier es kurz aus. Atme ein, und sag leise für dich: Das schaffe ich gerade nicht. Atme aus. Spür, wie deine Schultern ein Stück sinken. Das sind nur Tipps, kein Wundermittel. Aber kleine Sätze können viel Raum schaffen. Zu welcher Anfrage möchtest du diese Woche sanft Nein sagen?",
+    "voiceover": "Jemand bittet dich um etwas, und dein Mund sagt Ja, obwohl alles in dir Nein ruft? Bleib dran. Ich zeige dir drei freundliche Sätze, und der dritte ist mein Liebling. Warum fällt uns das so schwer? Studien deuten darauf hin, dass wir ein Nein oft mit Ablehnung verwechseln. Wir wollen gemocht werden, also sagen wir lieber Ja. Dabei kann ein Nein ganz weich sein. Erster Satz: Danke, dass du an mich denkst. So würdigst du den Menschen, ohne dich selbst zu verbiegen. Zweiter Satz: Gerade schaffe ich das leider nicht. Kurz und ehrlich. Eine lange Rechtfertigung brauchst du nicht. Dritter Satz: Wie wäre es stattdessen nächste Woche? Du schließt die Tür nicht, du stellst sie nur auf Kipp. Und jetzt das Überraschende: Oft wirkt ein freundliches Nein sogar respektvoller als ein genervtes Ja. Probier es gleich aus. Atme ein, eins, zwei, drei, vier. Und langsam aus, vier, drei, zwei, eins. Sag jetzt leise einen der drei Sätze vor dich hin und spür, wie er sich anfühlt. Das ist nur ein Tipp zum Üben. Jedes sanfte Nein ist auch ein Ja zu dir. Zu wem möchtest du heute sanft Nein sagen?",
     "created": "2026-12-24T03:09:11+00:00",
-    "updated": "2026-12-24T19:00:54+00:00",
-    "outro": "Folg mir – morgen: Warum Vergleichen müde macht und was hilft.",
+    "updated": "2026-12-24T19:04:06+00:00",
+    "outro": "Morgen zeige ich dir, wie du aufhörst, dich ständig zu vergleichen.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_5629560f5a",
@@ -3711,5 +3706,29 @@
     "voiceover": "",
     "created": "2026-12-24T18:58:38+00:00",
     "updated": "2026-12-24T18:58:38+00:00"
+  },
+  {
+    "id": "q_a729cd255f",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie ein Touchscreen deine Berührung spürt, obwohl das Glas nichts fühlt",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T19:02:27+00:00",
+    "updated": "2026-12-24T19:02:27+00:00"
+  },
+  {
+    "id": "q_9ed7b1ea79",
+    "project": "p_kopfhoch01",
+    "title": "Vergleichen stoppen: Drei sanfte Schritte, wenn andere scheinbar alles besser machen",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-24T19:04:06+00:00",
+    "updated": "2026-12-24T19:04:06+00:00"
   }
 ]
