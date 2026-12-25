@@ -402,6 +402,11 @@ def main():
                     runs["reqs"].append(mark); runs_changed_pre = True   # "Jetzt erstellen" bei vollem Vorrat: verbraucht, nicht aufstauen
                 continue   # Vorrat voll: Zeit-Slot erzeugt nichts
             item = pick_item(p["id"], queue, chats, taken)
+            if item is None and any(q.get("project") == p["id"] and q.get("status") == "idea" and not q.get("hold") and not q.get("rejected")
+                                    and not (q.get("hook") or q.get("scenes")) for q in queue):
+                if "|" not in mark:
+                    runs["reqs"].append(mark); runs_changed_pre = True
+                continue   # Hans: solange noch eine Idee (z. B. mit offener Rückfrage) existiert, wird keine neue erfunden
             if item is None:
                 item = {"id": "q_" + os.urandom(5).hex(), "project": p["id"], "title": "", "status": "idea", "invented": True,
                         "hook": "", "scenes": [], "voiceover": "", "created": now(), "updated": now()}
@@ -525,7 +530,7 @@ def main():
             # Teil 2 legt ein NEUES Thema als Teil 1 an (nie einen weiteren Teil 2); nur wenn nicht schon eine unbearbeitete Folge-Idee wartet
             if not nt or PART2.search(nt): nt = ""
             elif not PART1.search(nt): nt = nt.rstrip(" -–") + " – Teil 1"
-            if any(q.get("teaser") and q.get("status") == "idea" and not (q.get("hook") or q.get("scenes")) for q in mine): nt = ""
+            if open_ideas(item["project"], queue, skip=item): nt = ""
         if nt and any(norm_title(q.get("title")) == norm_title(nt) for q in mine): nt = ""   # keine doppelten Ideen
         if nt and not part1 and open_ideas(item["project"], queue, skip=item): nt = ""   # höchstens EINE offene Idee pro Projekt (Teil 2 einer Story ist Pflicht)
         if nt and not item.get("teaser_done") and (part1 or part2 or pr.get("auto_next", True)):

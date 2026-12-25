@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: autoforge
@@ -42,3 +43,11 @@ jobs:
           git config user.email "slidewise@users.noreply.github.com"
           git add -A forge/
           git diff --cached --quiet || (git commit -m "Autoforge: AUTO [skip ci]" && (git push || (git pull --rebase -X theirs -q && git push)))
+      - name: Render anstoßen
+        # Der Commit oben trägt [skip ci], löst den Render also nicht aus: bei einem freigegebenen Video ohne Datei den Render selbst starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -c "import json,sys; q=json.load(open('forge/queue.json')); sys.exit(0 if any(x.get('status')=='approved' and not x.get('video_url') and not x.get('hold') and (x.get('render') or {}).get('stage')!='error' for x in q) else 1)"; then
+            gh workflow run render.yml --ref "${GITHUB_REF_NAME:-main}" || true
+          fi
