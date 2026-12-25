@@ -5230,7 +5230,7 @@
     "id": "q_9312a6d335",
     "project": "p_kopfhoch01",
     "title": "Kopf-Sortierer: Warum Gehen den Knoten löst",
-    "status": "approved",
+    "status": "done",
     "invented": true,
     "hook": "Deine besten Ideen kommen nicht am Schreibtisch.",
     "scenes": [
@@ -5328,15 +5328,23 @@
     ],
     "voiceover": "[softly] Deine besten Ideen kommen nicht am Schreibtisch. [pauses] Und dafür gibt es Zahlen. Am Ende wartet eine kleine Übung. [gently] Du sitzt da, und ein Gedanke hängt fest wie ein Knoten. Forschende der Stanford-Universität ließen Menschen kreative Aufgaben lösen – mal sitzend, mal gehend. Die Studie war von zweitausendvierzehn. Beim Gehen fielen den Leuten im Schnitt rund sechzig Prozent mehr Ideen ein. [pauses] Und jetzt das Seltsame: Das klappte sogar auf einem Laufband, vor einer leeren Wand. Es liegt also nicht nur an der schönen Aussicht. [serious] Eine zweite Stanford-Studie, zweitausendfünfzehn: neunzig Minuten Spaziergang – in der Natur oder an einer lauten Straße. Nur nach der Natur berichteten die Leute von weniger Grübeln. [gently] Das heilt nichts – es ist nur ein Tipp. Schritt eins: Handy in die Tasche. Wirklich. Schritt zwei: Such dir einen Punkt in der Ferne und lass den Blick weich werden. [softly] Schritt drei: Nenne leise drei Dinge, die du siehst. Ein Blatt. Eine Wolke. Eine Tür. [excited] Und hier kippt es: Dein Gedanke muss gar nicht sofort gelöst werden. Er darf einfach mitlaufen – und viele erleben ihn danach als leichter. [slowly] Jetzt du. Steh kurz auf. Atme vier Sekunden ein – eins, zwei, drei, vier. Und sechs Sekunden aus. [whispers] Noch einmal. Ein... und aus. [gently] Danach sieht der Knoten oft lockerer aus. Wohin führt dich dein nächster Spaziergang?",
     "created": "2026-12-25T22:55:21+00:00",
-    "updated": "2026-12-25T23:11:27+00:00",
+    "updated": "2026-12-25T23:11:33+00:00",
     "outro": "Folg mir für täglich neue Mind-Tipps – morgen: dein Morgenlicht.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-25T23:11:27+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-25T23:11:33+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/kopf-sortierer-warum-gehen-den-knoten-lo_q_9312a6d335.mp4",
+    "handoff": "S3",
+    "posted": {
+      "acc": "S3",
+      "label": "S3",
+      "at": "2026-12-25T23:11:33+00:00",
+      "auto": true
     }
   },
   {
