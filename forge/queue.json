@@ -4265,15 +4265,15 @@
     ],
     "voiceover": "[serious] Eine Betonwand schluckt neunzig Prozent deines WLANs. Und trotzdem surfst du. [curious] Wie kommt ein Funksignal durch zwanzig Zentimeter Beton? Die Antwort ist unangenehm – und am Ende wird sie richtig seltsam. Dein Router sendet elektromagnetische Wellen, bei zwei Komma vier oder fünf Gigahertz. Das ist dieselbe Art Strahlung wie Licht, nur mit viel niedrigerer Frequenz. Die Wellenlänge: etwa zwölf oder sechs Zentimeter. Eine Wand ist für diese Wellen keine Mauer, [pauses] sondern ein Schlucker. Das Wechselfeld bringt Ladungen und Wassermoleküle im Material zum Schwingen – und dabei wird Energie zu Wärme. Ein Teil wird außerdem an jeder Oberfläche zurückgeworfen. Eine Gipskartonwand halbiert die Leistung ungefähr. Beton schluckt oft neunzig Prozent oder mehr. [pauses] Und genau hier kippt es: Fünf Gigahertz verlieren in der Wand mehr als zwei Komma vier. Darum reicht dein schnelles Netz nicht so weit. Metall wirft fast alles zurück – deshalb ist der Aufzug ein Funkloch. Dazu kommen Umwege: durch Türen, Fenster, über Wände. Dein Handy setzt die Echos wieder zusammen. [firm] Aber das ist nicht das Seltsame. [excited] Dein Router sendet mit höchstens hundert Milliwatt. Dein Handy versteht noch Signale mit rund zehn Billionstel Watt – [pauses] zehn Milliarden Mal weniger. [softly] Dein WLAN lebt also nur von Resten. Welche Wand in deiner Wohnung ist dein größter WLAN-Feind?",
     "created": "2026-12-25T00:23:04+00:00",
-    "updated": "2026-12-25T20:50:29+00:00",
+    "updated": "2026-12-25T20:50:56+00:00",
     "outro": "Als Nächstes: Wie dein Handy Musik per Bluetooth ohne Kabel überträgt.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-25T20:50:29+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-25T20:50:56+00:00"
     }
   },
   {
