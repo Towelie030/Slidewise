@@ -4398,106 +4398,114 @@
   {
     "id": "q_045350f480",
     "project": "p_reichkopf01",
-    "title": "Die 50-30-20-Regel: Eine Beispielrechnung",
+    "title": "Die 50-30-20-Regel: So teilst du dein Gehalt auf",
     "status": "approved",
     "teaser": true,
-    "hook": "Dein Geld verschwindet nicht einfach. Du verteilst es – ohne Plan.",
+    "hook": "Dein Gehalt verschwindet nicht. Du verteilst es nur falsch.",
     "scenes": [
       {
-        "visual": "Reiner schwarzer Hintergrund. Mittig im Hochformat steht eine weiße Strichfigur von hinten, ohne Gesicht, die Arme locker hängend. Über ihr schwebt ein großer Stapel weißer Linien-Münzen. Nach etwa einer Sekunde lösen sich die Münzen einzeln vom Stapel und schweben in alle Richtungen nach oben und seitlich aus dem Bild, jede hinterlässt eine dünne weiße Linie als Spur. Die Figur wendet den Oberkörper zur Seite, die Schultern sinken leicht ab. Langsamer Push-in der Kamera auf den schrumpfenden Stapel. Feine weiße Partikel treiben im Hintergrund, ein sanfter weißer Puls geht im 1,5-Sekunden-Takt durch die Umrisse des Stapels. Strikt schwarz-weiß, keine Grautöne.",
-        "text": "Du verteilst es. Ohne Plan.",
-        "weight": 3,
-        "sfx": "whoosh",
+        "visual": "Reines Schwarz, 9:16. Mittig ein breiter weißer Balken aus dünner Umrisslinie, gefüllt mit feinen weißen Münz-Icons, die langsam hineinrieseln, bis er voll ist. Darüber eine Strichfigur von hinten, Hände in die Hüften gestützt, trotzige Haltung. Nach etwa zwei Sekunden löst sich der Balken an den Rändern auf: kleine weiße Partikel treiben wie Sand nach unten weg. Langsamer Push-in auf den Balken, die Linien pulsieren leicht. Am Ende ziehen sich die Partikel zu einer dünnen Linie zusammen, die den Balken in drei ungleiche Teile schneidet. Harter Wipe von links.",
+        "text": "Du verteilst es falsch.",
+        "weight": 2,
+        "sfx": "impact",
         "sfx_at": "verschwindet"
       },
       {
-        "visual": "Harter Wipe von links nach rechts auf schwarzen Hintergrund. In der Mitte baut sich ein großes weißes Linien-Icon einer Waage auf, die Linien zeichnen sich von innen nach außen. Darüber erscheint ein weißes Fragezeichen aus dünner Linie, das langsam pulsiert. Unten im Bild füllt sich ein schmaler weißer Balken von links nach rechts bis etwa zwei Drittel und stoppt dann abrupt, wie ein Cliffhanger. Die Kamera schiebt sich ganz langsam heran, die Waage kippt minimal hin und her. Kleine weiße Punkte kreisen als Orbit um die Waage. Alles ausschließlich weiße Linien auf Schwarz, keine Grautöne.",
-        "text": "Eine Regel. Ein typischer Fehler.",
+        "visual": "Schwarz. In der Bildmitte ein großes weißes Linien-Icon eines aufgeschlagenen Buches, dessen Seiten sich einmal umblättern. Aus dem Buch wächst eine senkrechte weiße Linie nach unten und teilt sich in drei Abschnitte, mit den Strich-Skizzen für fünfzig, dreißig und zwanzig. Links daneben ein Stoppuhr-Icon, dessen Zeiger einmal rasch um das Zifferblatt läuft. Eine Strichfigur von hinten blickt auf das Buch. Die Linien zeichnen sich nacheinander, feine weiße Funkenpunkte kreisen um die Uhr. Die Kamera schiebt langsam nach oben, am Ende kippt ein Fragezeichen-Icon als Haken ab.",
+        "text": "Eine Regel. Ein Haken.",
         "weight": 3,
-        "sfx": "riser",
-        "sfx_at": "Fehler"
+        "sfx": "whoosh",
+        "sfx_at": "Minute"
       },
       {
-        "visual": "Schwarzer Hintergrund. Eine riesige weiße Zahl steht mittig im Hochformat und zählt in etwa zwei Sekunden von null auf 2.000 hoch, mit Euro-Zeichen daneben. Darunter zeichnet sich ein breiter weißer Umrissbalken über die volle Breite auf, noch leer. Oben im Bild ein Linien-Icon einer Geldbörse, aus der eine dünne weiße Linie in den Balken fließt. Die Kamera zoomt zum Ende dramatisch auf die fertige Zahl, ein weißer Ring pulsiert einmal um sie herum. Feine Partikel steigen langsam auf. Strikt nur Schwarz und Weiß.",
+        "visual": "Schwarz. Riesige weiße Zahl in der Mitte: 2.000 € mit Euro-Zeichen, sie zählt in anderthalb Sekunden von 0 hoch, zittert kurz und rastet ein. Darunter ein Umriss-Portemonnaie, aus dem ein weißer Pfeil nach unten zeigt, daneben ein kleines Konto-Icon mit Haken. Ein feiner weißer Rahmen zeichnet sich um die Zahl, Funkenpartikel ziehen nach außen. Im Hintergrund wandern dünne horizontale Rasterlinien. Langsamer Push-in. Unten erscheint ein Stempelrahmen mit der Aufschrift Beispielrechnung.",
         "text": "Beispielrechnung: 2.000 € netto",
-        "weight": 3,
+        "weight": 2,
         "sfx": "tick",
         "sfx_at": "zweitausend"
       },
       {
-        "visual": "Der leere weiße Umrissbalken füllt sich von links bis zur Hälfte mit weißer Fläche, in etwa einer Sekunde. Links darüber steht eine große weiße Zahl 50 Prozent, die hochzählt, darunter 1.000 Euro. Drei weiße Linien-Icons poppen nacheinander im Abstand von 0,7 Sekunden auf: ein Haus, ein Blitz, ein Einkaufskorb mit Brot, jeweils mit einer dünnen Linie zum gefüllten Balkenteil verbunden. Die Kamera fährt langsam entlang des Balkens. Kleine weiße Linien pulsieren am Rand der gefüllten Fläche. Hintergrund bleibt reines Schwarz, keine Grautöne, keine Farbe.",
-        "text": "50 % Bedürfnisse = 1.000 €",
-        "weight": 4,
+        "visual": "Schwarz. Ein langer horizontaler Umriss-Balken, die linke Hälfte füllt sich von links nach rechts weiß. Darüber eine große weiße Zahl 1.000 €, die hochzählt. Darunter poppen nacheinander vier Linien-Icons auf: Haus, Blitz, Einkaufskorb, Schutzschild, jeweils mit kurzer Verzögerung. Rechts steht eine Strichfigur von hinten und schultert eine schwere Last. Die Kamera fährt von links nach rechts am Balken entlang. Weiße Partikel fließen aus dem Gesamtbalken in den gefüllten Teil. Am Ende zeichnet sich ein dünner Haken.",
+        "text": "50 % Notwendiges = 1.000 €",
+        "weight": 3,
         "sfx": "pop",
-        "sfx_at": "Bedürfnisse"
+        "sfx_at": "Miete"
       },
       {
-        "visual": "Schwarzer Hintergrund, der halb gefüllte Balken bleibt unten sichtbar. Rechts daneben füllt sich der nächste Abschnitt, drei Zehntel der Gesamtbreite, mit weißer Fläche. Oben eine große weiße Zahl 30 Prozent, darunter 600 Euro, beide zählen hoch. Nacheinander erscheinen drei weiße Linien-Icons: ein Teller mit Gabel, ein Play-Symbol im Rechteck, ein Flugzeug mit einer geschwungenen Linie als Flugbahn. Die Kamera schwenkt sanft nach rechts. Beim Satz über den Spaß blitzt ein kleiner Stern aus dünnen weißen Linien kurz auf, danach pulsiert der restliche leere Umriss des Balkens warnend. Alles nur weiß auf schwarz.",
+        "visual": "Schwarz. Der Balken wandert nach oben, neben dem ersten Teil füllt sich ein kleineres Segment, dreißig Prozent. Große weiße Zahl 600 € zählt hoch. Darunter poppen drei Linien-Icons auf: Gabel und Messer, Play-Dreieck im Rahmen, Flugzeug. Eine Strichfigur sitzt entspannt auf dem Balkenende, die Beine baumeln, von hinten gesehen. Dünne weiße Konfetti-Linien rieseln sanft. Die Kamera schwenkt leicht nach rechts, Parallax zwischen Icons und Rasterhintergrund. Die Icons schweben in kleinen Sinuskurven.",
         "text": "30 % Wünsche = 600 €",
         "weight": 3,
-        "sfx": "",
-        "sfx_at": ""
+        "sfx": "pop",
+        "sfx_at": "Wünsche"
       },
       {
-        "visual": "Der Balken auf dem schwarzen Bildschirm zeigt links und mittig die weißen Abschnitte, rechts bleibt ein leerer Umriss von zwanzig Prozent, der langsam wie ein Herzschlag pulsiert. Die Kamera zoomt dramatisch auf diese Lücke. Eine große weiße Zahl 20 Prozent erscheint, darunter 400 Euro, die hochzählen. Darüber baut sich ein Linien-Icon aus drei übereinander wachsenden Münzstapeln auf, daneben eine durchgestrichene Kette als Symbol für abgebaute Schulden. Eine kleine Strichfigur von hinten steht im Vordergrund, die Hände zu Fäusten geballt. Nur weiß auf schwarz.",
+        "visual": "Schwarz. Der Balken schließt sich: Das letzte Fünftel füllt sich, eine große weiße Zahl 400 € zählt hoch. Darüber ein Tresor-Icon, in dem eine Münze verschwindet, und daneben eine durchgestrichene Schuldenwolke, die sich in Punkte auflöst. Darunter reicht eine Strichfigur von hinten einer kleineren, gleich gezeichneten Figur, ihrem künftigen Ich, die Hand. Beide Hände sind vollständig gezeichnet, mit fünf Fingern, und gehören zu Armen. Die Kamera fährt sanft auf die beiden Figuren zu, die Linien pulsieren leise. Die drei Balkenteile leuchten nacheinander kurz auf.",
         "text": "20 % Zukunft = 400 €",
-        "weight": 4,
-        "sfx": "impact",
-        "sfx_at": "Zwanzig"
-      },
-      {
-        "visual": "Schwarzer Hintergrund. Links ein weißes Kalender-Icon mit zwölf Feldern, die nacheinander im Takt von 0,2 Sekunden aufleuchten. Aus jedem Feld fällt eine weiße Münze in einen Stapel unten im Bild, der mit jeder Münze höher wächst. Rechts oben eine riesige weiße Zahl, die von 400 bis 4.800 hochzählt, mit Euro-Zeichen. Darunter ein Balken, der sich zwölfmal in Stufen verlängert. Die Kamera fährt langsam nach oben und folgt dem wachsenden Stapel. Weiße Partikel steigen auf. Strikt schwarz-weiß.",
-        "text": "400 € × 12 = 4.800 €",
         "weight": 3,
         "sfx": "coin",
-        "sfx_at": "viertausendachthundert"
+        "sfx_at": "Schulden"
       },
       {
-        "visual": "Harter Wipe. Der Bildschirm bleibt schwarz, die Zahl 4.800 schrumpft nach oben weg. Mittig erscheint ein weißer Linien-Pfeil, der von oben nach unten über drei Kästchen läuft, beschriftet nur durch Icons: Haus, Cocktailglas, Münzstapel, in dieser Reihenfolge. Beim Münzkästchen am unteren Ende flackert der Umriss, als würde er verschwinden: Ein Glitch-Effekt aus weißen Linien zerlegt ihn in Streifen. Die Strichfigur von hinten steht davor und hebt zögernd eine Hand, vollständig gezeichnet mit Handfläche, Daumen und vier Fingern, verbunden mit Arm und Schulter. Langsamer Push-in, Partikel flackern. Nur Schwarz und Weiß.",
-        "text": "Und genau hier kippt es.",
-        "weight": 3,
+        "visual": "Schwarz. Der dreiteilige Balken steht ruhig im Bild, dann verzerrt er sich: Der Fünfzig-Teil dehnt sich nach rechts und drückt die anderen Teile zusammen. Ein Glitch-Flackern aus dünnen weißen horizontalen Linien läuft einmal über das Bild. Im Hintergrund eine große weiße Fragezeichen-Silhouette, davor eine kleine Strichfigur von hinten mit hochgezogenen Schultern. Die Kamera macht einen kleinen Ruck nach vorn und zoomt dann dramatisch auf den aufgeblähten Teil. Partikel zittern, die Linien vibrieren, am Ende ein harter Wipe nach unten.",
+        "text": "Und hier kippt es.",
+        "weight": 2,
         "sfx": "glitch",
         "sfx_at": "kippt"
       },
       {
-        "visual": "Schwarzer Hintergrund. Die drei Kästchen aus der vorigen Szene drehen sich in einer weichen 180-Grad-Bewegung um: Der Münzstapel-Kasten wandert nach oben an die erste Stelle, die anderen rutschen nach unten. Ein dicker weißer Pfeil zeigt von oben nach unten. Daneben erscheint ein Linien-Icon eines Smartphones mit Rahmen und Tasten und einer Banking-App: Auf dem Display stehen die große Zahl 400 und ein Pfeil von einem Kontosymbol zu einem zweiten Konto mit Münzstapel. Eine Strichfigur von hinten tippt mit einer vollständigen Hand auf das Display, ein Ring pulsiert. Kamera zoomt auf das Display. Alles weiß auf schwarz.",
-        "text": "Zuerst die 20 %.",
-        "weight": 4,
-        "sfx": "click",
-        "sfx_at": "Dauerauftrag"
-      },
-      {
-        "visual": "Der Hintergrund bleibt reines Schwarz. Oben ein großer Balken, der zu zwanzig Prozent weiß gefüllt ist und dann nach links wegfährt. Der übrige Teil bleibt als leerer Umriss stehen, in dem eine große weiße Zahl 1.600 Euro hochzählt. Darunter schlängelt sich eine dünne weiße Linie wie ein Budget-Pfad, auf dem eine kleine Strichfigur von hinten ruhig vorwärts geht. Daneben wandert eine Münze mit Fragezeichen langsam aus dem Bild. Die Kamera folgt der Figur im Parallax-Stil, Hintergrundlinien bewegen sich langsamer. Nur Schwarz und Weiß.",
-        "text": "Der Rest ist dein Budget.",
+        "visual": "Schwarz. Links steht eine Strichfigur von hinten vor einem wachsenden Stapel aus Linien-Icons: Streaming-Abo, Hantel, Auto, Versicherungsschild, Handyvertrag. Die Icons fallen nacheinander von oben ins Bild und stapeln sich, bis der Turm höher ist als die Figur. Rechts daneben schrumpft der Wunsch-Balken Linie um Linie. Die Kamera fährt langsam am Stapel nach oben, am Ende wackelt der Turm leicht. Feine Staubpartikel fallen, bei jedem Aufprall ein kleiner Puls. Alle Icons haben einheitlich dünne Linien.",
+        "text": "Fixkosten schleichen sich hoch",
         "weight": 3,
-        "sfx": "whoosh",
-        "sfx_at": "Rest"
+        "sfx": "thud",
+        "sfx_at": "schleichen"
       },
       {
-        "visual": "Wipe. Auf schwarzem Hintergrund ein großes Haus-Icon aus dünnen weißen Linien, daneben ein Balken, der sich bis auf sechzig Prozent aufbaut, eine große weiße Zahl 60 Prozent zählt hoch. Der leere Bereich für Zukunft schrumpft, bleibt aber stehen. Darunter erscheint eine kleinere weiße Zahl 10 Prozent mit einem nach oben zeigenden Linienpfeil, daneben eine Treppe aus drei Stufen, die sich aufbaut. Eine Strichfigur von hinten steigt die erste Stufe hoch. Kamera zieht ruhig zurück. Danach blendet ein weißer Rahmen mit Linien-Icon einer Lupe ein, rein weiß auf schwarz.",
-        "text": "Keine Anlageberatung. Nur Orientierung.",
-        "weight": 4,
+        "visual": "Schwarz. Eine Beispielrechnung erscheint groß: links ein Balken mit sechzig Prozent und der weißen Zahl 1.200 €, die hochzählt. Daneben zeichnet sich ein dünnes Minuszeichen, dahinter ein deutlich kürzerer Balken mit 800 €. Der Rest-Balken pulsiert in kurzen weißen Impulsen. Rechts steht eine Strichfigur im Schatten, von hinten, eine vollständige Hand am Kinn. Die Kamera schiebt auf die Zahl 800 € zu. Unten steht der Stempelrahmen Beispielrechnung. Am Ende ein Wipe nach rechts.",
+        "text": "60 % Fixkosten: nur 800 € bleiben",
+        "weight": 3,
         "sfx": "tension",
         "sfx_at": "sechzig"
       },
       {
-        "visual": "Reines Schwarz. Mittig steht ein riesiges weißes Zitat in großen Buchstaben, das sich Wort für Wort aufbaut, Zeile unter Zeile. Darunter zeichnet sich eine dünne weiße Linie, die zu einem Kreis wird. Der Kreis zeigt als Loop-Rückbezug die Strichfigur aus der ersten Szene von hinten, vor einem kleinen Stapel weißer Münzen, der diesmal stabil bleibt und nicht verschwindet. Am Ende fährt die Kamera langsam zurück, die Figur macht einen Schritt nach vorn. Ein schmaler weißer Balken pulsiert unten als Frage-Cursor. Partikel steigen sanft auf, keine Farbe, keine Grautöne.",
-        "text": "Nur du verteilst dein Geld.",
+        "visual": "Schwarz. Ein großes dünnes Gesetzbuch-Icon steht in der Mitte, ein weißer Strich streicht es durch, und es verwandelt sich in ein Lineal. Darunter zeichnen sich nacheinander drei kleine Balkenvarianten auf, darunter 60-30-10 als alternative Aufteilung. Im Hintergrund eine Stadtsilhouette aus dünnen Linien mit hohen Häusern. Eine Strichfigur von hinten zeigt mit ausgestrecktem Arm auf das Lineal. Die Kamera gleitet ruhig seitwärts, der Hintergrund bewegt sich mit Parallax. Unten rechts erscheint ein Stempelrahmen Keine Anlageberatung.",
+        "text": "Maßstab, kein Gesetz. Keine Anlageberatung.",
+        "weight": 3,
+        "sfx": "click",
+        "sfx_at": "Gesetz"
+      },
+      {
+        "visual": "Schwarz. Ein Kontoauszug-Icon, aus dem Zeilen herausgleiten und sich zu einer Summe addieren. Daneben ein Taschenrechner-Icon, dessen Tasten nacheinander aufleuchten, danach rastet eine große weiße Prozentzahl ein. Darüber die vollständige Hand einer Strichfigur von hinten, mit fünf Fingern am Arm, die einen Haken in die Luft zeichnet. Dann springt ein Kalender-Icon auf den Gehaltstag, ein Pfeil führt zu einem Dauerauftrag-Icon aus zwei kreisenden Pfeilen. Links dreht sich eine Uhr mit zehn Minuten. Die Kamera schiebt in Etappen von oben nach unten.",
+        "text": "Heute: Fixkosten ÷ Netto",
         "weight": 4,
-        "sfx": "impact",
-        "sfx_at": "Nur"
+        "sfx": "click",
+        "sfx_at": "Kontoauszüge"
+      },
+      {
+        "visual": "Schwarz. Der Balken vom Anfang erscheint wieder, nun sauber in drei Teile geteilt, die ruhig pulsieren. Davor steht große weiße Zitat-Typografie, Wort für Wort eingeblendet. Eine Strichfigur steht aufrecht, Hände offen, von hinten, den Blick auf den Balken. Die Kamera zoomt langsam heraus, zwei Punkte erscheinen als Optionen: Heute oder Monatsende. Am Ende zerfällt der Balken in Münz-Icons, die zur Mitte fließen und das Bild des allerersten gefüllten Balkens wieder aufbauen, sodass ein Loop entsteht.",
+        "text": "Wer sein Geld nicht lenkt, wird gelenkt.",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "lenkt"
       }
     ],
-    "voiceover": "[firm] Dein Geld verschwindet nicht einfach. Du verteilst es – nur eben ohne Plan. Gleich eine Regel, die alles mit einer Rechnung ordnet. Und der Fehler, den fast jeder dabei macht. [serious] Beispielrechnung: zweitausend Euro netto im Monat. Fünfzig Prozent für Bedürfnisse. Das sind tausend Euro – Miete, Strom, Essen, Versicherungen. Alles, was du zum Leben wirklich brauchst. Dreißig Prozent für Wünsche. Sechshundert Euro – Restaurant, Streaming, Urlaub. [pauses] Ja, auch Spaß gehört dazu. Aber jetzt wird es unbequem. [firm] Zwanzig Prozent gehen in deine Zukunft. Vierhundert Euro – für Rücklagen und den Abbau von Schulden. Im Jahr sind das viertausendachthundert Euro. Nur durch Aufteilen. Und genau hier kippt es. [whispers] Die meisten rechnen von oben nach unten: erst Bedürfnisse, dann Wünsche – und für die Zukunft bleibt nichts. [serious] Dreh die Reihenfolge um. Am Zahltag gehen zuerst die vierhundert Euro per Dauerauftrag auf ein eigenes Konto. Der Rest, sechzehnhundert Euro, ist dein Budget. Und wenn die Miete schon sechzig Prozent frisst? [calm] Dann ist die Regel kein Gesetz, sondern ein Maßstab. Starte mit zehn Prozent und steigere dich. Keine Anlageberatung – nur eine Beispielrechnung. [firm] Nur du verteilst dein Geld. Also: Fängst du heute damit an – oder wartest du weiter?",
+    "voiceover": "[firm] Dein Gehalt verschwindet nicht. Du verteilst es nur falsch. [serious] Es gibt eine Regel, die du in einer Minute verstehst – und die trotzdem an einer Stelle fast jeden erwischt. Die US-Juristin Elizabeth Warren hat sie zweitausendfünf in einem Buch bekannt gemacht. Nimm als Beispielrechnung zweitausend Euro netto – also das, was wirklich auf dem Konto landet. Fünfzig Prozent für Notwendiges: Miete, Strom, Essen, Versicherungen. Tausend Euro. Dreißig Prozent für Wünsche: Restaurant, Streaming, Urlaub. Sechshundert Euro. Zwanzig Prozent für dein künftiges Ich: Rücklagen aufbauen oder Schulden tilgen. Vierhundert Euro. [pauses] Klingt simpel. Aber genau hier kippt es. Die meisten scheitern nicht an den Wünschen, sondern an den fünfzig. Fixkosten schleichen sich hoch: ein Abo hier, ein größeres Auto dort. [slowly] Beispielrechnung: Liegen deine Fixkosten bei sechzig Prozent, sind das zwölfhundert Euro. Es bleiben achthundert für alles andere – Wünsche und Zukunft zusammen. Und dann der Haken: Die Regel ist kein Gesetz. In teuren Städten sind es vielleicht sechzig, dreißig, zehn. Sie ist eine Rechenhilfe, keine Anlageberatung. Dein Schritt für heute: [firm] Öffne deine Kontoauszüge. Addiere alle Fixkosten. Teile sie durch dein Netto. Eine Zahl, zehn Minuten. [serious] Wer sein Geld nicht lenkt, wird von ihm gelenkt. Also: Teilst du heute auf – oder rätselst du am Monatsende wieder?",
     "created": "2026-12-25T04:59:43+00:00",
-    "updated": "2026-12-25T06:45:11+00:00",
-    "outro": "Folg mir – morgen zeige ich dir, wie drei Konten das automatisch erledigen.",
+    "updated": "2026-12-25T06:45:40+00:00",
+    "outro": "Morgen: Welches kleine Abo dein Budget heimlich auffrisst. Folg mir.",
     "auto": true,
     "autoflow": true,
-    "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T06:45:11+00:00"
-    }
+    "teaser_done": true
+  },
+  {
+    "id": "q_d80c596036",
+    "project": "p_reichkopf01",
+    "title": "Abo-Falle: Wie kleine monatliche Verträge dein Budget heimlich auffressen",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T06:45:40+00:00",
+    "updated": "2026-12-25T06:45:40+00:00"
   }
 ]

@@ -1,4 +1,10 @@
 {
-  "updated": "2026-12-25T06:40:32+00:00",
-  "problems": []
+  "updated": "2026-12-25T06:44:07+00:00",
+  "problems": [
+    {
+      "type": "error",
+      "item": "q_9ed7b1ea79",
+      "text": "„Vergleichen stoppen: Drei sanfte Schritte, wenn andere scheinbar alles besser machen“: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiMzkQvcScrwU7sz7GiWN, path: /v1/messages, type: invalid_request_er"
+    }
+  ]
 }
