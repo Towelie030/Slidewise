@@ -4920,13 +4920,109 @@
     "id": "q_64d88a5040",
     "project": "p_reichkopf01",
     "title": "Gehalt verhandeln: Was ein einziges Ja über zehn Jahre bedeutet",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Niemand bietet dir freiwillig mehr Geld an. Niemand.",
+    "scenes": [
+      {
+        "visual": "Reines Schwarz, Hochformat. Mittig unten steht klein eine weiße Strichfigur von hinten, Arme locker hängend, vor einer riesigen leeren schwarzen Fläche. Mit hartem Wipe erscheint darüber das Wort NIEMAND in dicken weißen Linien, Buchstabe für Buchstabe in einer halben Sekunde. Danach schiebt sich die Kamera langsam von oben auf die Figur zu. Feine weiße Staubpunkte treiben nach oben, eine dünne weiße Bodenlinie pulsiert ruhig wie ein Herzschlag. Am Ende wendet die Figur den Kopf leicht nach links, nur als Silhouette ohne Gesicht. Streng Schwarz-Weiß, keine Grautöne.",
+        "text": "Niemand bietet dir mehr an.",
+        "weight": 2,
+        "sfx": "impact",
+        "sfx_at": "Niemand"
+      },
+      {
+        "visual": "Weiße Linienzeichnung einer geschlossenen Bürotür mit Klinke, mittig im Bild, davor die Strichfigur von hinten. Von rechts schiebt sich ein Kalender ins Bild, dessen Wochenfelder nacheinander durchgestrichen werden, erst im Sekundentakt, dann schneller. Der Arm der Figur mit vollständiger Hand (Handgelenk, Handfläche, Daumen, vier Finger) hebt sich zur Klinke, stoppt kurz davor und zittert leicht. Feine weiße Linien flackern wie Unruhe um die Hand. Die Kamera schiebt langsam heran, Staubpunkte steigen auf. Alles Weiß auf Schwarz.",
+        "text": "Seit Monaten aufgeschoben",
+        "weight": 3,
+        "sfx": "tension",
+        "sfx_at": "Monaten"
+      },
+      {
+        "visual": "Harter Wipe von links. Eine riesige weiße Zahl 200 steht mittig, davor ein Plus-Zeichen, darunter in dünnen Linien EURO PRO MONAT. Oben ein kleiner Rahmen mit dem Wort BEISPIELRECHNUNG, darunter BRUTTO. Die Zahl zählt in einer Sekunde von 0 auf 200, kleine Tick-Striche laufen am Rand mit. Danach fällt ein Münz-Linienicon in einen offenen, leeren Linienstapel am unteren Bildrand und der Stapel wächst um eine Münze. Die Zahl pulsiert ruhig, Staubpartikel steigen auf. Nur weiße Linien auf Schwarz.",
+        "text": "Beispielrechnung: +200 € brutto",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "zweihundert"
+      },
+      {
+        "visual": "Zwölf weiße Linienbalken stehen nebeneinander als Kalenderleiste mit den Monatsnummern 1 bis 12 und bauen sich nacheinander von unten auf. Danach verschmelzen sie zu einem einzigen großen Block. Darüber baut sich die weiße Zahl 2.400 auf und zählt von 0 hoch, eine dünne Linie verbindet Block und Zahl. Das Wort JAHR erscheint dünn unter dem Block. Die Kamera zoomt langsam in die Zahl. Am Rand blinken kleine Plus-Zeichen auf und verschwinden. Strikt Schwarz-Weiß.",
+        "text": "2.400 € im Jahr",
+        "weight": 3,
+        "sfx": "coin",
+        "sfx_at": "zweitausendvierhundert"
+      },
+      {
+        "visual": "Zehn weiße Linienblöcke, jeder so groß wie der vorherige, reihen sich von links nach rechts zu einer ansteigenden Treppe auf, unter jedem eine kleine Jahreszahl von 1 bis 10. Über der Treppe zählt die riesige weiße Zahl 24.000 ruhig hoch. Links daneben ein Linien-Icon einer Uhr, deren Zeiger nur zwanzig Minuten überstreichen, markiert als winziges Segment. Die Kamera hebt sich langsam entlang der Treppe. Dünne Partikel steigen auf. Die Strichfigur steht klein am Fuß der Treppe, von hinten, Hände an den Seiten.",
+        "text": "24.000 € in zehn Jahren",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "vierundzwanzigtausend"
+      },
+      {
+        "visual": "Die Treppe zerfällt in feine weiße Linien. Harter Wipe zu einer großen Uhr-Zeichnung, in der ein Segment von zwanzig Minuten markiert ist. Daneben füllt ein gewaltiger Balken, der zehn Jahre darstellt, fast die ganze Bildbreite, das Uhrsegment wirkt dagegen winzig. Das Bild flackert einmal kurz, dann wird alles dunkel bis auf einen einzelnen weißen Punkt in der Mitte, der langsam zu einem großen, dünn gezeichneten Fragezeichen anwächst. Langsame Kamerafahrt, Spannung durch Stille. Nur Weiß auf Schwarz.",
+        "text": "20 Minuten gegen 10 Jahre",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "Hebel"
+      },
+      {
+        "visual": "Weiße Linienzeichnung: Die Strichfigur von hinten, ihr Arm mit vollständig gezeichneter Hand schließt eine Tür von innen ab, auf der in dünnen Linien ein großes NEIN steht. Die Figur betrachtet die Tür, dann dreht sich die Beschriftung um: Das NEIN zeigt wie ein Pfeil auf die Figur selbst, eine Linie zieht sich zu ihrer Brust zurück. Langsame Kamerafahrt, Staubpunkte schweben, ruhige und bedrohliche Bewegungen. Nur Weiß auf Schwarz.",
+        "text": "Lektion 1: Das Nein gibst du dir selbst",
+        "weight": 4,
+        "sfx": "knock",
+        "sfx_at": "Nein"
+      },
+      {
+        "visual": "Wipe von rechts. Eine große weiße Lupe zeichnet sich ein und gleitet nacheinander über drei Linien-Icons: ein Balkendiagramm, eine Stellenanzeige als Blatt mit Textzeilen, ein Dokument mit Zahlenspalten. Unter jedem Icon baut sich ein Balken auf unterschiedliche Höhe auf. Die Lupe stoppt am höchsten Balken, der hell pulsiert, die Kamera zoomt kurz darauf. Darunter zeichnet sich ein dünnes Waagen-Icon, in dem eine Zahl schwerer wiegt als eine Gedankenwolke. Feine Partikel, keine Farbe.",
+        "text": "Lektion 2: Marktwert kennen",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Marktwert"
+      },
+      {
+        "visual": "Hart geschnitten: Die Strichfigur von hinten steht an einem Tisch, ihr gegenüber der Umriss einer zweiten Figur nur als schwarze Schattenform mit weißer Kontur, ohne Gesicht. Zwischen ihnen schwebt eine riesige weiße Zahl als Platzhalter, die mit einem Zählwerk hochspringt und einrastet, umrahmt von einem dünnen Rechteck. Daneben wird eine schwammige Wolke mit den Worten ETWAS MEHR durchgestrichen und löst sich in Punkte auf. Die Kamera schiebt auf die Zahl zu. Die vollständig gezeichnete Hand der Figur zeigt fest auf die Zahl.",
+        "text": "Lektion 3: Eine konkrete Zahl",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "Eine"
+      },
+      {
+        "visual": "Dunkelheit, dann baut sich von links nach rechts eine lange weiße Linie als Gehaltsverlauf über zehn Jahre auf, mit niedrigem Startpunkt. Eine zweite, etwas höhere Linie startet parallel darüber. Beide steigen in kleinen Stufen an, mit kleinen Prozent-Zeichen an jeder Stufe, und der Abstand zwischen ihnen wird sichtbar größer und füllt sich mit feinen Schraffurstrichen. Kleine Pfeile am Rand markieren den Abstand. Langsame Kamerafahrt entlang der Linien. Alles dünne weiße Linien auf Schwarz.",
+        "text": "Die Basis wandert mit",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "Haken"
+      },
+      {
+        "visual": "Die untere Gehaltslinie trägt die Strichfigur von hinten, die gebückt geht und eine Gewichtskugel aus Linien an einer Kette hinter sich herzieht, die den Rückstand darstellt. Drei weiße Marker auf der Linie zeigen Prozent-Zeichen, Koffer und Pfeil. Rechts erscheint das Rechenbeispiel: 3.000 €, ein Pfeil nach oben zu +200 €, dann die runde Zahl 6 Prozent, darüber BEISPIELRECHNUNG und darunter KEINE GARANTIE. Ruhige Parallax-Kamera, Staubpartikel. Nur Weiß auf Schwarz.",
+        "text": "Bei 3.000 € sind 200 € gut 6 %",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "sechs"
+      },
+      {
+        "visual": "Harter Wipe. Die Strichfigur von hinten steht aufrecht vor einem großen weißen Notizblock-Icon. Ihre vollständig gezeichnete Hand mit Stift schreibt drei nummerierte Zeilen 1, 2, 3, daneben winzige Zahlenfelder. Nach jeder Zeile zeichnet sich ein Häkchen. Rechts oben zeigt eine Uhr-Zeichnung den Abend, der Zeiger rückt auf einen Punkt unten. Die Kamera fährt langsam in den Block, kleine Pulse gehen vom Stift aus. Die Figur wirkt ruhig und entschlossen. Strikt Schwarz-Weiß.",
+        "text": "Heute: 3 Argumente mit Zahlen",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Schritt"
+      },
+      {
+        "visual": "Große weiße Schrift mittig, Zeile für Zeile aufgebaut: EIN JA BEKOMMST DU NUR, WENN DU FRAGST. Darunter zieht sich eine dünne Linie. Die Strichfigur steht klein von hinten vor der Bürotür aus Szene zwei, die jetzt einen Spalt offen steht, dahinter strahlen weiße Strichlinien wie Licht. Dann zieht die Kamera zurück, bis die Figur wieder klein vor der leeren schwarzen Fläche steht wie im ersten Bild, und alles verblasst in Punkte. Nur Weiß auf Schwarz.",
+        "text": "Ein Ja gibt es nur, wenn du fragst.",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Merk"
+      }
+    ],
+    "voiceover": "[serious] Niemand bietet dir freiwillig mehr Geld an. Niemand. Und du schiebst das eine Gespräch, das es ändern könnte, seit Monaten vor dir her. [pauses] Beispielrechnung: Du verhandelst zweihundert Euro mehr im Monat. Brutto, vor Steuern. Das sind zweitausendvierhundert Euro im Jahr. Bleibt das Gehalt zehn Jahre so, sind es vierundzwanzigtausend Euro. Für ein Gespräch von zwanzig Minuten. [slowly] Aber der größte Hebel kommt erst noch. Lektion eins: Wer nicht fragt, hat die Antwort schon. Nein. Dieses Nein hast du dir selbst gegeben. Lektion zwei: Kenn deinen Marktwert. Wer seinen Wert nicht belegen kann, verhandelt blind. Gehaltsvergleiche, Stellenanzeigen, Branchenzahlen. Zahlen schlagen Bauchgefühl. Lektion drei: Nenne eine konkrete Zahl. [firm] Nicht „etwas mehr“. Eine Zahl. [serious] Und jetzt der Haken. Künftige Erhöhungen in Prozent werden meist vom aktuellen Gehalt berechnet. Wer heute niedrig startet, trägt diesen Rückstand mit – Jahr für Jahr. Bei dreitausend Euro Gehalt sind zweihundert Euro gut sechs Prozent. Beispielrechnung, keine Garantie. [firm] Dein Schritt für heute: Schreib drei Argumente auf, warum du mehr wert bist. Mit Zahlen. Heute Abend. [slowly] Merk dir: Ein Ja bekommst du nur, wenn du fragst. Also – fragst du diese Woche, oder zahlst du weiter für dein Schweigen?",
     "created": "2026-12-25T07:09:46+00:00",
-    "updated": "2026-12-25T07:09:46+00:00"
+    "updated": "2026-12-25T23:00:35+00:00",
+    "outro": "Folg mir – morgen zeige ich, was ein Jobwechsel wirklich bringt.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_a1e641d0fb",
@@ -5254,5 +5350,130 @@
     "voiceover": "",
     "created": "2026-12-25T22:58:21+00:00",
     "updated": "2026-12-25T22:58:21+00:00"
+  },
+  {
+    "id": "q_7629806c58",
+    "project": "p_reichkopf01",
+    "title": "Jobwechsel oder bleiben: Was ein Wechsel über fünf Jahre bedeuten kann",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T23:00:35+00:00",
+    "updated": "2026-12-25T23:00:35+00:00"
+  },
+  {
+    "id": "q_1ca0577327",
+    "project": "p_kopfhoch01",
+    "title": "Sprich dich mit Namen an: Der Abstands-Trick",
+    "status": "approved",
+    "invented": true,
+    "hook": "Mit dir selbst redest du oft härter als mit jedem Freund.",
+    "scenes": [
+      {
+        "visual": "Full-screen watercolor wash on textured paper: cream sky with a peach bloom spreading from the lower third like a sunrise. Mid-frame, two faceless round silhouettes with loose ink outlines sit side by side on a sage-green hill, seen from behind. The left one, a friend, has slightly drooping shoulders and a small drooping sage leaf above. The right one leans toward the friend, one complete, well-drawn hand (five fingers, thumb, palm, wrist, attached to an arm) resting gently on the friend's shoulder. Peach paint drops bloom around them. Camera: very slow push-in over about five seconds. Secondary motion: pollen-like specks drift upward, the sunrise glow breathes, wet-paper blooms spread slowly.",
+        "text": "Strenger als zu Freunden?",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "By slow cross-dissolve the friend fades out and the warm silhouette sits alone, shoulders hunched, seen from behind, in a cooler sage-grey wash. Above the head a scribbled cloud of sharp-edged ink lines forms inside a muddy peach blot, symbolising a harsh inner voice (shapes only, no letters). It grows slowly, then trembles. In the background a pale cream sun sits low behind a hill. Camera drifts slowly downward toward the lone silhouette, then holds. Secondary motion: small paint splashes drip and fade, the cloud's outline wobbles like wet ink, faint grey-peach blooms pulse at the edges.",
+        "text": "Und bei dir selbst?",
+        "weight": 3,
+        "sfx": "tension",
+        "sfx_at": "blöd"
+      },
+      {
+        "visual": "A hand-drawn stopwatch in watercolor, centered in the upper half: round cream face, peach rim, sage-green hand, loose ink outline. The hand sweeps through three small ticks; each tick releases a soft peach bloom ring that expands and fades. Beneath the clock a small sage-green sprout unfurls one leaf per tick, three leaves in total. Background: cream wash with peach bleeding in at the edges. Camera: gentle push-in to the clock face, then a slight pull-back as the third leaf opens. Secondary motion: pulsing glow behind the stopwatch, drifting dust specks, slow paper-grain shimmer.",
+        "text": "Nur drei Sekunden",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Sekunden"
+      },
+      {
+        "visual": "A soft, rounded head-and-shoulders silhouette without any face, drawn in loose ink and filled with swirling peach and sage washes, seen from the side as a smooth blank shape. Inside it, a tangle of thin ink threads spirals tightly around a glowing peach knot at the center; many small identical dots orbit it and point inward, standing for 'ich, ich, ich'. The knot pulses slowly like a heartbeat. Background: cream paper with a faint sage bloom. Camera: slow push-in toward the knot. Secondary motion: threads tighten and loosen slightly, soft peach splashes pulse, specks circle the head.",
+        "text": "Ich, ich, ich",
+        "weight": 4,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "The tangled knot gently separates: one small peach circle drifts out of the swirl and floats to the right, tied by a thin ink line that stretches like a soft thread. The remaining swirl calms into a gentle sage-green wave. Below the floating circle a dotted ink outline of a small hill appears, as if the circle now looks at the swirl from a distance. Camera: slow lateral pan following the floating circle, then a slight pull-out to show the gap between circle and swirl. Secondary motion: watercolor blooms spread behind the circle, paint specks drift, the sage wave rises and falls slowly. Palette: cream, peach, sage.",
+        "text": "Etwas Abstand",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "Abstand"
+      },
+      {
+        "visual": "On the cream sheet a peach paint drop lands like on wet paper, center frame, and spreads slowly into a rounded blank ribbon (no letters), its edges bleeding into sage green. Above it a faceless silhouette seen from behind looks up toward the ribbon, one complete five-fingered hand with wrist and arm resting gently on its own chest. Small sage leaves sprout around the ribbon one by one, each with a tiny bloom ring. Camera: slow push-in on the ribbon. Secondary motion: a soft halo pulses behind the ribbon, floating specks, a gentle sunrise glow rising at the horizon.",
+        "text": "Dein Name",
+        "weight": 3,
+        "sfx": "reveal",
+        "sfx_at": "Namen"
+      },
+      {
+        "visual": "Step display, step one: a large sage-green circle with a loose ink outline, containing a single peach dot as counter, sits in the upper third. Below, a faceless silhouette seen from behind sits at a window of cream light; a small scribbled grey-peach cloud floats above its head (shape only, no letters). One complete hand with five fingers, wrist and visible arm lifts and points at the cloud, as if noticing it. A peach sunrise rises slowly behind the window, layering warm wash over the paper. Camera: slow push-in. Secondary motion: the cloud wobbles, soft sparkles drift upward, the counter circle breathes.",
+        "text": "1. Satz bemerken",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Schritt"
+      },
+      {
+        "visual": "Step display, step two: a peach circle with two dots as counter in the upper third. Below, a faceless silhouette seen from behind speaks: from its head a soft peach speech bubble blooms, an empty rounded shape. A small blank ribbon shape (the name) slides into it, and the bubble turns a calm sage green. The scribbled cloud from before shrinks and dissolves into green watercolor. One complete five-fingered hand with wrist rests on the chest. Camera: gentle parallax, background hills move slower than the foreground. Secondary motion: ink ripples spread, sage droplets fall, the sunrise glow grows.",
+        "text": "2. Mit Namen ansprechen",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Anna"
+      },
+      {
+        "visual": "Step display, step three: a sage-green circle with three dots as counter in the upper third. On the sage hill a faceless silhouette seen from behind sits, and next to it a second, lighter, translucent silhouette of the same shape: the distanced self acting as a friend. The lighter one places a complete five-fingered hand with wrist and arm on the other's shoulder, mirroring the opening gesture. Between them a small peach sprout grows, and a path of three pebbles leads toward the sunrise. Camera: slow push-in along the stone path. Secondary motion: leaves unfurl one after another, warm glow breathes, specks float.",
+        "text": "3. Wie zu einer Freundin",
+        "weight": 4,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "A cream sheet with a soft brain-shaped watercolor silhouette (rounded, cloud-like with gentle folds, ink outline) in the upper center, with a small cap-like cluster of tiny dots on top representing EEG sensors, drawn as simple round dots with thin ink lines. Beneath it a wave line sweeps left to right like a brain signal: it starts as a tall jagged peach line, then smooths into a low sage-green wave. A small card with a dotted year mark (no text) sits in the corner. Camera: slow push-in, a short pause on the smoothed wave. Secondary motion: peach blooms pulse at the peaks and fade as the wave calms, droplets fall softly.",
+        "text": "Studie 2017: weniger Reaktion",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "Überraschende"
+      },
+      {
+        "visual": "Mini-exercise with counter. In the center a big soft peach circle breathes: it grows slowly while four small dots light up one by one along its rim, then shrinks gently while six sage-green dots light up in turn. The sunrise rises slowly behind it, cream light washing across the paper. At the bottom a faceless silhouette seen from behind sits calmly, both complete five-fingered hands resting on its knees. Camera: static with a very slow push-in. Secondary motion: pulsing glow, small leaves float, watercolor blooms open in rhythm with the circle.",
+        "text": "Ein: 4 · Aus: 6",
+        "weight": 5,
+        "sfx": "tick",
+        "sfx_at": "zwei"
+      },
+      {
+        "visual": "Final calm image mirroring the opening: the two faceless silhouettes sit side by side on the sage hill beneath a fully risen sun, the wash now warm peach and cream. One rests a complete five-fingered hand with wrist on the other's shoulder; between them a small sage plant with new leaves carries a single peach blossom. Camera: slow pull-out to show the whole hill and sun, peach bloom spreading across the paper. Secondary motion: pollen specks drift, the sun glows and pulses gently, and the picture slowly dissolves toward the drooping-leaf opening image so the video feels like a loop.",
+        "text": "Welcher Satz wird freundlicher?",
+        "weight": 3,
+        "sfx": "reveal",
+        "sfx_at": "freundlicher"
+      }
+    ],
+    "voiceover": "[serious] Mit dir selbst redest du oft härter als mit jedem Freund. [softly] Stell dir vor, deine beste Freundin patzt bei etwas Wichtigem. Du sagst: Hey, das kann passieren. Und bei dir? Da heißt es: Wie blöd bin ich eigentlich? [pauses] Dagegen gibt es einen winzigen Trick. Er dauert drei Sekunden. Aber erst erkläre ich dir, warum er funktionieren kann.\n\nDer Psychologe Ethan Kross forscht seit Jahren dazu. Wenn wir grübeln, stecken wir mittendrin im Gefühl. Alles dreht sich um ich, ich, ich. [gently] Studien deuten darauf hin, dass ein wenig Abstand zur eigenen Stimme hilft. Und der beginnt mit einem einzigen Wort. [slowly] Deinem Namen. Aber wie geht das genau?\n\nSchritt eins: Bemerke den Satz in deinem Kopf. Zum Beispiel: Ich schaffe das nie. Schritt zwei: Sprich dich mit Namen an. Statt ich sagst du: Anna, du bist gerade nervös. Schritt drei: Sag dir, was du einer Freundin raten würdest. Anna, mach erst den ersten kleinen Schritt.\n\n[whispers] Und jetzt kommt das Überraschende. In einer Studie von zweitausendsiebzehn zeigten Hirnstrom-Messungen schon nach etwa einer Sekunde weniger emotionale Reaktion, wenn Menschen sich selbst mit Namen ansprachen. [pauses] Nur durch ein bisschen Grammatik.\n\n[softly] Probier es gleich. Atme ein, zwei, drei, vier. Und aus, zwei, drei, vier, fünf, sechs. Sag dir in Gedanken: Du darfst langsam machen.\n\n[warmly] Welchen Satz sagst du dir heute freundlicher?",
+    "created": "2026-12-25T22:58:59+00:00",
+    "updated": "2026-12-25T23:03:17+00:00",
+    "outro": "Folg mir – morgen: Warum Morgenlicht deinen Tag sanfter startet.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_f536c9869b",
+    "project": "p_kopfhoch01",
+    "title": "Warum Morgenlicht deinen Tag sanfter startet: Drei kleine Schritte für den Start in den Tag",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T23:03:17+00:00",
+    "updated": "2026-12-25T23:03:17+00:00"
   }
 ]

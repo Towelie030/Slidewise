@@ -459,11 +459,18 @@
       "at": "2026-12-25T20:56:33+00:00"
     }
   ],
-  "q_9312a6d335": [
+  "q_64d88a5040": [
     {
       "role": "ai",
-      "text": "Faktencheck: Die Zahlen von 2014 (rund 60 % mehr Ideen) und 2015 (90 Minuten, Natur gegen Straße) stimmen. Ich habe den Laufband-Befund als Twist ergänzt, den Hook geschärft, den Text auf etwa 210 Wörter gekürzt und die Formulierungen vorsichtiger gemacht.",
-      "at": "2026-12-25T22:58:21+00:00"
+      "text": "Ich habe die Rechnung klar als Beispielrechnung ohne Garantie markiert und den Haken sachlich formuliert. Außerdem habe ich den Cliffhanger geschärft, eine Behauptung zur Zahlnennung entfernt, die Szenen an den Text angepasst und das Ende als Schleife zum Anfang gebaut.",
+      "at": "2026-12-25T23:00:35+00:00"
+    }
+  ],
+  "q_1ca0577327": [
+    {
+      "role": "ai",
+      "text": "Ich habe den Hook ehrlicher formuliert (\"oft härter\" statt \"strenger als jeder\"), die Studie von 2017 präzisiert (EEG, schon nach etwa einer Sekunde, weniger emotionale Reaktion), die Schritt-Szenen und die Schlussszene logisch bereinigt und die Länge auf rund 216 Wörter gebracht.",
+      "at": "2026-12-25T23:03:17+00:00"
     }
   ]
 }
