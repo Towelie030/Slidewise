@@ -4151,10 +4151,15 @@
     ],
     "voiceover": "[firm] Dein Kopf misst dich ständig an anderen – und du merkst es kaum. [pauses] Ein Blick aufs Handy, und alle wirken schneller, schöner, weiter. Warum fühlt sich das so echt an? Gleich siehst du, warum – und was hilft. Schon neunzehnhundertvierundfünfzig beschrieb der Psychologe Leon Festinger seine Theorie: Wir schätzen uns selbst ein, indem wir uns mit anderen vergleichen. Das ist menschlich, kein Fehler von dir. [gently] Schritt eins: Bemerke es. Sag dir leise: Ah, ich vergleiche gerade. Studien zum Benennen von Gefühlen deuten darauf hin, dass das etwas Abstand schaffen kann. Schritt zwei: Schau, was du da eigentlich vergleichst. Online siehst du meist die Höhepunkte der anderen – bei dir selbst kennst du jede Pause und jeden Zweifel. Ein Ausschnitt gegen deinen ganzen Alltag. [pauses] Und genau hier kippt es. Gut möglich, dass die Person, die du beneidest, gerade selbst jemanden anschaut und sich dabei kleiner fühlt. [softly] Schritt drei: Vergleiche dich mit dir. Wo standest du vor einem Jahr? Was kannst du heute, das du damals noch nicht konntest? [softly] Probier es kurz aus. Atme vier Sekunden ein – eins, zwei, drei, vier. [pauses] Und sechs Sekunden aus – eins, zwei, drei, vier, fünf, sechs. Denk dabei: Mein Weg darf sein eigenes Tempo haben. [warmly] Nur ein Tipp, kein Wundermittel. Worauf bist du an dir selbst schon ein bisschen stolz?",
     "created": "2026-12-24T19:04:06+00:00",
-    "updated": "2026-12-25T07:05:26+00:00",
+    "updated": "2026-12-25T07:06:26+00:00",
     "outro": "Folg mir für tägliche Mind-Tipps – morgen: warum Pausen dein Gehirn stärken.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-25T07:06:26+00:00"
+    }
   },
   {
     "id": "q_391f4de4ed",
