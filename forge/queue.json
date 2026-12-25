@@ -3694,14 +3694,85 @@
   {
     "id": "q_b36a8e2629",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie ein Kühlschrank Wärme aus seinem Inneren nach draußen pumpt",
-    "status": "idea",
+    "title": "Wie ein Kühlschrank Wärme nach draußen pumpt",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Dein Kühlschrank macht gar nichts kalt. Er tut etwas ganz anderes.",
+    "scenes": [
+      {
+        "visual": "Isometrischer Kühlschrank in 30-Grad-Ansicht, hellgrau mit weichen Schatten, mittig im Hochformat auf einem sanften Blau-Violett-Verlauf. Er ist etwa zwei Drittel der Bildhöhe groß. Zuerst steht er ruhig da, dann pulsiert ein kleines blaues Schneeflocken-Symbol über der Tür und verblasst. Ein roter Pfeil schiebt sich von innen durch die Wand nach draußen und lässt die Schneeflocke platzen. Die Tür schwingt kurz auf und zeigt zwei Regalböden mit geometrischen Lebensmittelblöcken (Würfel, Zylinder). Die Kamera fährt langsam heran, kleine weiche Lichtpartikel schweben im Hintergrund. Am Ende dreht sich der Kühlschrank leicht, sodass die Rückseite angedeutet sichtbar wird.",
+        "text": "Kühlschrank macht nichts kalt",
+        "weight": 2,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Der Kühlschrank wird halbtransparent, als Querschnitt. Innen leuchten orangefarbene Wärmepunkte, die wie kleine Kugeln um die Lebensmittel schweben. Dünne Beschriftungslinien zeigen auf Innenraum und Rückseite. Ein dicker roter Pfeil führt aus dem Innenraum durch die Rückwand nach außen. Die Wärmepunkte setzen sich einer nach dem anderen in Bewegung und wandern in einer Kette entlang des Pfeils nach draußen, wo sie sich als sanfter roter Schimmer an der Rückseite sammeln. Der Hintergrund bleibt ein ruhiger Verlauf, die Kamera schwenkt langsam von vorn nach hinten. Am Ende blinkt am Pfeilende ein kleines Fragezeichen-Symbol aus Linien.",
+        "text": "Er pumpt Wärme nach draußen",
+        "weight": 2,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Explosionsansicht: Die Bauteile des Kreislaufs fahren auseinander und bilden ein Rechteck aus Rohren, das in der Mitte des Hochformats liegt: oben links der Verdampfer (blaue Rohrschlange), rechts der Kompressor (kompakter Zylinder), unten rechts der Verflüssiger (rotes Gitter), unten links ein sehr dünnes Röhrchen. Die Rohre sind durchsichtig, darin fließt ein schimmernder Stoff aus kleinen Kreisen. Ein Punkt wandert einmal im Kreis durch alle Rohre, um den geschlossenen Kreislauf zu zeigen. Dünne Linien beschriften den Kreis als Kältemittel. Die Kamera zoomt langsam aus. Kleine Glanzpunkte laufen mit.",
+        "text": "Kältemittel im Kreislauf",
+        "weight": 3,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Großaufnahme der blauen Verdampfer-Rohrschlange im Innenraum, isometrisch, Wand des Kühlschranks als Querschnitt dahinter. In den Rohren fließen blaue, flüssige Tropfen von links ein. Orange Wärmepunkte schweben von den Lebensmittelblöcken durch die Rohrwand hinein, jeder mit einem kleinen Aufleuchten. Die blauen Tropfen platzen auf und werden zu hellen, größeren Gasblasen, die nach rechts weiterziehen und die orangen Punkte mittragen. Eine Beschriftungslinie zeigt auf die Rohre. Ein Pfeil Wärme hinein. Die Kamera fährt langsam an die Rohre heran, am Ende pulsiert die Rohrschlange sanft blau.",
+        "text": "1. Verdampfer: Flüssigkeit kocht",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Der Kompressor als grauer Zylinder mit einem sichtbaren Kolben im Querschnitt, isometrisch in der Bildmitte. Von links strömen die hellen Gasblasen ein, locker verteilt. Der Kolben fährt nach oben und drückt sie dicht zusammen, sodass sie sich eng stapeln. Dabei färbt sich das Gas von hellblau über gelb zu tiefrot. Ein Thermometer-Symbol aus Linien neben dem Zylinder steigt mit. Dünne Beschriftungslinien zeigen auf Kolben und Gas. Kleine Vibrationslinien zeigen den Motor. Die rote Gaswolke verlässt rechts das Gehäuse durch ein Rohr. Kamera mit leichter Parallaxe.",
+        "text": "2. Kompressor: Druck und Hitze",
+        "weight": 4,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Rückseite des Kühlschranks im Isometrie-Querschnitt: ein großes Gitter aus roten Rohren in Schlangenlinien. Das heiße rote Gas strömt oben ein. Entlang des Gitters lösen sich orange Wärmepunkte und schweben als weiche Wellen in den Raum, der als helle Fläche angedeutet ist. Nach und nach verfärbt sich das Gas im Rohr von tiefrot zu orange und wird zu kleinen blauen Tropfen, die unten ausfließen. Ein Pfeil zeigt Wärme nach draußen. Dünne Beschriftungslinie am Gitter. Die Kamera schwenkt langsam von oben nach unten dem Fluss folgend.",
+        "text": "3. Verflüssiger: Wärme geht raus",
+        "weight": 4,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Das hauchdünne Röhrchen als Detail, isometrisch und stark vergrößert, mittig im Hochformat. Links ist das Rohr breit, in der Mitte verengt es sich zu einem schmalen Hals. Die Tropfen drängen sich mit einem leuchtenden Druckmanometer-Symbol (Zeiger weit rechts) vor dem Hals. Beim Durchgang fällt der Zeiger schlagartig nach links, die Tropfen dehnen sich dahinter aus und färben sich eisblau, mit kleinen Frostkristallen als Dreiecke. Dünne Linien beschriften den engen Hals. Dann fließt das Mittel weiter nach oben zurück zum Verdampfer. Kamera zoomt auf den Hals und wieder heraus.",
+        "text": "4. Drossel: Druck fällt, eiskalt",
+        "weight": 4,
+        "sfx": "pop"
+      },
+      {
+        "visual": "Das gesamte Kreislauf-Rechteck in der Explosionsansicht kehrt zurück, nun schließt es sich wieder zum kompletten Kühlschrank-Querschnitt. Vier Stationen leuchten nacheinander auf, jeweils mit einer kleinen Nummer in einem Kreis. Ein einzelner weißer Punkt läuft immer schneller im Kreis, dabei wechselt seine Farbe: blau, hell, rot, orange, blau. Orange Wärmepunkte wandern innen auf, hinten ab. Eine kleine Uhr aus Linien dreht sich schnell neben dem Kühlschrank. Die Kamera kreist langsam um den Querschnitt, Partikel schweben mit.",
+        "text": "Rund um die Uhr, immer im Kreis",
+        "weight": 2,
+        "sfx": ""
+      },
+      {
+        "visual": "Isometrische Küchenszene: ein kleiner Raum als Würfel aufgeschnitten, mit einem Kühlschrank an der Rückwand, dessen Tür weit offen steht. Der Raum ist als hellblauer Würfel eingefärbt, ein Thermometer-Symbol an der Seite zeigt eine mittlere Höhe. Ein Pfeil führt kalte blaue Luft aus dem Kühlschrank heraus. Doch vom Gitter hinten schwappen rote Wellen stärker in den Raum. Die Raumfarbe wechselt langsam von Blau zu Orange, das Thermometer steigt. Ein Ausrufezeichen aus geometrischen Formen pulsiert über dem Raum. Kamera fährt zurück und zeigt den ganzen Raum.",
+        "text": "Tür offen: Küche wird wärmer",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Waagen-Diagramm in Isometrie: links ein Stapel orangefarbener Wärmeblöcke mit der Beschriftungslinie 'aus dem Innenraum', daneben ein kleinerer roter Block 'Abwärme Motor'. Beide gleiten über eine schmale Rampe nach rechts in einen Behälter 'Raum', der sich füllt und rot leuchtet. Auf der anderen Seite, vor dem Kühlschrank, zeigt ein kleiner blauer Behälter 'Kälte' leer an. Die Waage kippt deutlich nach rechts. Kamera in sanfter Aufwärtsbewegung, weiche Schatten. Zum Schluss pulsiert der volle Raum-Behälter einmal.",
+        "text": "Mehr Wärme als vorher",
+        "weight": 3,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Der Kühlschrank von hinten in Isometrie, geschlossen, das rote Gitter mit warmem orangenem Schimmer. Darüber ein einziger großer Pfeil, der aus dem Kühlschrank nach außen weist, begleitet von einem Satz Wärmepunkten, die ruhig aufsteigen. Kleine Schneeflocken-Symbole lösen sich auf, und stattdessen erscheint ein Symbol aus einem Pfeil, der Wärme verschiebt. Eine dünne Linie beschriftet das Gitter. Die Kamera fährt langsam in einem weichen Bogen zur Vorderseite und zurück. Ein warmes Leuchten in sanften Pulsen. Am Ende erscheint ein Fragezeichen aus Linien über dem Gitter.",
+        "text": "Kälte? Nur Wärme verschieben",
+        "weight": 3,
+        "sfx": "heartbeat"
+      }
+    ],
+    "voiceover": "Dein Kühlschrank macht gar nichts kalt. Er tut etwas ganz anderes. Er pumpt Wärme nach draußen – und am Ende wartet ein Twist, der deine Küche betrifft. Im Inneren zirkuliert ein Kältemittel, ein Stoff, der schon bei Minusgraden kocht. Es läuft in einem geschlossenen Kreis, immer wieder. Station eins: der Verdampfer, die Rohre im Innenraum. Dort ist das Mittel kalt und flüssig. Dein Essen ist wärmer, also fließt Wärme ins Rohr. Das Mittel kocht, wird zu Gas – und nimmt die Wärme mit. Station zwei: der Kompressor. Er saugt das Gas an und presst es zusammen. Dabei steigen Druck und Temperatur, bis das Gas heißer ist als deine Küche. Station drei: das Gitter an der Rückseite, der Verflüssiger. Das Gas ist jetzt heißer als die Raumluft, also strömt die Wärme in den Raum. Das Gas kühlt ab und wird wieder flüssig. Station vier: ein hauchdünnes Röhrchen, das Drosselventil. Der Druck fällt schlagartig, die Flüssigkeit wird eiskalt – und der Kreislauf beginnt von vorn. Jetzt der Twist: Lässt du die Tür offen, wird die Küche nicht kühler. Sie wird wärmer! Denn die Wärme von innen landet hinten im Raum, und der Motor gibt noch zusätzlich Abwärme dazu. Kälte wird nie erzeugt, Wärme wird nur verschoben. Hast du schon mal die Rückseite deines Kühlschranks angefasst?",
     "created": "2026-12-24T18:58:38+00:00",
-    "updated": "2026-12-24T18:58:38+00:00"
+    "updated": "2026-12-25T00:23:04+00:00",
+    "outro": "Als Nächstes: Wie dein WLAN durch dicke Wände funkt. Folge mir!",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_a729cd255f",
@@ -3726,5 +3797,17 @@
     "voiceover": "",
     "created": "2026-12-24T19:04:06+00:00",
     "updated": "2026-12-24T19:04:06+00:00"
+  },
+  {
+    "id": "q_391f4de4ed",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie dein WLAN-Signal durch dicke Wände kommt",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T00:23:04+00:00",
+    "updated": "2026-12-25T00:23:04+00:00"
   }
 ]
