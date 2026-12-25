@@ -3303,7 +3303,7 @@
     ],
     "voiceover": "Mein Vater hat mich belogen. Der Grund bricht mir das Herz. [whispers] Die Tür geht auf. Ich halte den Atem an. Da steht Papa, die Taschenlampe in der Hand, die Augen rot. [nervous] Mia, sagt er, bitte lass mich erklären. Ich habe Oma zwanzigtausend Euro geschuldet. Meine Werkstatt ging pleite, und sie hat mir das Geld geliehen. Niemand wusste es. [sighs] Ich habe mich so geschämt. Omas Handy lag seit dem Krankenhaus bei mir. Heute Nacht fing es an zu summen: Nachrichten an dich. Ich dachte, es verrät alles. Also wollte ich sie löschen. [pauses] Aber sie kamen immer wieder. Das Licht habe ich ausgemacht, weil ich dachte, du fährst wieder weg. Doch jetzt kommt der Teil, der mir die Knie weich macht. [whispers] Wir gehen zusammen in den Keller. Unter dem Blumentopf liegt wirklich ein Schlüssel. Er passt an eine Blechdose hinter dem Regal. Obenauf: ein Schuldschein. Zerrissen. [gasps] Darunter ein Brief in Omas Schrift. [softly] Mia, dein Papa schämt sich bestimmt. Sag ihm, ich habe längst verziehen. Die Nachrichten habe ich vorab eingestellt, damit ihr endlich miteinander redet. [pauses] Eine App schickt sie an festen Tagen. Oma wusste: Allein schaffen wir das nie. Papa weint. Ich nehme seine Hand. [softly] Und auf dem Tisch leuchtet mein Handy ein letztes Mal auf: Danke, ihr beiden. Hättest du Papa verziehen?",
     "created": "2026-12-24T02:20:14+00:00",
-    "updated": "2026-12-25T05:36:59+00:00",
+    "updated": "2026-12-25T05:38:16+00:00",
     "series": true,
     "prev": {
       "title": "Omas letzte Sprachnachricht – Teil 1",
@@ -3365,9 +3365,9 @@
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "done",
-      "pct": 100,
-      "at": "2026-12-25T05:36:59+00:00"
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-25T05:38:16+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/omas-letzte-sprachnachricht-teil-2_q_4f73f7c1fa.mp4",
     "handoff": "S1",
