@@ -5479,15 +5479,15 @@
     ],
     "voiceover": "[serious] Mit dir selbst redest du oft härter als mit jedem Freund. [softly] Stell dir vor, deine beste Freundin patzt bei etwas Wichtigem. Du sagst: Hey, das kann passieren. Und bei dir? Da heißt es: Wie blöd bin ich eigentlich? [pauses] Dagegen gibt es einen winzigen Trick. Er dauert drei Sekunden. Aber erst erkläre ich dir, warum er funktionieren kann.\n\nDer Psychologe Ethan Kross forscht seit Jahren dazu. Wenn wir grübeln, stecken wir mittendrin im Gefühl. Alles dreht sich um ich, ich, ich. [gently] Studien deuten darauf hin, dass ein wenig Abstand zur eigenen Stimme hilft. Und der beginnt mit einem einzigen Wort. [slowly] Deinem Namen. Aber wie geht das genau?\n\nSchritt eins: Bemerke den Satz in deinem Kopf. Zum Beispiel: Ich schaffe das nie. Schritt zwei: Sprich dich mit Namen an. Statt ich sagst du: Anna, du bist gerade nervös. Schritt drei: Sag dir, was du einer Freundin raten würdest. Anna, mach erst den ersten kleinen Schritt.\n\n[whispers] Und jetzt kommt das Überraschende. In einer Studie von zweitausendsiebzehn zeigten Hirnstrom-Messungen schon nach etwa einer Sekunde weniger emotionale Reaktion, wenn Menschen sich selbst mit Namen ansprachen. [pauses] Nur durch ein bisschen Grammatik.\n\n[softly] Probier es gleich. Atme ein, zwei, drei, vier. Und aus, zwei, drei, vier, fünf, sechs. Sag dir in Gedanken: Du darfst langsam machen.\n\n[warmly] Welchen Satz sagst du dir heute freundlicher?",
     "created": "2026-12-25T22:58:59+00:00",
-    "updated": "2026-12-25T23:32:44+00:00",
+    "updated": "2026-12-25T23:38:39+00:00",
     "outro": "Folg mir – morgen: Warum Morgenlicht deinen Tag sanfter startet.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T23:32:44+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T23:38:39+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/sprich-dich-mit-namen-an-der-abstands-tr_q_1ca0577327.mp4",
     "handoff": "S3",
