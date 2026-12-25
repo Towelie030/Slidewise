@@ -5018,15 +5018,15 @@
     ],
     "voiceover": "[serious] Niemand bietet dir freiwillig mehr Geld an. Niemand. Und du schiebst das eine Gespräch, das es ändern könnte, seit Monaten vor dir her. [pauses] Beispielrechnung: Du verhandelst zweihundert Euro mehr im Monat. Brutto, vor Steuern. Das sind zweitausendvierhundert Euro im Jahr. Bleibt das Gehalt zehn Jahre so, sind es vierundzwanzigtausend Euro. Für ein Gespräch von zwanzig Minuten. [slowly] Aber der größte Hebel kommt erst noch. Lektion eins: Wer nicht fragt, hat die Antwort schon. Nein. Dieses Nein hast du dir selbst gegeben. Lektion zwei: Kenn deinen Marktwert. Wer seinen Wert nicht belegen kann, verhandelt blind. Gehaltsvergleiche, Stellenanzeigen, Branchenzahlen. Zahlen schlagen Bauchgefühl. Lektion drei: Nenne eine konkrete Zahl. [firm] Nicht „etwas mehr“. Eine Zahl. [serious] Und jetzt der Haken. Künftige Erhöhungen in Prozent werden meist vom aktuellen Gehalt berechnet. Wer heute niedrig startet, trägt diesen Rückstand mit – Jahr für Jahr. Bei dreitausend Euro Gehalt sind zweihundert Euro gut sechs Prozent. Beispielrechnung, keine Garantie. [firm] Dein Schritt für heute: Schreib drei Argumente auf, warum du mehr wert bist. Mit Zahlen. Heute Abend. [slowly] Merk dir: Ein Ja bekommst du nur, wenn du fragst. Also – fragst du diese Woche, oder zahlst du weiter für dein Schweigen?",
     "created": "2026-12-25T07:09:46+00:00",
-    "updated": "2026-12-25T23:11:58+00:00",
+    "updated": "2026-12-25T23:19:16+00:00",
     "outro": "Folg mir – morgen zeige ich, was ein Jobwechsel wirklich bringt.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T23:11:58+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T23:19:16+00:00"
     }
   },
   {
