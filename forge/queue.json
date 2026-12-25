@@ -4372,15 +4372,15 @@
     ],
     "voiceover": "[whispers] Die Wohnung meiner Nachbarin ist vier Meter zu kurz. Ich wohne seit drei Wochen im vierten Stock, Tür an Tür mit Frau Brandt, Mitte siebzig. Sie bringt mir Suppe, sie gießt meine Pflanzen, sie ist unfassbar nett. Aber etwas stimmt nicht. [pauses] Beide Wohnungen sind laut Grundriss gleich groß. Ich habe nachgemessen, mit Zollstock und Schritten. Ihre ist kürzer. Vier Meter, einfach weg. Ein Zimmer, das in keinem Plan steht. Und dann kam diese Nacht. [whispers] Kurz nach zwei quietscht es im Flur. Ich schleiche zum Türspion. Frau Brandt steht im Nachthemd am Flurende, dort, wo nur eine graue Wand ist. Sie drückt die Hand gegen die Tapete, und eine Tür schwingt auf. Warmes Licht fällt heraus. [nervous] Sie schlüpft hinein und lässt einen Spalt offen. Aber das ist nicht das Seltsame. Ich öffne meine Tür, ganz leise, und höre sie sprechen. Zärtlich, wie mit einem Kind. [fearful] Und dann fällt mein Name. „Lena ist endlich da“, sagt sie. Eine kleine Stimme flüstert: „Ist sie es wirklich?“ [pauses] Plötzlich wird es still. [gasps] Und Frau Brandt sagt, ohne sich umzudrehen: „Komm rein, Lena. Ich weiß, dass du da bist.“ [softly] Hättest du den Fuß über die Schwelle gesetzt?",
     "created": "2026-12-25T02:44:18+00:00",
-    "updated": "2026-12-25T21:03:02+00:00",
+    "updated": "2026-12-25T21:11:28+00:00",
     "outro": "Wer ist die kleine Stimme? Teil 2 auf meinem Profil.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T21:03:02+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T21:11:28+00:00"
     }
   },
   {
