@@ -4005,7 +4005,7 @@
     "id": "q_f1ce1b1777",
     "project": "p_reichkopf01",
     "title": "Der Notgroschen: Was drei Monate Puffer dir wirklich kaufen",
-    "status": "approved",
+    "status": "done",
     "teaser": true,
     "hook": "Niemand rettet dich, wenn morgen das Gehalt ausbleibt.",
     "scenes": [
@@ -4082,15 +4082,23 @@
     ],
     "voiceover": "[firm] Niemand rettet dich, wenn morgen das Gehalt ausbleibt. Und die meisten haben dafür keinen Plan. Bleib dran – am Ende zeige ich dir, was drei Monate Puffer wirklich kaufen. [serious] Lektion eins: Kenne deine Zahl. Beispielrechnung: Miete, Essen, Versicherungen und Handy kosten zusammen zweitausend Euro im Monat. Drei Monate – sechstausend Euro. Das ist ein Richtwert, kein Gesetz. Nicht eine Million. Sechstausend. Aber die Zahl allein rettet dich nicht. Lektion zwei: [softly] Der Puffer gehört auf ein eigenes Konto. Getrennt vom Alltag, ohne Karte im Portemonnaie. Was du siehst, gibst du aus. Lektion drei: [firm] Fang klein an. Beispielrechnung: Fünfzig Euro pro Woche, das sind nach zwanzig Wochen tausend Euro. Für sechstausend brauchst du gut zwei Jahre. Langweilig? Ja. Aber es wirkt. [pauses] Und genau hier kippt es. Ohne Puffer ist jede Autoreparatur, jede Kündigung ein Notfall. Du nimmst den ersten Job, den schlechtesten Kredit, die hastigste Entscheidung. [slowly] Mit Puffer kaufst du dir etwas anderes: Zeit. Du kannst Nein sagen. Zum miesen Chef, zum Dauerstress, zum Angebot unter Wert. Lektion vier: Der Puffer ist keine Geldanlage. Er soll nicht wachsen, er soll da sein. Das ist keine Anlageberatung, nur eine Rechnung. [firm] Merk dir: Wer Puffer hat, verhandelt. Wer keinen hat, bettelt. Fängst du heute an – oder wartest du, bis der Notfall dich überrascht?",
     "created": "2026-12-25T03:32:28+00:00",
-    "updated": "2026-12-25T04:20:42+00:00",
+    "updated": "2026-12-25T04:20:47+00:00",
     "outro": "Morgen zeige ich dir, was ein Jahr Zögern wirklich kostet. Folg mir.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-25T04:20:42+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-25T04:20:47+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/der-notgroschen-was-drei-monate-puffer-d_q_f1ce1b1777.mp4",
+    "handoff": "S2",
+    "posted": {
+      "acc": "S2",
+      "label": "S2",
+      "at": "2026-12-25T04:20:47+00:00",
+      "auto": true
     }
   },
   {
