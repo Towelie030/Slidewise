@@ -397,5 +397,12 @@
       "text": "Zahlen geprüft (2.000 × 3 = 6.000, 50 € × 20 = 1.000, 6.000 € dauern bei 50 € pro Woche gut zwei Jahre), Richtwert statt Pauschalregel ergänzt, Hinweis zur Anlageberatung eingebaut, Bildbeschreibungen bereinigt und gesichtslos gehalten.",
       "at": "2026-12-25T03:56:58+00:00"
     }
+  ],
+  "q_1d14e4ff2b": [
+    {
+      "role": "ai",
+      "text": "Ich habe die Rechnung nachgeprüft (jährlich 2.400 € bei 7 % Annahme ergibt etwa 227.000 €, 210.000 € und 152.000 €) und den Hook schärfer gemacht. Dazu kamen eine echte Erklärung für die 17.000 € und ein Hinweis auf Steuern und Gebühren. Ein Fehlfeld habe ich entfernt, die Länge liegt bei rund 185 Wörtern.",
+      "at": "2026-12-25T04:59:43+00:00"
+    }
   ]
 }

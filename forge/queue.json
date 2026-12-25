@@ -4104,13 +4104,114 @@
   {
     "id": "q_1d14e4ff2b",
     "project": "p_reichkopf01",
-    "title": "Der Preis des Wartens: Was ein Jahr Zögern beim Sparen wirklich kostet",
+    "title": "Der Preis des Wartens: Was ein Jahr Zögern wirklich kostet",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Ein Jahr Zögern kann dich siebzehntausend Euro kosten.",
+    "scenes": [
+      {
+        "visual": "Pure black 9:16 frame. A huge white thin-line calendar page fills the upper middle, showing a large white numeral 1 and the word JAHR below it in thin white type. A thin white price tag on a string swings from the page's top corner, its tag left blank. At 0.5 seconds the page tears off with a hard wipe from the right and drifts down while a second identical page is revealed underneath. Slow push-in on the calendar. Tiny white dust particles drift upward, and thin white concentric rings pulse once behind the page. At the end of the scene a white question mark draws itself as a thin line on the price tag. Only white lines on pure black, no colour, no grey.",
+        "text": "Warten hat einen Preis",
+        "weight": 2,
+        "sfx": "impact",
+        "sfx_at": "kostet"
+      },
+      {
+        "visual": "Pure black frame. A white stick figure seen from behind sits on a simple white-line chair in the lower third, hands resting on a thin-line desk, shoulders slightly slumped. Above the figure a thin white clock face with a single hand ticks slowly. In the background a white horizontal line stretches across the frame like a horizon. At 3 seconds a huge white outlined zero appears behind the figure, then slowly fills in with white, as if something heavy is coming. Slow camera pan upward from the figure to the clock. Small white sparks float up from the horizon line and one thin pulse ring spreads from the clock. Strictly black and white, thin lines.",
+        "text": "Die letzte Zahl tut weh",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "weh"
+      },
+      {
+        "visual": "Pure black frame. Top: a large white line-icon coin with a euro sign. Next to it a giant white counter counts up from 0 to 200 over about 2 seconds with a small white label 'pro Monat' under it. Then twelve thin white coins stack in a row beneath, each dropping in with a small bounce, and the counter morphs into 2.400 with the label 'pro Jahr'. A thin white bracket joins the twelve coins. At the bottom a small white line label reads BEISPIELRECHNUNG inside a thin white rectangle. Slow push-in, thin white pulse rings from the counter on every count step, calm confident movement. Only white on black.",
+        "text": "200 € × 12 = 2.400 €",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "zweihundert"
+      },
+      {
+        "visual": "Pure black frame, vertical bar chart drawing. A single tall white outline bar builds up from the bottom along a thin white axis, with tick marks labelled 0, 10, 20, 30 for years along a horizontal timeline at the bottom. As the timeline fills from left to right, the bar grows steadily and a huge white counter above it counts up to 227.000 €. Inside the lower part of the bar a smaller solid white block rises to 72.000 €, marked with a thin white bracket and the label EINGEZAHLT. The upper part stays an empty outline, labelled with a thin line 'Rest: Zinsen'. A small label 7 % ANNAHME sits in the corner. Slow push-in, white sparks at the bar top. Pure white on black.",
+        "text": "227.000 € nach 30 Jahren",
+        "weight": 4,
+        "sfx": "coin",
+        "sfx_at": "zweihundertsiebenundzwanzigtausend"
+      },
+      {
+        "visual": "Pure black frame. A white stick figure seen from behind stands before the left edge of the 30-year timeline from the previous scene, arms crossed, posture hesitant. A thin white calendar page labelled 1 flips away once and falls, leaving the timeline one segment shorter: 29 segments. A second white outline bar grows beside a faded thin outline of the first bar, ending slightly lower; the counter above counts up to 210.000 €. A thin white dashed line marks the old height. A small BEISPIELRECHNUNG label sits in the corner. Hard wipe transition at the start, slow pan right, white dust particles drift. Strictly black and white.",
+        "text": "1 Jahr später: 210.000 €",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "wartest"
+      },
+      {
+        "visual": "Pure black frame, extreme contrast. The two bars stand side by side, tall and clear, the left one with 227.000 €, the right one with 210.000 €. A white bracket draws itself between their tops, and a giant white number 17.000 € slams onto the screen, scaling up quickly and then settling. The camera does a dramatic zoom-in on the gap between the bars. A small solid white block labelled 2.400 € beside the gap sits tiny next to the huge number, showing the contrast. Thin white shockwave lines ripple outward once from the number. Subtle screen shake for half a second, then calm. Only white on black.",
+        "text": "17.000 € Unterschied",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Pure black frame. A horizontal white timeline of 29 thin vertical tick marks fills the middle. At the far left a single thin white coin icon sits on the first tick, and a long white arrow starts from it and draws itself all the way across to the right end, labelled 29 JAHRE. At the last tick a second coin with a tiny, barely visible arrow. The long arrow glows with a slow pulse. Above the first coin a big white digit 29 counts up quickly from 0. Camera slowly pans along the timeline from left to right. Small white particles trail behind the long arrow. Strictly white on black, thin lines.",
+        "text": "Erstes Jahr: 29 Jahre Arbeit",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "wächst"
+      },
+      {
+        "visual": "Pure black frame. The compound effect as a thin white line drawing: a coin at the bottom splits into two thin-outlined coins, those split again, forming a growing pyramid of white coin icons that climbs in four steps. At the top a small white label 'Zinsen auf Zinsen' appears. A thin white curved arrow loops from the top coins back to the base coin to show the cycle. Each step pops in with a small bounce every second. Slow vertical push-in following the growth, pulse rings and sparks at each new level. Calm, confident motion. No colour, no grey.",
+        "text": "Zinsen auf Zinsen",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Pure black frame. A white stick figure seen from behind stands on the left holding a thin-line calendar showing 5 JAHRE, while five thin calendar pages flip away one by one with a quick tick. On the right a third white outline bar rises, noticeably shorter than the faded outline of the 227.000 € bar, with a huge counter counting up to 152.000 €. A white bracket between the tops draws itself and a giant white number 75.000 € appears, underlined by a thin line. A small BEISPIELRECHNUNG label sits in the corner. The camera zooms in on the number. White dust falls slowly like hourglass sand. Hard wipe in from the left. Strictly black and white.",
+        "text": "5 Jahre warten: −75.000 €",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "Fünfundsiebzigtausend"
+      },
+      {
+        "visual": "Pure black frame. A large white thin-line bank card outline, complete with chip and number dots, sits in the middle. Next to it a line-icon phone with a clearly legible screen showing a white line-drawn standing order form: a field reading 25 € and a label 'monatlich', and a button DAUERAUFTRAG. A white stick figure's whole arm and hand, drawn with five fingers, thumb, palm and wrist, reaches in from a stick-figure body at the frame edge and taps the button. A white checkmark draws itself on the screen and thin ripples spread out. Slow push-in on the screen. Small white sparks around the checkmark. Strictly white on black.",
+        "text": "Dauerauftrag. Heute.",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Dauerauftrag"
+      },
+      {
+        "visual": "Pure black frame, minimal. Huge white quote text in the centre, writing itself letter by letter in thin bold white type, two lines. A thin white hourglass line icon sits below it, its sand running down through the neck as a slow white particle stream. A thin white rule appears under the quote and then a second rule over it, framing the quote. Slow push-in, a soft white pulse once when the quote is complete. The background stays pure black, only white elements. Calm, solid, final feeling.",
+        "text": "Geld kannst du nachverdienen. Zeit nie.",
+        "weight": 2,
+        "sfx": "reveal",
+        "sfx_at": "nachverdienen"
+      },
+      {
+        "visual": "Pure black frame. The calendar page from the opening reappears in thin white lines, large in the upper middle, showing a numeral 1 and JAHR, the price tag swinging from the corner. A white stick figure seen from behind stands before it at a thin white fork in the road drawn as two lines, one arrow labelled HEUTE and one labelled SPÄTER, hands relaxed at the sides. A white question mark pulses slowly above. The camera does a slow pull-back with a very light dust drift, so the scene loops back to the opening image. Strictly black and white.",
+        "text": "Heute oder später?",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      }
+    ],
+    "voiceover": "[firm] Ein Jahr Zögern kann dich siebzehntausend Euro kosten. Ich rechne es dir vor – und die letzte Zahl tut weh. [serious] Beispielrechnung: Du legst jedes Jahr zweitausendvierhundert Euro zurück, also zweihundert im Monat. Angenommen, es kommen sieben Prozent im Jahr dazu – eine reine Annahme, kein Versprechen, keine Anlageberatung. Nach dreißig Jahren wären das rund zweihundertsiebenundzwanzigtausend Euro. Eingezahlt hast du nur zweiundsiebzigtausend. Alles vor Steuern und Gebühren. [pauses] Jetzt wartest du ein Jahr. Nur eins. Gleiche Rechnung, neunundzwanzig Jahre. Ergebnis: rund zweihundertzehntausend. Und genau hier kippt es. [slowly] Der Unterschied: rund siebzehntausend Euro – für eine einzige ausgefallene Einzahlung von zweitausendvierhundert. Wie kann das sein? Jede Einzahlung wächst nur so lange, wie sie liegt. Die erste arbeitet neunundzwanzig Jahre mit. Die letzte fast gar nicht. Zinsen auf Zinsen – das ist der ganze Trick. Nicht Klugheit. Nur Zeit. [nervous] Und es wird teurer. Fünf Jahre warten? Dann sind es rund einhundertzweiundfünfzigtausend. Fünfundsiebzigtausend weniger. Fürs Zögern. [firm] Dein Schritt für heute: Richte einen Dauerauftrag ein. Auch fünfundzwanzig Euro im Monat zählen. Nicht nächsten Monat. Heute. [serious] Merk dir: Geld kannst du nachverdienen. Zeit nie. Fängst du heute an – oder wartest du weiter?",
+    "created": "2026-12-25T03:56:58+00:00",
+    "updated": "2026-12-25T04:59:43+00:00",
+    "outro": "Morgen: Die Fünfzig-dreißig-zwanzig-Regel als Beispielrechnung. Folg mir.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_045350f480",
+    "project": "p_reichkopf01",
+    "title": "Die 50-30-20-Regel: Eine Beispielrechnung, wie du dein Gehalt aufteilst",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-25T03:56:58+00:00",
-    "updated": "2026-12-25T03:56:58+00:00"
+    "created": "2026-12-25T04:59:43+00:00",
+    "updated": "2026-12-25T04:59:43+00:00"
   }
 ]
