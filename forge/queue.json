@@ -3757,14 +3757,14 @@
     ],
     "voiceover": "[firm] Schulden sind nicht dein Problem. Die falschen sind es. Den Unterschied bekommst du in einem Satz – am Ende.\n\nSchlechte Schulden bezahlen Dinge, die an Wert verlieren. Das Handy auf Raten. Der Urlaub auf Pump.\n\nBeispielrechnung: Tausend Euro im Dispo, zwölf Prozent Zinsen. Das sind hundertzwanzig Euro im Jahr – für nichts. Und der Zins läuft weiter, solange du im Minus bist.\n\n[serious] Und genau hier kippt es.\n\nGute Schulden sind ein Werkzeug. Sie finanzieren etwas, das dein Einkommen erhöhen kann. Eine Weiterbildung zum Beispiel.\n\nBeispielrechnung: Dreitausend Euro für einen Kurs. Angenommen, danach verdienst du hundertfünfzig Euro mehr im Monat. Das sind achtzehnhundert im Jahr – abzüglich Zinsen.\n\n[pauses] Aber hier wird es unbequem. [slowly] Garantie gibt es keine. Fällt dein Einkommen weg, zahlst du die Rate trotzdem.\n\nFrag dich deshalb vor jeder Schuld dreimal: Was bekomme ich dafür? Ist es morgen mehr wert oder weniger? Kann ich zahlen, wenn es schiefgeht?\n\n[firm] Dein Schritt für heute: Schreib jede Schuld auf. Daneben den Zinssatz. Die höchste Zahl zuerst.\n\nUnd dein Satz von vorhin: Gute Schuld soll mehr bringen, als sie kostet. [serious] Nicht hinzuschauen ist der wahre Feind.\n\n[softly] Welche Schuld arbeitet gerade für dich – und welche gegen dich?",
     "created": "2026-12-24T04:02:01+00:00",
-    "updated": "2026-12-25T03:37:23+00:00",
+    "updated": "2026-12-25T03:42:32+00:00",
     "outro": "Als Nächstes: Was Null-Prozent-Finanzierung wirklich kostet. Folg mir.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T03:37:23+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T03:42:32+00:00"
     }
   },
   {
