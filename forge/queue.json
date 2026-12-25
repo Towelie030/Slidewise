@@ -4183,110 +4183,187 @@
     "title": "Wie dein WLAN-Signal durch dicke Wände kommt",
     "status": "approved",
     "teaser": true,
-    "hook": "Eine Betonwand schluckt neunzig Prozent deines WLANs.",
+    "hook": "Für dein WLAN ist deine Wand halb durchsichtig.",
     "scenes": [
       {
-        "visual": "Isometrische Ansicht (30 Grad) einer Wohnung im Querschnitt auf weichem Verlaufshintergrund von Dunkelblau zu Violett. Links im Vordergrund steht ein weißer Router mit zwei Antennen auf einem Regal. Rechts hinter einer dicken grauen Betonwand liegt ein Sofa mit einem Smartphone, dessen Display ein volles WLAN-Symbol zeigt. Aus dem Router laufen halbtransparente türkise Ringe nach außen, treffen auf die Wand und werden dort sichtbar schwächer. Die Wand pulsiert beim Auftreffen leicht hell. Die Kamera fährt langsam heran, kleine Lichtpartikel schweben im Hintergrund, die Ringe wiederholen sich im Rhythmus. Weiche Schatten unter allen Objekten.",
-        "text": "90 % weg – und trotzdem Empfang?",
+        "visual": "Clean isometric illustration, 30-degree view, tidy geometric objects, soft shadows, smooth gradient background. Querschnitt einer Wohnung auf sanftem blau-violettem Verlauf. Links im Raum steht ein weißer Router mit zwei Antennen, rechts im Nachbarraum ein Smartphone mit Display, Rahmen und Tasten auf einem kleinen Tisch. Dazwischen steht eine dicke, hellgraue Wand, zunächst voll deckend. Nach einer Sekunde wird die Wand weich halbtransparent wie Milchglas, und vom Router wandern türkisfarbene Punkte als Ringwellen durch sie hindurch zum Handy, wo sich die Empfangsbalken füllen. Weiche Schatten unter allen Objekten. Langsamer Push-in auf die Wand, kleine Glanzpartikel schweben im Raum, die Antennen pulsieren leicht, am Ende kippt die Wand kurz zurück in Grau und wieder in Glas.",
+        "text": "Deine Wand: halb durchsichtig",
         "weight": 2,
-        "sfx": "impact",
-        "sfx_at": "Betonwand"
+        "sfx": "reveal",
+        "sfx_at": "durchsichtig"
       },
       {
-        "visual": "Gleiche isometrische Wohnung, die Kamera zoomt auf die Betonwand, die als dicker Quader mit feinem Raster dargestellt ist. Eine dünne Beschriftungslinie zeigt auf die Wand mit dem Maß zwanzig Zentimeter. Aus dem Router wandern Lichtpunkte in dichten Reihen auf die Wand zu und verschwinden hinein, auf der anderen Seite tritt nur ein einzelner schwacher Punkt aus. Ein Fragezeichen aus dünnen Linien schwebt über der Wand und pulsiert. Der Hintergrund verschiebt sich leicht mit Parallaxe, Partikel treiben langsam vorbei.",
-        "text": "20 cm Beton. Wie?",
-        "weight": 2,
-        "sfx": "tension",
-        "sfx_at": "Antwort"
-      },
-      {
-        "visual": "Isometrisches Diagramm: Der Router steht links, rechts daneben laufen zwei saubere Sinuswellen übereinander nach rechts. Die obere in Türkis mit Beschriftung 2,4 Gigahertz, die untere, engere in Magenta mit Beschriftung 5 Gigahertz. Ein dünner Maßbalken markiert jeweils den Abstand zwischen zwei Wellenbergen: etwa zwölf Zentimeter und etwa sechs Zentimeter. Daneben liegt ein kleines Spektrumband mit Abschnitten für Radiowellen, WLAN, Mikrowellen und sichtbares Licht, ein Marker springt auf WLAN. Die Wellen laufen kontinuierlich durchs Bild, sanfter Glow, Kamera schiebt langsam nach rechts.",
-        "text": "Elektromagnetische Wellen: 2,4 und 5 GHz",
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth dunkelblauer Verlauf. Der Router steht im Fokus in der Mitte. Von seinen Antennen laufen sanfte, konzentrische Sinuswellen als dünne türkise Linien nach rechts. Eine dünne Beschriftungslinie zeigt auf eine Welle: 2,4 Gigahertz. Eine isometrische Klammer misst einen Wellenberg bis zum nächsten, daneben erscheint ein Lineal mit der Marke zwölf Zentimeter. Ein leuchtender Punkt wandert als Signal entlang der Wellenlinie. Dann erscheint kurz eine zweite, dichtere Welle in Orange mit dem Label 5 Gigahertz als Vergleich. Die Kamera schwenkt langsam entlang der Welle, kleine Pulse an den Antennenspitzen, feine Partikel im Hintergrund.",
+        "text": "2,4 GHz = rund 12 cm Wellenlänge",
         "weight": 3,
         "sfx": "pop",
-        "sfx_at": "elektromagnetische"
+        "sfx_at": "Gigahertz"
       },
       {
-        "visual": "Isometrischer Querschnitt der Betonwand als Explosionsansicht: Die Wand fährt in drei Schichten auseinander. Eine türkise Welle trifft von links ein. In der mittleren Schicht sitzen kleine Wassermoleküle, je zwei Kugeln im Winkel zu einer größeren, mit winzigen Ladungspunkten. Sie drehen und wackeln im Takt der Welle. Bei jedem Wackeln steigen kleine orange Wärmefunken auf, die Welle hinter der Wand ist deutlich kleiner. Dünne Beschriftungslinien: Schwingende Ladungen, Wärme. Ursache-Wirkung-Pfeile führen von Welle über Wackeln zu Wärme.",
-        "text": "Schwingung wird zu Wärme",
-        "weight": 3,
-        "sfx": "whoosh",
-        "sfx_at": "Wassermoleküle"
-      },
-      {
-        "visual": "Nahaufnahme der Wandkante in isometrischer Ansicht. Ein Wellenpaket trifft auf die Oberfläche. Ein kleiner Teil prallt als heller gespiegelter Pfeil zurück in den Raum, der größere Teil dringt als etwas kleinere Welle ein. An der Rückseite der Wand wiederholt sich das: wieder wird ein kleiner Anteil zurückgeworfen. Zwei Balkenanzeigen am Rand zeigen zurückgeworfen und durchgelassen. Eine Zeitlupe zerlegt die Welle in einzelne Wellenberge, die Pfeile pulsieren. Weicher Schatten unter der Wand.",
-        "text": "Reflexion an jeder Fläche",
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Der Router steht links, daneben eine Leistungsanzeige als Balken mit Skala. Der Balken füllt sich bis zur Marke 100 Milliwatt und leuchtet gelb. Ein dünner Pfeil zeigt von der Antenne zur Wand im Hintergrund, die als massiver grauer Block mit Backsteinstruktur aufragt. Die Wellenpunkte laufen auf die Wand zu, werden dort langsamer und scheinen zu stoppen. Ein Fragezeichen aus Geometrieformen pulsiert über der Wand, ein kleiner Glühbirnen-Vergleich mit etwa einem Hundertstel Helligkeit blendet kurz ein. Kamera fährt langsam an den Wandblock heran, leichter Parallax-Effekt im Hintergrund.",
+        "text": "Max. 100 Milliwatt",
         "weight": 2,
-        "sfx": "click",
-        "sfx_at": "Oberfläche"
+        "sfx": "tension",
+        "sfx_at": "Milliwatt"
       },
       {
-        "visual": "Isometrischer Balkenvergleich mit drei Wandmodellen von links nach rechts: dünne Gipskartonwand, Betonwand, Metallplatte. Über jeder Wand steht ein türkiser Leistungsbalken, der von vollem Pegel schrumpft: bei Gipskarton auf etwa die Hälfte, bei Beton auf einen kleinen Rest von rund zehn Prozent oder weniger, bei Metall auf fast null, mit einem hell zurückprallenden Strahl. Dünne Beschriftungslinien nennen drei Dezibel für Gipskarton und zehn bis fünfzehn Dezibel für Beton. Die Balken schrumpfen nacheinander mit Zählbewegung, kleine Partikel fließen durch die Wände.",
-        "text": "Gips: halbe Leistung\nBeton: ein Rest",
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Nahe Querschnittsansicht der Wand als isometrischer Block, die Seite aufgeschnitten. Eine türkise Wellenfront trifft von links auf die Wand. Sie teilt sich in drei Pfeile, die nacheinander im Abstand einer Sekunde erscheinen: ein blauer Pfeil springt zurück nach links (Reflexion), ein oranger Pfeil endet im Inneren, wo kleine rote Wärmeflimmer-Punkte aufsteigen (Absorption), ein türkiser, dünnerer Pfeil tritt rechts abgeschwächt wieder aus (Transmission). Dünne Beschriftungslinien benennen die drei Pfeile. Sanfter Push-in, die Wellenpunkte pulsieren im Takt, an der Austrittsseite ist die Welle sichtbar kleiner.",
+        "text": "Zurück · Geschluckt · Durch",
         "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "drei"
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Zwei isometrische Wandblöcke nebeneinander: links heller Gipskarton, rechts dunkler Stahlbeton mit sichtbarem Gitter aus Bewehrungsstahl. Über jedem Block läuft eine Wellenlinie durch die Wand. Links wird die Amplitude nur leicht kleiner, daneben zählt die Zahl 3 dB hoch und ein Tortenkreis füllt sich zur Hälfte. Rechts schrumpft die Welle stark, daneben zählt 10 bis 20 dB hoch, und ein fast leerer Tortenkreis zeigt nur einen schmalen Rest von einem bis zehn Prozent. Kamera schwenkt von links nach rechts, leichtes Glimmen an den Kanten, kleine Pfeile zeigen Leistung vorher und nachher.",
+        "text": "3 dB vs. 10–20 dB",
+        "weight": 5,
         "sfx": "tick",
-        "sfx_at": "Gipskartonwand"
+        "sfx_at": "Dezibel"
       },
       {
-        "visual": "Isometrischer Vergleich zweier Wellen, die dieselbe Betonwand durchqueren. Oben die längere 2,4-Gigahertz-Welle in Blau, hinter der Wand noch deutlich sichtbar. Unten die kürzere 5-Gigahertz-Welle in Magenta, hinter der Wand sichtbar kleiner. Zwei Reichweitenringe wachsen nacheinander aus dem Router: der Ring für 5 Gigahertz ist kleiner, der für 2,4 Gigahertz größer. Ein Beschriftungspfeil zeigt Mehr Dämpfung bei höherer Frequenz. Sanfte Kamerafahrt von oben, Partikel treiben mit den Wellen.",
-        "text": "Höhere Frequenz = mehr Verlust",
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Extreme Nahaufnahme in den Stahlbeton: ein isometrisches Gitter aus grauen Bewehrungsstahl-Stäben. Eine türkise Welle trifft das Gitter von links. Auf den Stäben erscheinen kleine gelbe Punkte als freie Elektronen, die im Takt der Welle hin und her schwingen. Von den Stäben gehen daraufhin neue türkise Wellen zurück nach links, wie von einem Spiegel, während rechts nur noch eine schwache Welle ankommt. Beschriftungslinien: Elektronen, Spiegelwelle. Die Kamera zoomt dramatisch auf einen schwingenden Elektronen-Punkt und fährt dann zurück. Warmes Licht auf dem Metall.",
+        "text": "Stahl wirkt wie ein Spiegel",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "Spiegel"
+      },
+      {
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, dunkler Verlauf. Zwei isometrische Wellen untereinander. Oben eine lange, flache Welle in Türkis mit Label 2,4 GHz, unten eine kürzere, dichtere Welle in Orange mit Label 5 GHz. Beide laufen auf denselben grauen Wandblock zu. Die obere Welle kommt mit vielen Punkten auf der anderen Seite an, die untere nur mit wenigen. Daneben zeigen zwei Balkenpaare Tempo und Reichweite: 5 GHz hat den längeren Tempo-Balken, aber den kürzeren Reichweiten-Balken. Parallax-Bewegung, die Punkte wandern gleichmäßig, die Wandkanten glimmen leicht bei jedem Durchgang.",
+        "text": "5 GHz: schneller, aber kurzatmig",
         "weight": 3,
-        "sfx": "riser",
-        "sfx_at": "kippt"
+        "sfx": "click",
+        "sfx_at": "fünf"
       },
       {
-        "visual": "Isometrischer Querschnitt eines Aufzugs als geschlossener Metallkasten in einem Flur. Wellen aus dem Router prallen an den Metallwänden ab, helle Pfeile werden in den Flur zurückgeworfen. Im Inneren sitzt ein Smartphone mit durchgestrichenem Funksymbol. Eine dünne Beschriftungslinie nennt Metall reflektiert. Die Pfeile blitzen im Takt kurz auf, kleine Partikel prallen ab. Die Kamera schwenkt langsam um den Kasten, weicher Schatten am Boden.",
-        "text": "Metall wirft alles zurück",
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Isometrischer Grundriss der Wohnung von oben, die Wand als geschlossener grauer Block zwischen Router und Handy. Die Szene verdunkelt sich leicht, ein Spotlicht fokussiert die Wand. Die Wellenpunkte vom Router laufen auf die Wand zu und verschwinden dort fast völlig. Doch auf dem Handy leuchten die Empfangsbalken überraschend deutlich auf. Ein großes pulsierendes Fragezeichen erscheint zwischen Wand und Handy, ein dünner Pfeil zeigt vom Handy zurück zur Wand. Ruhiger Lichtpuls, kleine Staubpartikel im Spot, langsamer Push-in auf das Handy.",
+        "text": "Mehr Signal um die Wand als durch sie?",
         "weight": 2,
-        "sfx": "thud",
-        "sfx_at": "Metall"
+        "sfx": "riser",
+        "sfx_at": "seltsam"
       },
       {
-        "visual": "Isometrische Wohnung von oben. Mehrere dünne türkise Linien laufen vom Router auf verschiedenen Wegen: durch die offene Tür, an einer Wand reflektiert, durch das Fenster und über einen Spiegel. Alle Wege enden am Smartphone auf dem Sofa, wo die Wellen zu einem sauberen Signal zusammenlaufen. Lichtpunkte wandern entlang der Pfade, unterschiedliche Längen sind mit Laufzeitmarken beschriftet. Ein kleines Diagramm zeigt mehrere Echos, die zu einer Welle verschmelzen. Langsame Kamerafahrt über die Wohnung.",
-        "text": "Umwege und Echos",
-        "weight": 3,
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Isometrischer Grundriss mit Türöffnung neben der Wand, Decke und Möbeln. Vom Router gehen mehrere türkise Punktketten aus: eine biegt sich um den Türrahmen, eine prallt von der Decke ab, eine von einem Schrank, alle laufen zum Smartphone. Sie erreichen es zu leicht unterschiedlichen Zeiten, erkennbar an versetzten Punkten. Am Handy überlagern sich die Wellen in einem kleinen Diagramm zu einer starken Summenwelle. Dünne Beschriftungslinien: Beugung, Reflexion. Kamera folgt einem Punkt auf dem Umweg, Glimmen an den Knickstellen.",
+        "text": "Umwege statt Wand",
+        "weight": 5,
         "sfx": "whoosh",
         "sfx_at": "Umwege"
       },
       {
-        "visual": "Große Zahlenvergleichsszene in isometrischer Geometrie auf Verlaufshintergrund. Links steht ein dicker leuchtender Zylinder für die Sendeleistung des Routers mit Beschriftung hundert Milliwatt. Rechts daneben liegt ein winziger, kaum sichtbarer Würfel mit Beschriftung etwa zehn Billionstel Watt. Die Kamera zoomt dramatisch auf den kleinen Würfel, während ein Zähler im Hintergrund hochläuft und den Faktor zehn Milliarden andeutet. Ein heller Lichtimpuls begleitet den Zoom, dünne Linien zeigen das Verhältnis, Partikel schweben um den Zylinder.",
-        "text": "10 Milliarden Mal weniger",
-        "weight": 4,
-        "sfx": "impact",
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Das Smartphone steht groß in der Mitte, vollständig mit Rahmen und Tasten, das Display zeigt ein einfaches WLAN-Symbol mit drei Balken. Darüber ein Diagramm mit zwei Balken: links ein hoher Balken Senden (100 mW), rechts ein winziger, kaum sichtbarer Balken Empfang. Dazwischen eine Beschriftungslinie: Milliarden Mal schwächer. Der winzige Balken wird durch einen dramatischen Zoom vergrößert und leuchtet grün auf. Dann kehrt die Kamera zurück. Kleine Pulse am Handy, die Signalpunkte der Umwege laufen kurz als Ströme in den Balken hinein.",
+        "text": "Milliarden Mal schwächer",
+        "weight": 3,
+        "sfx": "thud",
         "sfx_at": "Milliarden"
       },
       {
-        "visual": "Rückkehr zur Anfangsszene: isometrische Wohnung, Router links, Betonwand in der Mitte, Sofa mit Smartphone rechts. Ein winziger, aber stetiger Strom von Lichtpunkten läuft durch die Wand und erreicht das Smartphone, auf dessen Display ein WLAN-Symbol erscheint. Die Wand pulsiert sanft wie am Anfang, türkise Ringe entstehen wieder am Router. Die Kamera fährt langsam zurück. Am Ende bleibt nur die Wand mit einem Fragezeichen aus dünnen Linien darüber, wie im ersten Bild.",
-        "text": "Welche Wand bremst dich?",
-        "weight": 2,
+        "visual": "Clean isometric illustration, 30-degree view, soft shadows, smooth gradient background. Rückblick auf die Wohnung im isometrischen Querschnitt wie in der ersten Szene. Die Wand ist wieder halb durchsichtig, die Wellen laufen durch sie und um sie herum zum Handy. Dann legt sich ein Wärmebild-ähnlicher Verlauf von Grün bis Rot auf den Boden, der die Empfangsstärke zeigt, mit einem blauen Funkloch in einer Ecke. Eine dünne Linie markiert die Ecke, ein kleines Fragezeichen schwebt darüber. Langsamer Zoom-out, die Szene endet mit dem halbtransparenten Wandblick aus der ersten Szene, sodass das Video als Schleife wirkt.",
+        "text": "Wo ist dein Funkloch?",
+        "weight": 3,
         "sfx": "reveal",
-        "sfx_at": "Resten"
+        "sfx_at": "Funkloch"
       }
     ],
-    "voiceover": "[serious] Eine Betonwand schluckt neunzig Prozent deines WLANs. Und trotzdem surfst du. [curious] Wie kommt ein Funksignal durch zwanzig Zentimeter Beton? Die Antwort ist unangenehm – und am Ende wird sie richtig seltsam. Dein Router sendet elektromagnetische Wellen, bei zwei Komma vier oder fünf Gigahertz. Das ist dieselbe Art Strahlung wie Licht, nur mit viel niedrigerer Frequenz. Die Wellenlänge: etwa zwölf oder sechs Zentimeter. Eine Wand ist für diese Wellen keine Mauer, [pauses] sondern ein Schlucker. Das Wechselfeld bringt Ladungen und Wassermoleküle im Material zum Schwingen – und dabei wird Energie zu Wärme. Ein Teil wird außerdem an jeder Oberfläche zurückgeworfen. Eine Gipskartonwand halbiert die Leistung ungefähr. Beton schluckt oft neunzig Prozent oder mehr. [pauses] Und genau hier kippt es: Fünf Gigahertz verlieren in der Wand mehr als zwei Komma vier. Darum reicht dein schnelles Netz nicht so weit. Metall wirft fast alles zurück – deshalb ist der Aufzug ein Funkloch. Dazu kommen Umwege: durch Türen, Fenster, über Wände. Dein Handy setzt die Echos wieder zusammen. [firm] Aber das ist nicht das Seltsame. [excited] Dein Router sendet mit höchstens hundert Milliwatt. Dein Handy versteht noch Signale mit rund zehn Billionstel Watt – [pauses] zehn Milliarden Mal weniger. [softly] Dein WLAN lebt also nur von Resten. Welche Wand in deiner Wohnung ist dein größter WLAN-Feind?",
+    "voiceover": "[serious] Für dein WLAN ist deine Wand halb durchsichtig. [pauses] Aber nur halb – und genau das entscheidet, wie gut dein Empfang ist.\n\nWLAN ist unsichtbares Licht: elektromagnetische Wellen, meist mit zwei Komma vier oder fünf Gigahertz. Bei zwei Komma vier liegt ein Wellenberg nur rund zwölf Zentimeter vom nächsten entfernt.\n\nDein Router sendet dabei höchstens hundert Milliwatt. [curious] Und das soll durch Stein kommen?\n\nTrifft die Welle die Wand, passieren drei Dinge gleichzeitig. Ein Teil wird zurückgeworfen. Ein Teil wird im Material geschluckt und zu Wärme. Der Rest geht hindurch – abgeschwächt.\n\n[excited] Trockener Gipskarton kostet dich etwa drei Dezibel – das ist ungefähr die halbe Leistung. Eine Stahlbetonwand schluckt oft zehn bis zwanzig Dezibel. Dann sind neunzig bis neunundneunzig Prozent weg.\n\nWarum ist Stahl so schlimm? [firm] Die freien Elektronen im Metall schwingen im Takt der Welle mit und strahlen sie zurück. Das Eisengitter wirkt wie ein Spiegel.\n\nUnd fünf Gigahertz? Werden stärker gedämpft – oft schneller, aber kurzatmiger.\n\n[pauses] Und jetzt wird's seltsam. Manchmal kommt mehr Signal um die Wand herum als durch sie.\n\n[whispers] Die Wellen nehmen Umwege. Sie beugen sich um Türrahmen, prallen von Decken und Möbeln ab. Dein Handy fängt viele Kopien ein, die zu leicht verschiedenen Zeiten ankommen – und rechnet sie zusammen. Dafür reicht ein Signal, das Milliarden Mal schwächer ist als beim Senden.\n\n[softly] Die Wand ist also nie das Ende, nur ein Filter. Welche Wand ist in deiner Wohnung schuld an deinem Funkloch?",
     "created": "2026-12-25T00:23:04+00:00",
-    "updated": "2026-12-25T20:50:56+00:00",
-    "outro": "Als Nächstes: Wie dein Handy Musik per Bluetooth ohne Kabel überträgt.",
+    "updated": "2026-12-25T20:51:42+00:00",
+    "outro": "Wie Bluetooth hunderte Geräte ohne Chaos funken lässt, siehst du im nächsten Video.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true,
-    "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T20:50:56+00:00"
-    }
+    "teaser_done": true
   },
   {
     "id": "q_38ac2fc9f6",
     "project": "p_plottwist01",
     "title": "Die geheime Tür der Nachbarin – Teil 1",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Die Wohnung meiner Nachbarin ist vier Meter zu kurz.",
+    "scenes": [
+      {
+        "visual": "Hochformat, Nachtstadt im Regen. Im Vordergrund eine nasse Straße mit magentafarbenen und cyanfarbenen Neonspiegelungen, dahinter eine Reihe dunkler Hausfassaden in Nachtblau mit Nebelschichten. Ein Altbau in der Mitte, vierter Stock: ein einzelnes Fenster glimmt warm. Die Kamera schiebt sich langsam hinauf zu diesem Fenster. Regentropfen laufen diagonal, Neonröhren pulsieren sanft mit Bloom. Am Ende der Szene erscheint im Nebel ein schmaler, leuchtend magentafarbener Türumriss, der kurz flackert (Glitch) und wieder verschwindet. Kleine Funken- und Regenpartikel treiben durchs Bild, die nasse Straße spiegelt das Fenster als warmen Streifen.",
+        "text": "Vier Meter zu kurz",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Seitenschnitt eines Altbau-Treppenhauses als Silhouetten-Diagramm im Neonlook: vierter Stock, zwei Türen einander gegenüber. Links die Silhouette einer jungen Frau mit Umzugskarton (von hinten, ohne Gesicht), rechts eine ältere Silhouette mit Haarknoten, die eine Suppenschüssel hält, Dampf steigt in cyanfarbenen Schwaden auf. Die ältere Figur gießt anschließend Pflanzen vor der Tür der jungen Frau. Hintergrund: nasse Backsteinwand mit Magenta-Neonreflexen, Regen am Treppenhausfenster. Langsamer Parallax-Schwenk von links nach rechts, kleine Herzchen-Glimmer als Partikel, die Dampfschwaden kräuseln sich weiter.",
+        "text": "Frau Brandt. Unfassbar nett.",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Suppe"
+      },
+      {
+        "visual": "Strenger Grundriss als leuchtende Neonlinien auf Nachtblau, von oben gesehen: zwei gleich gezeichnete Wohnungen nebeneinander. Die linke füllt sich vollständig, die rechte endet früher, ein breiter Streifen bleibt leer und pulsiert magenta. Ein Zollstock aus gelben Linien fährt von links ins Bild und misst, ein Zahlenzähler läuft hoch bis 4 und rastet ein. Die Kamera zoomt dramatisch auf den leeren Streifen, in dem ein kleines Fragezeichen aus Neonlinien aufglimmt. Hintergrund Regen-Schlieren, schwaches Neonflimmern.",
+        "text": "Vier Meter fehlen.",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "Vier"
+      },
+      {
+        "visual": "Dunkler Flur eines Altbaus bei Nacht, hochformatig, Perspektive vom Türspion: kreisrunder Fischaugen-Ausschnitt mit Vignette. Am Ende des Flurs eine graue Tapetenwand mit schwachem Magentaschimmer. Eine Uhr aus Neonlinien an der Wand zeigt kurz nach zwei. Nebelschwaden kriechen über den Boden, ein Lichtstreifen aus dem Treppenhaus flackert. Im Vordergrund die Silhouette von Lena von hinten, eine vollständige Hand (fünf Finger, Handgelenk, Arm sichtbar) liegt am Türrahmen. Langsame Push-in-Kamera, leise zitternde Bewegung.",
+        "text": "Kurz nach zwei Uhr.",
+        "weight": 2,
+        "sfx": "creak",
+        "sfx_at": "quietscht"
+      },
+      {
+        "visual": "Spion-Ansicht, Totale auf das Flurende. Die Silhouette von Frau Brandt im langen Nachthemd, von hinten, steht vor der grauen Wand. Ihre vollständige Hand mit fünf Fingern drückt flach gegen die Tapete. Ein Rechteck aus magentafarbenem Licht zeichnet sich Linie für Linie ab, die Wand schwingt auf wie eine Tür. Warmes Licht fällt in den Flur, Staubpartikel tanzen im Lichtkegel. Schneller Zoom-in auf den Türspalt, kurzer Magenta-Flash und Glitch beim Aufschwingen.",
+        "text": "Eine Tür in der Wand.",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "Tür"
+      },
+      {
+        "visual": "Die Silhouette von Frau Brandt schlüpft durch die Öffnung und verschwindet im warmen Licht, die Tür bleibt einen schmalen Spalt offen. Der Lichtstreifen wirft einen langen goldenen Keil über den nassen Flurboden, der wie Wasser spiegelt. Von draußen schlagen Regenschlieren ans Fenster, ein Neonschild aus der Straße wirft cyanfarbene Muster an die Wand. Kamera gleitet langsam am Boden entlang zum Spalt, kleine Staubfunken schweben im Licht, Nebel wabert um den Türrahmen.",
+        "text": "Der Spalt bleibt offen.",
+        "weight": 2,
+        "sfx": "whoosh",
+        "sfx_at": "schlüpft"
+      },
+      {
+        "visual": "Lenas Silhouette von hinten, die ihre eigene Wohnungstür vorsichtig öffnet; eine vollständige Hand mit Handgelenk und Arm drückt die Klinke herunter, die Tür schwingt zentimeterweise auf. Daneben schweben große Chat-Blasen aus Neonlinien, noch ohne Inhalt, nur mit drei pulsierenden Tippen-Punkten. Hintergrund: dunkler Flur, Nebel, ein Magentaglimmen vom Spalt am Flurende. Langsamer Schwenk, ein feiner Regenvorhang im Fensterlicht, die Silhouette atmet sichtbar in kleinen Bewegungen der Schultern.",
+        "text": "Ich lausche.",
+        "weight": 2,
+        "sfx": "heartbeat",
+        "sfx_at": "leise"
+      },
+      {
+        "visual": "Chat-Blasen-Darstellung auf nachtblauem Hintergrund mit Neonreflexen. Links poppt eine große magentafarbene Blase auf: „Lena ist endlich da.“ Danach erscheinen Tippen-Punkte, rechts poppt eine kleinere cyanfarbene Blase auf: „Ist sie es wirklich?“ Die Blasen zittern leicht. Im Hintergrund die Silhouette des Türspalts mit warmem Licht, davor Lenas Schatten, der leicht bebt. Schneller Zoom-in auf die zweite Blase, kurzer Glitch in Magenta, Regen und Nebel fließen durch das Bild.",
+        "text": "„Lena ist endlich da.“",
+        "weight": 3,
+        "sfx": "message",
+        "sfx_at": "Name"
+      },
+      {
+        "visual": "Totale auf den Flur, plötzlich völlig still: Regentropfen frieren in der Luft, Neonröhren dimmen. Lenas Silhouette von hinten steht im Türrahmen ihrer Wohnung, die Schultern zittern. Im Spalt der geheimen Tür erscheint ein schmaler Streifen eines Kinderzimmers: ein kleines Bett, ein Mobile aus Sternen, das sich leicht dreht. Die Kamera zieht langsam zurück, Nebelschwaden schieben sich zwischen die beiden Türen. Ein einzelner Magentablitz pulsiert im Takt eines Herzschlags.",
+        "text": "Dann wird es still.",
+        "weight": 2,
+        "sfx": "riser",
+        "sfx_at": "still"
+      },
+      {
+        "visual": "Nahaufnahme des offenen Türspalts, aus dem warmes Licht strömt. Die Silhouette von Frau Brandt steht im Licht, mit dem Rücken zum Betrachter, den Kopf leicht zur Seite geneigt, eine vollständige Hand liegt auf dem Türrahmen. Große Untertitel-Blase in Magenta poppt auf. Schneller dramatischer Zoom-in auf die Silhouette, ein kurzer Glitch-Flash, der Bildschirm flackert und friert ein. Regen und Nebel bleiben als eingefrorene Partikel stehen, nur die Neonröhren flimmern weiter.",
+        "text": "„Komm rein, Lena.“",
+        "weight": 3,
+        "sfx": "gasp",
+        "sfx_at": "Komm"
+      },
+      {
+        "visual": "Eingefrorenes Bild: Lenas Silhouette vor der Schwelle, daneben der warme Spalt. Der Bildschirm flackert wie ein defekter Röhrenfernseher, Magenta-Streifen laufen von oben nach unten, die Neonröhren glimmen. Dann blendet die Szene langsam zurück zur Nachtstadt im Regen vom Anfang, die Kamera zieht aus dem Fenster im vierten Stock hinaus in die Straße, bis der magentafarbene Türumriss im Nebel wieder auftaucht. Große Frage als Schrift in Neonmagenta.",
+        "text": "Hättest du reingeschaut?",
+        "weight": 2,
+        "sfx": "glitch",
+        "sfx_at": ""
+      }
+    ],
+    "voiceover": "[whispers] Die Wohnung meiner Nachbarin ist vier Meter zu kurz. Ich wohne seit drei Wochen im vierten Stock, Tür an Tür mit Frau Brandt, Mitte siebzig. Sie bringt mir Suppe, sie gießt meine Pflanzen, sie ist unfassbar nett. Aber etwas stimmt nicht. [pauses] Beide Wohnungen sind laut Grundriss gleich groß. Ich habe nachgemessen, mit Zollstock und Schritten. Ihre ist kürzer. Vier Meter, einfach weg. Ein Zimmer, das in keinem Plan steht. Und dann kam diese Nacht. [whispers] Kurz nach zwei quietscht es im Flur. Ich schleiche zum Türspion. Frau Brandt steht im Nachthemd am Flurende, dort, wo nur eine graue Wand ist. Sie drückt die Hand gegen die Tapete, und eine Tür schwingt auf. Warmes Licht fällt heraus. [nervous] Sie schlüpft hinein und lässt einen Spalt offen. Aber das ist nicht das Seltsame. Ich öffne meine Tür, ganz leise, und höre sie sprechen. Zärtlich, wie mit einem Kind. [fearful] Und dann fällt mein Name. „Lena ist endlich da“, sagt sie. Eine kleine Stimme flüstert: „Ist sie es wirklich?“ [pauses] Plötzlich wird es still. [gasps] Und Frau Brandt sagt, ohne sich umzudrehen: „Komm rein, Lena. Ich weiß, dass du da bist.“ [softly] Hättest du den Fuß über die Schwelle gesetzt?",
     "created": "2026-12-25T02:44:18+00:00",
-    "updated": "2026-12-25T02:44:18+00:00"
+    "updated": "2026-12-25T20:53:09+00:00",
+    "outro": "Wer ist die kleine Stimme? Teil 2 auf meinem Profil.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_d91a9e32a2",
@@ -4828,13 +4905,101 @@
     "id": "q_a1e641d0fb",
     "project": "p_kopfhoch01",
     "title": "Kleine Erfolge feiern: Drei sanfte Schritte, damit sie nicht untergehen",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Du hast heute viel geschafft – und dein Kopf streicht es einfach durch.",
+    "scenes": [
+      {
+        "visual": "Full-screen watercolor wash on textured cream paper (#FFF6EC), a big soft peach (#FFB38A) bloom spreading from the bottom like a rising sun. In the foreground a faceless sage-green (#9DBFA5) silhouette seen from behind sits on a bed edge, shoulders slightly sunken, hands (five fingers, drawn completely, attached to wrists and arms) resting on the knees. Along the top a row of five small peach circles, loosely inked, floats upward and slowly fades into the paper, one after another, as if being crossed out. Camera: slow push-in toward the silhouette. Secondary motion: tiny paint splashes drift, the sun bloom breathes gently, loose ink outlines wobble slightly. Ending: the last circle dissolves in a soft sage bloom.",
+        "text": "Viel geschafft – und doch leer?",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Cream paper with watercolor washes. Center: a simple stylized brain shape in soft peach with loose ink outline, no face. Left of it a heavy dark-sage storm cloud blob pours a single thick drop onto the brain, which sinks in and glows strongly; on the right a few tiny peach sparkles land lightly and slide off like water on a leaf. The drop leaves a big bloom, the sparkles only small dots. Camera slow push-in on the brain, slight parallax between cloud and background. Secondary motion: brain pulses slowly, paint blooms bleed outward at the edges. Ending: the sparkles drift away upward, quiet.",
+        "text": "Negativitätsverzerrung",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Unangenehmes"
+      },
+      {
+        "visual": "Wide calm landscape in watercolor: cream sky, peach sun low on the horizon, sage-green hills. On the hills three round stepping stones in peach appear one after another with a soft bounce, forming a gentle path that curves up toward the sun. A faceless sage silhouette seen from behind stands at the start, arms and hands relaxed. A small fourth stone at the end, half hidden in the grass, glows and pulses faintly, hinting at something easily overlooked. Camera: slow upward pan following the path. Secondary motion: grass blades sway, light dust motes float, ink outline wobbles. Ending: the glowing stone shimmers brighter.",
+        "text": "Drei sanfte Schritte",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "Drei"
+      },
+      {
+        "visual": "Open diary on a cream wooden desk in soft watercolor, seen slightly from above, loose ink outline. Pages flutter and flip; small peach and sage check marks and tiny sun doodles appear on the lines. Behind it a tall stack of stylized pages grows upward like a soft tower, with a round counter bubble in the corner filling with a growing tally of tiny dots (no digits). A faceless silhouette's arm with a complete, well-drawn hand (five fingers, thumb, wrist) holds a pencil at the edge. Camera slow push-in, then a gentle tilt up along the stack. Secondary motion: paper specks float, washes bleed into each other.",
+        "text": "Über elftausend Tagebucheinträge",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "elftausend"
+      },
+      {
+        "visual": "A watercolor mountain slope in cream and sage. A small peach round shape (just a blob with two simple eye dots, no mouth) climbs three tiny steps, and with every step the sun behind it grows and a warm peach glow spreads over the whole picture. A thin loose-ink line graph in sage rises gently beside it, bending up with each step. Even the smallest step makes the glow pulse. Camera: slow push-in on the blob, parallax on the hills. Secondary motion: little leaves sprout on the path, paint blooms expand softly. Ending: the sun is round and full over the slope.",
+        "text": "Fortschritt hebt die Stimmung",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "voranzukommen"
+      },
+      {
+        "visual": "Evening scene in watercolor: dusk gradient from peach to cream. A faceless sage silhouette sits seen from behind at a small table, a complete hand (five fingers, wrist, arm) holding a pen over a notebook. Above the table a warm cup, a tiny envelope and a pair of shoes float up as soft peach icons, then settle as three short ink lines on the notebook page. A single peach dot glows in the corner as step counter '1'. Camera: slow push-in onto the notebook. Secondary motion: steam from the cup curls, candle-like glow pulses, paint specks drift.",
+        "text": "Schritt 1: Bemerken",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Bemerken"
+      },
+      {
+        "visual": "Close watercolor view of the notebook page with the three ink lines. A sage hand (full hand, five fingers, wrist, part of an arm of the silhouette) taps softly on the first line; a round peach stamp-like bloom spreads around it like a gentle seal, warm and glowing. Two sage dots appear as the step counter. Soft sound-wave rings in peach ripple out from the silhouette's chest area, representing a quiet inner voice, no mouth shown. Camera slow zoom into the glowing bloom. Secondary motion: rings pulse, petals of paint unfold, paper grain visible.",
+        "text": "Schritt 2: Benennen",
+        "weight": 3,
+        "sfx": "click",
+        "sfx_at": "zählt"
+      },
+      {
+        "visual": "The glowing bloom grows and the picture suddenly widens: a small peach pebble and a huge sage boulder sit side by side on a balance scale, and both get the same warm golden glow; the scale balances gently. Then the pebble drops into a calm pond, rings spread out widely, bigger than the pebble itself. Camera: dramatic slow zoom-in on the ripples. Secondary motion: light sparkles, sun bloom behind pulses, watercolor edges bleed. Ending: the ripples reach the borders of the frame and tint the whole paper peach.",
+        "text": "Nicht die Größe zählt",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "A sunrise garden in watercolor: a sage seedling in a peach pot grows slowly, leaf by leaf, while a faceless sage silhouette seen from behind sits beside it with relaxed shoulders, a complete hand resting near a leaf. A peach glow wraps around the plant like warm honey and lingers. Three small sparks of light drift from a notebook page into the plant and stay. The step counter shows three dots, the third filling in. Camera: slow push-in, gentle sway. Secondary motion: pollen-like particles float, ink outlines wobble, the sun breathes.",
+        "text": "Schritt 3: Auskosten",
+        "weight": 4,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Center: a big soft peach circle on cream, loose ink outline, very calm, with a sage ring around it. A faceless sage silhouette seen from behind sits cross-legged below. As the voice counts, the circle grows slowly and smoothly during the inhale, with four small dots lighting up one by one around it as a counter, then shrinks gently during the exhale with the four dots fading one by one. A small peach spark glows inside the circle, representing the small success. Camera: static with a slow breathing push-in. Secondary motion: soft light rays, paint blooms pulse in sync with the circle.",
+        "text": "Einatmen … 2, 3, 4 … Ausatmen",
+        "weight": 5,
+        "sfx": "tick",
+        "sfx_at": "vier"
+      },
+      {
+        "visual": "The breathing circle settles and turns into a rising sun over a calm sage meadow. A hand-drawn paper tag in peach carries only a simple ink heart doodle (no letters). A faceless silhouette seen from behind holds a warm cup with both complete hands (five fingers each), shoulders relaxed, a few small sage leaves grow around. Camera: slow pull-back to reveal the wide meadow. Secondary motion: grass sways, light particles float, sun glow breathes.",
+        "text": "Nur ein freundlicher Tipp",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Return to the first picture: the faceless sage silhouette on the bed edge, seen from behind, now bathed in peach sunrise light, shoulders relaxed. The five small circles from the opening float down again, one by one, and settle into a warm glowing row beside the silhouette instead of fading away. Wash blooms expand softly across the paper, looping back to the first scene's colours. Camera: slow push-in, then a gentle cross-fade. Secondary motion: sparkles twinkle, the sun bloom pulses slowly, tiny splashes drift upward.",
+        "text": "Was hast du heute geschafft?",
+        "weight": 3,
+        "sfx": "reveal",
+        "sfx_at": "geschafft"
+      }
+    ],
+    "voiceover": "[serious] Du hast heute viel geschafft – und dein Kopf streicht es einfach durch. [softly] Warum? Unser Gehirn gewichtet Unangenehmes oft stärker als Gutes. Forschende nennen das Negativitätsverzerrung. Kleine Erfolge rutschen da schnell durch. [pauses] Drei sanfte Schritte fangen sie auf. Und der dritte wird fast immer vergessen. [gently] Erst ein Blick in die Forschung. Die Forscherin Teresa Amabile hat mit ihrem Team mehr als elftausend Tagebucheinträge von Berufstätigen ausgewertet. Das Ergebnis deutet darauf hin: Das Gefühl, voranzukommen, hebt die Stimmung – auch bei kleinen Schritten. Schritt eins: Bemerken. Frag dich abends: Was ist heute gelungen? Der Kaffee war warm, die Mail ist raus. Schreib eine Zeile auf. Schritt zwei: Benennen. Sag dir leise: Das zählt. [pauses] Und genau hier kippt es. Es geht nicht um die Größe. Es geht darum, dass du den Moment überhaupt als Erfolg wahrnimmst. Schritt drei: Auskosten. Dafür gibt es den Begriff Savoring. Bleib ein paar Sekunden bei dem Gefühl, statt sofort zur nächsten Aufgabe zu springen. [softly] Probier es jetzt. Atme ein – zwei, drei, vier. Denk an einen kleinen Erfolg. Atme aus – zwei, drei, vier. Und noch einmal. [warmly] Kein Wundermittel – nur ein freundlicher Tipp für deinen Abend. [gently] Was hast du heute geschafft, das du fast übersehen hättest?",
     "created": "2026-12-25T07:11:20+00:00",
-    "updated": "2026-12-25T07:11:20+00:00"
+    "updated": "2026-12-25T20:56:33+00:00",
+    "outro": "Morgen: Warum Dankbarkeit wirkt. Folg mir für tägliche Mind-Tipps.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_d384bb308a",
@@ -4847,5 +5012,82 @@
     "voiceover": "",
     "created": "2026-12-25T20:49:27+00:00",
     "updated": "2026-12-25T20:49:27+00:00"
+  },
+  {
+    "id": "q_24b20d8b51",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie Bluetooth mit vielen Geräten gleichzeitig funkt, ohne dass sie sich stören",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T20:51:42+00:00",
+    "updated": "2026-12-25T20:51:42+00:00"
+  },
+  {
+    "id": "q_83eb829592",
+    "project": "p_plottwist01",
+    "title": "Die geheime Tür der Nachbarin – Teil 2",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T20:53:09+00:00",
+    "updated": "2026-12-25T20:53:09+00:00",
+    "series": true,
+    "prev": {
+      "title": "Die geheime Tür der Nachbarin – Teil 1",
+      "hook": "Die Wohnung meiner Nachbarin ist vier Meter zu kurz.",
+      "voiceover": "[whispers] Die Wohnung meiner Nachbarin ist vier Meter zu kurz. Ich wohne seit drei Wochen im vierten Stock, Tür an Tür mit Frau Brandt, Mitte siebzig. Sie bringt mir Suppe, sie gießt meine Pflanzen, sie ist unfassbar nett. Aber etwas stimmt nicht. [pauses] Beide Wohnungen sind laut Grundriss gleich groß. Ich habe nachgemessen, mit Zollstock und Schritten. Ihre ist kürzer. Vier Meter, einfach weg. Ein Zimmer, das in keinem Plan steht. Und dann kam diese Nacht. [whispers] Kurz nach zwei quietscht es im Flur. Ich schleiche zum Türspion. Frau Brandt steht im Nachthemd am Flurende, dort, wo nur eine graue Wand ist. Sie drückt die Hand gegen die Tapete, und eine Tür schwingt auf. Warmes Licht fällt heraus. [nervous] Sie schlüpft hinein und lässt einen Spalt offen. Aber das ist nicht das Seltsame. Ich öffne meine Tür, ganz leise, und höre sie sprechen. Zärtlich, wie mit einem Kind. [fearful] Und dann fällt mein Name. „Lena ist endlich da“, sagt sie. Eine kleine Stimme flüstert: „Ist sie es wirklich?“ [pauses] Plötzlich wird es still. [gasps] Und Frau Brandt sagt, ohne sich umzudrehen: „Komm rein, Lena. Ich weiß, dass du da bist.“ [softly] Hättest du den Fuß über die Schwelle gesetzt?",
+      "outro": "Wer ist die kleine Stimme? Teil 2 auf meinem Profil.",
+      "scenes": [
+        {
+          "visual": "Hochformat, Nachtstadt im Regen. Im Vordergrund eine nasse Straße mit magentafarbenen und cyanfarbenen Neonspiegelungen, dahinter eine Reihe dunkler Hausfassaden in Nachtblau mit Nebelschichten. Ein Altbau in der Mitte, vierter Stock: ein einzelnes Fenster glimmt warm. Die Kamera schiebt sich langsam hinauf zu diesem Fenster. Regentropfen laufen diagonal, Neonröhren pulsieren sanft mit Bloom. Am Ende der Szene erscheint im Nebel ein schmaler, leuchtend magentafarbener Türumriss, der kurz flackert (Glitch) und wieder verschwindet. Kleine Funken- und Regenpartikel treiben durchs Bild, die nasse Straße spiegelt das Fenster als warmen Streifen.",
+          "text": "Vier Meter zu kurz"
+        },
+        {
+          "visual": "Seitenschnitt eines Altbau-Treppenhauses als Silhouetten-Diagramm im Neonlook: vierter Stock, zwei Türen einander gegenüber. Links die Silhouette einer jungen Frau mit Umzugskarton (von hinten, ohne Gesicht), rechts eine ältere Silhouette mit Haarknoten, die eine Suppenschüssel hält, Dampf steigt in cyanfarbenen Schwaden auf. Die ältere Figur gießt anschließend Pflanzen vor der Tür der jungen Frau. Hintergrund: nasse Backsteinwand mit Magenta-Neonreflexen, Regen am Treppenhausfenster. Langsamer Parallax-Schwenk von links nach rechts, kleine Herzchen-Glimmer als Partikel, die Dampfschwaden kräuseln sich weiter.",
+          "text": "Frau Brandt. Unfassbar nett."
+        },
+        {
+          "visual": "Strenger Grundriss als leuchtende Neonlinien auf Nachtblau, von oben gesehen: zwei gleich gezeichnete Wohnungen nebeneinander. Die linke füllt sich vollständig, die rechte endet früher, ein breiter Streifen bleibt leer und pulsiert magenta. Ein Zollstock aus gelben Linien fährt von links ins Bild und misst, ein Zahlenzähler läuft hoch bis 4 und rastet ein. Die Kamera zoomt dramatisch auf den leeren Streifen, in dem ein kleines Fragezeichen aus Neonlinien aufglimmt. Hintergrund Regen-Schlieren, schwaches Neonflimmern.",
+          "text": "Vier Meter fehlen."
+        },
+        {
+          "visual": "Dunkler Flur eines Altbaus bei Nacht, hochformatig, Perspektive vom Türspion: kreisrunder Fischaugen-Ausschnitt mit Vignette. Am Ende des Flurs eine graue Tapetenwand mit schwachem Magentaschimmer. Eine Uhr aus Neonlinien an der Wand zeigt kurz nach zwei. Nebelschwaden kriechen über den Boden, ein Lichtstreifen aus dem Treppenhaus flackert. Im Vordergrund die Silhouette von Lena von hinten, eine vollständige Hand (fünf Finger, Handgelenk, Arm sichtbar) liegt am Türrahmen. Langsame Push-in-Kamera, leise zitternde Bewegung.",
+          "text": "Kurz nach zwei Uhr."
+        },
+        {
+          "visual": "Spion-Ansicht, Totale auf das Flurende. Die Silhouette von Frau Brandt im langen Nachthemd, von hinten, steht vor der grauen Wand. Ihre vollständige Hand mit fünf Fingern drückt flach gegen die Tapete. Ein Rechteck aus magentafarbenem Licht zeichnet sich Linie für Linie ab, die Wand schwingt auf wie eine Tür. Warmes Licht fällt in den Flur, Staubpartikel tanzen im Lichtkegel. Schneller Zoom-in auf den Türspalt, kurzer Magenta-Flash und Glitch beim Aufschwingen.",
+          "text": "Eine Tür in der Wand."
+        },
+        {
+          "visual": "Die Silhouette von Frau Brandt schlüpft durch die Öffnung und verschwindet im warmen Licht, die Tür bleibt einen schmalen Spalt offen. Der Lichtstreifen wirft einen langen goldenen Keil über den nassen Flurboden, der wie Wasser spiegelt. Von draußen schlagen Regenschlieren ans Fenster, ein Neonschild aus der Straße wirft cyanfarbene Muster an die Wand. Kamera gleitet langsam am Boden entlang zum Spalt, kleine Staubfunken schweben im Licht, Nebel wabert um den Türrahmen.",
+          "text": "Der Spalt bleibt offen."
+        },
+        {
+          "visual": "Lenas Silhouette von hinten, die ihre eigene Wohnungstür vorsichtig öffnet; eine vollständige Hand mit Handgelenk und Arm drückt die Klinke herunter, die Tür schwingt zentimeterweise auf. Daneben schweben große Chat-Blasen aus Neonlinien, noch ohne Inhalt, nur mit drei pulsierenden Tippen-Punkten. Hintergrund: dunkler Flur, Nebel, ein Magentaglimmen vom Spalt am Flurende. Langsamer Schwenk, ein feiner Regenvorhang im Fensterlicht, die Silhouette atmet sichtbar in kleinen Bewegungen der Schultern.",
+          "text": "Ich lausche."
+        },
+        {
+          "visual": "Chat-Blasen-Darstellung auf nachtblauem Hintergrund mit Neonreflexen. Links poppt eine große magentafarbene Blase auf: „Lena ist endlich da.“ Danach erscheinen Tippen-Punkte, rechts poppt eine kleinere cyanfarbene Blase auf: „Ist sie es wirklich?“ Die Blasen zittern leicht. Im Hintergrund die Silhouette des Türspalts mit warmem Licht, davor Lenas Schatten, der leicht bebt. Schneller Zoom-in auf die zweite Blase, kurzer Glitch in Magenta, Regen und Nebel fließen durch das Bild.",
+          "text": "„Lena ist endlich da.“"
+        },
+        {
+          "visual": "Totale auf den Flur, plötzlich völlig still: Regentropfen frieren in der Luft, Neonröhren dimmen. Lenas Silhouette von hinten steht im Türrahmen ihrer Wohnung, die Schultern zittern. Im Spalt der geheimen Tür erscheint ein schmaler Streifen eines Kinderzimmers: ein kleines Bett, ein Mobile aus Sternen, das sich leicht dreht. Die Kamera zieht langsam zurück, Nebelschwaden schieben sich zwischen die beiden Türen. Ein einzelner Magentablitz pulsiert im Takt eines Herzschlags.",
+          "text": "Dann wird es still."
+        },
+        {
+          "visual": "Nahaufnahme des offenen Türspalts, aus dem warmes Licht strömt. Die Silhouette von Frau Brandt steht im Licht, mit dem Rücken zum Betrachter, den Kopf leicht zur Seite geneigt, eine vollständige Hand liegt auf dem Türrahmen. Große Untertitel-Blase in Magenta poppt auf. Schneller dramatischer Zoom-in auf die Silhouette, ein kurzer Glitch-Flash, der Bildschirm flackert und friert ein. Regen und Nebel bleiben als eingefrorene Partikel stehen, nur die Neonröhren flimmern weiter.",
+          "text": "„Komm rein, Lena.“"
+        },
+        {
+          "visual": "Eingefrorenes Bild: Lenas Silhouette vor der Schwelle, daneben der warme Spalt. Der Bildschirm flackert wie ein defekter Röhrenfernseher, Magenta-Streifen laufen von oben nach unten, die Neonröhren glimmen. Dann blendet die Szene langsam zurück zur Nachtstadt im Regen vom Anfang, die Kamera zieht aus dem Fenster im vierten Stock hinaus in die Straße, bis der magentafarbene Türumriss im Nebel wieder auftaucht. Große Frage als Schrift in Neonmagenta.",
+          "text": "Hättest du reingeschaut?"
+        }
+      ]
+    }
   }
 ]

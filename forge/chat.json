@@ -441,8 +441,22 @@
   "q_391f4de4ed": [
     {
       "role": "ai",
-      "text": "Faktencheck erledigt: Hook mit Beton-Zahl geschärft, Füllsatz durch Cliffhanger ersetzt, Frequenz-Dämpfung vorsichtig formuliert, Empfangswert als Empfindlichkeit präzisiert, Skript auf rund 200 Wörter gestrafft.",
-      "at": "2026-12-25T20:49:27+00:00"
+      "text": "Ich habe die Fakten geprüft (Wellenlänge, 100 mW, Dezibel-Werte, Spiegelwirkung des Stahls) und den Twist präzisiert: Das Signal kommt teils durch die Wand, oft aber stärker über Umwege. Außerdem habe ich die Milliarden-Angabe vorsichtiger formuliert und einen Cliffhanger ergänzt.",
+      "at": "2026-12-25T20:51:42+00:00"
+    }
+  ],
+  "q_38ac2fc9f6": [
+    {
+      "role": "ai",
+      "text": "Ich habe den Hook auf den Widerspruch „vier Meter zu kurz“ geschärft, die Logik und die Cliffhanger-Stellen gestrafft, die Stimm-Tags geprüft und das Skript auf rund 190 gesprochene Wörter gebracht.",
+      "at": "2026-12-25T20:53:09+00:00"
+    }
+  ],
+  "q_a1e641d0fb": [
+    {
+      "role": "ai",
+      "text": "Ich habe die Amabile-Zahl korrigiert (rund elftausend statt „über zehntausend“ Einträge), die Formulierung „Das liegt nicht an dir“ entschärft, den Hook geschärft und den Cliffhanger-Ablauf gestrafft. Das Skript hat jetzt etwa 197 gesprochene Wörter.",
+      "at": "2026-12-25T20:56:33+00:00"
     }
   ]
 }
