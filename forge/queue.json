@@ -4490,11 +4490,16 @@
     ],
     "voiceover": "[firm] Dein Gehalt verschwindet nicht. Du verteilst es nur falsch. [serious] Es gibt eine Regel, die du in einer Minute verstehst – und die trotzdem an einer Stelle fast jeden erwischt. Die US-Juristin Elizabeth Warren hat sie zweitausendfünf in einem Buch bekannt gemacht. Nimm als Beispielrechnung zweitausend Euro netto – also das, was wirklich auf dem Konto landet. Fünfzig Prozent für Notwendiges: Miete, Strom, Essen, Versicherungen. Tausend Euro. Dreißig Prozent für Wünsche: Restaurant, Streaming, Urlaub. Sechshundert Euro. Zwanzig Prozent für dein künftiges Ich: Rücklagen aufbauen oder Schulden tilgen. Vierhundert Euro. [pauses] Klingt simpel. Aber genau hier kippt es. Die meisten scheitern nicht an den Wünschen, sondern an den fünfzig. Fixkosten schleichen sich hoch: ein Abo hier, ein größeres Auto dort. [slowly] Beispielrechnung: Liegen deine Fixkosten bei sechzig Prozent, sind das zwölfhundert Euro. Es bleiben achthundert für alles andere – Wünsche und Zukunft zusammen. Und dann der Haken: Die Regel ist kein Gesetz. In teuren Städten sind es vielleicht sechzig, dreißig, zehn. Sie ist eine Rechenhilfe, keine Anlageberatung. Dein Schritt für heute: [firm] Öffne deine Kontoauszüge. Addiere alle Fixkosten. Teile sie durch dein Netto. Eine Zahl, zehn Minuten. [serious] Wer sein Geld nicht lenkt, wird von ihm gelenkt. Also: Teilst du heute auf – oder rätselst du am Monatsende wieder?",
     "created": "2026-12-25T04:59:43+00:00",
-    "updated": "2026-12-25T06:45:40+00:00",
+    "updated": "2026-12-25T06:50:03+00:00",
     "outro": "Morgen: Welches kleine Abo dein Budget heimlich auffrisst. Folg mir.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T06:50:03+00:00"
+    }
   },
   {
     "id": "q_d80c596036",
