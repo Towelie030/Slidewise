@@ -377,7 +377,7 @@ function fScriptModal(id) {
   $("#modal").classList.add("on"); fVoLen();
 }
 const fSceneRow = (s, i, ro) => `<div class="fscene"><span class="fscene-n">${i + 1}</span><input class="input" name="sv" placeholder="Was man sieht" value="${esc(s.visual || "")}" ${ro ? "readonly" : ""}><input class="input" name="st" placeholder="Text im Bild" value="${esc(s.text || "")}" ${ro ? "readonly" : ""}>${ro ? "" : `<button type="button" class="btn icon ghost" data-f="delscene" title="Szene entfernen">${icon("x")}</button>`}</div>`;
-function fVoLen() { const t = $("#fScriptForm [name=voiceover]")?.value || "", w = t.trim() ? t.trim().split(/\s+/).length : 0, el = $("#fVoLen"); if (el) el.textContent = w ? `${w} Wörter · etwa ${Math.round(w / 2.5)} Sekunden gesprochen` : ""; }
+function fVoLen() { const t = ($("#fScriptForm [name=voiceover]")?.value || "").replace(/\[[^\]\n]{1,40}\]/g, " "), w = t.trim() ? t.trim().split(/\s+/).length : 0, el = $("#fVoLen"); if (el) el.textContent = w ? `${w} Wörter · etwa ${Math.round(w / 2.5)} Sekunden gesprochen` : ""; }
 
 function vFallback(vp) {   // Account-Fenster: Direkt-Link spielt nicht → Datei über GitHub-API laden
   if (vp.dataset.fb) return; vp.dataset.fb = 1; const q = fqItem(vp.dataset.pid); if (q) fBlobPlay(q, vp);

@@ -1,22 +1,116 @@
 {
   "sfx": {
-    "whoosh":   {"prompt": "short fast cinematic whoosh transition swish", "sec": 1.0, "use": "scene change, fast move, slide in"},
-    "pop":      {"prompt": "soft bubble pop UI sound, clean", "sec": 0.5, "use": "object or text pops in"},
-    "click":    {"prompt": "crisp UI button click", "sec": 0.5, "use": "tap, button press, selecting"},
-    "typing":   {"prompt": "fast typing on a smartphone keyboard, short burst of key taps", "sec": 1.5, "use": "text being typed into a chat or search field"},
-    "message":  {"prompt": "phone message notification ping, single clean tone", "sec": 1.0, "use": "a chat message arrives or a notification appears"},
-    "send":     {"prompt": "message sent soft swoosh, short and clean", "sec": 0.8, "use": "a message is sent"},
-    "knock":    {"prompt": "three firm knocks on a wooden door", "sec": 1.5, "use": "knocking, a door"},
-    "impact":   {"prompt": "deep cinematic impact hit with a short low rumble", "sec": 1.5, "use": "shock, twist, big reveal moment"},
-    "reveal":   {"prompt": "bright magical sparkle reveal chime, short", "sec": 1.5, "use": "positive reveal, answer, success"},
-    "tension":  {"prompt": "low tense suspense riser building up", "sec": 3.0, "use": "rising suspense before a twist"},
-    "coin":     {"prompt": "single gold coin clink", "sec": 0.8, "use": "money, reward, price"},
-    "heartbeat":{"prompt": "two slow deep heartbeat thumps", "sec": 1.5, "use": "fear, nervous, dramatic pause"}
+    "whoosh": {
+      "prompt": "short fast cinematic whoosh transition swish",
+      "sec": 1.0,
+      "use": "scene change, fast move, slide in"
+    },
+    "pop": {
+      "prompt": "soft bubble pop UI sound, clean",
+      "sec": 0.5,
+      "use": "object or text pops in"
+    },
+    "click": {
+      "prompt": "crisp UI button click",
+      "sec": 0.5,
+      "use": "tap, button press, selecting"
+    },
+    "typing": {
+      "prompt": "fast typing on a smartphone keyboard, short burst of key taps",
+      "sec": 1.5,
+      "use": "text being typed into a chat or search field"
+    },
+    "message": {
+      "prompt": "phone message notification ping, single clean tone",
+      "sec": 1.0,
+      "use": "a chat message arrives or a notification appears"
+    },
+    "send": {
+      "prompt": "message sent soft swoosh, short and clean",
+      "sec": 0.8,
+      "use": "a message is sent"
+    },
+    "knock": {
+      "prompt": "three firm knocks on a wooden door",
+      "sec": 1.5,
+      "use": "knocking, a door"
+    },
+    "impact": {
+      "prompt": "deep cinematic impact hit with a short low rumble",
+      "sec": 1.5,
+      "use": "shock, twist, big reveal moment"
+    },
+    "reveal": {
+      "prompt": "bright magical sparkle reveal chime, short",
+      "sec": 1.5,
+      "use": "positive reveal, answer, success"
+    },
+    "tension": {
+      "prompt": "low tense suspense riser building up",
+      "sec": 3.0,
+      "use": "rising suspense before a twist"
+    },
+    "coin": {
+      "prompt": "single gold coin clink",
+      "sec": 0.8,
+      "use": "money, reward, price"
+    },
+    "heartbeat": {
+      "prompt": "two slow deep heartbeat thumps",
+      "sec": 1.5,
+      "use": "fear, nervous, dramatic pause"
+    },
+    "tick": {
+      "prompt": "fast mechanical counter ticking, rapid clean ticks",
+      "sec": 1.5,
+      "use": "numbers counting up, a timer, a counter running"
+    },
+    "glitch": {
+      "prompt": "short digital glitch static burst",
+      "sec": 0.8,
+      "use": "disturbing moment, error, screen flicker, glitchy cut"
+    },
+    "creak": {
+      "prompt": "slow eerie wooden door creak",
+      "sec": 2.0,
+      "use": "a door or something opening slowly, uneasy mood"
+    },
+    "thud": {
+      "prompt": "heavy dull thud of an object landing on a table",
+      "sec": 0.8,
+      "use": "something drops or lands, a hard fact hits"
+    },
+    "riser": {
+      "prompt": "short fast rising whoosh riser into a hit",
+      "sec": 2.0,
+      "use": "just before a big reveal or twist"
+    },
+    "gasp": {
+      "prompt": "a sharp quick intake of breath, gasp of surprise",
+      "sec": 0.8,
+      "use": "shock, a surprise, fear"
+    }
   },
   "music": {
-    "mystery":    {"prompt": "dark suspenseful mysterious cinematic underscore, low drones, subtle slow pulse, instrumental, no vocals, loopable", "sec": 90, "label": "Spannung / Drama"},
-    "motivation": {"prompt": "uplifting calm motivational background music, warm piano and soft strings, gentle build, instrumental, no vocals, loopable", "sec": 90, "label": "Motivation"},
-    "tech":       {"prompt": "modern clean electronic tech explainer background music, light steady rhythm, curious mood, instrumental, no vocals, loopable", "sec": 90, "label": "Technik"},
-    "wealth":     {"prompt": "dark minimal moody ambient beat, confident and focused, deep bass, instrumental, no vocals, loopable", "sec": 90, "label": "Reichtum / dunkel"}
+    "mystery": {
+      "prompt": "dark suspenseful mysterious cinematic underscore, low drones, subtle slow pulse, instrumental, no vocals, loopable",
+      "sec": 90,
+      "label": "Spannung / Drama"
+    },
+    "motivation": {
+      "prompt": "uplifting calm motivational background music, warm piano and soft strings, gentle build, instrumental, no vocals, loopable",
+      "sec": 90,
+      "label": "Motivation"
+    },
+    "tech": {
+      "prompt": "modern clean electronic tech explainer background music, light steady rhythm, curious mood, instrumental, no vocals, loopable",
+      "sec": 90,
+      "label": "Technik"
+    },
+    "wealth": {
+      "prompt": "dark minimal moody ambient beat, confident and focused, deep bass, instrumental, no vocals, loopable",
+      "sec": 90,
+      "label": "Reichtum / dunkel"
+    }
   }
 }

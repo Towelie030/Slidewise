@@ -45,7 +45,7 @@
     "voice_id": "el_achmed_de",
     "auto_approve": false,
     "auto_next": true,
-    "direction": "Isometrische Diagramme und Querschnitte: Bauteile fahren auseinander (Explosionsansicht), Signale als wandernde Punkte entlang von Leitungen, Beschriftungen mit dünnen Linien. Pro Szene ein Bauteil im Fokus, klare Ursache-Wirkung-Pfeile.",
+    "direction": "Isometrische Diagramme und Querschnitte: Bauteile fahren auseinander (Explosionsansicht), Signale als wandernde Punkte entlang von Leitungen, Beschriftungen mit dünnen Linien. Pro Szene ein Bauteil im Fokus, klare Ursache-Wirkung-Pfeile. TIEFE: Jede Erklärung nennt die echten Bauteile mit Namen, Größenordnungen (Frequenz, Spannung, Temperatur, Jahr der Erfindung) und die Ursache-Wirkung-Kette in der richtigen Reihenfolge. Keine Vereinfachung, die falsch ist. Der Twist ist eine echte, überprüfbare Überraschung (kein Füllsatz). Ton neugierig, bei Wendungen betonter ([excited], [pauses]).",
     "music": "tech",
     "prefill": false
   },
@@ -86,7 +86,7 @@
     "voice_id": "el_narrator_de",
     "auto_approve": false,
     "auto_next": true,
-    "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert.",
+    "direction": "Chat-Blasen für Dialoge (Absender links/rechts, Tippen-Punkte, Nachricht poppt auf). Beim Schock-Moment ein schneller Zoom-in plus kurzer Glitch/Flash in Magenta. Hintergrund: Nachtstadt-Silhouetten, Regen, Neonschimmer; Figuren als Silhouetten im Scheinwerfer. Cliffhanger-Ende: Bild friert ein, Bildschirm flackert. STIMME UND SPANNUNG: Flüstern bei Klopfen, Geheimnissen und nächtlichen Szenen ([whispers]); Angst und Zittern im Schock-Moment ([fearful], [nervous], [gasps]); kurze Pause vor der Wendung ([pauses]); Atmen vor dem Cliffhanger. Schlüssige Logik: jede Spur wird in Teil 2 aufgelöst, keine Widersprüche bei Namen, Zeiten, Orten. Figuren nur als Silhouetten, nie als Gesicht.",
     "music": "mystery",
     "prefill": false
   },
@@ -127,7 +127,7 @@
     "voice_id": "el_lucius_de",
     "auto_approve": false,
     "auto_next": true,
-    "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt.",
+    "direction": "Strikt nur Schwarz und Weiß. Große weiße Zahlen, die hochzählen; Balken und Linien, die sich aufbauen; Strichfiguren und Linien-Icons (Münzen, Stapel, Pfeile). Jede Lektion bekommt eine eigene Zahl oder Beispielrechnung auf dem Bildschirm. Ruhige, selbstsichere Bewegungen, harte Schnitte per Wipe, nie bunt. HALTUNG: fordernd und motivierend, mit Stich. Hook als unbequeme Wahrheit an das Du („Warum sitzt du immer noch rum?“, „Niemand kommt, um dich reich zu machen.“). Aufbau: Provokation, Zahl als Beweis (Beispielrechnung), EIN konkreter Schritt für heute, harter Merksatz („Nur du kannst dich reich machen.“). Stimme tief und bestimmt, mit [firm]/[serious] bei Herausforderungen. Zuschauer provozieren, aber nie Gewinn versprechen und nie Anlageberatung. Outro: Entscheidungsfrage („Fängst du heute an oder wartest du weiter?“).",
     "prefill": false,
     "music": "wealth"
   },
@@ -168,7 +168,7 @@
     "voice_id": "el_lola_de",
     "auto_approve": false,
     "auto_next": true,
-    "direction": "Weiche, runde Formen in Creme, Pfirsich und Salbeigrün. Langsame, atmende Bewegungen (sanftes Wachsen, Schweben, Pulsieren), Sonne geht auf, Blätter und Pflanzen wachsen. Mini-Übung: Schritt-für-Schritt-Anzeige mit Zähler (Einatmen/Ausatmen als wachsender Kreis). Keine harten Schnitte, nur Überblenden.",
+    "direction": "Weiche, runde Formen in Creme, Pfirsich und Salbeigrün. Langsame, atmende Bewegungen (sanftes Wachsen, Schweben, Pulsieren), Sonne geht auf, Blätter und Pflanzen wachsen. Mini-Übung: Schritt-für-Schritt-Anzeige mit Zähler (Einatmen/Ausatmen als wachsender Kreis). Keine harten Schnitte, nur Überblenden. HALTUNG: Der Einstieg packt mit einem überraschenden Satz über das Gehirn („Das macht dein Kopf nachts mit dir.“), danach warm und beruhigend ([softly], [gently]). Studien nur knapp mit Namen oder Zahl nennen; gesichertes Wissen und neuere Forschung sauber trennen (z. B. Zeigarnik: Beobachtung 1927, Zusammenhang mit Schlaf später). Mini-Übung bleibt, mit Zähler. Keine Heilversprechen.",
     "music": "motivation",
     "prefill": false
   }

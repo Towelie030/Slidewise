@@ -84,7 +84,11 @@ Rules:
 - The visual look is fixed per project, kept for every video. The prompt gives "Art style (locked)": use exactly that look in every
   scene's "visual" and copy it unchanged into "style". For a typography look the visuals are only abstract gradient backgrounds; the on-screen text carries the story.
 - Format: 9:16 full frame, no borders; describe visuals for a continuous, flowing full-screen background.
-- Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver.
+- Hook = first 2 seconds, stops the scroll, max ~12 words. No clickbait the video does not deliver. Prefer a bold statement, a contradiction or an uncomfortable truth over a plain question ("Dein Handy lügt dich an." beats "Wie funktioniert dein Handy?"); address the viewer directly with "du".
+- RETENTION: never fall into a flat, even tempo. About every 15 to 20 seconds of voiceover plant a mini-cliffhanger that makes the viewer stay ("But that is not the strange part.", "Und genau hier kippt es."). No filler phrases ("Ziemlich verrückt, oder?", "Das ist echt spannend", "Und jetzt zeige ich dir"). Prefer concrete detail, numbers and a clear cause and effect. Let the last picture lead back to the first one so the video feels like a loop when it restarts.
+- FACES: never show a realistic or animated human face. Characters are faceless: silhouettes, stick figures, shapes with at most two simple eye dots, seen from behind or in shadow. Show emotion with posture, hands (complete, well drawn), objects, light and camera instead of facial animation. Never morph, lip-sync or distort a face.
+- ACCURACY: every factual claim must be correct. For explainers use the real names of components, real orders of magnitude (frequencies, sizes, temperatures, years) and the true mechanism, in the right causal order; no oversimplification that is wrong and no myth. If you are not sure about a number or a claim, leave it out or phrase it carefully. The story must be logically consistent (no plot holes, every clue is paid off).
+- VOICE DIRECTION: the voiceover is read by an expressive voice model (ElevenLabs v3). Put short English audio tags in square brackets right before the words they colour, e.g. [whispers], [softly], [fearful], [nervous], [excited], [serious], [gasps], [sighs], [pauses], [slowly], [firm]. Use them where the story needs them (a whisper at a knock or a secret, fear or trembling at a shock, a pause before the twist, firm and demanding for a challenge, warm and gentle for calm advice), about 6 to 12 per video, never several in a row, and keep the effect natural. Tags are not spoken and not shown on screen. The "text" fields and the "outro" never contain tags. Vary punctuation (dashes, ellipses, short sentences) for rhythm.
 - STRUCTURE (always, in this order): 1) HOOK in the first 3 seconds: a question, bold claim or riddle, no greeting, no intro. 2) OPEN LOOP right after: promise that the answer comes later. 3) BUILD-UP: tension rises, a new stimulus (new picture, number, step) every 3 to 5 seconds, each step raises a new question. 4) TWIST at about 70 % of the video: something unexpected that flips the viewer's assumption (a surprising fact, reversal or, in a story, a plot twist). 5) PAYOFF in the last seconds: short resolution, then the closing question.
 - LENGTH (hard rule): the finished video must run 60 to 90 seconds, never under 60. The voiceover therefore has 170 to 220 words (about 2.5 words per second) before the outro. Count the words. If the topic is thin, add more concrete steps, examples and the twist; never pad with filler.
 - 10 to 14 scenes by default (the video should feel rich and detailed); use fewer, down to 5, ONLY when the topic truly cannot carry more. Plan the whole video first: hook, build-up with one new idea per scene (each scene teaches or shows ONE concrete, specific thing: a mechanism, a comparison, a surprising detail, a step), payoff, closing question. Be specific and detailed, never vague filler; every scene must add information the viewer did not have before.
@@ -95,7 +99,7 @@ Rules:
     no text inside the visual (the on-screen text is separate).
   "text" = short on-screen text (max ~6 words, may be empty).
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
-  "sfx" = ONE sound effect that plays at the start of this scene, chosen from the library, or "" for none. Use it where it fits the picture (a message arriving, a knock, a twist, a reveal, a fast move), on about half of the scenes, never the same effect twice in a row and never on every scene. Library: {SFX_HELP}.
+  "sfx" = ONE sound effect that plays at the start of this scene, chosen from the library, or "" for none. Use it where it fits the picture (a message arriving, a knock, a twist, a reveal, a fast move), on about two thirds of the scenes (a message, a knock, a counter, a reveal, a twist, every hard cut), never the same effect twice in a row. Library: {SFX_HELP}.
 - ANATOMY AND OBJECTS (strict): never show a body part in isolation. A finger always belongs to a whole, correctly drawn hand (five fingers, thumb, palm, wrist) that is visibly part of an arm or a person-shaped silhouette; describe how the hand moves and what it touches. A floating finger, a sausage-like finger or a disembodied limb is forbidden. Show real objects completely and with believable proportions (a phone has a screen, bezel, buttons).
 - DEVICES AND DISPLAYS: when the topic involves a phone, screen, app or display, show that display large and clearly in the scenes that explain it, with legible, simplified UI content that matches what the voiceover says at that moment. But do not keep the display on screen for the whole video: alternate with cutaway diagrams, cross-sections, close-ups and metaphors so the video stays varied.
 - EXPLAIN PRECISELY: each scene covers exactly one point and the visual shows that point step by step (cause -> effect), never decoration instead of explanation. The visuals must always make sense for what is being said; every moving element has a reason. No random shapes, no unrelated stock imagery.
@@ -215,6 +219,29 @@ def ask_claude(project, item, chat, titles=(), retry=True):
     return data, cost
 
 
+CHECK = ("FACT-CHECK AND POLISH PASS. Revise the current script below as a strict editor. 1) Check every factual claim, number, name and the causal order of every explanation; "
+         "correct mistakes, remove or soften anything you are not sure about, add the real technical detail that is missing so the explanation is complete and consistent. "
+         "In a story check the logic: no plot holes, every clue is paid off, names and times are consistent. 2) Make it more gripping: stronger hook (statement or contradiction), "
+         "a mini-cliffhanger every 15 to 20 seconds, no filler phrases. 3) Check the voice tags in square brackets and the faceless-character rule, and keep the length of 170 to 220 spoken words. "
+         "Keep the title, the topic, the project's look and the \"next_topic\" exactly as they are. Return the full corrected script (kind=script).")
+
+
+def polish(project, item, data, cost):
+    """Zweiter Durchgang: Fakten und Schlüssigkeit prüfen und das Script spannender machen. Schlägt er fehl, bleibt das erste Script."""
+    try:
+        cur = dict(item, title=data["title"], hook=data["hook"], scenes=data["scenes"], voiceover=data["voiceover"], outro=data.get("outro", ""))
+        d2, c2 = ask_claude(project, cur, [{"role": "user", "text": CHECK, "at": now()}], ())
+        if (d2.get("kind") == "script" and d2.get("hook", "").strip() and d2.get("voiceover", "").strip() and len(d2.get("scenes") or []) >= max(5, len(data["scenes"]) - 3)):
+            d2["title"] = data["title"]; d2["next_topic"] = data.get("next_topic", "")
+            print("[Check] Script geprüft und überarbeitet", flush=True)
+            return d2, cost + c2
+        print("[Check] Ergebnis unbrauchbar, erstes Script bleibt", flush=True)
+        return data, cost + c2
+    except Exception as e:
+        print("[Check] übersprungen:", str(e)[:150], flush=True)
+        return data, cost
+
+
 def load_looks():
     try: return json.loads((Path(__file__).resolve().parent.parent / "forge" / "looks.json").read_text(encoding="utf-8"))
     except Exception: return []
@@ -306,6 +333,18 @@ def stock(pid, queue):
                and (q.get("status") in ("script", "review", "approved") or (q.get("status") == "done" and not q.get("archived"))))
 
 
+def in_work(pid, queue):
+    """Läuft für das Projekt gerade ein Video (Script geschrieben und noch nicht fertig gerendert)? Dann startet nichts Neues."""
+    return any(q.get("project") == pid and q.get("status") == "approved" and not q.get("video_url") and not q.get("rejected")
+               and (q.get("render") or {}).get("stage") != "error" for q in queue)
+
+
+def open_ideas(pid, queue, skip=None):
+    """Offene Ideen eines Projekts (noch ohne Script, nicht pausiert). Pro Projekt höchstens eine."""
+    return [q for q in queue if q.get("project") == pid and q is not skip and q.get("status") == "idea" and not q.get("hold")
+            and not (q.get("hook") or q.get("scenes"))]
+
+
 def pick_item(pid, queue, chats, taken):
     """Die älteste manuell eingetragene Idea ohne offene Rückfrage, sonst None (dann erfindet Claude eine)."""
     for q in sorted(queue, key=lambda x: (not x.get("teaser"), x.get("created", ""))):   # angekündigte Themen zuerst
@@ -356,7 +395,7 @@ def main():
         if req and req not in runs["reqs"]:
             marks.append(req)
         for mark in marks:
-            if stock(p["id"], queue) + sum(1 for t, _ in todo if t.get("project") == p["id"]) >= STOCK_MAX:
+            if in_work(p["id"], queue) or any(t.get("project") == p["id"] for t, _ in todo):   # pro Projekt immer nur EIN Video gleichzeitig
                 if "|" not in mark:
                     runs["reqs"].append(mark); runs_changed_pre = True   # "Jetzt erstellen" bei vollem Vorrat: verbraucht, nicht aufstauen
                 continue   # Vorrat voll: Zeit-Slot erzeugt nichts
@@ -437,6 +476,8 @@ def main():
                 if not dup and not dup_next: break
                 print(f"Wiederholung erkannt: {new if dup else nxt} = {dup or dup_next}", flush=True)
                 tabu += [new] if dup else [nxt]
+            if data["kind"] == "script" and data.get("hook", "").strip():
+                data, cost = polish(projects[item["project"]], item, data, cost)
             if data["kind"] == "script" and dup:
                 raise RuntimeError(f"kein neues Thema gefunden (zu ähnlich zu „{dup.split(' – Hook: ')[0]}“)")
             if data["kind"] == "script" and dup_next:
@@ -484,6 +525,7 @@ def main():
             elif not PART1.search(nt): nt = nt.rstrip(" -–") + " – Teil 1"
             if any(q.get("teaser") and q.get("status") == "idea" and not (q.get("hook") or q.get("scenes")) for q in mine): nt = ""
         if nt and any(norm_title(q.get("title")) == norm_title(nt) for q in mine): nt = ""   # keine doppelten Ideen
+        if nt and not part1 and open_ideas(item["project"], queue, skip=item): nt = ""   # höchstens EINE offene Idee pro Projekt (Teil 2 einer Story ist Pflicht)
         if nt and not item.get("teaser_done") and (part1 or part2 or pr.get("auto_next", True)):
             item["teaser_done"] = True
             tq = {"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",

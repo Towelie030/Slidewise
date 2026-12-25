@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 AUDIO = Path(__file__).resolve().parent.parent / "forge" / "audio"
-SFX_VOL, MUSIC_VOL = 0.55, 0.13   # Musik leise unter der Stimme, Effekte dezent
+SFX_VOL, MUSIC_VOL = 0.7, 0.15   # Musik leise unter der Stimme, Effekte dezent
 
 
 def _dur(p):
