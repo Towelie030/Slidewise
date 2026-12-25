@@ -4181,13 +4181,95 @@
     "id": "q_391f4de4ed",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie dein WLAN-Signal durch dicke Wände kommt",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Eine Betonwand schluckt neunzig Prozent deines WLANs.",
+    "scenes": [
+      {
+        "visual": "Isometrische Ansicht (30 Grad) einer Wohnung im Querschnitt auf weichem Verlaufshintergrund von Dunkelblau zu Violett. Links im Vordergrund steht ein weißer Router mit zwei Antennen auf einem Regal. Rechts hinter einer dicken grauen Betonwand liegt ein Sofa mit einem Smartphone, dessen Display ein volles WLAN-Symbol zeigt. Aus dem Router laufen halbtransparente türkise Ringe nach außen, treffen auf die Wand und werden dort sichtbar schwächer. Die Wand pulsiert beim Auftreffen leicht hell. Die Kamera fährt langsam heran, kleine Lichtpartikel schweben im Hintergrund, die Ringe wiederholen sich im Rhythmus. Weiche Schatten unter allen Objekten.",
+        "text": "90 % weg – und trotzdem Empfang?",
+        "weight": 2,
+        "sfx": "impact",
+        "sfx_at": "Betonwand"
+      },
+      {
+        "visual": "Gleiche isometrische Wohnung, die Kamera zoomt auf die Betonwand, die als dicker Quader mit feinem Raster dargestellt ist. Eine dünne Beschriftungslinie zeigt auf die Wand mit dem Maß zwanzig Zentimeter. Aus dem Router wandern Lichtpunkte in dichten Reihen auf die Wand zu und verschwinden hinein, auf der anderen Seite tritt nur ein einzelner schwacher Punkt aus. Ein Fragezeichen aus dünnen Linien schwebt über der Wand und pulsiert. Der Hintergrund verschiebt sich leicht mit Parallaxe, Partikel treiben langsam vorbei.",
+        "text": "20 cm Beton. Wie?",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "Antwort"
+      },
+      {
+        "visual": "Isometrisches Diagramm: Der Router steht links, rechts daneben laufen zwei saubere Sinuswellen übereinander nach rechts. Die obere in Türkis mit Beschriftung 2,4 Gigahertz, die untere, engere in Magenta mit Beschriftung 5 Gigahertz. Ein dünner Maßbalken markiert jeweils den Abstand zwischen zwei Wellenbergen: etwa zwölf Zentimeter und etwa sechs Zentimeter. Daneben liegt ein kleines Spektrumband mit Abschnitten für Radiowellen, WLAN, Mikrowellen und sichtbares Licht, ein Marker springt auf WLAN. Die Wellen laufen kontinuierlich durchs Bild, sanfter Glow, Kamera schiebt langsam nach rechts.",
+        "text": "Elektromagnetische Wellen: 2,4 und 5 GHz",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "elektromagnetische"
+      },
+      {
+        "visual": "Isometrischer Querschnitt der Betonwand als Explosionsansicht: Die Wand fährt in drei Schichten auseinander. Eine türkise Welle trifft von links ein. In der mittleren Schicht sitzen kleine Wassermoleküle, je zwei Kugeln im Winkel zu einer größeren, mit winzigen Ladungspunkten. Sie drehen und wackeln im Takt der Welle. Bei jedem Wackeln steigen kleine orange Wärmefunken auf, die Welle hinter der Wand ist deutlich kleiner. Dünne Beschriftungslinien: Schwingende Ladungen, Wärme. Ursache-Wirkung-Pfeile führen von Welle über Wackeln zu Wärme.",
+        "text": "Schwingung wird zu Wärme",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "Wassermoleküle"
+      },
+      {
+        "visual": "Nahaufnahme der Wandkante in isometrischer Ansicht. Ein Wellenpaket trifft auf die Oberfläche. Ein kleiner Teil prallt als heller gespiegelter Pfeil zurück in den Raum, der größere Teil dringt als etwas kleinere Welle ein. An der Rückseite der Wand wiederholt sich das: wieder wird ein kleiner Anteil zurückgeworfen. Zwei Balkenanzeigen am Rand zeigen zurückgeworfen und durchgelassen. Eine Zeitlupe zerlegt die Welle in einzelne Wellenberge, die Pfeile pulsieren. Weicher Schatten unter der Wand.",
+        "text": "Reflexion an jeder Fläche",
+        "weight": 2,
+        "sfx": "click",
+        "sfx_at": "Oberfläche"
+      },
+      {
+        "visual": "Isometrischer Balkenvergleich mit drei Wandmodellen von links nach rechts: dünne Gipskartonwand, Betonwand, Metallplatte. Über jeder Wand steht ein türkiser Leistungsbalken, der von vollem Pegel schrumpft: bei Gipskarton auf etwa die Hälfte, bei Beton auf einen kleinen Rest von rund zehn Prozent oder weniger, bei Metall auf fast null, mit einem hell zurückprallenden Strahl. Dünne Beschriftungslinien nennen drei Dezibel für Gipskarton und zehn bis fünfzehn Dezibel für Beton. Die Balken schrumpfen nacheinander mit Zählbewegung, kleine Partikel fließen durch die Wände.",
+        "text": "Gips: halbe Leistung\nBeton: ein Rest",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "Gipskartonwand"
+      },
+      {
+        "visual": "Isometrischer Vergleich zweier Wellen, die dieselbe Betonwand durchqueren. Oben die längere 2,4-Gigahertz-Welle in Blau, hinter der Wand noch deutlich sichtbar. Unten die kürzere 5-Gigahertz-Welle in Magenta, hinter der Wand sichtbar kleiner. Zwei Reichweitenringe wachsen nacheinander aus dem Router: der Ring für 5 Gigahertz ist kleiner, der für 2,4 Gigahertz größer. Ein Beschriftungspfeil zeigt Mehr Dämpfung bei höherer Frequenz. Sanfte Kamerafahrt von oben, Partikel treiben mit den Wellen.",
+        "text": "Höhere Frequenz = mehr Verlust",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Isometrischer Querschnitt eines Aufzugs als geschlossener Metallkasten in einem Flur. Wellen aus dem Router prallen an den Metallwänden ab, helle Pfeile werden in den Flur zurückgeworfen. Im Inneren sitzt ein Smartphone mit durchgestrichenem Funksymbol. Eine dünne Beschriftungslinie nennt Metall reflektiert. Die Pfeile blitzen im Takt kurz auf, kleine Partikel prallen ab. Die Kamera schwenkt langsam um den Kasten, weicher Schatten am Boden.",
+        "text": "Metall wirft alles zurück",
+        "weight": 2,
+        "sfx": "thud",
+        "sfx_at": "Metall"
+      },
+      {
+        "visual": "Isometrische Wohnung von oben. Mehrere dünne türkise Linien laufen vom Router auf verschiedenen Wegen: durch die offene Tür, an einer Wand reflektiert, durch das Fenster und über einen Spiegel. Alle Wege enden am Smartphone auf dem Sofa, wo die Wellen zu einem sauberen Signal zusammenlaufen. Lichtpunkte wandern entlang der Pfade, unterschiedliche Längen sind mit Laufzeitmarken beschriftet. Ein kleines Diagramm zeigt mehrere Echos, die zu einer Welle verschmelzen. Langsame Kamerafahrt über die Wohnung.",
+        "text": "Umwege und Echos",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "Umwege"
+      },
+      {
+        "visual": "Große Zahlenvergleichsszene in isometrischer Geometrie auf Verlaufshintergrund. Links steht ein dicker leuchtender Zylinder für die Sendeleistung des Routers mit Beschriftung hundert Milliwatt. Rechts daneben liegt ein winziger, kaum sichtbarer Würfel mit Beschriftung etwa zehn Billionstel Watt. Die Kamera zoomt dramatisch auf den kleinen Würfel, während ein Zähler im Hintergrund hochläuft und den Faktor zehn Milliarden andeutet. Ein heller Lichtimpuls begleitet den Zoom, dünne Linien zeigen das Verhältnis, Partikel schweben um den Zylinder.",
+        "text": "10 Milliarden Mal weniger",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "Milliarden"
+      },
+      {
+        "visual": "Rückkehr zur Anfangsszene: isometrische Wohnung, Router links, Betonwand in der Mitte, Sofa mit Smartphone rechts. Ein winziger, aber stetiger Strom von Lichtpunkten läuft durch die Wand und erreicht das Smartphone, auf dessen Display ein WLAN-Symbol erscheint. Die Wand pulsiert sanft wie am Anfang, türkise Ringe entstehen wieder am Router. Die Kamera fährt langsam zurück. Am Ende bleibt nur die Wand mit einem Fragezeichen aus dünnen Linien darüber, wie im ersten Bild.",
+        "text": "Welche Wand bremst dich?",
+        "weight": 2,
+        "sfx": "reveal",
+        "sfx_at": "Resten"
+      }
+    ],
+    "voiceover": "[serious] Eine Betonwand schluckt neunzig Prozent deines WLANs. Und trotzdem surfst du. [curious] Wie kommt ein Funksignal durch zwanzig Zentimeter Beton? Die Antwort ist unangenehm – und am Ende wird sie richtig seltsam. Dein Router sendet elektromagnetische Wellen, bei zwei Komma vier oder fünf Gigahertz. Das ist dieselbe Art Strahlung wie Licht, nur mit viel niedrigerer Frequenz. Die Wellenlänge: etwa zwölf oder sechs Zentimeter. Eine Wand ist für diese Wellen keine Mauer, [pauses] sondern ein Schlucker. Das Wechselfeld bringt Ladungen und Wassermoleküle im Material zum Schwingen – und dabei wird Energie zu Wärme. Ein Teil wird außerdem an jeder Oberfläche zurückgeworfen. Eine Gipskartonwand halbiert die Leistung ungefähr. Beton schluckt oft neunzig Prozent oder mehr. [pauses] Und genau hier kippt es: Fünf Gigahertz verlieren in der Wand mehr als zwei Komma vier. Darum reicht dein schnelles Netz nicht so weit. Metall wirft fast alles zurück – deshalb ist der Aufzug ein Funkloch. Dazu kommen Umwege: durch Türen, Fenster, über Wände. Dein Handy setzt die Echos wieder zusammen. [firm] Aber das ist nicht das Seltsame. [excited] Dein Router sendet mit höchstens hundert Milliwatt. Dein Handy versteht noch Signale mit rund zehn Billionstel Watt – [pauses] zehn Milliarden Mal weniger. [softly] Dein WLAN lebt also nur von Resten. Welche Wand in deiner Wohnung ist dein größter WLAN-Feind?",
     "created": "2026-12-25T00:23:04+00:00",
-    "updated": "2026-12-25T00:23:04+00:00"
+    "updated": "2026-12-25T20:49:27+00:00",
+    "outro": "Als Nächstes: Wie dein Handy Musik per Bluetooth ohne Kabel überträgt.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_38ac2fc9f6",
@@ -4748,5 +4830,17 @@
     "voiceover": "",
     "created": "2026-12-25T07:11:20+00:00",
     "updated": "2026-12-25T07:11:20+00:00"
+  },
+  {
+    "id": "q_d384bb308a",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Wie Bluetooth-Kopfhörer Musik ohne Kabel übertragen",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T20:49:27+00:00",
+    "updated": "2026-12-25T20:49:27+00:00"
   }
 ]
