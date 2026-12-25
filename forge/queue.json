@@ -4196,15 +4196,15 @@
     ],
     "voiceover": "[firm] Ein Jahr Zögern kann dich siebzehntausend Euro kosten. Ich rechne es dir vor – und die letzte Zahl tut weh. [serious] Beispielrechnung: Du legst jedes Jahr zweitausendvierhundert Euro zurück, also zweihundert im Monat. Angenommen, es kommen sieben Prozent im Jahr dazu – eine reine Annahme, kein Versprechen, keine Anlageberatung. Nach dreißig Jahren wären das rund zweihundertsiebenundzwanzigtausend Euro. Eingezahlt hast du nur zweiundsiebzigtausend. Alles vor Steuern und Gebühren. [pauses] Jetzt wartest du ein Jahr. Nur eins. Gleiche Rechnung, neunundzwanzig Jahre. Ergebnis: rund zweihundertzehntausend. Und genau hier kippt es. [slowly] Der Unterschied: rund siebzehntausend Euro – für eine einzige ausgefallene Einzahlung von zweitausendvierhundert. Wie kann das sein? Jede Einzahlung wächst nur so lange, wie sie liegt. Die erste arbeitet neunundzwanzig Jahre mit. Die letzte fast gar nicht. Zinsen auf Zinsen – das ist der ganze Trick. Nicht Klugheit. Nur Zeit. [nervous] Und es wird teurer. Fünf Jahre warten? Dann sind es rund einhundertzweiundfünfzigtausend. Fünfundsiebzigtausend weniger. Fürs Zögern. [firm] Dein Schritt für heute: Richte einen Dauerauftrag ein. Auch fünfundzwanzig Euro im Monat zählen. Nicht nächsten Monat. Heute. [serious] Merk dir: Geld kannst du nachverdienen. Zeit nie. Fängst du heute an – oder wartest du weiter?",
     "created": "2026-12-25T03:56:58+00:00",
-    "updated": "2026-12-25T05:01:19+00:00",
+    "updated": "2026-12-25T05:06:56+00:00",
     "outro": "Morgen: Die Fünfzig-dreißig-zwanzig-Regel als Beispielrechnung. Folg mir.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T05:01:19+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T05:06:56+00:00"
     }
   },
   {
