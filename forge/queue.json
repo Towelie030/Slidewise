@@ -3219,13 +3219,91 @@
     "id": "q_4f73f7c1fa",
     "project": "p_plottwist01",
     "title": "Omas letzte Sprachnachricht – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Mein Vater hat mich belogen. Der Grund bricht mir das Herz.",
+    "scenes": [
+      {
+        "visual": "Wide vertical shot of the small house in heavy rain, nightblue sky, thin magenta rim light on the roof, fog layers on the ground. The porch door swings open and a cone of cyan-white torch light spills across the wet ground. In the foreground the girl's silhouette in a hoodie stands small, seen from behind, both arms hanging, rain streaking past. Magenta and cyan neon tubes from the street reflect in puddles. A man's silhouette steps into the doorway holding a torch. Slow push-in toward the doorway, rain constantly falling, soft bloom pulses once at his first step, a short magenta glitch flash at the door opening.",
+        "text": "Papa hat gelogen",
+        "weight": 2,
+        "sfx": "creak",
+        "sfx_at": "Tür"
+      },
+      {
+        "visual": "Medium shot of Papa's silhouette in the doorway, full body with head, shoulders, two arms and two hands, torch pointing down so the light pools on the wet steps. His shoulders sag, his head hangs low, one hand rises slowly toward where his face would be. Two small bright eye dots glisten and a drop falls from them. Behind him the dark hallway, in front rain drops with magenta glints. Fog creeps over the steps. Slow dolly in, neon flicker at the frame edges, a faint heartbeat pulse in the vignette.",
+        "text": "Papa",
+        "weight": 2,
+        "sfx": "heartbeat",
+        "sfx_at": "Taschenlampe"
+      },
+      {
+        "visual": "Chat-style subtitle scene over a blurred rainy street. A large left-aligned bubble pops in with the confession, then a stack of simple neon cyan coin icons drops from the top and piles into a small tower, each landing with a tiny bounce. Beside it the silhouette of a small workshop building with a dim neon sign flickers and goes dark as its tube dies. Camera slowly pushes in on the coin tower, light particles rise, rain falls in front.",
+        "text": "20.000 Euro Schulden",
+        "weight": 3,
+        "sfx": "coin",
+        "sfx_at": "zwanzigtausend"
+      },
+      {
+        "visual": "Papa's silhouette sits on the wet porch step, seen from the side, shoulders hunched, hands clasped between his knees, the girl's silhouette standing beside him with both arms visible. Between them a thin cyan neon line on the ground. Above Papa's head a heavy dark cloud shape slowly presses down, sinks, then shrinks into a small closed box icon. Rain and fog drift, magenta rim light on his shoulders. Slow lateral camera drift, a small bloom pulse each time the cloud sinks.",
+        "text": "Scham",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Close-up of Omas phone lying on a wooden table under a cone of magenta lamp light, a full phone with bezel, screen and side buttons. The screen shows a list of scheduled messages, each with a small clock icon and the label Geplant. The complete hand and forearm of Papa's silhouette swipes across, and one entry after another dissolves into magenta dust, but the phone buzzes and new entries pop in behind them, faster each time. Neon reflections slide across the table, dust floats, glow pulses like a heartbeat.",
+        "text": "Sie kamen immer wieder",
+        "weight": 3,
+        "sfx": "message",
+        "sfx_at": "summen"
+      },
+      {
+        "visual": "Exterior of the small house in rain. The living-room window goes dark at once, the house a black silhouette with a thin magenta rim light. A dim cyan glow flickers in a small basement window at ground level. Slow camera tilt downward from the roof to that window. Two silhouettes, father and daughter, stand side by side seen from behind, looking at it. Fog rolls across the grass, a thin magenta glitch line sweeps the frame once, bloom swells, the camera zooms slowly toward the window.",
+        "text": "Doch jetzt wird es seltsam",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "Seltsame"
+      },
+      {
+        "visual": "Two silhouettes walk down a narrow stone cellar staircase, seen from behind. The girl in front holds a small key between five clearly drawn fingers, Papa follows with the torch. The torch cone sweeps over brick walls, hanging cobwebs and old shelves. A flowerpot icon with a key flashes briefly in the corner as a memory. Camera follows down the stairs with parallax, dust motes glow in the beam. At the bottom they slide a heavy wooden shelf aside and a dusty metal tin glints cyan.",
+        "text": "Der Keller",
+        "weight": 3,
+        "sfx": "creak",
+        "sfx_at": "Keller"
+      },
+      {
+        "visual": "Close-up of an old metal tin on a wooden crate, lit from above by the torch. The key turns in its small lock and the lid opens. Inside lies a sheet of paper torn in two halves, a handwritten-style IOU shape with lines and a signature squiggle, no readable text, and below it a folded envelope with a small magenta heart seal. The girl's complete hand with five fingers lifts the envelope. Quick zoom-in on the envelope, short magenta flash, dust sparkles rise in the beam, drops fall from a ceiling pipe into a puddle with ring ripples.",
+        "text": "Der Schuldschein. Zerrissen.",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "Zerrissen"
+      },
+      {
+        "visual": "The letter unfolds large across the frame as simple paper with soft lines. Behind it the silhouette of the elderly woman with a bun appears in a warm spotlight cone, fog at her feet, gentle and still. Chat-style subtitle bubbles type in on the left, line by line, soft magenta on nightblue. Light particles float upward like embers. The silhouette raises one complete hand with five fingers in a calm wave. Slow push-in, bloom pulses slowly like a breath, neon tubes at the edges glow steady.",
+        "text": "„Ich habe längst verziehen.“",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "verziehen"
+      },
+      {
+        "visual": "Diagram scene: a calendar-style timeline in neon cyan lines across a phone screen, with a row of small voice-message icons sitting on it like waiting dots, each with a clock icon. A magenta marker slides along the timeline from left to right. When it reaches an icon, the icon lights up and flies off as a small paper plane toward a second phone silhouette. Omas phone is shown whole with bezel. Camera slides along the timeline, rain-blurred bokeh behind, a ring pulse at every send.",
+        "text": "Alles geplant",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "Tagen"
+      },
+      {
+        "visual": "In the living room, two silhouettes, father and daughter, sit close on a sofa seen from behind, her hand holding his, both hands complete with five fingers. A table lamp casts warm magenta light, rain runs down the window with neon reflections. On the table the girl's phone lights up and a left bubble pops in from Oma. The camera slowly pulls back through the window into the rainy night city, ending on the phone glow in the dark like the first shot of the story. Fog layers drift, bloom softens.",
+        "text": "Hättest du Papa verziehen?",
+        "weight": 3,
+        "sfx": "message",
+        "sfx_at": "leuchtet"
+      }
+    ],
+    "voiceover": "Mein Vater hat mich belogen. Der Grund bricht mir das Herz. [whispers] Die Tür geht auf. Ich halte den Atem an. Da steht Papa, die Taschenlampe in der Hand, die Augen rot. [nervous] Mia, sagt er, bitte lass mich erklären. Ich habe Oma zwanzigtausend Euro geschuldet. Meine Werkstatt ging pleite, und sie hat mir das Geld geliehen. Niemand wusste es. [sighs] Ich habe mich so geschämt. Omas Handy lag seit dem Krankenhaus bei mir. Heute Nacht fing es an zu summen: Nachrichten an dich. Ich dachte, es verrät alles. Also wollte ich sie löschen. [pauses] Aber sie kamen immer wieder. Das Licht habe ich ausgemacht, weil ich dachte, du fährst wieder weg. Doch jetzt kommt der Teil, der mir die Knie weich macht. [whispers] Wir gehen zusammen in den Keller. Unter dem Blumentopf liegt wirklich ein Schlüssel. Er passt an eine Blechdose hinter dem Regal. Obenauf: ein Schuldschein. Zerrissen. [gasps] Darunter ein Brief in Omas Schrift. [softly] Mia, dein Papa schämt sich bestimmt. Sag ihm, ich habe längst verziehen. Die Nachrichten habe ich vorab eingestellt, damit ihr endlich miteinander redet. [pauses] Eine App schickt sie an festen Tagen. Oma wusste: Allein schaffen wir das nie. Papa weint. Ich nehme seine Hand. [softly] Und auf dem Tisch leuchtet mein Handy ein letztes Mal auf: Danke, ihr beiden. Hättest du Papa verziehen?",
     "created": "2026-12-24T02:20:14+00:00",
-    "updated": "2026-12-25T02:44:18+00:00",
+    "updated": "2026-12-25T05:18:45+00:00",
     "series": true,
     "prev": {
       "title": "Omas letzte Sprachnachricht – Teil 1",
@@ -3283,7 +3361,9 @@
         }
       ]
     },
-    "outro": ""
+    "outro": "Wer saß ungeladen am Tisch sieben? Teil 1 auf meinem Profil.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_1761485df0",
@@ -3874,107 +3954,88 @@
   {
     "id": "q_a729cd255f",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie ein Touchscreen dich spürt, ohne etwas zu fühlen",
+    "title": "Wie ein Touchscreen dich spürt, ohne zu fühlen",
     "status": "approved",
     "teaser": true,
-    "hook": "Dein Touchscreen spürt dich nicht – eine Wurst täuscht ihn trotzdem.",
+    "hook": "Dein Touchscreen spürt keinen Druck.",
     "scenes": [
       {
-        "visual": "Clean isometric view at 30 degrees on a smooth deep-blue to teal gradient. In the centre a smartphone slab with bezel, side button and a bright, simplified home screen of rounded app squares rests on a soft shadow. From the lower right a complete, correctly drawn dark silhouette arm and hand (five fingers, thumb, palm, wrist) slowly lowers its index finger toward the glass. A small orange sausage shape floats in the upper left like a curious riddle and gently bobs. Just before contact the finger freezes and a thin pulsing ring of light spreads across the glass from the fingertip. The camera does a slow push-in on the contact point while small glowing particles drift upward and a thin line-drawn question mark fades beside the finger.",
-        "text": "Dein Touchscreen spürt dich nicht",
-        "weight": 2,
-        "sfx": "impact",
+        "visual": "Isometrische Ansicht (30 Grad) auf ein Smartphone vor einem weichen blau-violetten Verlaufshintergrund. Das Telefon hat Glasfläche, Rahmen und Tasten und liegt mit weichem Schatten auf einem Podest. Eine vollständige, sauber gezeichnete graue Hand-Silhouette mit fünf Fingern, Handfläche, Handgelenk und Unterarm schwebt von oben heran. Der Zeigefinger tippt sanft aufs Glas, ein heller Kreis breitet sich als Welle aus. Daneben blinkt ein Druck-Symbol (Pfeil nach unten mit Manometer) rot auf, wird durchgestrichen und verblasst. Langsamer Push-in der Kamera, kleine Lichtpartikel treiben im Hintergrund, am Ende zoomt die Kamera auf die Berührungsstelle, die als Punkt leuchtet.",
+        "text": "Kein Druck. Trotzdem Treffer.",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Das Telefon dreht sich isometrisch um ein paar Grad, die Berührungsstelle leuchtet als kleiner Punkt, daneben erscheint ein Fadenkreuz mit einer Millimeter-Skala. Rechts fahren zwei Symbole ein: eine vollständig gezeichnete Wurst mit Senfstreifen und ein Fingernagel an einer vollständigen Hand mit Unterarm. Die Wurst bekommt ein grünes Häkchen, der Nagel ein rotes Fragezeichen; beide pulsieren zweimal. Dünne Beschriftungslinien führen zu den Objekten. Kamera: langsamer Schwenk von links nach rechts mit Parallaxe zwischen Vorder- und Hintergrund. Der Gradient bleibt blau-violett, sanfte Glühpunkte schweben.",
+        "text": "Wurst schlägt Fingernagel?",
+        "weight": 3,
+        "sfx": "tension",
         "sfx_at": "Wurst"
       },
       {
-        "visual": "Isometric view, same gradient. The phone tilts slightly and lifts into an exploded view; the layers glide apart one after another with soft shadows: the cover glass on top, a thin transparent adhesive sheet, then a pale cyan sensor layer, then the bright display at the bottom. Thin label lines with small empty tag shapes connect each layer to the side. The sensor layer glows and slides slightly forward to become the focus, while the other layers dim a little. Tiny light particles drift between the layers. The camera orbits a few degrees around the stack, then pushes in on the sensor layer, which fills the frame at the end of the scene.",
-        "text": "Unter dem Glas: ein Gitter",
-        "weight": 3,
-        "sfx": "pop",
-        "sfx_at": "Indiumzinnoxid"
-      },
-      {
-        "visual": "Isometric close-up of the sensor layer, large and centred. Hair-thin, glass-clear bars in a pale cyan glow draw in: horizontal rows sweep in from the left, one by one, then vertical columns sweep in from the top on a second level. Between the two levels a thin translucent insulating sheet fades in as a pale slab, so the rows clearly hover below the columns without touching. A circular magnifier zooms onto a small crystal lattice symbol with two kinds of coloured dots (indium and tin) and one small oxygen dot. Thin label lines point to rows, columns and the insulator. Small light sweeps run along the bars. The camera slowly pushes toward the grid centre.",
-        "text": "Zeilen, Spalten, Isolierschicht",
-        "weight": 3,
+        "visual": "Explosionsansicht des Displays: Die Schichten fahren isometrisch nach oben auseinander. Zuoberst das Deckglas (transparent, bläulich schimmernd), darunter waagerechte Zeilen aus durchsichtigen Leiterbahnen in Türkis, dann eine hauchdünne gelbliche Isolierschicht, dann senkrechte Spalten in Orange. Ganz unten das Display-Panel mit Farbpunkten. Dünne Beschriftungslinien benennen jede Schicht, bei den Leiterbahnen steht Indiumzinnoxid. Zeilen und Spalten blinken nacheinander kurz auf. Die Kamera schwenkt langsam von oben nach unten durch den Stapel, kleine Lichtpartikel steigen zwischen den Lagen auf.",
+        "text": "Gitter unter dem Glas",
+        "weight": 4,
         "sfx": "whoosh",
-        "sfx_at": "Spalten"
+        "sfx_at": ""
       },
       {
-        "visual": "Isometric zoom onto one single crossing of a row bar and a column bar, the rest of the grid blurred in the background. The two bars are glowing slabs with the clear insulating sheet between them. Two small plate shapes grow out of the bars at the crossing and form a miniature capacitor symbol in warm amber. Thin curved field lines arch from the lower bar up to the upper bar. A small round gauge floats beside it, its needle settling at a tiny value near the bottom of the scale. Then the neighbouring crossings light up in a ripple across the grid, dozens of tiny amber capacitors. The camera slowly tilts down onto the crossing.",
-        "text": "Jede Kreuzung: ein Kondensator",
+        "visual": "Nahaufnahme einer einzelnen Kreuzung von Zeile und Spalte in isometrischer Ansicht. Links ein kleiner Chip-Block (Touch-Controller) mit Beschriftungslinie. Von ihm läuft eine türkise Leitung zur Zeile; kleine leuchtende Punkte wandern als kurze Spannungspulse die Zeile entlang. An der Kreuzung spannen sich geschwungene violette Feldlinien von der Zeile zur Spalte hinüber, dazu pulsiert ein kleines Kondensatorsymbol. Nacheinander werden weitere Zeilen angestoßen, wie eine Welle von oben nach unten. Die Kamera schiebt sich langsam heran.",
+        "text": "Puls + Feld = Kondensator",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "Spannungspulse"
+      },
+      {
+        "visual": "Die orange Spalte führt als Leitung zurück zum Controller-Chip. Entlang der Spalte wandern Punkte als Ladung zum Chip, dort füllt sich pro Kreuzung ein kleiner Balken. Darüber erscheint ein isometrisches Raster aus Säulen, eine Säule je Kreuzung, alle gleich hoch und grün. Eine kleine Uhr mit Zähler tickt im Hintergrund hoch und springt immer wieder auf null zurück, um das ständig wiederholte Messen zu zeigen. Beschriftungslinie zu den Säulen. Sanfte Kamerafahrt über das Raster, Glühpunkte pulsieren im Takt.",
+        "text": "Messwert je Kreuzung",
         "weight": 3,
-        "sfx": "pop",
-        "sfx_at": "Kondensator"
+        "sfx": "",
+        "sfx_at": ""
       },
       {
-        "visual": "Isometric view of the grid from the side. At the left edge sits a small black square chip with tiny legs on a green circuit board; thin printed wires fan out from it into every row and column. Bright pulses run as glowing dots from the chip along the row wires, one row after another in sequence. At each crossing a few amber field lines carry part of the pulse to the column above, and the dots continue along the columns to a second wire bundle that leads back to the chip. Small bar meters per column rise as pulses arrive. A thin label line points to the chip. The camera pans slowly along the rows.",
-        "text": "Der Controller sendet und misst",
-        "weight": 3,
-        "sfx": "send",
-        "sfx_at": "schickt"
+        "visual": "Eine vollständige, sauber gezeichnete Hand mit Unterarm als Silhouette schwebt langsam über das Raster. Der Zeigefinger senkt sich auf eine Stelle. Daneben ein Zoom-Kreis in die Fingerkuppe: Querschnitt mit Wassertropfen-Symbolen und kleinen Plus- und Minus-Zeichen als gelöste Salze, dazu eine Beschriftungslinie Wasser und Salze. Ein Leitfähigkeits-Symbol (Blitz in einem Kreis) leuchtet gelb auf. Der Hintergrund bleibt blau-violett, Lichtpartikel schweben. Kamera: kurzer Push-in zum Fingerquerschnitt.",
+        "text": "Dein Finger leitet",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "Finger"
       },
       {
-        "visual": "Isometric scene: the grid glows calmly and evenly, and above one crossing an amber field arches like a small dome of thin lines. A tall green bar meter stands at the edge of the frame showing the full value. From the lower right a complete dark silhouette arm and hand enters, five fingers correctly drawn, and the index finger lowers slowly toward the glass above that crossing. A soft pulse in the field's glow quickens as the finger approaches, while the dots keep running along the wires. A faint line connects the fingertip to the ground symbol at the board's edge. The camera drifts closer, building suspense.",
-        "text": "Dann kommt dein Finger",
-        "weight": 2,
-        "sfx": "tension",
-        "sfx_at": "Dann"
-      },
-      {
-        "visual": "Isometric cutaway of the fingertip touching the glass, in a dark silhouette with a transparent window into it. Inside the window small blue droplets and tiny white salt cubes drift around, showing salty water. Under the glass the amber field lines bend upward and bundle into the fingertip like threads being pulled, a stream of dots flowing into the finger, down through the wrist and the arm to a ground symbol. At the crossing fewer field lines remain between the bars; the small capacitor symbol dims and a thin downward arrow appears beside the green meter, which drops to orange. The camera makes a dramatic zoom-in on the fingertip, then settles.",
-        "text": "Weniger kommt an",
-        "weight": 3,
-        "sfx": "thud",
-        "sfx_at": "sinkt"
-      },
-      {
-        "visual": "Isometric top view of the grid. A large translucent circle for the fingertip pad lies on it, about two to three times wider than the line spacing, covering a block of nine crossings. Each covered crossing raises a column of light from the plane like a small 3D bar chart: the centre tallest, the edges lower. A thin ruler line along one row shows the spacing as a few segments, clearly smaller than the circle. A cross-shaped marker starts at the tallest single column, then slides to the weighted centre between all the bars and snaps into place with a small spark. The camera pushes in slightly while particles drift.",
-        "text": "Schwerpunkt statt Kästchen",
+        "visual": "Querschnitt durch eine Kreuzung in isometrischer Ansicht. Die violetten Feldlinien zwischen Zeile und Spalte werden nach oben gebogen und enden an der Fingerkuppe der Hand-Silhouette über dem Glas. Ein dicker Pfeil zeigt Ursache und Wirkung: Finger zieht Feld ab, weniger Ladung in der Spalte. Der kleine Ladungsbalken am Chip sinkt sichtbar um einen kleinen Rest. Beschriftungslinie: Bruchteil eines Pikofarads. Die Säule an dieser Kreuzung wird kürzer und färbt sich orange. Die Kamera dreht langsam um wenige Grad.",
+        "text": "Weniger Ladung = Berührung",
         "weight": 4,
         "sfx": "reveal",
+        "sfx_at": "weniger"
+      },
+      {
+        "visual": "Draufsicht im isometrischen Raster: Um die Berührungsstelle werden mehrere benachbarte Säulen unterschiedlich kurz, in der Mitte am stärksten, ein Gebirge aus Messwerten entsteht. Eine Bemaßungslinie zeigt den Abstand zweier Leiterbahnen, beschriftet mit einige Millimeter. Kleine Zahlen wandern als Rechenpunkte vom Gebirge zum Controller-Chip. Der Chip legt ein leuchtendes Fadenkreuz auf den Schwerpunkt, genau zwischen zwei Leiterbahnen, feiner als das Raster. Die Kamera fährt langsam hoch und zeigt das Raster von oben.",
+        "text": "Schwerpunkt statt Raster",
+        "weight": 4,
+        "sfx": "click",
         "sfx_at": "Schwerpunkt"
       },
       {
-        "visual": "Isometric scene: the phone slab in the centre, a dark silhouette hand with a correctly drawn index finger dragging across the glass in a spiral. Under the glass a glowing trail of light dots follows the path precisely, placed one after another by the cross-shaped marker. At the side a big round clock dial in tidy geometric style spins quickly with flashing tick marks, and thin frame slices of the grid fly past like the pages of a flip-book, each showing a slightly different bar pattern. A dot stream runs from the grid to the chip and onward to a small screen square that shows the same spiral. The camera makes a gentle parallax move.",
-        "text": "Über hundertmal pro Sekunde",
-        "weight": 3,
-        "sfx": "tick",
-        "sfx_at": "hundertmal"
-      },
-      {
-        "visual": "Isometric cross-section of the glass stack in a calm blue tone, with a brief hard cut and a subtle flicker at the start. A pressure arrow pushes down on the glass and fades with a small cross symbol; a thermometer shape beside it also fades with a cross. Only the amber field lines next to the grid glow brightly with a check mark. A dark silhouette fingertip touches the surface and disturbs the field lines like a pebble in a pond, ripple rings spreading across the plane. Thin label lines tie each icon to the layer it concerns. Soft glow, slow camera pull-back to a wider frame.",
-        "text": "Nur Leitfähigkeit zählt",
-        "weight": 3,
-        "sfx": "glitch",
+        "visual": "Drei Objekte nebeneinander auf einem isometrischen Podest, jeweils über dem Glas: eine Wurst, ein Fingernagel an einer vollständigen Hand mit Unterarm und ein Handschuh an einer vollständigen Hand. Bei der Wurst biegen sich Feldlinien zu ihr hin, grünes Häkchen. Bei Nagel und Handschuh bleiben die Feldlinien unverändert, rote Kreuze. Beschriftungen leitend und isolierend. Die Szene beginnt mit einem schnellen Zoom auf die Wurst, dann folgt ein Schwenk zu den anderen. Warme Akzentfarben auf kühlem Verlauf.",
+        "text": "Leitfähig oder nicht",
+        "weight": 5,
+        "sfx": "impact",
         "sfx_at": "kippt"
       },
       {
-        "visual": "Isometric scene. The phone slab sits centred on the gradient. Three objects line up on the left on small pedestals: a warm orange sausage, a hand in a thick dry glove (complete hand with wrist and arm silhouette), and a plain plastic pen. The sausage glides onto the glass; under it the grid lights up with a bright green glowing dot and the small meter rises into the green. The glove hand and the pen touch in turn, the grid stays dark and a small grey no-signal ring appears. Thin arrows show cause and effect. The camera zooms dramatically on the sausage contact while the glow pulses.",
-        "text": "Wurst ja, Handschuh nein",
-        "weight": 4,
+        "visual": "Rückblick auf das Telefon in isometrischer Ansicht, die Explosionsansicht fährt wieder zusammen. Die Hand mit Unterarm taucht auf, der Zeigefinger schwebt knapp über dem Glas. Ein Feldlinien-Bogen verbindet Finger und Gitter, der Finger leuchtet als Teil des Bauteils. Eine Beschriftungslinie zeigt Finger gleich Teil des Kondensators. Langsamer Zoom zurück auf die Berührungsstelle, dieselbe Welle wie in Szene eins breitet sich aus und schließt den Kreis zur ersten Einstellung.",
+        "text": "Du bist Teil des Bauteils",
+        "weight": 3,
         "sfx": "reveal",
-        "sfx_at": "Handschuh"
-      },
-      {
-        "visual": "Isometric closing frame matching the first scene: the phone slab on the blue-teal gradient, the complete dark silhouette hand with its index finger poised just above the glass, a faint grid of glowing lines shining through the glass beneath the fingertip. Next to the phone a small group of everyday objects (orange sausage, coin, pencil, key) floats lazily in the air as a question, each turning slowly. A thin ring of light pulses where the finger will land. The camera slowly pushes in on the contact point exactly as in the first scene, so that the video loops when it restarts.",
-        "text": "Was probierst du aus?",
-        "weight": 2,
-        "sfx": "",
-        "sfx_at": ""
+        "sfx_at": "Feld"
       }
     ],
-    "voiceover": "[firm] Dein Touchscreen spürt dich nicht. Eine Wurst täuscht ihn trotzdem. [pauses] Warum, erfährst du am Ende. Unter dem Glas liegt ein Gitter aus hauchdünnen Bahnen aus Indiumzinnoxid. Das Material ist durchsichtig und leitet trotzdem Strom. Die Bahnen laufen in Zeilen und Spalten, getrennt durch eine Isolierschicht. An jeder Kreuzung entsteht ein winziger Kondensator, mit einer Kapazität im Bereich von Pikofarad. [slowly] Der Controller-Chip schickt Spannungsimpulse durch die Zeilen und misst in den Spalten, was ankommt. Zwischen beiden spannt sich ein elektrisches Feld. [pauses] Dann kommt dein Finger. Dein Körper besteht zum großen Teil aus Wasser mit gelösten Salzen, und das leitet. Der Finger zieht einen Teil der Feldlinien ab. An dieser Kreuzung kommt weniger an – die Kapazität sinkt. [excited] Aber das ist nicht der clevere Teil. Deine Fingerkuppe ist breiter als der Abstand der Bahnen von etwa vier bis fünf Millimetern. Mehrere Kreuzungen melden gleichzeitig ein bisschen weniger. Der Chip rechnet daraus den Schwerpunkt aus und trifft so auf Bruchteile eines Millimeters genau. Das passiert bei vielen Handys mehr als hundertmal pro Sekunde. [pauses] Und genau hier kippt es. Der Bildschirm spürt weder Druck noch Wärme. [serious] Er merkt nur: Hier leitet etwas. Deshalb reagiert eine Wurst, denn sie ist voller Wasser und Salz, aber ein trockener Handschuh nicht. [softly] Für den Bildschirm bist du nur eine Störung im Feld. Welchen Gegenstand würdest du als Erstes ausprobieren?",
+    "voiceover": "[firm] Dein Touchscreen spürt keinen Druck. Und trotzdem findet er deinen Finger – auf den Bruchteil eines Millimeters. [pauses] Wie das geht, und warum dabei eine Wurst besser funktioniert als dein Fingernagel, erfährst du gleich. Unter dem Deckglas liegt ein Gitter aus durchsichtigen Leiterbahnen aus Indiumzinnoxid. Zeilen oben, Spalten darunter, dazwischen eine hauchdünne Isolierschicht. Der Touch-Controller schickt nacheinander kurze Spannungspulse in die Zeilen. [softly] An jeder Kreuzung greift dabei ein elektrisches Feld zur Spalte hinüber – ein winziger Kondensator. Die Spalten messen, wie viel Ladung ankommt. Ein Messwert pro Kreuzung, mindestens sechzigmal pro Sekunde. [pauses] Und jetzt kommt dein Finger. Er ist kein Isolator. Er besteht zum großen Teil aus Wasser mit gelösten Salzen – und das leitet. [excited] Er zieht einen Teil der Feldlinien auf sich. An dieser Kreuzung kommt weniger Ladung an, nur ein Bruchteil eines Pikofarads, aber messbar. Doch das reicht noch nicht für Millimeter. Die Leiterbahnen liegen einige Millimeter auseinander. Der Chip wertet deshalb auch die Nachbarkreuzungen aus und rechnet den Schwerpunkt aus – genauer als das Raster. [slowly] Und genau hier kippt es: Der Chip fragt nicht nach Druck, sondern nach Leitfähigkeit. [excited] Deshalb funktioniert eine Wurst – dein Fingernagel nicht. Handschuhe sind Isolatoren, sie bleiben unsichtbar. [softly] Das Glas fühlt also nichts. Dein Finger verbiegt nur ein Feld. Wann hast du zuletzt mit Handschuhen verzweifelt getippt?",
     "created": "2026-12-24T19:02:27+00:00",
-    "updated": "2026-12-25T05:15:15+00:00",
-    "outro": "Als Nächstes: Wie dein Handy spürt, wie du es kippst. Folge mir!",
+    "updated": "2026-12-25T05:17:02+00:00",
+    "outro": "Als Nächstes: Wie dein Fernseher aus drei Farben Millionen macht.",
     "auto": true,
-    "autoflow": true,
-    "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T05:15:15+00:00"
-    }
+    "autoflow": true
   },
   {
     "id": "q_9ed7b1ea79",

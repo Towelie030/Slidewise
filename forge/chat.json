@@ -375,6 +375,11 @@
       "role": "ai",
       "text": "Teil 2 löst Omas Geheimnis auf: Papa hat nicht gelogen, um etwas Böses zu verbergen, sondern aus Scham, und Oma hatte alles längst geplant.",
       "at": "2026-12-25T02:44:18+00:00"
+    },
+    {
+      "role": "ai",
+      "text": "Ich habe die Logik repariert (Papa löscht jetzt die geplanten Nachrichten, die Lücke mit dem Licht ist geklärt), den Hook geschärft, auf etwa 213 Wörter gekürzt und Outro und next_topic neu gesetzt, weil das alte Outro nicht zum Teaser passte und next_topic fehlte.",
+      "at": "2026-12-25T05:18:45+00:00"
     }
   ],
   "q_d91a9e32a2": [
@@ -408,8 +413,8 @@
   "q_a729cd255f": [
     {
       "role": "ai",
-      "text": "Ich habe den Hook zugespitzt, die Zahlen vorsichtiger gefasst (Pikofarad-Bereich, vier bis fünf Millimeter Rastermaß, \"bei vielen Handys\" für die Abtastrate), die Sensorschicht-Aufteilung vereinfacht und die Sprach-Tags und SFX-Wörter geprüft. Das Skript hat jetzt 12 Szenen und etwa 215 Wörter.",
-      "at": "2026-12-25T05:13:46+00:00"
+      "text": "Ich habe Fakten geprüft (Indiumzinnoxid, Zeilen als Sendeleitungen, Spalten als Messleitungen, Pikofarad-Größenordnung, Rasterabstand einige Millimeter), den Hook und die Cliffhanger geschärft und die Länge auf rund 210 Wörter gebracht.",
+      "at": "2026-12-25T05:17:02+00:00"
     }
   ]
 }
