@@ -4265,11 +4265,16 @@
     ],
     "voiceover": "[serious] Für dein WLAN ist deine Wand halb durchsichtig. [pauses] Aber nur halb – und genau das entscheidet, wie gut dein Empfang ist.\n\nWLAN ist unsichtbares Licht: elektromagnetische Wellen, meist mit zwei Komma vier oder fünf Gigahertz. Bei zwei Komma vier liegt ein Wellenberg nur rund zwölf Zentimeter vom nächsten entfernt.\n\nDein Router sendet dabei höchstens hundert Milliwatt. [curious] Und das soll durch Stein kommen?\n\nTrifft die Welle die Wand, passieren drei Dinge gleichzeitig. Ein Teil wird zurückgeworfen. Ein Teil wird im Material geschluckt und zu Wärme. Der Rest geht hindurch – abgeschwächt.\n\n[excited] Trockener Gipskarton kostet dich etwa drei Dezibel – das ist ungefähr die halbe Leistung. Eine Stahlbetonwand schluckt oft zehn bis zwanzig Dezibel. Dann sind neunzig bis neunundneunzig Prozent weg.\n\nWarum ist Stahl so schlimm? [firm] Die freien Elektronen im Metall schwingen im Takt der Welle mit und strahlen sie zurück. Das Eisengitter wirkt wie ein Spiegel.\n\nUnd fünf Gigahertz? Werden stärker gedämpft – oft schneller, aber kurzatmiger.\n\n[pauses] Und jetzt wird's seltsam. Manchmal kommt mehr Signal um die Wand herum als durch sie.\n\n[whispers] Die Wellen nehmen Umwege. Sie beugen sich um Türrahmen, prallen von Decken und Möbeln ab. Dein Handy fängt viele Kopien ein, die zu leicht verschiedenen Zeiten ankommen – und rechnet sie zusammen. Dafür reicht ein Signal, das Milliarden Mal schwächer ist als beim Senden.\n\n[softly] Die Wand ist also nie das Ende, nur ein Filter. Welche Wand ist in deiner Wohnung schuld an deinem Funkloch?",
     "created": "2026-12-25T00:23:04+00:00",
-    "updated": "2026-12-25T20:51:42+00:00",
+    "updated": "2026-12-25T20:58:18+00:00",
     "outro": "Wie Bluetooth hunderte Geräte ohne Chaos funken lässt, siehst du im nächsten Video.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T20:58:18+00:00"
+    }
   },
   {
     "id": "q_38ac2fc9f6",
