@@ -3768,15 +3768,15 @@
     ],
     "voiceover": "Dein Kühlschrank macht gar nichts kalt. Er tut etwas ganz anderes. Er pumpt Wärme nach draußen – und am Ende wartet ein Twist, der deine Küche betrifft. Im Inneren zirkuliert ein Kältemittel, ein Stoff, der schon bei Minusgraden kocht. Es läuft in einem geschlossenen Kreis, immer wieder. Station eins: der Verdampfer, die Rohre im Innenraum. Dort ist das Mittel kalt und flüssig. Dein Essen ist wärmer, also fließt Wärme ins Rohr. Das Mittel kocht, wird zu Gas – und nimmt die Wärme mit. Station zwei: der Kompressor. Er saugt das Gas an und presst es zusammen. Dabei steigen Druck und Temperatur, bis das Gas heißer ist als deine Küche. Station drei: das Gitter an der Rückseite, der Verflüssiger. Das Gas ist jetzt heißer als die Raumluft, also strömt die Wärme in den Raum. Das Gas kühlt ab und wird wieder flüssig. Station vier: ein hauchdünnes Röhrchen, das Drosselventil. Der Druck fällt schlagartig, die Flüssigkeit wird eiskalt – und der Kreislauf beginnt von vorn. Jetzt der Twist: Lässt du die Tür offen, wird die Küche nicht kühler. Sie wird wärmer! Denn die Wärme von innen landet hinten im Raum, und der Motor gibt noch zusätzlich Abwärme dazu. Kälte wird nie erzeugt, Wärme wird nur verschoben. Hast du schon mal die Rückseite deines Kühlschranks angefasst?",
     "created": "2026-12-24T18:58:38+00:00",
-    "updated": "2026-12-25T00:35:58+00:00",
+    "updated": "2026-12-25T00:39:22+00:00",
     "outro": "Als Nächstes: Wie dein WLAN durch dicke Wände funkt. Folge mir!",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "video",
-      "pct": 65,
-      "at": "2026-12-25T00:35:58+00:00"
+      "stage": "upload",
+      "pct": 94,
+      "at": "2026-12-25T00:39:22+00:00"
     }
   },
   {
