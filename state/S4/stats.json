@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-25T10:47:04+00:00",
+ "updated": "2026-12-25T14:11:28+00:00",
  "error": null,
  "profile": {
-  "likes_count": 50,
+  "following_count": 3,
+  "likes_count": 57,
   "open_id": "-000yi0Gk8KfZF3ccf5QyCamlfel336rqaMm",
   "username": "techhow_",
   "video_count": 9,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=245f672f&x-expires=1798365600&x-signature=RGHKXfBaPcwHHCCeTL6jv7G35Ko%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/248bb0b7ca3b685633c7459b30cd2a9d~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=a71211df&x-expires=1798380000&x-signature=NSd%2BPPlJeBXAAXqchHptjueqS0E%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
   "display_name": "TechHow_",
-  "follower_count": 8,
-  "following_count": 3
+  "follower_count": 8
  },
  "history": [
   {
@@ -159,113 +159,113 @@
   {
    "date": "2026-12-25",
    "followers": 8,
-   "likes": 50,
+   "likes": 57,
    "videos": 9,
    "following": 3,
-   "views": 1585
+   "views": 1775
   }
  ],
  "videos": [
   {
+   "share_count": 0,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7723158823292276007?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Wie funktioniert dein Kühlschrank?  Folgt mir für mehr Tech Videos! #fyp #techtips #fypシ #blowup #fy ",
+   "view_count": 154,
    "comment_count": 0,
    "id": "7723158823292276007",
-   "share_url": "https://www.tiktok.com/@techhow_/video/7723158823292276007?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "view_count": 80,
-   "video_description": "Wie funktioniert dein Kühlschrank?  Folgt mir für mehr Tech Videos! #fyp #techtips #fypシ #blowup #fy ",
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/owBjEgiRInzCn4ruBBBAIYl2II1oLA0Cjxi1f1~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_d4f2c74c&x-expires=1798279200&x-signature=8MiXCXtRJoh9myoeDtl3UPxCrxI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723158823292276007",
+   "like_count": 5,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/owBjEgiRInzCn4ruBBBAIYl2II1oLA0Cjxi1f1~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_1eb4b564&x-expires=1798293600&x-signature=sRdMvEAMmtplaLMpRu7Fk7E3yCE%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723158823292276007",
    "create_time": 1798188052,
-   "like_count": 2,
-   "share_count": 0,
-   "title": "Wie funktioniert dein Kühlschrank?  Folgt mir für mehr Tech Videos! #fyp #techtips #fypシ #blowup #fy "
+   "video_description": "Wie funktioniert dein Kühlschrank?  Folgt mir für mehr Tech Videos! #fyp #techtips #fypシ #blowup #fy "
   },
   {
-   "comment_count": 0,
-   "view_count": 115,
-   "like_count": 6,
    "share_count": 1,
+   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0mXGe9FIIAMgPVpiEWgLDF4QejCA1JAiGe8v9~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_a813bb3a&x-expires=1798293600&x-signature=TqKYIpsve40%2FlzbnmD%2B3dRu%2F39c%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723133672257359143",
+   "like_count": 10,
+   "id": "7723133672257359143",
    "share_url": "https://www.tiktok.com/@techhow_/video/7723133672257359143?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Folgt mir für mehr Tech Videos! #fy #fypシ #techtips #blowup #fyp ",
    "video_description": "Folgt mir für mehr Tech Videos! #fy #fypシ #techtips #blowup #fyp ",
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0mXGe9FIIAMgPVpiEWgLDF4QejCA1JAiGe8v9~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_cca88717&x-expires=1798279200&x-signature=2BqZtbQbGeGIjv1Vv73bTkWqLcc%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723133672257359143",
-   "create_time": 1798182206,
-   "id": "7723133672257359143"
+   "view_count": 229,
+   "comment_count": 0,
+   "create_time": 1798182206
   },
   {
-   "create_time": 1798075684,
-   "like_count": 4,
+   "id": "7722676153575558439",
    "share_url": "https://www.tiktok.com/@techhow_/video/7722676153575558439?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "share_count": 1,
    "title": "Warum dein induktionsherd Kalt bleibt?  Folgt für mehr TechTips! #trend #fypシ #Techtips #blowup #fy ",
    "video_description": "Warum dein induktionsherd Kalt bleibt?  Folgt für mehr TechTips! #trend #fypシ #Techtips #blowup #fy ",
-   "view_count": 223,
+   "view_count": 225,
    "comment_count": 1,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oI2rTcBfEiASIXBL4BimvdELD8H4fREsrBS4Qu~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_24686bf9&x-expires=1798279200&x-signature=avjorU8ugZiuD52qhpdvZ2Q83xs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722676153575558439&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
-   "id": "7722676153575558439"
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oI2rTcBfEiASIXBL4BimvdELD8H4fREsrBS4Qu~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_3e156871&x-expires=1798293600&x-signature=Bl2UybSw73%2FGKN8EHykqZb1ABds%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722676153575558439&biz_tag=tt_video",
+   "create_time": 1798075684,
+   "like_count": 4,
+   "share_count": 1
   },
   {
+   "comment_count": 0,
    "create_time": 1798053823,
    "id": "7722582334100311329",
-   "like_count": 3,
    "share_count": 1,
-   "view_count": 217,
-   "comment_count": 0,
-   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oM9LDft8EEBmI8HjzCrQFBssI3RBAF9e8DHOho~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_6d454c34&x-expires=1798279200&x-signature=swbUY9vtd79ifCl%2FzDqNJe2sUjU%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722582334100311329&biz_tag=tt_video",
    "share_url": "https://www.tiktok.com/@techhow_/video/7722582334100311329?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "video_description": "Warum dein Handy bei Kälte plötzlich ausgeht?! folgt für mehr Videos! #blowup #Techtips #fyp #fypシ #trend ",
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oM9LDft8EEBmI8HjzCrQFBssI3RBAF9e8DHOho~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_14547edd&x-expires=1798293600&x-signature=K1ICQ7sX8kmSA%2F6yap730D7aybw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722582334100311329&biz_tag=tt_video",
+   "like_count": 3,
    "title": "Warum dein Handy bei Kälte plötzlich ausgeht?! folgt für mehr Videos! #blowup #Techtips #fyp #fypシ #trend ",
-   "video_description": "Warum dein Handy bei Kälte plötzlich ausgeht?! folgt für mehr Videos! #blowup #Techtips #fyp #fypシ #trend "
+   "view_count": 217
   },
   {
-   "comment_count": 0,
+   "view_count": 238,
+   "share_count": 1,
+   "title": "So findet dein Handy dich per GPS folgt für mehr! #fypシ #trend #fyp #Techtips #blowup ",
+   "create_time": 1798009725,
    "id": "7722392922116623655",
    "like_count": 7,
-   "title": "So findet dein Handy dich per GPS folgt für mehr! #fypシ #trend #fyp #Techtips #blowup ",
-   "view_count": 238,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oU3Ecf3rlQ2RDtVIBf5EAIBmcDKFEpSQrsNqiA~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_661334b4&x-expires=1798279200&x-signature=DO0a1zCMWEzFVyNBuLF%2FQPxeYT8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722392922116623655&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
-   "create_time": 1798009725,
-   "share_count": 1,
    "share_url": "https://www.tiktok.com/@techhow_/video/7722392922116623655?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "video_description": "So findet dein Handy dich per GPS folgt für mehr! #fypシ #trend #fyp #Techtips #blowup "
+   "video_description": "So findet dein Handy dich per GPS folgt für mehr! #fypシ #trend #fyp #Techtips #blowup ",
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oU3Ecf3rlQ2RDtVIBf5EAIBmcDKFEpSQrsNqiA~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_36e4fb82&x-expires=1798293600&x-signature=IgecnkhkkBI7SCnVNiZesOdaYIY%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722392922116623655"
   },
   {
-   "comment_count": 0,
-   "create_time": 1797997460,
-   "like_count": 9,
-   "video_description": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC ",
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oQ50pDKQIAmJXkBEuDQEx0ONSE8RQgFnrrBf2f~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_a58633cb&x-expires=1798279200&x-signature=hnwN7DSzde103WMuPHk6hyLRxfI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722340204132060449&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
-   "id": "7722340204132060449",
-   "share_count": 1,
    "share_url": "https://www.tiktok.com/@techhow_/video/7722340204132060449?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC ",
+   "video_description": "Warum NFC so sicher ist folgt für mehr Videos! #fyp #techtips #fypシ #trend #NFC ",
+   "comment_count": 0,
+   "create_time": 1797997460,
+   "id": "7722340204132060449",
+   "like_count": 9,
+   "share_count": 1,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oQ50pDKQIAmJXkBEuDQEx0ONSE8RQgFnrrBf2f~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_4266366b&x-expires=1798293600&x-signature=XoL6lZu7Ne4gmmCSbjy%2Fv1QvZdM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722340204132060449",
    "view_count": 230
   },
   {
    "comment_count": 0,
-   "id": "7722292159348575527",
-   "share_count": 1,
-   "view_count": 253,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oM2I3gFV5EDrO6BAeFFgffEBWrIyjTwGMY9iFD~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_541a493b&x-expires=1798279200&x-signature=Ddik1KqQ5j6zOSO%2BUdy%2BABjY%2FGY%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7722292159348575527&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
    "create_time": 1797986268,
+   "id": "7722292159348575527",
+   "video_description": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR ",
+   "view_count": 253,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oM2I3gFV5EDrO6BAeFFgffEBWrIyjTwGMY9iFD~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_af9c6042&x-expires=1798293600&x-signature=XQNARystFozAdSAJDlixKIgPAjk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722292159348575527",
    "like_count": 12,
+   "share_count": 1,
    "share_url": "https://www.tiktok.com/@techhow_/video/7722292159348575527?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR ",
-   "video_description": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR "
+   "title": "Warum ein zerkratzt QR-Code trotzdem funktioniert  #fypシ #trend #techtips #fyp #QR "
   },
   {
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oUD0NivEiIIEQbKjwrfzxNfARkICrBmSDBJbBt~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_a691d667&x-expires=1798279200&x-signature=%2FKwVSzgmAuRSRf%2BKoMfiokERsRo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722280999710625057",
-   "like_count": 7,
-   "share_count": 1,
-   "share_url": "https://www.tiktok.com/@techhow_/video/7722280999710625057?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "video_description": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ ",
    "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oUD0NivEiIIEQbKjwrfzxNfARkICrBmSDBJbBt~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_dfeee0ed&x-expires=1798293600&x-signature=OQkc1lNmIQjax8m3Yxtdgw7wTvw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722280999710625057&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "share_count": 1,
+   "video_description": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ ",
+   "view_count": 229,
    "create_time": 1797983664,
    "id": "7722280999710625057",
-   "title": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ ",
-   "view_count": 229
+   "like_count": 7,
+   "share_url": "https://www.tiktok.com/@techhow_/video/7722280999710625057?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Wie können Kopfhörer Lärm einfach verschwinden lassen? #fyp #techtips #trend #fypシ "
   }
  ],
  "matches": {},
  "themes": [],
  "best_hours": [
-  23
+  7
  ]
 }
