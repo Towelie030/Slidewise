@@ -3753,14 +3753,91 @@
   {
     "id": "q_8009293c5e",
     "project": "p_reichkopf01",
-    "title": "Gute Schulden, schlechte Schulden: der Unterschied, den fast niemand erklärt",
-    "status": "idea",
+    "title": "Gute Schulden, schlechte Schulden",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Schulden sind nicht dein Problem. Das Problem ist, was sie bezahlen.",
+    "scenes": [
+      {
+        "visual": "Pure black full frame. In the center a large thin white chain-link icon, drawn stroke by stroke over one second, about 40 percent of the frame width. Below it a small white stick figure, seen from behind, stands with relaxed hands at its sides and looks up at the chain. Slow push-in on the chain. Thin white dust particles drift upward. At the end of the scene the chain link pulses once with a white outline flash. Strictly white on pure black, no grey gradients, no colour.",
+        "text": "Schulden sind nicht dein Problem.",
+        "weight": 3,
+        "sfx": "impact"
+      },
+      {
+        "visual": "Hard wipe from the left. A thin white vertical line splits the screen into two halves. Left half: a white line icon of a coin stack that shrinks, with a downward arrow above it. Right half: a white line icon of a coin stack that grows, with an upward arrow above it. A white stick figure seen from behind stands on the dividing line, shoulders square, and its body slowly turns from one half to the other. The two stacks pulse gently in turn. Slow camera pan down along the dividing line. All white on pure black.",
+        "text": "Gleiche Zahl. Anderer Zweck.",
+        "weight": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "visual": "Full frame black. A complete white line-drawn smartphone (screen, bezel, side buttons) in the upper middle, its screen showing a simple white price-tag icon. Below it a row of twelve small white squares fills one by one from left to right every 0.3 seconds, like monthly installments. Beside the phone a small line icon of a plane. Each filled square drops a small white coin outline into a bar at the bottom. Slow push-in on the phone. At the end the phone outline dissolves into thin dotted lines, showing the loss of value.",
+        "text": "Lektion 1: Schlecht = verliert Wert",
+        "weight": 4,
+        "sfx": "tick"
+      },
+      {
+        "visual": "Black frame. Center: a huge white counter counts up from 0 to 120 over two seconds, followed by a white euro sign. Above it a white line-drawn bank card with a white minus-sign icon. Beneath the counter a thin white progress bar fills left to right to 12 percent, with a big white 12 percent beside it. A white stick figure seen from behind carries a heavy outlined sack toward the left, shoulders hunched. Small white coin outlines fall away from the bar. Slow zoom-in on the counter at the end.",
+        "text": "Beispielrechnung: 1.000 € Dispo, 12 % = 120 € im Jahr",
+        "weight": 4,
+        "sfx": "coin"
+      },
+      {
+        "visual": "Hard wipe cut. Black frame with one large white question-mark icon drawn with a thin line, flickering once. Behind it a white stick figure seen from behind stands before a fork in a white line road: the left path dotted and fading, the right path solid and rising. Slow dolly-in toward the fork. A white pulse travels along the right path every second. Faint white particles drift upward. Everything strictly white lines on pure black.",
+        "text": "Aber das ist nur die halbe Wahrheit.",
+        "weight": 2,
+        "sfx": "tension"
+      },
+      {
+        "visual": "Black frame. Center: a thin white line drawing of a small complete machine (a press with two turning gears, a conveyor belt and a box) from which white coin outlines rise and stack up. Left: a white graduation-cap icon next to a line chart with three rising steps. The gears turn slowly and steadily, and the coin stack grows every second. A white stick figure seen from behind stands before the machine, one complete hand with five fingers resting on a lever. Slow parallax pan to the right.",
+        "text": "Lektion 2: Gut = bringt mehr ein",
+        "weight": 4,
+        "sfx": "reveal"
+      },
+      {
+        "visual": "Black frame. Top: a white counter counts up to 10.000 followed by a white euro sign. From it an arrow leads to a second huge white counter showing 400 with a small circular-arrow icon meaning per year. Bottom: two horizontal bars. A short solid white bar for the cost of 400, and a longer bar drawn only as a dashed outline with a question mark, showing uncertain income. A white stick figure seen from behind holds a thin white calculator outline. Slow push-in on the bars.",
+        "text": "Beispielrechnung: 10.000 € bei 4 % = 400 € Zinsen im Jahr",
+        "weight": 5,
+        "sfx": "tick"
+      },
+      {
+        "visual": "Sharp wipe. Black frame. The dashed income bar from before cracks in the middle along a thin white zigzag line, and the two halves shift apart. A glitchy white flicker runs across the frame for a quarter of a second. The white stick figure seen from behind steps back and raises one complete hand with five fingers to its head. Fast dramatic zoom-in on the crack, then hold. White lines on pure black, no colour, no grey.",
+        "text": "Und genau hier kippt es.",
+        "weight": 2,
+        "sfx": "glitch"
+      },
+      {
+        "visual": "Black frame. A thin white calendar page icon flips pages quickly, month after month, at the top left. Each page drops a white coin outline into a slot on the right, every 0.4 seconds, steady like a metronome. In the middle the white outline of the income bar stays flat at zero while the coin drops continue. The white stick figure seen from behind sits on the floor, shoulders slumped, head down. Slow camera push-in. Thin white pulses ripple out from the slot.",
+        "text": "Lektion 3: Gut heißt nicht sicher",
+        "weight": 4,
+        "sfx": "heartbeat"
+      },
+      {
+        "visual": "Black frame. A huge white notebook outline fills the center. A thin white pencil is held by a complete hand (five fingers, thumb, palm, wrist) that belongs to the arm of a white stick figure seen from behind. The pencil draws three horizontal lines on the page, each ending in a white box with a percent sign. Beside each line a small white plus or minus icon appears. The lines appear one by one every 1.5 seconds. Slow push-in on the page. Fine white particles drift.",
+        "text": "Dein Schritt: Jede Schuld aufschreiben",
+        "weight": 4,
+        "sfx": "click"
+      },
+      {
+        "visual": "Black frame. Two large white line icons: a hammer on the left, a slack chain lying on the ground on the right. The hammer swings once and hits an anvil outline, producing a white shockwave ring that expands across the frame. The chain stays slack. A white stick figure seen from behind stands tall in the middle, fists clenched at its sides, with complete, well-drawn hands. Slow camera pull-back to show the whole setup. A huge white quote appears in the lower third, letter by letter.",
+        "text": "Schulden sind ein Werkzeug. Kein Freifahrtschein.",
+        "weight": 3,
+        "sfx": "thud"
+      },
+      {
+        "visual": "Loop back to the first picture: black frame, the large white chain-link icon from the opening drawn again in the center, now with a small white arrow pointing upward through it. The white stick figure seen from behind stands below, small, looking up at it, one complete hand with five fingers reaching out. Slow push-in. A white pulse ripples through the chain once, exactly like in the opening shot. At the end the chain outline fades to a thin line and the frame holds on pure black.",
+        "text": "Bringt deine Schuld etwas ein?",
+        "weight": 3,
+        "sfx": "reveal"
+      }
+    ],
+    "voiceover": "[firm] Schulden sind nicht dein Problem. Das Problem ist, was sie bezahlen. [pauses] Dieselbe Zahl auf dem Kontoauszug kann dich ärmer machen – oder reicher. Ein einziger Unterschied entscheidet, und den zeige ich dir gleich. Lektion eins: [serious] Schlechte Schulden bezahlen Dinge, die an Wert verlieren. Das Handy auf Raten. Der Urlaub auf Pump. Der Dispo. Beispielrechnung: tausend Euro im Dispo bei zwölf Prozent Zinsen. Das sind hundertzwanzig Euro im Jahr – für Geld, das längst ausgegeben ist. [pauses] Aber das ist nur die halbe Wahrheit. Lektion zwei: Gute Schulden bezahlen etwas, das mehr einbringt, als es kostet. Eine Ausbildung, die dein Einkommen steigern kann. Eine Maschine für ein Geschäft. Beispielrechnung: zehntausend Euro Kredit bei vier Prozent. Das sind vierhundert Euro Zinsen im Jahr. Bringt die Maschine mehr als vierhundert Euro im Jahr ein, rechnet es sich. [slowly] Und genau hier kippt es. Lektion drei: [serious] „Gut“ heißt nicht „sicher“. Die Rate kommt jeden Monat – auch wenn die Maschine stillsteht und kein Kunde anruft. Dein Schritt für heute: [firm] Schreib jede Schuld auf. Daneben den Zins. Und frag dich: Bringt sie etwas ein – oder kostet sie nur? Merk dir das: Schulden sind ein Werkzeug. Kein Freifahrtschein. Welche deiner Schulden bringt dir wirklich etwas ein?",
     "created": "2026-12-24T04:02:01+00:00",
-    "updated": "2026-12-24T04:02:01+00:00"
+    "updated": "2026-12-25T03:32:28+00:00",
+    "outro": "Morgen: Was ein Notgroschen dir wirklich kauft. Folg mir.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_b36a8e2629",
@@ -4063,5 +4140,17 @@
         }
       ]
     }
+  },
+  {
+    "id": "q_f1ce1b1777",
+    "project": "p_reichkopf01",
+    "title": "Der Notgroschen: Was drei Monate Puffer dir wirklich kaufen",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T03:32:28+00:00",
+    "updated": "2026-12-25T03:32:28+00:00"
   }
 ]
