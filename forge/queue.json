@@ -5129,5 +5129,125 @@
         }
       ]
     }
+  },
+  {
+    "id": "q_9312a6d335",
+    "project": "p_kopfhoch01",
+    "title": "Kopf-Sortierer: Warum Gehen den Knoten löst",
+    "status": "approved",
+    "invented": true,
+    "hook": "Deine besten Ideen kommen nicht am Schreibtisch.",
+    "scenes": [
+      {
+        "visual": "Hochformat, cremefarbenes Aquarellpapier (#FFF6EC) mit sichtbarer Papierstruktur. Von oben blüht ein großer pfirsichfarbener Wasserfarbfleck (#FFB38A) auf und läuft weich in Salbeigrün (#9DBFA5) aus. In der Mitte eine faceless Strichmännchen-Silhouette in losen Tuschelinien, von hinten gesehen, im Schnellschritt von links nach rechts. Mit jedem Schritt sprießen unter den Füßen kleine Farbtupfer und Blüten. Über dem Kopf schwebt eine lockere Gedankenwolke aus Pinselstrichen, die sich mit jedem Schritt leicht dehnt. Langsames Push-in der Kamera, feine Papierfasern und Farbspritzer schweben im Hintergrund, die Sonne als blasse Pfirsichscheibe pulsiert sanft. Am Ende der Szene verblasst die Figur sanft ins Papier.",
+        "text": "Beste Ideen: nicht am Schreibtisch",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Sanfte Überblendung zu einem ruhigen cremefarbenen Raum. Eine kleine faceless Silhouette sitzt von hinten an einem simplen Schreibtisch aus losen Tuschelinien, daneben ein Stuhl und eine Lampe als Aquarellform. Über dem Kopf schwebt ein dunkleres, salbeigrünes Knäuel aus verschlungenen Linien, ein Gedankenknoten. Das Knäuel zieht sich in Zeitlupe enger zusammen und pulsiert langsam. Die Kamera schiebt sich langsam darauf zu, feine Farbpartikel ziehen nach innen. Ein kleiner Wassertropfen-Fleck in Pfirsich markiert die Stirnpartie der Silhouette als Stelle der Anspannung. Zum Szenenende pulsiert der Knoten einmal kräftiger.",
+        "text": "Der Gedanke hängt fest",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "Knoten"
+      },
+      {
+        "visual": "Überblendung zu einem Papier-Hintergrund in hellem Salbeigrün. Zwei kleine Aquarell-Szenen vertikal gestapelt: oben eine sitzende, unten eine gehende Silhouette, beide faceless und von hinten. Über der sitzenden Figur erscheinen nach und nach nur drei kleine Glühbirnen-Tupfer, über der gehenden Figur wachsen sie wie Blüten an einem Zweig zu vielen Tupfern heran. Ein loser Tuschestempel in Form eines Universitätsgebäudes (Giebelhaus mit Säulen) blüht oben links auf. Die Lichtpunkte pulsieren sanft, Farbspritzer schweben, die Kamera fährt langsam von oben nach unten.",
+        "text": "Stanford-Studie, 2014",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Stanford-Universität"
+      },
+      {
+        "visual": "Nahaufnahme auf ein einfaches Aquarell-Balkendiagramm auf cremefarbenem Papier. Zwei Balken wachsen weich von unten: links ein niedriger salbeigrüner Balken mit Stuhl-Symbol, rechts ein deutlich höherer pfirsichfarbener Balken mit Schuh-Symbol. Der rechte Balken überragt den linken sichtbar, ein Pinselstrich markiert den Unterschied. Eine große Zahl wird in Tusche gemalt und zählt von null langsam bis sechzig hoch, dann erscheint ein Prozentzeichen. Die Oberkante des Balkens blüht in kleinen Farbspritzern auf, die Kamera zoomt dramatisch auf die Zahl, kleine Blätter schweben vorbei.",
+        "text": "rund 60 % mehr Ideen",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "sechzig"
+      },
+      {
+        "visual": "Überblendung zu einem leeren cremefarbenen Raum mit einer einzigen schlichten, unbemalten Wand aus losen Wasserfarbflächen. Davor ein Laufband als einfache Tuscheform mit Rahmen und Band. Eine faceless Silhouette geht von hinten gesehen darauf, den Blick zur leeren Wand gerichtet. Mit jedem Schritt blühen über ihr kleine pfirsichfarbene Ideen-Tupfer und salbeigrüne Blätter auf, obwohl die Wand kahl bleibt. Die Kamera schiebt langsam heran, ein kleines Fragezeichen aus Pinselstrichen schwebt neben der Wand und verwandelt sich in ein sanftes Lichtbogen-Symbol. Papierfasern und Tropfen schweben.",
+        "text": "Sogar auf dem Laufband",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "Seltsame"
+      },
+      {
+        "visual": "Überblendung: Die Wand bricht wie ein Farbverlauf auf und gibt eine ruhige Aquarell-Landschaft frei, zweigeteilt in zwei Wege. Links ein lauter Weg: graue Pastellblöcke als Autos und Häuser, schnelle kurze Pinselstriche. Rechts ein Waldweg mit Salbeibäumen, weichen Wiesen und einer pfirsichfarbenen Morgensonne. Zwei faceless Silhouetten von hinten gehen je einen Weg, eine kleine Uhr in Aquarell oben im Bild dreht ihren Zeiger bis zur Markierung neunzig Minuten. Das salbeigrüne Gedankenknäuel über der Figur im Wald wird mit jedem Schritt lockerer und löst sich in schwebende Linien, am lauten Weg bleibt es dicht. Parallax-Kamera, Blüten wachsen am Wegesrand.",
+        "text": "90 Minuten Natur, 2015",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "zweite"
+      },
+      {
+        "visual": "Ruhige cremefarbene Fläche mit einem großen weichen Pfirsichkreis in der Mitte, wie eine aufgehende Sonne. Darin eine einfache Aquarell-Pflanze, die langsam aus dem Boden wächst. Daneben ein loses Tuschesymbol eines durchgestrichenen Pflasters, das sanft verblasst und zu einem kleinen Zettel mit dem Wort Tipp wird. Eine faceless Silhouette von hinten legt wie in Zeitlupe eine vollständige Hand (fünf Finger, Daumen, Handgelenk, Arm) auf die Brust. Der Kreis wächst und schrumpft beim Atmen minimal. Papierfasern und winzige Tropfen schweben.",
+        "text": "Kein Heilmittel, nur ein Tipp",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Schritt eins: Eine große salbeigrüne Zahl 1 blüht in der oberen Bildhälfte auf. Darunter eine Silhouette von hinten, deren Arm mit vollständiger Hand (fünf Finger, Daumen, Handgelenk) ein Smartphone in eine große pfirsichfarbene Jackentasche schiebt. Das Smartphone ist komplett gezeichnet: Bildschirm, Rand, Seitentaste, dunkles Display. Der Taschenrand schließt sich wie ein Blatt. Kleine Benachrichtigungs-Punkte am Handy verblassen. Die Kamera zoomt langsam auf die Tasche, Farbspritzer pulsieren.",
+        "text": "1 Handy in die Tasche",
+        "weight": 2,
+        "sfx": "click",
+        "sfx_at": "Tasche"
+      },
+      {
+        "visual": "Schritt zwei: Salbeigrüne Zahl 2 blüht oben auf. Darunter weitet sich der Blick: eine faceless Silhouette von hinten steht auf einem Hügel, vor ihr ein weiter Aquarellhorizont mit pfirsichfarbenen Bergen. Ein kleiner heller Punkt am Horizont, ein Baum oder Turm, wird von einem weichen Kreis umrahmt, der langsam größer wird wie ein sanfter Blick. Der Vordergrund verschwimmt leicht, der Horizont wird klarer. Die Kamera fährt langsam Richtung Horizont, Gräser wiegen sich, Vögel als kleine Tuschestriche ziehen.",
+        "text": "2 Blick in die Ferne",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Schritt drei: Salbeigrüne Zahl 3 erscheint. Auf einem Waldweg zeigt die faceless Silhouette von hinten, mit vollständiger Hand und ausgestrecktem Zeigefinger am Arm, nacheinander auf drei Dinge: ein großes Blatt, eine Wolke, eine Tür in einer Gartenmauer. Jedes Ding bekommt beim Zeigen einen kleinen pfirsichfarbenen Kreis und eine Häkchen-Blüte, die Kamera schwenkt jeweils mit. Ein sanfter Zähler 1, 2, 3 unten erscheint nacheinander. Leise Blätter fallen, das Gedankenknäuel über dem Kopf hängt nur noch locker.",
+        "text": "3 Drei Dinge benennen",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Blatt"
+      },
+      {
+        "visual": "Das Knäuel über der Silhouette löst sich nicht auf, sondern wandert mit: Es schwebt hinter der gehenden faceless Figur her wie ein loser Ballon an einer Linie, deutlich heller und lockerer, in Pfirsich statt Dunkelgrün. Die Figur geht gelassen, die Kamera begleitet in der Seitenfahrt. Am Rand blühen Blumen auf. Eine Sonne geht im Hintergrund langsam auf und taucht alles in warmes Licht. Kleine Lichtpunkte steigen auf.",
+        "text": "Er darf einfach mitlaufen",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Mini-Übung mit Zähler. Mittig ein großer weicher pfirsichfarbener Wasserfarbkreis auf cremefarbenem Papier. Beim Einatmen wächst der Kreis in vier Sekunden langsam, dazu eine große Zahl, die 1, 2, 3, 4 zählt. Beim Ausatmen schrumpft er über sechs Sekunden, Zähler 1 bis 6. Rundherum wachsen salbeigrüne Blätter, bei jedem Atemzug öffnet sich eine Knospe mehr. Zweiter Durchgang: dasselbe etwas ruhiger. Unten steht eine faceless Silhouette von hinten mit leicht gehobenen Schultern, die sich beim Ausatmen senken. Sanft schwebende Farbtupfer.",
+        "text": "Ein 4 – Aus 6",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "vier"
+      },
+      {
+        "visual": "Rückblende zur zweiten Szene: Die faceless Silhouette sitzt wieder am Schreibtisch, doch das Gedankenknäuel über ihr ist nun ein lockerer pfirsichfarbener Kringel. Aus dem Fenster dahinter scheint die aufgehende Sonne, auf dem Tisch wächst eine kleine Pflanze. Die Kamera zieht langsam zurück, die Szene blendet über zur Anfangsszene mit der gehenden Figur und den Farbtupfern, sodass das Video als Schleife wirkt. Zarte Partikel und Blätter schweben.",
+        "text": "Wohin führt dein nächster Spaziergang?",
+        "weight": 2,
+        "sfx": "reveal",
+        "sfx_at": "lockerer"
+      }
+    ],
+    "voiceover": "[softly] Deine besten Ideen kommen nicht am Schreibtisch. [pauses] Und dafür gibt es Zahlen. Am Ende wartet eine kleine Übung. [gently] Du sitzt da, und ein Gedanke hängt fest wie ein Knoten. Forschende der Stanford-Universität ließen Menschen kreative Aufgaben lösen – mal sitzend, mal gehend. Die Studie war von zweitausendvierzehn. Beim Gehen fielen den Leuten im Schnitt rund sechzig Prozent mehr Ideen ein. [pauses] Und jetzt das Seltsame: Das klappte sogar auf einem Laufband, vor einer leeren Wand. Es liegt also nicht nur an der schönen Aussicht. [serious] Eine zweite Stanford-Studie, zweitausendfünfzehn: neunzig Minuten Spaziergang – in der Natur oder an einer lauten Straße. Nur nach der Natur berichteten die Leute von weniger Grübeln. [gently] Das heilt nichts – es ist nur ein Tipp. Schritt eins: Handy in die Tasche. Wirklich. Schritt zwei: Such dir einen Punkt in der Ferne und lass den Blick weich werden. [softly] Schritt drei: Nenne leise drei Dinge, die du siehst. Ein Blatt. Eine Wolke. Eine Tür. [excited] Und hier kippt es: Dein Gedanke muss gar nicht sofort gelöst werden. Er darf einfach mitlaufen – und viele erleben ihn danach als leichter. [slowly] Jetzt du. Steh kurz auf. Atme vier Sekunden ein – eins, zwei, drei, vier. Und sechs Sekunden aus. [whispers] Noch einmal. Ein... und aus. [gently] Danach sieht der Knoten oft lockerer aus. Wohin führt dich dein nächster Spaziergang?",
+    "created": "2026-12-25T22:55:21+00:00",
+    "updated": "2026-12-25T22:58:21+00:00",
+    "outro": "Folg mir für täglich neue Mind-Tipps – morgen: dein Morgenlicht.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_4a993e8875",
+    "project": "p_kopfhoch01",
+    "title": "Morgenlicht: Warum die ersten zehn Minuten Tageslicht deinen Tag sanfter starten lassen",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T22:58:21+00:00",
+    "updated": "2026-12-25T22:58:21+00:00"
   }
 ]
