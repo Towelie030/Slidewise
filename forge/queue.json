@@ -4005,12 +4005,100 @@
     "id": "q_f1ce1b1777",
     "project": "p_reichkopf01",
     "title": "Der Notgroschen: Was drei Monate Puffer dir wirklich kaufen",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Wer keinen Puffer hat, kann nicht Nein sagen.",
+    "scenes": [
+      {
+        "visual": "Pure black full frame. A small white line-drawn stick figure seen from behind stands at the bottom centre, facing a tall white outlined office door in the middle distance. Two thin white lines run from the figure's feet up to the door and pull taut like cables, so the figure seems tied to it. A white coin outline at the figure's feet flickers once, then shrinks to a tiny dot. Slow push-in toward the door while thin white dust particles drift upward. At the end the door handle lights up white and pulses twice. Strictly white on #000000, thin lines, no grey.",
+        "text": "Kein Puffer = keine Macht",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "Nein"
+      },
+      {
+        "visual": "Black frame. A white line-drawn wallet icon in the lower centre cracks open and empties. Above it a thin white calendar grid of thirty days unfolds. Days are crossed out one by one with white X marks, fast at first, then slower. A huge white counter in the upper third counts down from 30 toward 0 in steps, and the camera pushes slowly in on it. A faint white pulse ring expands from the wallet with each crossed day. To the right a stick figure silhouette from behind stands with slumped shoulders, arms hanging, simple hands at its sides. White only.",
+        "text": "Wie lange hältst du durch?",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "Wie"
+      },
+      {
+        "visual": "Black frame. With a hard white wipe, four large white line icons arrange themselves in a vertical column: a house, a lightning bolt, a shopping basket, a shield. Each slides in from the left, and a thin white underline draws out to the right beneath it. Small white plus signs pop in between the icons. The camera pans slowly down the column. At the bottom a thin white horizontal line draws across the full width like a sum bar. Small white sparks flicker around the icons as they land. No grey, no colour.",
+        "text": "Lektion 1: Fixkosten",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Fixkosten"
+      },
+      {
+        "visual": "Black frame. A huge white number counts up from 0 to 1.800 in the centre of the vertical frame, with the thin white word Euro beneath it. Above it a small outlined label box reads Beispielrechnung. The number settles with a tiny shake. Behind it, thin white outlined bars grow upward one after another like a skyline, each bar standing for one month. Slow push-in on the number, white sparks at the final digit, a faint horizontal scanline that drifts down once. Strictly white on pure black.",
+        "text": "Beispielrechnung: 1.800 € im Monat",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "achtzehnhundert"
+      },
+      {
+        "visual": "Black frame. Three identical white outlined bars stand side by side, each marked with a small white calendar icon. A big white multiplication sign wipes in from the left. The three bars slide together and merge into one tall outlined block, which fills from the bottom with fine white horizontal lines like a progress bar. Above it a huge white number 5.400 counts up, followed by a small white euro sign. The camera tilts up with the fill. White coin outlines stack at the foot of the block with small bounce loops. A thin Beispielrechnung label sits at the top.",
+        "text": "1.800 × 3 = 5.400 €",
+        "weight": 4,
+        "sfx": "coin",
+        "sfx_at": "fünftausendvierhundert"
+      },
+      {
+        "visual": "Black frame. The tall filled white block from before stands in the middle. A thin white label reads Faustregel and draws a small outlined bracket around the block. Then the frame darkens slowly, the block flickers softly and the bracket dissolves into thin lines. A stick figure from behind looks up at the block, one fully drawn hand with five fingers, palm and wrist raised to its chin, arm clearly attached. Slow zoom out. One white pulse ring expands from the block and fades. A thin white question mark draws itself above the block.",
+        "text": "Aber das ist nicht der Punkt.",
+        "weight": 3,
+        "sfx": "tension",
+        "sfx_at": "entscheidende"
+      },
+      {
+        "visual": "Black frame. A long horizontal white outlined bar spans the lower third, divided into eighteen equal segments. A big white 300 € sits at the top left, and a small outlined label Beispielrechnung sits above it. The segments fill with white one by one in a steady rhythm, each with a small coin icon dropping in with a tiny pop. A white counter at the top right counts from 1 to 18 with the word Monate. The camera pans slowly right along the bar as it fills. At the end the bar flashes once and a thin white 5.400 appears above it.",
+        "text": "300 € im Monat = 18 Monate",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "Dreihundert"
+      },
+      {
+        "visual": "Black frame. A large white line-drawn smartphone with a clear screen, bezel, speaker slot and side buttons stands upright in the centre. On the screen a simplified white banking view shows two outlined boxes labelled Alltag and Puffer, joined by a thin white arrow with a small recurring-arrows icon. A whole, correctly drawn white hand with five fingers, thumb, palm, wrist and forearm enters from the bottom right and taps the arrow. The arrow pulses, a white checkmark draws itself, and the camera pushes dramatically into the screen at the tap.",
+        "text": "Heute: Dauerauftrag einrichten",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Dauerauftrag"
+      },
+      {
+        "visual": "Black frame. A huge thin white calendar page with a bold white word Irgendwann fills the frame. A white line cross draws over it and the page tears away with a hard wipe. Behind it a second page appears, showing a large white circled date marker with the word Heute. A stick figure from behind stands below, shoulders back, one hand clenched into a fist at its side. The camera shakes briefly at the tear, then calms. White dust particles fall, then still. Strictly white on #000000.",
+        "text": "Heute. Nicht irgendwann.",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Black frame. A stick figure seen from behind stands at a fork with two thin white paths. The left path leads to a door marked with a white line icon of a falling coin and a small cloud, the right path to a door marked with a white line star. Behind the figure the white 5.400 block glows steadily like a backpack. The figure stands upright and calm, and the path lines drift in slow parallax. White particles rise slowly. A thin white line draws from the figure's feet to the right door. The camera pushes in gently.",
+        "text": "Lektion 3: Puffer macht mutig",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "mutig"
+      },
+      {
+        "visual": "Black frame. A stick figure from behind sits at a thin white desk opposite a larger outlined silhouette, a plain shape with no face that stands for the boss. Between them lies a white line contract page. The figure's fully drawn hand with five fingers, attached to a visible arm, pushes the page back across the desk. Above the figure the white 5.400 block glows like a shield and its outline slowly expands. A white crossed-circle icon pulses once. Slow push-in on the hand, small white sparks fly off the page edge.",
+        "text": "Du kannst Nein sagen.",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "Schulden"
+      },
+      {
+        "visual": "Black frame. Huge white quote typography fills the centre in thin elegant strokes and builds line by line with wipes. Behind the text a very thin white clock outline ticks slowly, its hand sweeping. White lines draw under the key words. At the end the clock fades and the stick figure from behind from the first scene reappears at the bottom, now standing straight, facing the office door. The white 5.400 block rests behind it like a backpack. The cables from scene one hang slack. Slow push-in loops back to the first image.",
+        "text": "Geld ist Zeit zum Nachdenken.",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Merksatz"
+      }
+    ],
+    "voiceover": "[firm] Wer keinen Puffer hat, kann nicht Nein sagen. Und das kostet dich mehr, als du denkst. Stell dir vor, morgen bleibt dein Einkommen weg. Wie lange hältst du durch? [pauses] Ein Monat? Zwei? Die Antwort zeigt, wie frei du wirklich bist. Lektion eins: Kenne deine Fixkosten. Miete, Strom, Essen, Versicherung. Beispielrechnung: achtzehnhundert Euro im Monat. Mal drei – das sind fünftausendvierhundert Euro. Drei Monate Puffer. Oft als Faustregel genannt, nicht als Gesetz. [serious] Aber das ist nicht der entscheidende Teil. Lektion zwei: Fang klein an. Beispielrechnung: Dreihundert Euro im Monat – nach achtzehn Monaten steht die Summe. Nicht schnell. Aber jeder Monat zählt. Dein Schritt für heute: Richte einen Dauerauftrag ein, auf ein Konto getrennt vom Alltag. [firm] Heute. Nicht irgendwann. [slowly] Und genau hier kippt es. Lektion drei: Der Puffer macht dich mutig. Wer ein paar Monate überbrücken kann, muss nicht aus Panik zusagen. Nicht jeden Job nehmen. Nicht teure Schulden aufnehmen. Du hast Zeit, in Ruhe zu entscheiden – und Nein zu sagen. Das ist keine Anlageberatung, nur Rechnen. [serious] Merksatz: Geld ist Zeit zum Nachdenken. Wer nichts hat, muss nehmen, was kommt. Fängst du heute an – oder wartest du weiter auf den Notfall?",
     "created": "2026-12-25T03:32:28+00:00",
-    "updated": "2026-12-25T03:32:28+00:00"
+    "updated": "2026-12-25T03:54:49+00:00",
+    "outro": "Folg mir – morgen zeige ich dir, wie du dein Gehalt aufteilst.",
+    "auto": true,
+    "autoflow": true
   }
 ]
