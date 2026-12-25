@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-25T17:40:46+00:00",
+ "updated": "2026-12-25T20:40:49+00:00",
  "error": null,
  "profile": {
-  "display_name": "Reich im Kopf",
-  "follower_count": 10,
   "following_count": 3,
-  "likes_count": 62,
+  "likes_count": 65,
   "open_id": "-000uxA4_XrRaoYQMBrknBqexOEch8avRzSi",
   "username": "scroll_break21",
   "video_count": 8,
-  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=6487de74&x-expires=1798390800&x-signature=dO7zWw7Cv%2BlSrGwgu32KAzdk4BM%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a"
+  "avatar_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/09360d9f1043faacc4f920810c7cc223~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=2778279b&x-expires=1798401600&x-signature=E82P2ZmUgleHQUQRO3hSekv8k%2BM%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=no1a",
+  "display_name": "Reich im Kopf",
+  "follower_count": 10
  },
  "history": [
   {
@@ -167,108 +167,108 @@
   {
    "date": "2026-12-25",
    "followers": 10,
-   "likes": 62,
+   "likes": 65,
    "videos": 8,
    "following": 3,
-   "views": 1703
+   "views": 1767
   }
  ],
  "videos": [
   {
    "title": "Hör auf zu Zögern!?  Folgt Mir! #getrich #money #fypシ #trending #viral ",
+   "video_description": "Hör auf zu Zögern!?  Folgt Mir! #getrich #money #fypシ #trending #viral ",
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ogzzEruERmdfuPkkNQDjOQfLQArr9oD74WBDFB~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_9c8376f0&x-expires=1798315200&x-signature=DzsN2z3o3pMTztUPOF3tLizGDBo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723167600678685985",
+   "like_count": 3,
    "id": "7723167600678685985",
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ogzzEruERmdfuPkkNQDjOQfLQArr9oD74WBDFB~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_db2ec541&x-expires=1798304400&x-signature=cYHWZIkc1SIlqsCOdZHoflwQp08%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7723167600678685985&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
-   "create_time": 1798190096,
-   "like_count": 2,
    "share_count": 0,
    "share_url": "https://www.tiktok.com/@scroll_break21/video/7723167600678685985?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "video_description": "Hör auf zu Zögern!?  Folgt Mir! #getrich #money #fypシ #trending #viral ",
-   "view_count": 155,
-   "comment_count": 0
+   "view_count": 203,
+   "comment_count": 0,
+   "create_time": 1798190096
   },
   {
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ogc0BRtmKfYjfV54NRYAA2u9GSsArGSRfKg14e~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_5c7d59cc&x-expires=1798304400&x-signature=W4S8cpW1CbZafnt7fayLz3tkY%2Fk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723158115230813473",
-   "create_time": 1798187886,
    "id": "7723158115230813473",
-   "like_count": 1,
    "share_count": 0,
-   "title": "Folgt mir für mehr Finaz Videos! #viral #trending #fypシ #money #getrich ",
-   "view_count": 215,
-   "comment_count": 0,
    "share_url": "https://www.tiktok.com/@scroll_break21/video/7723158115230813473?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "video_description": "Folgt mir für mehr Finaz Videos! #viral #trending #fypシ #money #getrich "
+   "title": "Folgt mir für mehr Finaz Videos! #viral #trending #fypシ #money #getrich ",
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ogc0BRtmKfYjfV54NRYAA2u9GSsArGSRfKg14e~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_8f0e480f&x-expires=1798315200&x-signature=UjtFoiwRs6153prWDBDN9EKUZG8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723158115230813473",
+   "create_time": 1798187886,
+   "like_count": 3,
+   "video_description": "Folgt mir für mehr Finaz Videos! #viral #trending #fypシ #money #getrich ",
+   "view_count": 230
   },
   {
-   "comment_count": 0,
-   "title": "Folgt für mehr Finanz Tips! #trending #viral #fypシ #money #getrich ",
-   "video_description": "Folgt für mehr Finanz Tips! #trending #viral #fypシ #money #getrich ",
-   "like_count": 8,
    "share_count": 1,
+   "title": "Folgt für mehr Finanz Tips! #trending #viral #fypシ #money #getrich ",
+   "view_count": 210,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oY5bEGAFvQep0jDg7UIX9fQBvqEADfLDMBHWtu~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_a26c9adb&x-expires=1798315200&x-signature=Hs2VLWR7qRiQ%2BmU4YVRUV2mCLpg%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7723127903625563425&biz_tag=tt_video",
+   "id": "7723127903625563425",
+   "like_count": 8,
    "share_url": "https://www.tiktok.com/@scroll_break21/video/7723127903625563425?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "view_count": 209,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oY5bEGAFvQep0jDg7UIX9fQBvqEADfLDMBHWtu~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_c1587ba4&x-expires=1798304400&x-signature=isFewzWedj54Eqzv0cHrYoYL3xs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7723127903625563425&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
-   "create_time": 1798180882,
-   "id": "7723127903625563425"
+   "video_description": "Folgt für mehr Finanz Tips! #trending #viral #fypシ #money #getrich ",
+   "comment_count": 0,
+   "create_time": 1798180882
   },
   {
-   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oox13KiIIBo179lf9aiztkQigYRT4CApBArIB7~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_f420e516&x-expires=1798304400&x-signature=3fDTNE717aHUs8m9ycpP%2BDfWPmA%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722944907463150887&biz_tag=tt_video",
    "create_time": 1798138238,
-   "share_count": 3,
-   "video_description": "Warum können die meisten nicht sparen? Folgt für mehr Videos! #getrich #money #fypシ #viral #trending ",
-   "comment_count": 0,
-   "id": "7722944907463150887",
    "like_count": 6,
+   "share_count": 3,
    "share_url": "https://www.tiktok.com/@scroll_break21/video/7722944907463150887?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
    "title": "Warum können die meisten nicht sparen? Folgt für mehr Videos! #getrich #money #fypシ #viral #trending ",
-   "view_count": 226
+   "video_description": "Warum können die meisten nicht sparen? Folgt für mehr Videos! #getrich #money #fypシ #viral #trending ",
+   "view_count": 226,
+   "comment_count": 0,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oox13KiIIBo179lf9aiztkQigYRT4CApBArIB7~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_e2e84278&x-expires=1798315200&x-signature=232ihcTCgKCpUbH61djiq25k1Cw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722944907463150887",
+   "id": "7722944907463150887"
   },
   {
    "create_time": 1798075078,
-   "share_count": 2,
-   "view_count": 222,
-   "video_description": "Vier Geldfallen, die du noch nicht kennst ?! Folgt für mehr Finanz Tips. #fypシ #viral #trending #money #getrich ",
-   "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0PJBoBbZs0sg01Z4IvBsivyFywcIATiEiaxd~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_87a70af4&x-expires=1798304400&x-signature=XFh9zktt9fQFfP%2FnonZYX2QgRlk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722673544718568743&biz_tag=tt_video",
    "id": "7722673544718568743",
-   "like_count": 9,
+   "share_count": 2,
    "share_url": "https://www.tiktok.com/@scroll_break21/video/7722673544718568743?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Vier Geldfallen, die du noch nicht kennst ?! Folgt für mehr Finanz Tips. #fypシ #viral #trending #money #getrich "
-  },
-  {
-   "create_time": 1798065412,
-   "id": "7722632096988155175",
-   "like_count": 6,
-   "share_count": 2,
-   "video_description": "Dieser Kauf kostet dich nicht 150 Euro. Er kostet etwas ganz anderes. Folgt für mehr Videos! #foryou #trending #geldverdienenmitdemhandy💸📲 #viral #fypシ ",
-   "view_count": 238,
-   "comment_count": 0,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oYmPB3vBzI7hIo1CXTqqsl9isAQAAiZniBifIo~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_ac7a49c6&x-expires=1798304400&x-signature=zFK0CRuo2ipSU2P5zlfQ3BaSkHk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722632096988155175",
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722632096988155175?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Dieser Kauf kostet dich nicht 150 Euro. Er kostet etwas ganz anderes. Folgt für mehr Videos! #foryou #trending #geldverdienenmitdemhandy💸📲 #viral #fypシ "
-  },
-  {
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722389503905762599?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Die 72er-Regel: Wann verdoppelt sich Geld? folge für mehr Tips! #geldverdienenmitdemhandy💸📲 #fyp #viral #trending #foryou ",
-   "view_count": 200,
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oANIAftWvgRjDeKQDX1EATDM4GVFQlrNWWfQlp~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_5f648850&x-expires=1798304400&x-signature=nXvpC6aSTNBNFAC2mYMSoggI54g%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722389503905762599",
-   "create_time": 1798008935,
-   "id": "7722389503905762599",
-   "like_count": 12,
-   "share_count": 2,
-   "video_description": "Die 72er-Regel: Wann verdoppelt sich Geld? folge für mehr Tips! #geldverdienenmitdemhandy💸📲 #fyp #viral #trending #foryou ",
+   "title": "Vier Geldfallen, die du noch nicht kennst ?! Folgt für mehr Finanz Tips. #fypシ #viral #trending #money #getrich ",
+   "view_count": 222,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0PJBoBbZs0sg01Z4IvBsivyFywcIATiEiaxd~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_13179a26&x-expires=1798315200&x-signature=LYhitDO7FTQ9tfzPHjLJKbbf0jE%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722673544718568743",
+   "like_count": 9,
+   "video_description": "Vier Geldfallen, die du noch nicht kennst ?! Folgt für mehr Finanz Tips. #fypシ #viral #trending #money #getrich ",
    "comment_count": 0
   },
   {
-   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o8s9QUMjxIapUZGqGMgLWVeTQeleWjIDhDXzWA~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_bc125dd2&x-expires=1798304400&x-signature=nFmL%2BMO3kh0izg8g7xFv4ttEdfg%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722349349224615207",
-   "share_count": 2,
-   "video_description": "Mehr Gehalt, trotzdem pleite? #trending #viral #fyp #geldverdienenmitdemhandy💸📲 ",
-   "view_count": 238,
    "comment_count": 0,
+   "create_time": 1798065412,
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722632096988155175?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Dieser Kauf kostet dich nicht 150 Euro. Er kostet etwas ganz anderes. Folgt für mehr Videos! #foryou #trending #geldverdienenmitdemhandy💸📲 #viral #fypシ ",
+   "video_description": "Dieser Kauf kostet dich nicht 150 Euro. Er kostet etwas ganz anderes. Folgt für mehr Videos! #foryou #trending #geldverdienenmitdemhandy💸📲 #viral #fypシ ",
+   "view_count": 238,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oYmPB3vBzI7hIo1CXTqqsl9isAQAAiZniBifIo~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_5430042a&x-expires=1798315200&x-signature=pRwWyxvWWH%2BqgUPnQ5RGWCHR3rk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover&item=7722632096988155175",
+   "id": "7722632096988155175",
+   "like_count": 6,
+   "share_count": 2
+  },
+  {
+   "id": "7722389503905762599",
+   "like_count": 12,
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722389503905762599?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
+   "title": "Die 72er-Regel: Wann verdoppelt sich Geld? folge für mehr Tips! #geldverdienenmitdemhandy💸📲 #fyp #viral #trending #foryou ",
+   "create_time": 1798008935,
+   "cover_image_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oANIAftWvgRjDeKQDX1EATDM4GVFQlrNWWfQlp~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_d4a5af64&x-expires=1798315200&x-signature=YUqHDbW2qRnQ5fSh09a1uShSSkU%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&item=7722389503905762599&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "share_count": 2,
+   "video_description": "Die 72er-Regel: Wann verdoppelt sich Geld? folge für mehr Tips! #geldverdienenmitdemhandy💸📲 #fyp #viral #trending #foryou ",
+   "view_count": 200,
+   "comment_count": 0
+  },
+  {
+   "comment_count": 0,
+   "like_count": 6,
+   "share_count": 2,
+   "view_count": 238,
+   "title": "Mehr Gehalt, trotzdem pleite? #trending #viral #fyp #geldverdienenmitdemhandy💸📲 ",
+   "video_description": "Mehr Gehalt, trotzdem pleite? #trending #viral #fyp #geldverdienenmitdemhandy💸📲 ",
+   "cover_image_url": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o8s9QUMjxIapUZGqGMgLWVeTQeleWjIDhDXzWA~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_7ecc5452&x-expires=1798315200&x-signature=nM%2BNNpuLD4jHrDx7qxmwmdx98rs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=no1a&sc=cover&item=7722349349224615207&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
    "create_time": 1797999587,
    "id": "7722349349224615207",
-   "like_count": 6,
-   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722349349224615207?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d",
-   "title": "Mehr Gehalt, trotzdem pleite? #trending #viral #fyp #geldverdienenmitdemhandy💸📲 "
+   "share_url": "https://www.tiktok.com/@scroll_break21/video/7722349349224615207?utm_campaign=tt4d_open_api&utm_source=sbawo0uxo9bfr94n4d"
   }
  ],
  "matches": {},
