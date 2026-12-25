@@ -4706,11 +4706,16 @@
     ],
     "voiceover": "[firm] Du zahlst gerade für Dinge, die du nie benutzt. Und du merkst es nicht mal. [serious] Abos leben davon, dass du wegschaust. Beispielrechnung: Fünf Abos, je zehn Euro im Monat. Klingt nach nichts. Aber das sind fünfzig Euro im Monat. Sechshundert im Jahr. In zehn Jahren: sechstausend Euro. Doch das ist nicht der gefährliche Teil. [slowly] Lektion eins: Kleine Beträge spürst du nicht. Zehn Euro tun nicht weh – aber sie kommen jeden einzelnen Monat wieder. Lektion zwei: Der Gratismonat ist ein Haken. Viele Probeabos verlängern sich automatisch – und wenn du die Kündigung vergisst, wird aus null Euro eine Dauerbelastung. Trag dir am Anmeldetag eine Erinnerung ein. Und genau hier kippt es. [pauses] Das Abo ist gar nicht dein Problem. Das Problem ist: Kündigen kostet Mühe – und Nichtstun fühlt sich kostenlos an. Du zahlst nicht für den Dienst. Du zahlst für deine Bequemlichkeit. Lektion drei: Zähl nach. Schätz jetzt, wie viele Verträge auf deinem Konto laufen. Dann prüf es. [firm] Dein Schritt für heute: Öffne die Kontoauszüge der letzten drei Monate. Markiere jede Zahlung, die sich wiederholt. Frag bei jeder: Habe ich das diese Woche genutzt? Wenn nicht – kündigen. [serious] Merk dir: Was du nie kontrollierst, kontrolliert dein Konto. Fängst du heute an zu prüfen – oder zahlst du weiter fürs Wegsehen?",
     "created": "2026-12-25T06:45:40+00:00",
-    "updated": "2026-12-25T07:09:46+00:00",
+    "updated": "2026-12-25T07:16:07+00:00",
     "outro": "Folg mir – morgen: Was ein einziges Ja beim Gehalt wert ist.",
     "auto": true,
     "autoflow": true,
-    "teaser_done": true
+    "teaser_done": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-25T07:16:07+00:00"
+    }
   },
   {
     "id": "q_64d88a5040",
