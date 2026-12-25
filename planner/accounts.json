@@ -95,7 +95,12 @@
     "gewinner_zuerst": false,
     "follow_cta": true,
     "viral_hashtags": true,
-    "follower_ziel": 1000
+    "follower_ziel": 1000,
+    "video_reihenfolge": [
+      "q_cb96261613",
+      "q_b36a8e2629",
+      "q_b52e338fbd"
+    ]
   },
   "S5": {
     "name": "",
