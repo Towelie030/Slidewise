@@ -3219,78 +3219,11 @@
     "id": "q_4f73f7c1fa",
     "project": "p_plottwist01",
     "title": "Omas letzte Sprachnachricht – Teil 2",
-    "status": "approved",
+    "status": "idea",
     "teaser": true,
-    "hook": "Die Schritte kamen näher – und dann stand Papa vor mir.",
-    "scenes": [
-      {
-        "visual": "Wide vertical shot of the small dark house in heavy rain, nightblue sky, thin magenta rim light on the roof. The porch door is open a crack with a thin cyan light cone spilling out onto the wet ground. In the foreground the girl's full silhouette in a hoodie stands small, both arms stiff at her sides, breath puffs rising. A long shadow of footsteps slides toward her. Slow dramatic push-in on the door gap, fog layers drift left to right, neon tubes at the edges hum and flicker with soft bloom, puddles reflect magenta. A quick magenta glitch flash hits at the end as the door swings open.",
-        "text": "Die Schritte kommen näher",
-        "weight": 3,
-        "sfx": "heartbeat"
-      },
-      {
-        "visual": "The open door frames a man's full silhouette from head to feet, one hand holding a flashlight whose cone swings across the wet ground, the other hand hanging open and trembling. Light shakes with his hand. Two small bright teardrop streaks glitter on his face outline. The girl's silhouette stands in the foreground, left of frame, small against him. Rain falls between them, fog curls around his ankles, cyan and magenta neon reflect in puddles. Slow push-in on his figure, bloom pulses gently, light dust particles drift in the flashlight beam.",
-        "text": "Papa. Mit Tränen.",
-        "weight": 3,
-        "sfx": "impact"
-      },
-      {
-        "visual": "Over-the-shoulder view of the girl's silhouette walking past the father into the front garden. A chat bubble style speech bubble pops in at the left from the father: a short plea, bounce animation. She passes him without turning her head. In the foreground a terracotta flowerpot silhouette sits by the door; her full hand with five fingers tips it and lifts a small key that glints in magenta. Ring pulse spreads from the key, rain streaks, fog on the ground, camera tracks sideways with parallax of lamp posts behind.",
-        "text": "„Lass mich erklären.“",
-        "weight": 3,
-        "sfx": "pop"
-      },
-      {
-        "visual": "Side view of a narrow stone staircase leading down into a dark cellar, drawn as flat layered shapes. Two silhouettes walk down one behind the other, the father with the flashlight in front, the girl behind with the key held in her hand. Their long shadows stretch across the walls. Cyan light cone sweeps over shelves and jars in the dark. Dust floats in the beam, drips fall from the ceiling with tiny ripples, a faint magenta glow pulses from the far end of the room. Camera descends slowly with them, fog crawling along the floor.",
-        "text": "Zusammen in den Keller",
-        "weight": 3,
-        "sfx": "whoosh"
-      },
-      {
-        "visual": "Centered in the cellar: an old wooden chest with a metal clasp, lid open. The flashlight cone falls on its contents, shown large and clear: a small dictaphone with a round speaker and a red button, a stack of envelopes tied with string, and a small savings book with a rounded cover. Each item pops in one by one with a small magenta glint. The two silhouettes stand on either side, their hands visibly part of arms, one hand reaching toward the chest. Dust particles float, dramatic slow zoom into the dictaphone, neon bloom pulses behind.",
-        "text": "Eine alte Holzkiste",
-        "weight": 4,
-        "sfx": "reveal"
-      },
-      {
-        "visual": "Two-person scene in the cellar, vertical frame. The father's silhouette sits on an upturned crate, shoulders bowed, head in both hands. Left-aligned large chat bubbles pop up beside him, one after another, in magenta outlines, showing his confession in short lines. Above him faint abstract coins and banknote icons drift down and dissolve into dust. The girl's silhouette stands in front of him, arms crossed, listening. The flashlight rolls on the floor casting a swinging cone. Camera slow push-in on him, cyan light flickers, fog drifts at the floor.",
-        "text": "„Ich nahm Omas Geld.“",
-        "weight": 4,
-        "sfx": "tension"
-      },
-      {
-        "visual": "Close-up of the girl's full hand and forearm pressing the red button of the old dictaphone. The small tape wheels begin to turn and a magenta waveform expands from the speaker as concentric rings across the whole frame. Behind the device, the spotlight shows the silhouette of the elderly woman with a bun, fog around her feet, rain streaks falling softly in the light. A big left-aligned chat subtitle bubble types itself in letter by letter. Slow push-in, light particles rise, neon tubes flicker faintly on the edges.",
-        "text": "Omas Stimme",
-        "weight": 4,
-        "sfx": "click"
-      },
-      {
-        "visual": "The elderly woman's silhouette in a warm spotlight cone, enlarged, hands folded in front of her, a gentle glow of magenta around her. Subtitle bubbles appear one after another beside her, each with a small bounce. On the left, the father's silhouette in the dark looks up, his hand over his mouth. A heart outline made of thin neon tube lines lights up above the woman and pulses once. Camera slowly pushes in, rain softens to fine mist, bloom grows warm. A tiny wave of light ripples outward at the key sentence.",
-        "text": "„Ich habe längst verziehen.“",
-        "weight": 4,
-        "sfx": ""
-      },
-      {
-        "visual": "The twist: a phone screen shown large, a simple scheduling calendar with a clock icon and a row of small message bubbles each marked by a tiny clock, labeled in sequence along a timeline of dates. The bubbles light up one by one in magenta, ending with the bubble from Oma that said the key sentence. The camera zooms fast toward the clock icon with a magenta glitch flash at the peak, then pulls back to show the girl's silhouette holding the phone, mouth open as a dark shape, with the father behind her. Shockwave ring, particles scatter.",
-        "text": "Oma hatte alles geplant",
-        "weight": 4,
-        "sfx": "impact"
-      },
-      {
-        "visual": "The father and the girl's silhouettes face each other in the cellar, spotlight above them from the open staircase hatch. Her full hand with five fingers reaches out and takes his hand; the silhouettes step into a hug, arms wrapped around each other. The savings book floats up between them and glows softly magenta, small light particles rise like sparks. Rain sounds on the hatch above, drops drip through the light. Slow camera pull-back and upward, fog thins, neon bloom turns warmer, the cyan and magenta tubes steady and calm.",
-        "text": "Wir halten uns fest",
-        "weight": 3,
-        "sfx": "reveal"
-      },
-      {
-        "visual": "Final scene: the girl's silhouette stands alone in the garden at dawn-like nightblue, phone in her five-finger hand, face lit softly in magenta. On the screen a left-aligned bubble from Oma appears, typed letter by letter with a gentle pop. Behind her the house window glows warm and the father stands in the doorway as a silhouette. Rain stops, last drops fall from the roof into puddles with ring ripples, fog lifts, neon reflections settle. Slow push-in on the phone, then the frame holds steady with room left for a big centered closing question subtitle.",
-        "text": "Hättest du ihm verziehen?",
-        "weight": 3,
-        "sfx": "message"
-      }
-    ],
-    "voiceover": "Die Schritte kommen näher. Ich halte den Atem an. Dann geht die Tür auf, und da steht Papa. Mit Taschenlampe, zitternd, Tränen im Gesicht. Er flüstert nur: Mia, bitte, lass mich erklären. Ich gehe trotzdem an ihm vorbei. Der Schlüssel liegt wirklich unter dem Blumentopf. Wir gehen zusammen in den Keller. Hinten steht eine alte Holzkiste. Darin: ein Diktiergerät, ein Stapel Briefe und ein Sparbuch. Papa sagt leise: Ich habe vor Jahren Omas Geld genommen. Fast alles. Ich hatte Schulden und wollte es zurückzahlen, bevor du es erfährst. Darum habe ich ihre Nachrichten gelöscht. Ich hatte Angst, dass du mich hasst. Ich drücke auf das Diktiergerät. Omas Stimme: Mia, ich wusste es schon lange. Ich habe ihm längst verziehen. Das Sparbuch gehört dir. Und dann kommt der Satz, der mir die Knie weich macht: Die Nachrichten habe ich selbst geplant, damit ihr beide nicht allein seid. Und er hat mich bis zum letzten Tag gepflegt. Vergiss das nie. Ich sehe Papa an. Er weint wie ein Kind. Ich nehme seine Hand. Hättest du ihm verziehen?",
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
     "created": "2026-12-24T02:20:14+00:00",
     "updated": "2026-12-25T02:44:18+00:00",
     "series": true,
@@ -3350,10 +3283,7 @@
         }
       ]
     },
-    "outro": "Die Nachbarin hatte eine geheime Tür. Teil 1 auf meinem Profil.",
-    "auto": true,
-    "autoflow": true,
-    "teaser_done": true
+    "outro": ""
   },
   {
     "id": "q_1761485df0",
@@ -3987,90 +3917,14 @@
     "id": "q_d91a9e32a2",
     "project": "p_plottwist01",
     "title": "Die Pakete im Flur – Teil 1",
-    "status": "approved",
+    "status": "idea",
     "invented": true,
-    "hook": "Seit drei Wochen kommen Pakete für mich an. Ich habe nie etwas bestellt.",
-    "scenes": [
-      {
-        "visual": "Vertical night city in heavy rain. Foreground: a dark apartment hallway floor, wet-looking and glossy, reflecting magenta and cyan neon tube light from a window at the end. A plain brown cardboard box sits in the centre, its side facing the viewer, with a blank label. Fog layers drift slowly across the floor. Rain streaks run down the window behind, city silhouettes glow in soft bloom. Camera starts wide, then pushes in fast on the box. A magenta glitch flash pulses once at the end. Small rain droplets and neon dust particles float constantly in the air.",
-        "text": "Ich habe nie etwas bestellt.",
-        "weight": 2,
-        "sfx": "impact"
-      },
-      {
-        "visual": "Close-up of the box opening: the flaps fold open one after another, magenta light spills out from inside and lights the fog. A child's teddy bear rises slowly out of the box, drawn as a worn, one-eared plush with a stitched smile, in cyan and magenta rim light. Behind it a small silhouette of a train window with rain streaks slides by, as a memory ghost, fading in and out. Slow push-in on the bear. Neon tube lights on the wall flicker softly, and dust particles sparkle around the bear.",
-        "text": "Mein Teddy. Verloren mit sieben.",
-        "weight": 3,
-        "sfx": "reveal"
-      },
-      {
-        "visual": "Second box appears on the hallway floor with a quick pop, next to the first. A hand in silhouette form, with an arm in a dark sleeve, lifts a thin necklace from it: a chain with a small glowing cyan pendant, fully drawn hand with five fingers, thumb and wrist. Behind: the outline of a swimming pool with ripples glowing in cyan, fading as a memory. A cold blue shimmer spreads over the scene, the magenta fades slightly. Slow camera drift to the right, rain on the window, fog drifting.",
-        "text": "Meine Kette. Seit zehn Jahren weg.",
-        "weight": 3,
-        "sfx": "pop"
-      },
-      {
-        "visual": "A calendar-like row of boxes slides in from the right, one new box every second, lined up on the glossy floor: a key tag, a diary with a heart-shaped lock, a small music box. Each box pops open with a magenta pulse. Above them, small floating item icons drawn as neon outlines. Counter dots light up along the wall as neon tubes, one per package. Camera pans slowly along the line of boxes with parallax of foggy city silhouettes behind the window. Reflections shimmer on the wet floor.",
-        "text": "Jede Woche ein neues Paket.",
-        "weight": 3,
-        "sfx": "whoosh"
-      },
-      {
-        "visual": "Extreme close-up of an open diary on a dark table, in magenta lamp light. Page filled with wobbly child-style handwriting rendered as glowing cyan scribbles (no readable words), a small drawn heart. A page flips by itself slowly, as if a draught moves it. A hand silhouette with five fingers hovers over the page, trembling, attached to an arm and shoulder. Camera dolly slowly in. Rain taps on the window behind, neon glow reflects on the table, dust motes float.",
-        "text": "Mein Tagebuch. Meine Kinderschrift.",
-        "weight": 3,
-        "sfx": "tension"
-      },
-      {
-        "visual": "Security camera view of the hallway: a grainy dark screen in a rounded frame with neon edge glow, a REC dot blinking red, the corridor in cyan-green tint. A box silhouette appears in the middle of the floor, and exactly then the image glitches: horizontal magenta scanlines tear across the screen and static flickers. Then the image returns and the box is just there, no one in view. Slow zoom in on the glitching image. Rain on the window reflects as streaks on the camera frame.",
-        "text": "Die Kamera flackert. Jedes Mal.",
-        "weight": 3,
-        "sfx": "tension"
-      },
-      {
-        "visual": "Large smartphone in the centre of the vertical frame, with bezel, rounded screen and side buttons, held by a silhouette hand with five fingers attached to an arm. Dark chat screen in night blue. A chat bubble from Mara on the left in cyan pops in, then three typing dots pulse, then a second left bubble appears with an exclamation mark symbol. Lena's bubble on the right in magenta. Neon bokeh behind the phone, rain on a window, soft bloom, slow push-in on the screen.",
-        "text": "Mara: Wirf alles weg!",
-        "weight": 3,
-        "sfx": "message"
-      },
-      {
-        "visual": "Silhouette of a young woman standing in the dark hallway, lit by a single magenta spotlight from the side, the long shadow across the wet floor. She holds a small box in both hands, hesitating, shoulders tense. The line of opened boxes behind her glows in cyan. Camera circles slowly around her, with fog rolling and neon tubes reflecting in the puddles. Rain streaks flow down the window in the background. A slow heartbeat-like pulse in the magenta light.",
-        "text": "Ich wollte wissen, wer das tut.",
-        "weight": 3,
-        "sfx": "heartbeat"
-      },
-      {
-        "visual": "The seventh box, big and heavy-looking, drops into frame with a thud and shakes the fog. It opens: inside lies an old brass key with a ring and a folded paper note. The key glows magenta and slowly rotates, with a house outline appearing behind it in cyan neon lines, like a childhood home with a lit window. A paper note unfolds with elegant looped handwriting lines (no readable words). Slow push-in on the key. Sparkles drift around it, neon reflects on the floor.",
-        "text": "Der Schlüssel meines Elternhauses.",
-        "weight": 4,
-        "sfx": "impact"
-      },
-      {
-        "visual": "Note held in a silhouette hand, with five fingers, close to the lens, shown as lines of elegant cursive glowing in cyan, unreadable shapes. Camera slowly pulls back to reveal the woman silhouette turning toward a tall window. Behind the glass: the rainy night city, neon signs in magenta and cyan, blurred bokeh, wet street glowing. Fog layers slide. The sound of rain is shown as streaks speeding up. A tension pulse brightens the window edges.",
-        "text": "„Schau jetzt aus dem Fenster.“",
-        "weight": 3,
-        "sfx": "whoosh"
-      },
-      {
-        "visual": "View down from the window to the street: wet asphalt reflecting magenta and cyan neon, rain falling in streaks, fog layer at street level. Under a single streetlamp stands a tall silhouette in a coat with a hood, holding a box in both hands, face in shadow. The figure slowly tilts its head up toward the viewer. The camera zooms in fast on the figure. A hand rises and waves slowly. Magenta glitch flash hits.",
-        "text": "Er winkt.",
-        "weight": 3,
-        "sfx": "impact"
-      },
-      {
-        "visual": "The scene freezes mid-wave: the image locks, the silhouette under the lamp is frozen, rain drops stop in the air. The screen flickers with magenta and cyan scanlines, horizontal tears, and static noise. Bloom pulses twice, then the image flickers dark at the edges like a dying monitor. A small neon outline of a question mark glows faintly in the fog above the figure. Slow zoom stays on the frozen figure, vignette closes in.",
-        "text": "Würdest du runtergehen?",
-        "weight": 2,
-        "sfx": "heartbeat"
-      }
-    ],
-    "voiceover": "Seit drei Wochen kommen Pakete für mich an. Ich habe nie etwas bestellt. Das erste lag im Flur, ganz ohne Absender. Darin: mein Teddy. Der, den ich mit sieben auf einer Zugfahrt verloren habe. Ich dachte, okay, Zufall. Zwei Tage später das nächste. Meine Kette, die ich vor zehn Jahren im Schwimmbad verloren habe. Da wurde mir kalt. Dann kam jede Woche eins. Ein Schlüsselanhänger. Eine Spieluhr. Und mein Tagebuch, mit meiner Kinderschrift. Jedes Teil gehörte mir, und jedes war irgendwann verschwunden. Ich fragte die Nachbarn. Niemand hatte etwas gesehen. Die Kamera im Hausflur? Flackert, immer genau dann, wenn ein Paket auftaucht. Meine beste Freundin Mara schrieb nur: Lena, wirf alles weg. Aber ich konnte nicht. Ich wollte wissen, wer das tut. Gestern kam das siebte Paket. Es war schwer. Darin lag ein Schlüssel, der Schlüssel zu meinem Elternhaus. Und ein Zettel, in schöner Handschrift: Schau jetzt aus dem Fenster. Ich ging langsam hin. Unten im Regen, unter der Laterne, stand jemand. Mit einem achten Paket in der Hand. Und er sah genau zu mir hoch. Dann hob er die Hand und winkte. Würdest du runtergehen?",
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
     "created": "2026-12-25T02:43:39+00:00",
     "updated": "2026-12-25T02:44:59+00:00",
-    "outro": "Wer unten stand, erfährst du in Teil 2. Folg mir!",
-    "auto": true,
-    "autoflow": true,
-    "teaser_done": true
+    "outro": ""
   },
   {
     "id": "q_6c65ddbd1b",
