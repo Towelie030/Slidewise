@@ -4069,97 +4069,100 @@
     "title": "Vergleichen stoppen: Drei sanfte Schritte",
     "status": "approved",
     "teaser": true,
-    "hook": "Dein Kopf misst dich ständig an anderen – und du merkst es kaum.",
+    "hook": "Du vergleichst dein ganzes Leben mit fremden Highlights.",
     "scenes": [
       {
-        "visual": "Full-screen cream (#FFF6EC) watercolor wash on textured paper, with peach blooms bleeding in from the bottom. A faceless sage-green silhouette of a person, seen from behind, stands small in the lower center. Soft loose ink outlines. Three pale peach and sage circles drift down slowly from above and hover beside the silhouette, as if they were measuring it. They gently pulse like breathing. The camera starts wide and pushes slowly in on the silhouette's back. Tiny paint splashes and soft pigment particles float upward. At the end, a warm peach glow blooms behind the figure and the scene dissolves into the next one.",
-        "text": "Dein Kopf vergleicht.",
+        "visual": "Full-screen watercolor wash in cream (#FFF6EC) with peach blooms bleeding into sage green on textured paper. In the centre a large hand-inked smartphone with complete bezel, buttons and screen, held by a faceless silhouette seen from behind, a whole hand with five fingers, thumb, palm and wrist around the phone. On the screen a simplified feed: three soft peach and sage cards, each with a glowing sun-circle and a tiny ink star. The cards glow brightly one after the other, about one second apart. Slow push-in toward the screen, loose ink outlines wobble gently, small paint splashes drift upward like pollen. A soft golden glow pulses at the edges of the phone. Everything fades in from the paper texture, no hard cut.",
+        "text": "Nur die besten Momente",
         "weight": 3,
-        "sfx": "riser",
-        "sfx_at": "misst"
+        "sfx": "",
+        "sfx_at": ""
       },
       {
-        "visual": "Cross-dissolve into a large, complete smartphone in watercolor style, with rounded bezel, screen and side buttons, held by a whole hand with five fingers, thumb, palm and wrist, which belongs to a faceless sage-green silhouette arm. The screen shows a simplified feed: three soft cards with round peach and sage shapes for a sunrise, a plant and a trophy. The cards slide up slowly one after another. Small sparkle blooms appear on each card. Around the phone, the peach wash pulses gently. The camera slowly pushes in on the screen. At the end, the cards glow brighter, as if everyone were further ahead.",
-        "text": "Alle wirken weiter.",
+        "visual": "The phone slowly dissolves into the background as a watercolor wash. In the foreground a small faceless stick-figure silhouette in sage green stands at the bottom of the vertical frame; three peach paint-drawn steps rise like a staircase above it, each step bathed in a brighter glow. The silhouette looks up, shoulders slightly lowered, conveying a feeling of being behind. A soft cream cloud blooms behind the steps. The camera tilts gently upward along the stairs. Tiny paint drops float down like slow rain, then a warm sunrise ray appears at the top and the three steps light up one by one, promising three steps. Colours bleed softly at the edges.",
+        "text": "Drei sanfte Schritte",
         "weight": 3,
-        "sfx": "message",
-        "sfx_at": "Handy"
-      },
-      {
-        "visual": "Soft transition to a cream paper background with a sage-green watercolor bloom. At the center, an old-fashioned ink-sketched balance scale with two round pans. In the left pan sits a small sage-green circle-person without a face, just a soft shape. In the right pan sits a peach circle-person of the same kind. The scale tilts slowly left and right, then settles in balance. At the top, an abstract calendar page flips slowly and paints itself in as a loose ink drawing, without any readable writing. Slow parallax: the background blooms drift behind the scale. Gentle dust particles of pigment float up. The camera drifts in slowly.",
-        "text": "Festinger, 1954",
-        "weight": 4,
-        "sfx": "pop",
-        "sfx_at": "Festinger"
-      },
-      {
-        "visual": "Warm peach sunrise wash fills the frame from below, with a soft round sun rising slowly behind a cream hill. In the foreground, a faceless sage-green silhouette seen from behind stands still. Above its head a loose ink thought bubble appears, with a little sage-green circle inside that wiggles. Then a complete hand with five fingers, thumb and wrist, belonging to the silhouette's arm, lifts and gently places a small peach leaf-shaped label on the bubble. The bubble calms and glows. Slow breathing pulse of the sun. Small paint splashes sparkle in the air. The camera pushes slowly in toward the bubble.",
-        "text": "Schritt 1: Bemerken",
-        "weight": 4,
-        "sfx": "click",
-        "sfx_at": "Bemerke"
-      },
-      {
-        "visual": "Cream paper with watercolor washes. Center: a large single glowing peach card, tall like a photo frame with loose ink outline, filled with a rising sun, a blooming plant and a small trophy, all very bright. Around it, on the edges, faint pastel outlines of other frames. The card slowly grows and pulses warmly. Small sparkle blooms circle its corners. The camera slowly pushes in on the bright card. Sage-green leaves sprout along the frame's edge, one after another, swaying gently. In the last second, the frame's border is highlighted with a thin glowing ink line to show it is just a small cut-out.",
-        "text": "Nur die Höhepunkte",
-        "weight": 4,
         "sfx": "whoosh",
-        "sfx_at": "Höhepunkte"
+        "sfx_at": ""
       },
       {
-        "visual": "Soft dissolve: the bright frame pulls back and becomes tiny on a large sage-green watercolor landscape that shows a whole day. A long winding path in cream and peach runs across the vertical frame, with a sunny hill, a gray-green rainy puddle spot, a small hollow where a faceless stick-figure shape sits slumped, and a bumpy stretch. Little pastel clouds drift by. The camera tilts slowly from top to bottom along the path, with parallax of hills and leaves. At the bottom, the tiny bright frame from before sits at the start of the path, small next to the whole winding landscape. Gentle pigment particles float.",
-        "text": "Dein ganzer Alltag",
+        "visual": "Cross-fade into a textured paper page. A loose ink drawing of a balance scale with two sage-green and peach watercolor pans swings slowly back and forth, centred in the frame. Above it hangs a hand-drawn calendar sheet with a large ink-brushed year, the paint blooming outward. Beside the scale two small faceless round shapes with two simple eye dots stand side by side and look at each other. Slow parallax: the scale in front, soft cream clouds behind. The scale keeps swinging in a calm breathing rhythm, tiny sparkles drift upward, and the colours bleed softly into one another at the edges. Camera drifts slowly in.",
+        "text": "Festinger, 1954",
         "weight": 4,
         "sfx": "",
         "sfx_at": ""
       },
       {
-        "visual": "Peach watercolor wash deepens. Two faceless round silhouettes, one sage and one peach, stand side by side seen from behind, on a cream hill. The peach one looks up toward a distant, soft glowing cloud-shape to the right. Then the camera slowly swings and reveals that the sage one is looking at the peach one, and the peach one looks at a third faint figure. A chain of thin loose ink lines connects them as a loop. Each link pulses once in turn. A soft bloom of warm light spreads when the loop closes. Slow push-in, paint splashes shimmer. Calm, surprising mood.",
-        "text": "Und die anderen?",
+        "visual": "Warm peach sunrise wash fills the frame, a soft sun circle rises slowly from the bottom third. A faceless silhouette seen from behind sits on a hill, a thought bubble in watercolor floats above its head. In the bubble two small shapes compare themselves: a taller sage-green blob and a smaller peach blob, connected by a wobbling ink line. A gentle, complete hand with five fingers, palm and wrist, attached to the silhouette's arm, lifts and lays a soft cream ring around the bubble, as if naming it. The bubble stops wobbling and a small calm gap of light appears between the silhouette and the bubble. Slow push-in, drifting leaf shapes.",
+        "text": "1. Bemerke es",
         "weight": 4,
-        "sfx": "impact",
-        "sfx_at": "kippt"
+        "sfx": "pop",
+        "sfx_at": "Bemerke"
       },
       {
-        "visual": "Dissolve to a sage-green and cream watercolor scene with a rising slope. At the bottom left, a small faceless sage silhouette seen from behind. Along the slope, a trail of small footprints and tiny sprouting plants shows its way up, each plant slightly bigger than the one before, growing in sequence with soft pops of light. At the top, the same silhouette appears larger in peach light, with a rising sun behind it. A thin ink arrow curves from the past silhouette to the present one. The camera tilts slowly upward along the trail. Falling petals and pigment particles drift in gentle loops.",
-        "text": "Schritt 3: Vergleiche dich mit dir",
-        "weight": 4,
-        "sfx": "reveal",
-        "sfx_at": "Jahr"
-      },
-      {
-        "visual": "Calm cream background with a large soft peach circle in the center of the vertical frame, painted in watercolor with blooming edges. The circle slowly grows during four seconds like an inhale, becoming brighter and fuller, with sage-green leaves unfolding around its edge. A big counter in loose ink numerals, 1, 2, 3, 4, appears below in sequence, each number fading in softly as the circle expands. Gentle floating pollen particles rise. The camera stays steady with a very slow push-in. Warm, soothing tempo.",
-        "text": "Einatmen: 1 – 2 – 3 – 4",
-        "weight": 4,
-        "sfx": "tick",
-        "sfx_at": "Atme"
-      },
-      {
-        "visual": "The same peach circle now slowly shrinks over six seconds like an exhale, its color shifting softly from peach toward sage green, with leaves folding gently down and petals drifting outward. A loose ink counter below shows 1, 2, 3, 4, 5, 6, each number fading in and out in turn. Near the end, a small sunrise glows at the horizon behind the circle. The background wash is cream with sage blooms. Soft pigment particles float. The camera pulls back very slowly. Mood: calm and warm.",
-        "text": "Ausatmen: 1 bis 6 – Mein Weg, mein Tempo",
+        "visual": "Watercolor shop window in the vertical frame: a big arched display in peach with glowing, perfectly arranged objects on shelves (a bright sun, a flower, a trophy shape), all lit by a warm spotlight. Slowly the camera pulls back and the shop wall opens like a curtain, revealing the storeroom behind: sage-green boxes stacked unevenly, a tilted ladder, scattered paint splashes, a little plant sprouting from a crate. The front window glows while the back room is softly dim and lived-in. A faceless silhouette stands outside, seen from behind, hands in pockets, looking at the window. Slow dolly, dust motes floating, gentle breathing light pulse.",
+        "text": "2. Schaufenster",
         "weight": 5,
         "sfx": "",
         "sfx_at": ""
       },
       {
-        "visual": "Cross-dissolve to the opening image, as a loop: the cream paper with peach blooms and the faceless sage silhouette seen from behind, now standing taller and at ease in the sunrise light. The three pastel circles from the beginning now float above it as gentle lanterns, no longer measuring, glowing warm. A small sapling beside the silhouette grows a bright leaf, and a soft hand-drawn heart-shaped bloom of peach light opens above it. The camera slowly pulls back to reveal wide soft hills in sage green. Light pigment particles drift, the sun gently pulses. Calm closing mood, soft vignette of cream paper texture.",
-        "text": "Worauf bist du stolz?",
+        "visual": "Continuation: the storeroom now fills the frame in warm cream light. Watercolor boxes marked only with small ink symbols (a question mark, a cloud, a hammer) open one by one, and from each a small sprout of sage-green leaves grows slowly. The faceless silhouette steps inside, back to the camera, and a small sun rises behind the shelves. A hand-drawn scale appears faintly and tips unevenly: the left pan holds only the bright shop window, the right pan the whole storeroom, and the colours bleed together as it wobbles out of balance. Soft particles float, camera slow push-in toward the sprouts.",
+        "text": "Kein fairer Vergleich",
         "weight": 4,
-        "sfx": "pop",
-        "sfx_at": "Worauf"
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "The scene brightens: a swirling peach and sage watercolor bloom spreads from the centre across the whole frame, like a splash hitting wet paper. The hand-inked scale from before flips: one pan now holds a glowing seedling, the other a small folded paper boat. A faceless silhouette seen from behind reaches upward with a complete, well-drawn hand toward a rising sun, and a ray of light falls across its arm. Little ink stars pop up around it one by one. The camera does a gentle zoom-in on the glowing seedling, which grows two leaves while the colours pulse softly like breathing.",
+        "text": "Vergleichen kann auch inspirieren",
+        "weight": 5,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Calm sage-green watercolor field with a cream sky. A faceless silhouette seen from behind stands before a tall hand-inked tree whose peach blossoms glow. From the silhouette a thin ink line runs to the tree and forks into small watercolor arrow signposts pointing to little symbols: a heart, a book, a sun. The signposts light up one after another about every second. A thought bubble shows the silhouette's own small sprout growing beside the tree. Slow pan from the tree to the sprout, petals drifting, a gentle pulsing glow around the heart.",
+        "text": "3. Neid zeigt Wünsche",
+        "weight": 4,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Cross-fade to a quiet cream paper wash with peach and sage blooms. In the centre a large soft circle in peach, outlined with loose ink, sits still like a rising sun. Behind it, rolling sage-green hills. A faceless silhouette sits cross-legged, seen from behind, one whole relaxed hand resting on its knee. Small paint blossoms open slowly around the circle, one after the other. The camera drifts in very slowly, the circle breathes gently in a tiny rhythm, preparing the viewer for the exercise.",
+        "text": "Mini-Übung",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Centre of the vertical frame: a large peach watercolor circle starts small and grows slowly and evenly over four seconds, with a sage-green halo expanding around it. Beside it a hand-inked counter shows the numerals one to four, each appearing in turn with a soft glow as the circle expands. The faceless silhouette seen from behind sits below, shoulders lifting slightly with the growing circle. Cream background with floating leaf shapes drifting upward like air. Slow push-in, colours bleed softly, no sharp movement.",
+        "text": "Einatmen: 1 – 2 – 3 – 4",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "vier"
+      },
+      {
+        "visual": "The big circle now shrinks slowly over six seconds from full size back to small, its peach colour softening to sage green. The hand-inked counter counts one to six, each numeral appearing in turn and fading out. The faceless silhouette seen from behind lowers its shoulders; a complete, well-drawn hand with five fingers and thumb rests flat on its chest, and a warm glow blooms beneath the hand. Small sparks of light rise from the chest and form a little sun. Leaves around gently fall downward as the breath leaves. Camera slowly pulls back.",
+        "text": "Ausatmen: 1 – 6",
+        "weight": 4,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "The small sun from the chest grows into a big sunrise filling the vertical frame in peach and cream with sage-green hills. The faceless silhouette stands on a hill, back to the camera, one hand held in the sunlight. Far away a small phone-shaped light lies on the grass, its screen dimming softly into a flower. The camera slowly pulls back and rises, then everything dissolves into the same glowing feed cards from the very first scene, now calm and soft, so the video loops. Paint blooms pulse gently, petals drift, final slow fade.",
+        "text": "Mit wem vergleichst du dich?",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "eigentlich"
       }
     ],
-    "voiceover": "[firm] Dein Kopf misst dich ständig an anderen – und du merkst es kaum. [pauses] Ein Blick aufs Handy, und alle wirken schneller, schöner, weiter. Warum fühlt sich das so echt an? Gleich siehst du, warum – und was hilft. Schon neunzehnhundertvierundfünfzig beschrieb der Psychologe Leon Festinger seine Theorie: Wir schätzen uns selbst ein, indem wir uns mit anderen vergleichen. Das ist menschlich, kein Fehler von dir. [gently] Schritt eins: Bemerke es. Sag dir leise: Ah, ich vergleiche gerade. Studien zum Benennen von Gefühlen deuten darauf hin, dass das etwas Abstand schaffen kann. Schritt zwei: Schau, was du da eigentlich vergleichst. Online siehst du meist die Höhepunkte der anderen – bei dir selbst kennst du jede Pause und jeden Zweifel. Ein Ausschnitt gegen deinen ganzen Alltag. [pauses] Und genau hier kippt es. Gut möglich, dass die Person, die du beneidest, gerade selbst jemanden anschaut und sich dabei kleiner fühlt. [softly] Schritt drei: Vergleiche dich mit dir. Wo standest du vor einem Jahr? Was kannst du heute, das du damals noch nicht konntest? [softly] Probier es kurz aus. Atme vier Sekunden ein – eins, zwei, drei, vier. [pauses] Und sechs Sekunden aus – eins, zwei, drei, vier, fünf, sechs. Denk dabei: Mein Weg darf sein eigenes Tempo haben. [warmly] Nur ein Tipp, kein Wundermittel. Worauf bist du an dir selbst schon ein bisschen stolz?",
+    "voiceover": "[softly] Du vergleichst gerade dein ganzes Leben mit den schönsten Sekunden von anderen. [pauses] Und genau das fühlt sich schnell an wie ein Rückstand. Ich zeig dir drei sanfte Schritte – und der dritte dreht alles um. Schon neunzehnhundertvierundfünfzig beschrieb der Psychologe Leon Festinger: Wir schätzen uns ein, indem wir uns mit anderen vergleichen. Das ist menschlich, und es passiert fast automatisch. [gently] Schritt eins: Bemerke es. Sag leise zu dir: Ich vergleiche gerade. Mehr nicht. Studien deuten darauf hin, dass schon das Benennen von Gefühlen ein wenig Abstand schaffen kann. Schritt zwei: Denk an ein Schaufenster. Bei anderen siehst du nur die Auslage. Bei dir selbst kennst du das ganze Lager – mit Zweifeln und Baustellen. [pauses] Das ist kein fairer Vergleich. Und genau hier kippt es. Denn Vergleichen ist nicht nur schlecht. Forschung zu Aufwärtsvergleichen zeigt: Je nachdem, wie du hinschaust, kann dich ein Vorbild bremsen – oder anspornen. Schritt drei: Frag dich, was dir an dieser Person gefällt. Dahinter steckt oft ein eigener Wunsch. Dein Neid kann ein Wegweiser sein. [softly] Jetzt die Mini-Übung. Atme vier Sekunden ein, [slowly] und sechs Sekunden aus. Leg eine Hand auf die Brust und nenne eine Sache, die du heute gut gemacht hast. Noch einmal: ein... und aus. [gently] Ein Schritt, dein Tempo. Mit wem vergleichst du dich gerade – und was wünschst du dir eigentlich?",
     "created": "2026-12-24T19:04:06+00:00",
-    "updated": "2026-12-25T07:06:52+00:00",
-    "outro": "Folg mir für tägliche Mind-Tipps – morgen: warum Pausen dein Gehirn stärken.",
+    "updated": "2026-12-25T07:11:20+00:00",
+    "outro": "Als Nächstes: kleine Erfolge feiern. Folg mir für tägliche Mind-Tipps.",
     "auto": true,
     "autoflow": true,
-    "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T07:06:52+00:00"
-    }
+    "teaser_done": true
   },
   {
     "id": "q_391f4de4ed",
@@ -4598,13 +4601,126 @@
   {
     "id": "q_d80c596036",
     "project": "p_reichkopf01",
-    "title": "Abo-Falle: Wie kleine monatliche Verträge dein Budget heimlich auffressen",
+    "title": "Abo-Falle: Was kleine Verträge dich kosten",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Du zahlst gerade für Dinge, die du nie benutzt.",
+    "scenes": [
+      {
+        "visual": "Reines Schwarz, 9:16. Mittig eine weiße Strichfigur von hinten, nur als Silhouette, ohne Gesicht, vor einem großen Linien-Icon einer Geldbörse. Aus der Geldbörse lösen sich dünne weiße Münzen und schweben nach oben aus dem Bild, eine alle halbe Sekunde, während die Figur regungslos bleibt. Die Schultern hängen leicht, die Arme baumeln mit vollständig gezeichneten Händen herab. Langsamer Push-in auf die Figur. Vom Boden pulsieren feine weiße Kreise wie Radarwellen. Auf das Wort merkst friert eine Münze in der Luft ein, ein weißer Umriss-Ring blinkt einmal um sie auf. Feine weiße Staubpunkte steigen auf. Alles nur Weiß auf Schwarz, keine Graustufen.",
+        "text": "Du zahlst für Dinge, die du nie nutzt.",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "merkst"
+      },
+      {
+        "visual": "Harter Wipe von links. Schwarzer Hintergrund, in der Mitte ein großes weißes Linien-Icon eines Auges, dessen oberes Lid sich in einer Linie langsam nach unten schließt. Darunter fahren im Sekundentakt kleine weiße Zeilen ein, jede mit einem Kreis-Icon links und einem Strich rechts, wie anonyme Abbuchungen, während das Auge geschlossen bleibt. Sanfte Kamerafahrt nach unten, sodass die Zeilen wie ein endloser Strom wirken und am unteren Bildrand aus dem Bild laufen. Feine weiße Punkte steigen auf, die Linien flackern minimal. Strikt Schwarz und Weiß, dünne Linien.",
+        "text": "Abos leben von deinem Wegschauen.",
+        "weight": 2,
+        "sfx": "whoosh",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Schwarzer Hintergrund. Fünf große runde Linien-Icons poppen im Abstand von etwa 0,4 Sekunden untereinander auf: Play-Dreieck, Notenzeichen, Gamecontroller, Hantel, Wolke. Neben jedem steht eine große weiße 10 mit Euro-Zeichen und dünn der Zusatz pro Monat. Die Icons wippen beim Erscheinen kurz und bleiben dann ruhig. Oben baut sich der Schriftzug Beispielrechnung Strich für Strich als dünner Rahmen auf. Eine feine weiße Linie fasst alle fünf Zeilen rechts zu einer Klammer zusammen, die sich schließt. Langsames Parallax-Driften feiner Hintergrundlinien. Nur Weiß auf Schwarz.",
+        "text": "Beispielrechnung: 5 Abos × 10 €",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Fünf"
+      },
+      {
+        "visual": "Schwarzer Hintergrund, eine riesige weiße Zahl füllt fast die Bildbreite. Sie zählt in Schritten hoch: erst 50 Euro pro Monat, dann Wipe nach oben auf 600 Euro pro Jahr, dann 6.000 Euro in zehn Jahren. Unter der Zahl wächst ein weißer Balken von links nach rechts und wird bei jedem Schritt deutlich länger; dünne Linien-Marker beschriften Monat, Jahr, zehn Jahre. Bei jedem Sprung ein kurzer weißer Impuls-Ring um die Zahl und eine leichte Kamera-Vergrößerung. Am Schluss zoomt die Kamera dramatisch auf die 6.000, die Ziffern zittern kurz. Kleine Schrift unten: Beispielrechnung, ohne Zinsen. Strikt Schwarz-Weiß.",
+        "text": "50 € · 600 € · 6.000 €",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "fünfzig"
+      },
+      {
+        "visual": "Schwarzer Hintergrund. Die große 6.000 schrumpft und rutscht nach oben links. In der Mitte baut sich ein dünner weißer Kreisbogen wie ein Tachometer auf, dessen Nadel langsam hochfährt und kurz vor dem Ende zittert. Darunter eine weiße Strichfigur von hinten, nur Silhouette, leicht vorgebeugt, die auf eine Tür aus weißen Umrisslinien zugeht. Die Tür öffnet sich einen Spalt, in dem nur ein weißes Fragezeichen leuchtet. Die Kamera fährt langsam in den Türspalt. Leichtes Linienflackern, pulsierende weiße Punkte am Rand. Nur Weiß auf Schwarz, keine Graustufen.",
+        "text": "Das ist nicht der gefährliche Teil.",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "gefährliche"
+      },
+      {
+        "visual": "Harter Wipe von rechts. Schwarzer Hintergrund, links oben eine große weiße 1 im Linienstil mit dem Wort Lektion. In der Mitte ein Linien-Icon einer einzelnen Münze, die auf eine Spalte aus zwölf identischen Münzen-Umrissen zufährt. Die zwölf Münzen erscheinen im Takt von etwa 0,3 Sekunden von oben nach unten, wie Monate eines Kalenders, jede mit einer kleinen 10. Dünne weiße Linien deuten Kalenderkästchen an, ein Zähler unten rechts zählt von 1 bis 12. Die Kamera schwenkt langsam an der Spalte entlang nach unten. Am Ende pulsiert die Spalte einmal. Nur Weiß auf Schwarz.",
+        "text": "Kleine Beträge kommen jeden Monat wieder.",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Schwarzer Hintergrund, links oben eine große weiße 2 mit dem Wort Lektion. In der Mitte ein großes Linien-Icon eines Geschenks, auf dem eine 0 steht. Das Geschenk öffnet sich, im Inneren hängt ein Haken aus weißen Linien, der sich um eine kleine Münze schließt. Per Wipe wandelt sich die 0 in 10 Euro. Darunter blättert ein dünner Kalender um, ein Kreuz für den Kündigungstag wird gezeichnet, verblasst aber und verschwindet. Oben rechts poppt kurz ein Erinnerungs-Glocken-Icon auf, das den Kalendertag markiert. Leichte Kamera-Vergrößerung. Nur Weiß auf Schwarz, keine Farbe.",
+        "text": "Der Gratismonat ist ein Haken.",
+        "weight": 4,
+        "sfx": "message",
+        "sfx_at": "Kündigung"
+      },
+      {
+        "visual": "Harter Schnitt auf Schwarz. Ein einziges weißes Linien-Icon füllt die Bildmitte: eine Waage, deren eine Schale fast leer ist, während die andere sinkt. Dann kippt die ganze Waage in einer schnellen Drehung um neunzig Grad und fällt aus dem Bild, ein kurzer weißer Blitzrahmen erscheint. Danach das Wort Nichtstun groß in der Mitte, die Buchstaben bauen sich als dünne Linien auf. Die Kamera zittert einmal stark und beruhigt sich. Weiße Partikel stieben nach außen. Unten steht eine Strichfigur von hinten als Silhouette regungslos, die Arme hängen. Nur Weiß auf Schwarz.",
+        "text": "Und genau hier kippt es.",
+        "weight": 2,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Schwarzer Hintergrund. Zwei Linien-Icons nebeneinander: links eine komplette Hand mit fünf Fingern am Handgelenk, die einen Kündigen-Hebel nach unten drücken will und schwer gegen einen Widerstand ankommt; rechts eine ruhige, offene Hand, die nichts tut. Über der linken baut sich ein langes weißes Balkenband mit dem Wort Mühe auf, über der rechten bleibt der Balken bei null. Dann strömen Münzen von der rechten Seite in einen Trichter. Unten schreibt sich das Wort Bequemlichkeit Buchstabe für Buchstabe in großer weißer Schrift. Ruhiger Push-in, leichte Pulsation. Nur Weiß auf Schwarz.",
+        "text": "Du zahlst für Bequemlichkeit.",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "Bequemlichkeit"
+      },
+      {
+        "visual": "Schwarzer Hintergrund, links oben eine große weiße 3 mit dem Wort Lektion. In der Mitte ein großes Fragezeichen aus dünnen Linien, darunter ein leeres Eingabefeld als Rechteck mit blinkendem Cursor-Strich. Eine Zahl wird eingetippt: erst 3, dann durchgestrichen, dann 7, als würde jemand schätzen. Danach fährt ein weißer Scan-Strich von oben nach unten über eine Liste mit zehn Zeilen und setzt bei jeder wiederkehrenden Zeile einen Haken. Ein Zähler unten rechts zählt mit. Die Kamera schiebt sich langsam heran. Nur Weiß auf Schwarz.",
+        "text": "Schätzen. Dann nachzählen.",
+        "weight": 3,
+        "sfx": "typing",
+        "sfx_at": "Schätz"
+      },
+      {
+        "visual": "Harter Wipe von unten. Schwarz. Ein großes Linien-Icon eines Kontoauszugs mit zwölf Zeilen schwebt leicht in der Bildmitte. Eine vollständige weiße Hand mit fünf Fingern, sichtbar am Unterarm einer Silhouette, hält einen Stift und umkreist nacheinander drei wiederkehrende Zeilen mit einem Kreis, der sich in einer Linie zeichnet. Danach wird eine davon durchgestrichen. Oben zeigt eine Anzeige Drei Monate mit drei Kästchen, die sich nacheinander füllen. Am Rand steht als dünne Linienfrage: Diese Woche genutzt? Zwei von drei Zeilen werden durchgestrichen, die Kamera fährt dicht an die Streichlinie. Nur Weiß auf Schwarz.",
+        "text": "Heute: Kontoauszug, drei Monate, kündigen.",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Markiere"
+      },
+      {
+        "visual": "Schwarz. Das riesige weiße Zitat steht zentriert, Zeile für Zeile aufgebaut: Was du nie kontrollierst, kontrolliert dein Konto. Die Buchstaben zeichnen sich als dünne Linien und füllen sich weiß. Dann blendet das Zitat per Wipe aus, und die Strichfigur von hinten aus der ersten Szene steht wieder vor ihrer Geldbörse, diesmal hält sie den Kontoauszug in der Hand, die Münzen bleiben in der Börse, die schwebende Münze aus Szene eins liegt wieder darin. Die Kamera zieht langsam heraus, weiße Partikel sinken. Am Ende zwei Antwortknöpfe als Linien: Heute oder Weiter zahlen, ein Cursor schwebt dazwischen. Nur Weiß auf Schwarz.",
+        "text": "Heute prüfen – oder weiter zahlen?",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Merk"
+      }
+    ],
+    "voiceover": "[firm] Du zahlst gerade für Dinge, die du nie benutzt. Und du merkst es nicht mal. [serious] Abos leben davon, dass du wegschaust. Beispielrechnung: Fünf Abos, je zehn Euro im Monat. Klingt nach nichts. Aber das sind fünfzig Euro im Monat. Sechshundert im Jahr. In zehn Jahren: sechstausend Euro. Doch das ist nicht der gefährliche Teil. [slowly] Lektion eins: Kleine Beträge spürst du nicht. Zehn Euro tun nicht weh – aber sie kommen jeden einzelnen Monat wieder. Lektion zwei: Der Gratismonat ist ein Haken. Viele Probeabos verlängern sich automatisch – und wenn du die Kündigung vergisst, wird aus null Euro eine Dauerbelastung. Trag dir am Anmeldetag eine Erinnerung ein. Und genau hier kippt es. [pauses] Das Abo ist gar nicht dein Problem. Das Problem ist: Kündigen kostet Mühe – und Nichtstun fühlt sich kostenlos an. Du zahlst nicht für den Dienst. Du zahlst für deine Bequemlichkeit. Lektion drei: Zähl nach. Schätz jetzt, wie viele Verträge auf deinem Konto laufen. Dann prüf es. [firm] Dein Schritt für heute: Öffne die Kontoauszüge der letzten drei Monate. Markiere jede Zahlung, die sich wiederholt. Frag bei jeder: Habe ich das diese Woche genutzt? Wenn nicht – kündigen. [serious] Merk dir: Was du nie kontrollierst, kontrolliert dein Konto. Fängst du heute an zu prüfen – oder zahlst du weiter fürs Wegsehen?",
+    "created": "2026-12-25T06:45:40+00:00",
+    "updated": "2026-12-25T07:09:46+00:00",
+    "outro": "Folg mir – morgen: Was ein einziges Ja beim Gehalt wert ist.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_64d88a5040",
+    "project": "p_reichkopf01",
+    "title": "Gehalt verhandeln: Was ein einziges Ja über zehn Jahre bedeutet",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-25T06:45:40+00:00",
-    "updated": "2026-12-25T06:45:40+00:00"
+    "created": "2026-12-25T07:09:46+00:00",
+    "updated": "2026-12-25T07:09:46+00:00"
+  },
+  {
+    "id": "q_a1e641d0fb",
+    "project": "p_kopfhoch01",
+    "title": "Kleine Erfolge feiern: Drei sanfte Schritte, damit sie nicht untergehen",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-25T07:11:20+00:00",
+    "updated": "2026-12-25T07:11:20+00:00"
   }
 ]
