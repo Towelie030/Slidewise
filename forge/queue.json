@@ -5023,14 +5023,14 @@
     ],
     "voiceover": "[serious] Du hast heute viel geschafft – und dein Kopf streicht es einfach durch. [softly] Warum? Unser Gehirn gewichtet Unangenehmes oft stärker als Gutes. Forschende nennen das Negativitätsverzerrung. Kleine Erfolge rutschen da schnell durch. [pauses] Drei sanfte Schritte fangen sie auf. Und der dritte wird fast immer vergessen. [gently] Erst ein Blick in die Forschung. Die Forscherin Teresa Amabile hat mit ihrem Team mehr als elftausend Tagebucheinträge von Berufstätigen ausgewertet. Das Ergebnis deutet darauf hin: Das Gefühl, voranzukommen, hebt die Stimmung – auch bei kleinen Schritten. Schritt eins: Bemerken. Frag dich abends: Was ist heute gelungen? Der Kaffee war warm, die Mail ist raus. Schreib eine Zeile auf. Schritt zwei: Benennen. Sag dir leise: Das zählt. [pauses] Und genau hier kippt es. Es geht nicht um die Größe. Es geht darum, dass du den Moment überhaupt als Erfolg wahrnimmst. Schritt drei: Auskosten. Dafür gibt es den Begriff Savoring. Bleib ein paar Sekunden bei dem Gefühl, statt sofort zur nächsten Aufgabe zu springen. [softly] Probier es jetzt. Atme ein – zwei, drei, vier. Denk an einen kleinen Erfolg. Atme aus – zwei, drei, vier. Und noch einmal. [warmly] Kein Wundermittel – nur ein freundlicher Tipp für deinen Abend. [gently] Was hast du heute geschafft, das du fast übersehen hättest?",
     "created": "2026-12-25T07:11:20+00:00",
-    "updated": "2026-12-25T21:33:11+00:00",
+    "updated": "2026-12-25T21:39:59+00:00",
     "outro": "Morgen: Warum Dankbarkeit wirkt. Folg mir für tägliche Mind-Tipps.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-25T21:33:11+00:00"
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-25T21:39:59+00:00"
     }
   },
   {
