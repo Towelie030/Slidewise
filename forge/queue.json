@@ -3955,7 +3955,7 @@
     "id": "q_a729cd255f",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie ein Touchscreen dich spürt, ohne zu fühlen",
-    "status": "approved",
+    "status": "done",
     "teaser": true,
     "hook": "Dein Touchscreen spürt keinen Druck.",
     "scenes": [
@@ -4032,14 +4032,22 @@
     ],
     "voiceover": "[firm] Dein Touchscreen spürt keinen Druck. Und trotzdem findet er deinen Finger – auf den Bruchteil eines Millimeters. [pauses] Wie das geht, und warum dabei eine Wurst besser funktioniert als dein Fingernagel, erfährst du gleich. Unter dem Deckglas liegt ein Gitter aus durchsichtigen Leiterbahnen aus Indiumzinnoxid. Zeilen oben, Spalten darunter, dazwischen eine hauchdünne Isolierschicht. Der Touch-Controller schickt nacheinander kurze Spannungspulse in die Zeilen. [softly] An jeder Kreuzung greift dabei ein elektrisches Feld zur Spalte hinüber – ein winziger Kondensator. Die Spalten messen, wie viel Ladung ankommt. Ein Messwert pro Kreuzung, mindestens sechzigmal pro Sekunde. [pauses] Und jetzt kommt dein Finger. Er ist kein Isolator. Er besteht zum großen Teil aus Wasser mit gelösten Salzen – und das leitet. [excited] Er zieht einen Teil der Feldlinien auf sich. An dieser Kreuzung kommt weniger Ladung an, nur ein Bruchteil eines Pikofarads, aber messbar. Doch das reicht noch nicht für Millimeter. Die Leiterbahnen liegen einige Millimeter auseinander. Der Chip wertet deshalb auch die Nachbarkreuzungen aus und rechnet den Schwerpunkt aus – genauer als das Raster. [slowly] Und genau hier kippt es: Der Chip fragt nicht nach Druck, sondern nach Leitfähigkeit. [excited] Deshalb funktioniert eine Wurst – dein Fingernagel nicht. Handschuhe sind Isolatoren, sie bleiben unsichtbar. [softly] Das Glas fühlt also nichts. Dein Finger verbiegt nur ein Feld. Wann hast du zuletzt mit Handschuhen verzweifelt getippt?",
     "created": "2026-12-24T19:02:27+00:00",
-    "updated": "2026-12-25T05:25:29+00:00",
+    "updated": "2026-12-25T05:25:36+00:00",
     "outro": "Als Nächstes: Wie dein Fernseher aus drei Farben Millionen macht.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-25T05:25:29+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-25T05:25:36+00:00"
+    },
+    "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/wie-ein-touchscreen-dich-spurt-ohne-etwa_q_a729cd255f.mp4",
+    "handoff": "S4",
+    "posted": {
+      "acc": "S4",
+      "label": "S4",
+      "at": "2026-12-25T05:25:36+00:00",
+      "auto": true
     }
   },
   {
