@@ -4066,14 +4066,95 @@
   {
     "id": "q_9ed7b1ea79",
     "project": "p_kopfhoch01",
-    "title": "Vergleichen stoppen: Drei sanfte Schritte, wenn andere scheinbar alles besser machen",
-    "status": "idea",
+    "title": "Vergleichen stoppen: Drei sanfte Schritte",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Dein Kopf misst dich ständig an anderen – und du merkst es kaum.",
+    "scenes": [
+      {
+        "visual": "Full-screen cream (#FFF6EC) watercolor wash on textured paper, with peach blooms bleeding in from the bottom. A faceless sage-green silhouette of a person, seen from behind, stands small in the lower center. Soft loose ink outlines. Three pale peach and sage circles drift down slowly from above and hover beside the silhouette, as if they were measuring it. They gently pulse like breathing. The camera starts wide and pushes slowly in on the silhouette's back. Tiny paint splashes and soft pigment particles float upward. At the end, a warm peach glow blooms behind the figure and the scene dissolves into the next one.",
+        "text": "Dein Kopf vergleicht.",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "misst"
+      },
+      {
+        "visual": "Cross-dissolve into a large, complete smartphone in watercolor style, with rounded bezel, screen and side buttons, held by a whole hand with five fingers, thumb, palm and wrist, which belongs to a faceless sage-green silhouette arm. The screen shows a simplified feed: three soft cards with round peach and sage shapes for a sunrise, a plant and a trophy. The cards slide up slowly one after another. Small sparkle blooms appear on each card. Around the phone, the peach wash pulses gently. The camera slowly pushes in on the screen. At the end, the cards glow brighter, as if everyone were further ahead.",
+        "text": "Alle wirken weiter.",
+        "weight": 3,
+        "sfx": "message",
+        "sfx_at": "Handy"
+      },
+      {
+        "visual": "Soft transition to a cream paper background with a sage-green watercolor bloom. At the center, an old-fashioned ink-sketched balance scale with two round pans. In the left pan sits a small sage-green circle-person without a face, just a soft shape. In the right pan sits a peach circle-person of the same kind. The scale tilts slowly left and right, then settles in balance. At the top, an abstract calendar page flips slowly and paints itself in as a loose ink drawing, without any readable writing. Slow parallax: the background blooms drift behind the scale. Gentle dust particles of pigment float up. The camera drifts in slowly.",
+        "text": "Festinger, 1954",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Festinger"
+      },
+      {
+        "visual": "Warm peach sunrise wash fills the frame from below, with a soft round sun rising slowly behind a cream hill. In the foreground, a faceless sage-green silhouette seen from behind stands still. Above its head a loose ink thought bubble appears, with a little sage-green circle inside that wiggles. Then a complete hand with five fingers, thumb and wrist, belonging to the silhouette's arm, lifts and gently places a small peach leaf-shaped label on the bubble. The bubble calms and glows. Slow breathing pulse of the sun. Small paint splashes sparkle in the air. The camera pushes slowly in toward the bubble.",
+        "text": "Schritt 1: Bemerken",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Bemerke"
+      },
+      {
+        "visual": "Cream paper with watercolor washes. Center: a large single glowing peach card, tall like a photo frame with loose ink outline, filled with a rising sun, a blooming plant and a small trophy, all very bright. Around it, on the edges, faint pastel outlines of other frames. The card slowly grows and pulses warmly. Small sparkle blooms circle its corners. The camera slowly pushes in on the bright card. Sage-green leaves sprout along the frame's edge, one after another, swaying gently. In the last second, the frame's border is highlighted with a thin glowing ink line to show it is just a small cut-out.",
+        "text": "Nur die Höhepunkte",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "Höhepunkte"
+      },
+      {
+        "visual": "Soft dissolve: the bright frame pulls back and becomes tiny on a large sage-green watercolor landscape that shows a whole day. A long winding path in cream and peach runs across the vertical frame, with a sunny hill, a gray-green rainy puddle spot, a small hollow where a faceless stick-figure shape sits slumped, and a bumpy stretch. Little pastel clouds drift by. The camera tilts slowly from top to bottom along the path, with parallax of hills and leaves. At the bottom, the tiny bright frame from before sits at the start of the path, small next to the whole winding landscape. Gentle pigment particles float.",
+        "text": "Dein ganzer Alltag",
+        "weight": 4,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Peach watercolor wash deepens. Two faceless round silhouettes, one sage and one peach, stand side by side seen from behind, on a cream hill. The peach one looks up toward a distant, soft glowing cloud-shape to the right. Then the camera slowly swings and reveals that the sage one is looking at the peach one, and the peach one looks at a third faint figure. A chain of thin loose ink lines connects them as a loop. Each link pulses once in turn. A soft bloom of warm light spreads when the loop closes. Slow push-in, paint splashes shimmer. Calm, surprising mood.",
+        "text": "Und die anderen?",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Dissolve to a sage-green and cream watercolor scene with a rising slope. At the bottom left, a small faceless sage silhouette seen from behind. Along the slope, a trail of small footprints and tiny sprouting plants shows its way up, each plant slightly bigger than the one before, growing in sequence with soft pops of light. At the top, the same silhouette appears larger in peach light, with a rising sun behind it. A thin ink arrow curves from the past silhouette to the present one. The camera tilts slowly upward along the trail. Falling petals and pigment particles drift in gentle loops.",
+        "text": "Schritt 3: Vergleiche dich mit dir",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Jahr"
+      },
+      {
+        "visual": "Calm cream background with a large soft peach circle in the center of the vertical frame, painted in watercolor with blooming edges. The circle slowly grows during four seconds like an inhale, becoming brighter and fuller, with sage-green leaves unfolding around its edge. A big counter in loose ink numerals, 1, 2, 3, 4, appears below in sequence, each number fading in softly as the circle expands. Gentle floating pollen particles rise. The camera stays steady with a very slow push-in. Warm, soothing tempo.",
+        "text": "Einatmen: 1 – 2 – 3 – 4",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "Atme"
+      },
+      {
+        "visual": "The same peach circle now slowly shrinks over six seconds like an exhale, its color shifting softly from peach toward sage green, with leaves folding gently down and petals drifting outward. A loose ink counter below shows 1, 2, 3, 4, 5, 6, each number fading in and out in turn. Near the end, a small sunrise glows at the horizon behind the circle. The background wash is cream with sage blooms. Soft pigment particles float. The camera pulls back very slowly. Mood: calm and warm.",
+        "text": "Ausatmen: 1 bis 6 – Mein Weg, mein Tempo",
+        "weight": 5,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Cross-dissolve to the opening image, as a loop: the cream paper with peach blooms and the faceless sage silhouette seen from behind, now standing taller and at ease in the sunrise light. The three pastel circles from the beginning now float above it as gentle lanterns, no longer measuring, glowing warm. A small sapling beside the silhouette grows a bright leaf, and a soft hand-drawn heart-shaped bloom of peach light opens above it. The camera slowly pulls back to reveal wide soft hills in sage green. Light pigment particles drift, the sun gently pulses. Calm closing mood, soft vignette of cream paper texture.",
+        "text": "Worauf bist du stolz?",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Worauf"
+      }
+    ],
+    "voiceover": "[firm] Dein Kopf misst dich ständig an anderen – und du merkst es kaum. [pauses] Ein Blick aufs Handy, und alle wirken schneller, schöner, weiter. Warum fühlt sich das so echt an? Gleich siehst du, warum – und was hilft. Schon neunzehnhundertvierundfünfzig beschrieb der Psychologe Leon Festinger seine Theorie: Wir schätzen uns selbst ein, indem wir uns mit anderen vergleichen. Das ist menschlich, kein Fehler von dir. [gently] Schritt eins: Bemerke es. Sag dir leise: Ah, ich vergleiche gerade. Studien zum Benennen von Gefühlen deuten darauf hin, dass das etwas Abstand schaffen kann. Schritt zwei: Schau, was du da eigentlich vergleichst. Online siehst du meist die Höhepunkte der anderen – bei dir selbst kennst du jede Pause und jeden Zweifel. Ein Ausschnitt gegen deinen ganzen Alltag. [pauses] Und genau hier kippt es. Gut möglich, dass die Person, die du beneidest, gerade selbst jemanden anschaut und sich dabei kleiner fühlt. [softly] Schritt drei: Vergleiche dich mit dir. Wo standest du vor einem Jahr? Was kannst du heute, das du damals noch nicht konntest? [softly] Probier es kurz aus. Atme vier Sekunden ein – eins, zwei, drei, vier. [pauses] Und sechs Sekunden aus – eins, zwei, drei, vier, fünf, sechs. Denk dabei: Mein Weg darf sein eigenes Tempo haben. [warmly] Nur ein Tipp, kein Wundermittel. Worauf bist du an dir selbst schon ein bisschen stolz?",
     "created": "2026-12-24T19:04:06+00:00",
-    "updated": "2026-12-24T19:04:06+00:00"
+    "updated": "2026-12-25T07:05:26+00:00",
+    "outro": "Folg mir für tägliche Mind-Tipps – morgen: warum Pausen dein Gehirn stärken.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_391f4de4ed",
