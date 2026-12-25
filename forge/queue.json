@@ -3966,10 +3966,15 @@
     ],
     "voiceover": "[firm] Dein Touchscreen spürt dich nicht. Eine Wurst täuscht ihn trotzdem. [pauses] Warum, erfährst du am Ende. Unter dem Glas liegt ein Gitter aus hauchdünnen Bahnen aus Indiumzinnoxid. Das Material ist durchsichtig und leitet trotzdem Strom. Die Bahnen laufen in Zeilen und Spalten, getrennt durch eine Isolierschicht. An jeder Kreuzung entsteht ein winziger Kondensator, mit einer Kapazität im Bereich von Pikofarad. [slowly] Der Controller-Chip schickt Spannungsimpulse durch die Zeilen und misst in den Spalten, was ankommt. Zwischen beiden spannt sich ein elektrisches Feld. [pauses] Dann kommt dein Finger. Dein Körper besteht zum großen Teil aus Wasser mit gelösten Salzen, und das leitet. Der Finger zieht einen Teil der Feldlinien ab. An dieser Kreuzung kommt weniger an – die Kapazität sinkt. [excited] Aber das ist nicht der clevere Teil. Deine Fingerkuppe ist breiter als der Abstand der Bahnen von etwa vier bis fünf Millimetern. Mehrere Kreuzungen melden gleichzeitig ein bisschen weniger. Der Chip rechnet daraus den Schwerpunkt aus und trifft so auf Bruchteile eines Millimeters genau. Das passiert bei vielen Handys mehr als hundertmal pro Sekunde. [pauses] Und genau hier kippt es. Der Bildschirm spürt weder Druck noch Wärme. [serious] Er merkt nur: Hier leitet etwas. Deshalb reagiert eine Wurst, denn sie ist voller Wasser und Salz, aber ein trockener Handschuh nicht. [softly] Für den Bildschirm bist du nur eine Störung im Feld. Welchen Gegenstand würdest du als Erstes ausprobieren?",
     "created": "2026-12-24T19:02:27+00:00",
-    "updated": "2026-12-25T05:13:46+00:00",
+    "updated": "2026-12-25T05:14:45+00:00",
     "outro": "Als Nächstes: Wie dein Handy spürt, wie du es kippst. Folge mir!",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "voice",
+      "pct": 10,
+      "at": "2026-12-25T05:14:45+00:00"
+    }
   },
   {
     "id": "q_9ed7b1ea79",
