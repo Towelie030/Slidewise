@@ -404,5 +404,12 @@
       "text": "Ich habe die Rechnung nachgeprüft (jährlich 2.400 € bei 7 % Annahme ergibt etwa 227.000 €, 210.000 € und 152.000 €) und den Hook schärfer gemacht. Dazu kamen eine echte Erklärung für die 17.000 € und ein Hinweis auf Steuern und Gebühren. Ein Fehlfeld habe ich entfernt, die Länge liegt bei rund 185 Wörtern.",
       "at": "2026-12-25T04:59:43+00:00"
     }
+  ],
+  "q_a729cd255f": [
+    {
+      "role": "ai",
+      "text": "Ich habe den Hook zugespitzt, die Zahlen vorsichtiger gefasst (Pikofarad-Bereich, vier bis fünf Millimeter Rastermaß, \"bei vielen Handys\" für die Abtastrate), die Sensorschicht-Aufteilung vereinfacht und die Sprach-Tags und SFX-Wörter geprüft. Das Skript hat jetzt 12 Szenen und etwa 215 Wörter.",
+      "at": "2026-12-25T05:13:46+00:00"
+    }
   ]
 }

@@ -3874,14 +3874,102 @@
   {
     "id": "q_a729cd255f",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie ein Touchscreen deine Berührung spürt, obwohl das Glas nichts fühlt",
-    "status": "idea",
+    "title": "Wie ein Touchscreen dich spürt, ohne etwas zu fühlen",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Dein Touchscreen spürt dich nicht – eine Wurst täuscht ihn trotzdem.",
+    "scenes": [
+      {
+        "visual": "Clean isometric view at 30 degrees on a smooth deep-blue to teal gradient. In the centre a smartphone slab with bezel, side button and a bright, simplified home screen of rounded app squares rests on a soft shadow. From the lower right a complete, correctly drawn dark silhouette arm and hand (five fingers, thumb, palm, wrist) slowly lowers its index finger toward the glass. A small orange sausage shape floats in the upper left like a curious riddle and gently bobs. Just before contact the finger freezes and a thin pulsing ring of light spreads across the glass from the fingertip. The camera does a slow push-in on the contact point while small glowing particles drift upward and a thin line-drawn question mark fades beside the finger.",
+        "text": "Dein Touchscreen spürt dich nicht",
+        "weight": 2,
+        "sfx": "impact",
+        "sfx_at": "Wurst"
+      },
+      {
+        "visual": "Isometric view, same gradient. The phone tilts slightly and lifts into an exploded view; the layers glide apart one after another with soft shadows: the cover glass on top, a thin transparent adhesive sheet, then a pale cyan sensor layer, then the bright display at the bottom. Thin label lines with small empty tag shapes connect each layer to the side. The sensor layer glows and slides slightly forward to become the focus, while the other layers dim a little. Tiny light particles drift between the layers. The camera orbits a few degrees around the stack, then pushes in on the sensor layer, which fills the frame at the end of the scene.",
+        "text": "Unter dem Glas: ein Gitter",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Indiumzinnoxid"
+      },
+      {
+        "visual": "Isometric close-up of the sensor layer, large and centred. Hair-thin, glass-clear bars in a pale cyan glow draw in: horizontal rows sweep in from the left, one by one, then vertical columns sweep in from the top on a second level. Between the two levels a thin translucent insulating sheet fades in as a pale slab, so the rows clearly hover below the columns without touching. A circular magnifier zooms onto a small crystal lattice symbol with two kinds of coloured dots (indium and tin) and one small oxygen dot. Thin label lines point to rows, columns and the insulator. Small light sweeps run along the bars. The camera slowly pushes toward the grid centre.",
+        "text": "Zeilen, Spalten, Isolierschicht",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "Spalten"
+      },
+      {
+        "visual": "Isometric zoom onto one single crossing of a row bar and a column bar, the rest of the grid blurred in the background. The two bars are glowing slabs with the clear insulating sheet between them. Two small plate shapes grow out of the bars at the crossing and form a miniature capacitor symbol in warm amber. Thin curved field lines arch from the lower bar up to the upper bar. A small round gauge floats beside it, its needle settling at a tiny value near the bottom of the scale. Then the neighbouring crossings light up in a ripple across the grid, dozens of tiny amber capacitors. The camera slowly tilts down onto the crossing.",
+        "text": "Jede Kreuzung: ein Kondensator",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Kondensator"
+      },
+      {
+        "visual": "Isometric view of the grid from the side. At the left edge sits a small black square chip with tiny legs on a green circuit board; thin printed wires fan out from it into every row and column. Bright pulses run as glowing dots from the chip along the row wires, one row after another in sequence. At each crossing a few amber field lines carry part of the pulse to the column above, and the dots continue along the columns to a second wire bundle that leads back to the chip. Small bar meters per column rise as pulses arrive. A thin label line points to the chip. The camera pans slowly along the rows.",
+        "text": "Der Controller sendet und misst",
+        "weight": 3,
+        "sfx": "send",
+        "sfx_at": "schickt"
+      },
+      {
+        "visual": "Isometric scene: the grid glows calmly and evenly, and above one crossing an amber field arches like a small dome of thin lines. A tall green bar meter stands at the edge of the frame showing the full value. From the lower right a complete dark silhouette arm and hand enters, five fingers correctly drawn, and the index finger lowers slowly toward the glass above that crossing. A soft pulse in the field's glow quickens as the finger approaches, while the dots keep running along the wires. A faint line connects the fingertip to the ground symbol at the board's edge. The camera drifts closer, building suspense.",
+        "text": "Dann kommt dein Finger",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "Dann"
+      },
+      {
+        "visual": "Isometric cutaway of the fingertip touching the glass, in a dark silhouette with a transparent window into it. Inside the window small blue droplets and tiny white salt cubes drift around, showing salty water. Under the glass the amber field lines bend upward and bundle into the fingertip like threads being pulled, a stream of dots flowing into the finger, down through the wrist and the arm to a ground symbol. At the crossing fewer field lines remain between the bars; the small capacitor symbol dims and a thin downward arrow appears beside the green meter, which drops to orange. The camera makes a dramatic zoom-in on the fingertip, then settles.",
+        "text": "Weniger kommt an",
+        "weight": 3,
+        "sfx": "thud",
+        "sfx_at": "sinkt"
+      },
+      {
+        "visual": "Isometric top view of the grid. A large translucent circle for the fingertip pad lies on it, about two to three times wider than the line spacing, covering a block of nine crossings. Each covered crossing raises a column of light from the plane like a small 3D bar chart: the centre tallest, the edges lower. A thin ruler line along one row shows the spacing as a few segments, clearly smaller than the circle. A cross-shaped marker starts at the tallest single column, then slides to the weighted centre between all the bars and snaps into place with a small spark. The camera pushes in slightly while particles drift.",
+        "text": "Schwerpunkt statt Kästchen",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Schwerpunkt"
+      },
+      {
+        "visual": "Isometric scene: the phone slab in the centre, a dark silhouette hand with a correctly drawn index finger dragging across the glass in a spiral. Under the glass a glowing trail of light dots follows the path precisely, placed one after another by the cross-shaped marker. At the side a big round clock dial in tidy geometric style spins quickly with flashing tick marks, and thin frame slices of the grid fly past like the pages of a flip-book, each showing a slightly different bar pattern. A dot stream runs from the grid to the chip and onward to a small screen square that shows the same spiral. The camera makes a gentle parallax move.",
+        "text": "Über hundertmal pro Sekunde",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "hundertmal"
+      },
+      {
+        "visual": "Isometric cross-section of the glass stack in a calm blue tone, with a brief hard cut and a subtle flicker at the start. A pressure arrow pushes down on the glass and fades with a small cross symbol; a thermometer shape beside it also fades with a cross. Only the amber field lines next to the grid glow brightly with a check mark. A dark silhouette fingertip touches the surface and disturbs the field lines like a pebble in a pond, ripple rings spreading across the plane. Thin label lines tie each icon to the layer it concerns. Soft glow, slow camera pull-back to a wider frame.",
+        "text": "Nur Leitfähigkeit zählt",
+        "weight": 3,
+        "sfx": "glitch",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Isometric scene. The phone slab sits centred on the gradient. Three objects line up on the left on small pedestals: a warm orange sausage, a hand in a thick dry glove (complete hand with wrist and arm silhouette), and a plain plastic pen. The sausage glides onto the glass; under it the grid lights up with a bright green glowing dot and the small meter rises into the green. The glove hand and the pen touch in turn, the grid stays dark and a small grey no-signal ring appears. Thin arrows show cause and effect. The camera zooms dramatically on the sausage contact while the glow pulses.",
+        "text": "Wurst ja, Handschuh nein",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Handschuh"
+      },
+      {
+        "visual": "Isometric closing frame matching the first scene: the phone slab on the blue-teal gradient, the complete dark silhouette hand with its index finger poised just above the glass, a faint grid of glowing lines shining through the glass beneath the fingertip. Next to the phone a small group of everyday objects (orange sausage, coin, pencil, key) floats lazily in the air as a question, each turning slowly. A thin ring of light pulses where the finger will land. The camera slowly pushes in on the contact point exactly as in the first scene, so that the video loops when it restarts.",
+        "text": "Was probierst du aus?",
+        "weight": 2,
+        "sfx": "",
+        "sfx_at": ""
+      }
+    ],
+    "voiceover": "[firm] Dein Touchscreen spürt dich nicht. Eine Wurst täuscht ihn trotzdem. [pauses] Warum, erfährst du am Ende. Unter dem Glas liegt ein Gitter aus hauchdünnen Bahnen aus Indiumzinnoxid. Das Material ist durchsichtig und leitet trotzdem Strom. Die Bahnen laufen in Zeilen und Spalten, getrennt durch eine Isolierschicht. An jeder Kreuzung entsteht ein winziger Kondensator, mit einer Kapazität im Bereich von Pikofarad. [slowly] Der Controller-Chip schickt Spannungsimpulse durch die Zeilen und misst in den Spalten, was ankommt. Zwischen beiden spannt sich ein elektrisches Feld. [pauses] Dann kommt dein Finger. Dein Körper besteht zum großen Teil aus Wasser mit gelösten Salzen, und das leitet. Der Finger zieht einen Teil der Feldlinien ab. An dieser Kreuzung kommt weniger an – die Kapazität sinkt. [excited] Aber das ist nicht der clevere Teil. Deine Fingerkuppe ist breiter als der Abstand der Bahnen von etwa vier bis fünf Millimetern. Mehrere Kreuzungen melden gleichzeitig ein bisschen weniger. Der Chip rechnet daraus den Schwerpunkt aus und trifft so auf Bruchteile eines Millimeters genau. Das passiert bei vielen Handys mehr als hundertmal pro Sekunde. [pauses] Und genau hier kippt es. Der Bildschirm spürt weder Druck noch Wärme. [serious] Er merkt nur: Hier leitet etwas. Deshalb reagiert eine Wurst, denn sie ist voller Wasser und Salz, aber ein trockener Handschuh nicht. [softly] Für den Bildschirm bist du nur eine Störung im Feld. Welchen Gegenstand würdest du als Erstes ausprobieren?",
     "created": "2026-12-24T19:02:27+00:00",
-    "updated": "2026-12-24T19:02:27+00:00"
+    "updated": "2026-12-25T05:13:46+00:00",
+    "outro": "Als Nächstes: Wie dein Handy spürt, wie du es kippst. Folge mir!",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_9ed7b1ea79",
