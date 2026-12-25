@@ -105,6 +105,13 @@ def render_one(item, proj):
     lk = dict(look_of(proj)); lk["direction"] = proj.get("direction", "")
     sc = [{"text": s.get("text", ""), "visual": s.get("visual", ""), "weight": s.get("weight"), "start": tm[i][0], "dur": tm[i][1], "sfx": s.get("sfx", "")}
           for i, s in enumerate(scenes)]
+    for i, s in enumerate(scenes):   # Einsatz des Effekts: auf dem gewünschten Wort der Szene, sonst kurz nach dem Szenenstart; Whoosh/Riser davor
+        t0, t1 = tm[i][0], tm[i][0] + tm[i][1]
+        want = re.sub(r"[^\wäöüß]", "", (s.get("sfx_at") or "").lower())
+        hit = next((w["start"] for w in words if want and t0 - 0.05 <= w["start"] < t1 and re.sub(r"[^\wäöüß]", "", w["w"].lower()) == want), None)
+        lead = 0.2 if sc[i]["sfx"] in ("whoosh", "riser") else 0.0   # Übergangs- und Aufbau-Effekte laufen in den Schnitt hinein
+        t = (hit if hit is not None else t0 + 0.12) - lead
+        sc[i]["sfx_t"] = round(max(0.0, t), 3); sc[i]["end"] = round(t1, 3)
 
     wm = proj.get("watermark") or {}
     logo = ""

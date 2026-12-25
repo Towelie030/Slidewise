@@ -66,11 +66,12 @@ SCHEMA = {
         "title": {"type": "string"},
         "hook": {"type": "string"},
         "scenes": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["visual", "text", "weight", "sfx"],
+            "type": "object", "additionalProperties": False, "required": ["visual", "text", "weight", "sfx", "sfx_at"],
             "properties": {
                 "visual": {"type": "string"}, "text": {"type": "string"},
                 "weight": {"type": "integer"},
-                "sfx": {"type": "string", "enum": [""] + SFX_NAMES}}}},
+                "sfx": {"type": "string", "enum": [""] + SFX_NAMES},
+                "sfx_at": {"type": "string"}}}},
         "voiceover": {"type": "string"},
         "outro": {"type": "string"},
         "next_topic": {"type": "string"},
@@ -100,6 +101,7 @@ Rules:
   "text" = short on-screen text (max ~6 words, may be empty).
   "weight" = 1-5, how long the scene stays relative to the others (more words spoken = higher).
   "sfx" = ONE sound effect that plays at the start of this scene, chosen from the library, or "" for none. Use it where it fits the picture (a message arriving, a knock, a twist, a reveal, a fast move), on about two thirds of the scenes (a message, a knock, a counter, a reveal, a twist, every hard cut), never the same effect twice in a row. Library: {SFX_HELP}.
+  "sfx_at" = the ONE word, copied exactly from this scene's part of the voiceover, on which the effect should land (the knock word for a knock, the number for a counter, the twist word for an impact, the word that names the message for a message ping); "" if the effect belongs to the start of the scene. Effects are mixed quietly under the voice, so they support the story and never fight with the words.
 - ANATOMY AND OBJECTS (strict): never show a body part in isolation. A finger always belongs to a whole, correctly drawn hand (five fingers, thumb, palm, wrist) that is visibly part of an arm or a person-shaped silhouette; describe how the hand moves and what it touches. A floating finger, a sausage-like finger or a disembodied limb is forbidden. Show real objects completely and with believable proportions (a phone has a screen, bezel, buttons).
 - DEVICES AND DISPLAYS: when the topic involves a phone, screen, app or display, show that display large and clearly in the scenes that explain it, with legible, simplified UI content that matches what the voiceover says at that moment. But do not keep the display on screen for the whole video: alternate with cutaway diagrams, cross-sections, close-ups and metaphors so the video stays varied.
 - EXPLAIN PRECISELY: each scene covers exactly one point and the visual shows that point step by step (cause -> effect), never decoration instead of explanation. The visuals must always make sense for what is being said; every moving element has a reason. No random shapes, no unrelated stock imagery.
@@ -505,7 +507,7 @@ def main():
         item.update({
             "title": data["title"].strip() or item.get("title") or "Untitled",
             "hook": data["hook"].strip(),
-            "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "weight": max(1, min(5, int(s["weight"] or 3))), "sfx": s.get("sfx") if s.get("sfx") in SFX_NAMES else ""} for s in data["scenes"]],
+            "scenes": [{"visual": s["visual"].strip(), "text": s["text"].strip(), "weight": max(1, min(5, int(s["weight"] or 3))), "sfx": s.get("sfx") if s.get("sfx") in SFX_NAMES else "", "sfx_at": (s.get("sfx_at") or "").strip()} for s in data["scenes"]],
             "voiceover": data["voiceover"].strip(),
             "outro": (data.get("outro") or "").strip(),
             "status": "approved" if (pr.get("auto_approve") or autoflow) else "review", "auto": True, "updated": now(),
