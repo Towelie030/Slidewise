@@ -4490,14 +4490,14 @@
     ],
     "voiceover": "[firm] Dein Geld verschwindet nicht einfach. Du verteilst es – nur eben ohne Plan. Gleich eine Regel, die alles mit einer Rechnung ordnet. Und der Fehler, den fast jeder dabei macht. [serious] Beispielrechnung: zweitausend Euro netto im Monat. Fünfzig Prozent für Bedürfnisse. Das sind tausend Euro – Miete, Strom, Essen, Versicherungen. Alles, was du zum Leben wirklich brauchst. Dreißig Prozent für Wünsche. Sechshundert Euro – Restaurant, Streaming, Urlaub. [pauses] Ja, auch Spaß gehört dazu. Aber jetzt wird es unbequem. [firm] Zwanzig Prozent gehen in deine Zukunft. Vierhundert Euro – für Rücklagen und den Abbau von Schulden. Im Jahr sind das viertausendachthundert Euro. Nur durch Aufteilen. Und genau hier kippt es. [whispers] Die meisten rechnen von oben nach unten: erst Bedürfnisse, dann Wünsche – und für die Zukunft bleibt nichts. [serious] Dreh die Reihenfolge um. Am Zahltag gehen zuerst die vierhundert Euro per Dauerauftrag auf ein eigenes Konto. Der Rest, sechzehnhundert Euro, ist dein Budget. Und wenn die Miete schon sechzig Prozent frisst? [calm] Dann ist die Regel kein Gesetz, sondern ein Maßstab. Starte mit zehn Prozent und steigere dich. Keine Anlageberatung – nur eine Beispielrechnung. [firm] Nur du verteilst dein Geld. Also: Fängst du heute damit an – oder wartest du weiter?",
     "created": "2026-12-25T04:59:43+00:00",
-    "updated": "2026-12-25T06:44:40+00:00",
+    "updated": "2026-12-25T06:45:11+00:00",
     "outro": "Folg mir – morgen zeige ich dir, wie drei Konten das automatisch erledigen.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-25T06:44:40+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-25T06:45:11+00:00"
     }
   }
 ]
