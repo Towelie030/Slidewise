@@ -5363,14 +5363,102 @@
   {
     "id": "q_4a993e8875",
     "project": "p_kopfhoch01",
-    "title": "Morgenlicht: Warum die ersten zehn Minuten Tageslicht deinen Tag sanfter starten lassen",
-    "status": "idea",
+    "title": "Morgenlicht: Zehn Minuten für einen sanfteren Start",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Dein Kopf weiß morgens nicht, wie spät es ist.",
+    "scenes": [
+      {
+        "visual": "Vertical full-frame watercolor on textured cream paper (#FFF6EC). A large soft peach (#FFB38A) sun sits low at the bottom center, blooming outward as wet paint with a loose ink outline. In the middle stands a faceless sage-green (#9DBFA5) silhouette seen from behind, rounded head and shoulders, at a simple window frame. Over three seconds the camera pushes in slowly while peach wash bleeds upward into the cream. Tiny pigment particles drift upward, the sun pulses gently like breathing, ink outlines wobble slightly, and sage leaves sway in the foreground corners. A small hand-inked question mark of paint splashes fades in above the head.",
+        "text": "Dein Kopf wartet auf ein Signal",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "Signal"
+      },
+      {
+        "visual": "The watercolor sun dissolves in a slow crossfade into a glowing peach orb in the center of the frame. Soft rays, painted as long translucent peach strokes, extend outward and rotate slowly. The paint-splash question mark from before melts into a simple light bulb outline that fills with warm peach glow. Cream paper texture stays visible, sage-green blooms spread at the lower corners. Slow push-in, particles of light float upward, the orb pulses in a calm rhythm for the whole scene.",
+        "text": "Das Signal heißt Licht",
+        "weight": 2,
+        "sfx": "reveal",
+        "sfx_at": "Licht"
+      },
+      {
+        "visual": "Cross-section of a stylized eye painted in watercolor, a side-view round shape with ink outline, no face around it. Thin peach lines enter from the left through the front of the eye. At the back, on the retina, a handful of small peach dots start to glow. From these dots a sage-green thread winds like a vine across the frame toward a small round clock shape in the upper right with two simple hands. When the thread arrives, the clock blooms with a soft peach wash. Slow parallax, a gentle pulse of light travels along the thread.",
+        "text": "Lichtsensor im Auge: Melanopsin",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Melanopsin"
+      },
+      {
+        "visual": "The painted clock grows to fill the middle of the frame, a soft round dial with a sage-green rim and two ink hands. The hands turn slowly while the face shifts from pale peach to warm cream as a watercolor bloom spreads across it. Below it a loose ink timeline arc curves across the paper. A sage-green crescent moon sits on the left of the arc, and a small peach drop shape, standing for Melatonin, slides along the arc and settles a little later than before. Gentle drifting particles, calm breathing zoom.",
+        "text": "Morgenlicht stellt die innere Uhr",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "Studien"
+      },
+      {
+        "visual": "A cozy room as a vertical side cutaway, painted in muted, dull sage and grey-cream washes, deliberately dimmer than the scenes before. A window on the right with a faint thin pane; behind it, outside, a bright peach-gold wash glows strongly. Inside, a small sage-green lamp glows weakly. A tall brush-painted bar gauge on the left shows a low fill for the room and fills slowly with peach paint toward the outside value. The camera pans slowly from the dim interior toward the bright window. Dust motes float in the light beam, with a gentle pulse.",
+        "text": "Drinnen ist es viel dunkler",
+        "weight": 4,
+        "sfx": "tension",
+        "sfx_at": "seltsam"
+      },
+      {
+        "visual": "Three painted bars side by side on cream paper, rising from the bottom like growing plants. The first is short and sage green, with a tiny living-room window shape on top. The second is medium height and soft peach, topped by a small painted cloud over a hill. The third is very tall and bright peach-gold, topped by a blooming sun. Each bar grows with a wet-paint reveal in sequence over about six seconds, the last one very fast. The camera tilts upward following the tallest bar, ink outlines wobble, light particles rise.",
+        "text": "Wohnzimmer: wenig. Draußen: viel",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "hunderttausend"
+      },
+      {
+        "visual": "A big soft peach number one blooms in the center, loosely outlined in ink, with a sage-green leaf sprouting from its top. Below it a faceless sage silhouette seen from behind steps through a painted open door toward a pale glowing garden, holding a round cup with rising steam curls, hands complete and relaxed. Wet washes spread from the doorway as light. The camera follows slowly from behind, with parallax between foreground leaves and distant hills. Steam curls rise and fade, the sun pulses softly. The scene fades gently into the next.",
+        "text": "Schritt eins: kurz nach draußen",
+        "weight": 3,
+        "sfx": "click",
+        "sfx_at": "Eins"
+      },
+      {
+        "visual": "A big sage-green number two blooms in the center, then a circular clock face appears beneath it. A painted peach wedge fills slowly clockwise, representing about ten minutes, while ten small dots around the rim light up one by one. To the right a tiny round vignette of a clear sunny sky, to the left a tiny round vignette of a cloudy sky; the cloudy one shows a longer, wider peach wedge. Soft washes bleed between them. Slow push-in, leaves sway at the corners, the dots pulse as they light up.",
+        "text": "Schritt zwei: etwa zehn Minuten",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "zehn"
+      },
+      {
+        "visual": "A big peach number three blooms in the center. Below it a gentle sky scene: a wide, soft peach-cream sky wash with a sage-green hill line and the sun painted as a round peach glow near the horizon. A thin ink-drawn crossed-out circle hovers over the sun disk and fades softly, while a broad sweep of open sky glows gently instead. A faceless sage silhouette seen from behind looks toward the open sky, head slightly tilted toward the horizon. Slow pan across the sky, drifting pigment clouds.",
+        "text": "Schritt drei: Himmel, nicht Sonne",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Drei"
+      },
+      {
+        "visual": "Mini-exercise. Center of the frame: a large soft peach circle painted in watercolor with ink outline on cream paper, with a sage-green bloom around it. It grows slowly over four counted beats while a numeral counter in loose ink handwriting ticks 1, 2, 3, 4 beneath it, then shrinks over six beats with the counter running 1 to 6. A row of three sage dots at the top lights up one by one, one for each round. Pigment particles flow inward on the inhale and outward on the exhale. Calm, steady rhythm, no cuts.",
+        "text": "Ein: 4 · Aus: 6 · dreimal",
+        "weight": 5,
+        "sfx": "tick",
+        "sfx_at": "Atme"
+      },
+      {
+        "visual": "A gentle wide scene: a faceless sage-green silhouette seen from behind stands on a soft hill, arms relaxed with complete five-finger hands visible at the sides, facing a fully risen peach sun painted as a large bloom over the horizon. Sage plants grow slowly in the foreground, leaves unfurling across the scene. A small heart shape made of paint splashes floats up and fades. The camera pulls back slowly so the sun becomes small and round and sinks to the low peach sun at the bottom center, as in the opening shot.",
+        "text": "Ein sanfter Tipp, kein Wundermittel",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Tipp"
+      },
+      {
+        "visual": "A calm closing scene on cream paper: a large soft peach sun glows at the bottom center with a ripple of sage-green leaves around it, as in the opening picture. Above it, a painted open doorway frame shows a bright morning sky. A faceless sage silhouette seen from behind sits on the doorstep with a cup, small steam curls rising. Light particles drift upward, the sun pulses slowly. The camera drifts gently in. Loose peach brush strokes frame the lower edge and fade in a soft crossfade toward the outro.",
+        "text": "Dein Moment draußen morgen früh?",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      }
+    ],
+    "voiceover": "[softly] Dein Kopf weiß morgens nicht, wie spät es ist – er wartet auf ein Signal. Und das gibst du ihm vielleicht nie. [gently] Dieses Signal ist Licht. Und warum zehn Minuten reichen können, erkläre ich dir gleich. In deinen Augen sitzen besondere Zellen mit dem Lichtfarbstoff Melanopsin. Sie melden Helligkeit an deine innere Uhr im Gehirn, den suprachiasmatischen Kern. Studien deuten darauf hin: Morgenlicht hilft dieser Uhr, sich einzustellen – und verschiebt mit, wann abends dein Schlafhormon Melatonin kommt. [pauses] Aber hier wird es seltsam. Selbst ein heller Raum ist dunkler, als du denkst. Ein Wohnzimmer hat vielleicht hundert bis fünfhundert Lux. Draußen sind es selbst unter dicken Wolken oft mehrere Tausend – und in der Sonne bis zu hunderttausend. [gently] Drei kleine Schritte. Eins: Geh nach dem Aufstehen kurz nach draußen – gern mit deinem Kaffee. Zwei: Bei klarem Himmel sind etwa zehn Minuten ein guter Richtwert, bei Wolken darfst du länger bleiben. Drei: Schau nicht direkt in die Sonne – der Himmel genügt. [softly] Und jetzt eine Mini-Übung. Atme vier Sekunden ein – und sechs Sekunden aus. Dreimal. [pauses] Das ist kein Wundermittel, nur ein sanfter Tipp. Aber dein Tag darf ruhig mit Licht beginnen. Welchen Moment draußen gönnst du dir morgen früh?",
     "created": "2026-12-25T22:58:21+00:00",
-    "updated": "2026-12-25T22:58:21+00:00"
+    "updated": "2026-12-26T01:15:56+00:00",
+    "outro": "Folg mir – morgen zeige ich dir, wie Atmen deinen Kopf beruhigt.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_7629806c58",
