@@ -5353,14 +5353,89 @@
   {
     "id": "q_24b20d8b51",
     "project": "p_mxcd0b6g55nt",
-    "title": "Wie Bluetooth mit vielen Geräten gleichzeitig funkt, ohne dass sie sich stören",
-    "status": "idea",
+    "title": "Wie Bluetooth viele Geräte ohne Chaos funken lässt",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "In deiner Wohnung funken Dutzende Geräte auf derselben Frequenz – und es klappt trotzdem.",
+    "scenes": [
+      {
+        "visual": "Isometric cutaway of a tidy apartment with three rooms on a soft blue-violet gradient background, 30-degree view. In the rooms sit a smartphone, wireless earbuds in a charging case, a smartwatch, a speaker, a laptop and a baby monitor, each complete with believable proportions. In the first second the devices pop in one after another with a small bounce. Thin concentric rings in cyan, orange and pink pulse outward from each device and overlap in the middle of the flat, creating a dense tangle. Small glowing dots travel along the rings. A faceless grey silhouette seen from behind stands next to the sofa. The camera starts wide and pushes slowly toward the overlap of the rings in the room centre while soft shadows shift under the objects. At the end all rings flash once in unison.",
+        "text": "Alle auf derselben Frequenz",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Isometric diagram on a dark teal gradient: a long flat horizontal bar floating above a grid floor, like a frequency ruler. Thin label lines point to its left end marked 2400 and its right end marked 2483 megahertz. The bar fills slowly from left to right with a glowing teal colour. Along the bar small isometric icons pop in one by one: a WLAN router with signal arcs, a microwave oven with little wave arcs, a baby monitor. Each drops from above with a soft shadow and a small bounce, and they crowd together so the bar looks packed. Tiny dots drift along the bar in both directions. The camera pans slowly along the bar from left to right, then pulls back to show how full it is. A subtle pulse runs along the whole bar at the end.",
+        "text": "2400 bis 2483 MHz",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Megahertz"
+      },
+      {
+        "visual": "Isometric close-up of the same bar, now splitting into a comb of seventy-nine thin, evenly spaced upright slabs, each a different shade from teal to violet, standing side by side on a gradient floor. The slabs rise one after another in a quick wave from left to right, about two seconds in total. A thin label line with a bracket measures a single slab as one megahertz wide. A small floating counter icon next to the comb counts quickly up to seventy-nine. Soft shadows fall to the right. The camera tilts slowly along the row of slabs with a parallax effect on the background grid, and glowing particles float up from the slab tops.",
+        "text": "79 Kanäle à 1 MHz",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "neunundsiebzig"
+      },
+      {
+        "visual": "The comb of seventy-nine slabs seen from above in isometric view. A glowing orange ball in the shape of a signal packet jumps from slab to slab in a seemingly random order, leaving a short fading trail of light. Each landing lights up the slab for an instant and sends a small ring across the floor. The jumps get faster: first one jump per second, then a blur of many. On the right side a simple isometric stopwatch dial ticks, while a thin label line points to it with the value 625 microseconds. A small phone icon on the left and an earbud icon on the right both flash with each jump. The camera slowly pushes in on the ball, then swings back out to show the full comb.",
+        "text": "1600 Sprünge pro Sekunde",
+        "weight": 4,
+        "sfx": "riser",
+        "sfx_at": "eintausendsechshundertmal"
+      },
+      {
+        "visual": "Isometric timeline made of small square time slots in a row on a smooth gradient floor, each slot marked by a thin label line. Orange data packets slide along the row, each sitting on its own channel slab below. A grey jamming signal, a jagged zigzag block, lands on one slab and the single packet above it turns red and cracks into pieces with small particles. All other packets continue unharmed. Then an arrow curves back and the same packet appears again, whole and green, one slot later on a different slab, and flies on. The camera follows the broken packet, with a small shake at the moment of impact, then moves back to show the full row again.",
+        "text": "Nur ein Paket geht verloren",
+        "weight": 3,
+        "sfx": "glitch",
+        "sfx_at": "Störung"
+      },
+      {
+        "visual": "Isometric scene on a dark violet gradient: on the left a smartphone, complete with screen, bezel and side buttons, stands on a pedestal; on the right a pair of wireless earbuds sit in an open case. Between them hangs the comb of channel slabs. A glowing dot jumps from slab to slab starting from the phone, while above the earbuds a large floating question mark in cyan pulses. A thin dotted line from the earbuds reaches toward the slabs but flickers, unable to choose one. Shadows deepen, and the camera pushes slowly in on the question mark while the background pulses gently and particles drift upward.",
+        "text": "Wohin springt es als Nächstes?",
+        "weight": 3,
+        "sfx": "tension",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Isometric exploded view of the phone: the screen floats up and its inner layers separate to reveal a small Bluetooth chip as a flat square on the circuit board. Two labelled blocks slide out of the chip with thin label lines: one block with a binary address strip, one with a ticking clock dial. Both blocks feed into a central gear-like box that outputs a row of channel numbers as little glowing tiles. A smaller copy of the same arrangement appears in the earbud on the right. The two boxes output identical tile rows, and a green check mark glows above both. Dots travel along thin wires from the address and clock into the box and out again. The camera orbits slowly around the exploded stack and ends on the two identical tile rows.",
+        "text": "Berechnet, nicht zufällig",
+        "weight": 5,
+        "sfx": "impact",
+        "sfx_at": "zufällig"
+      },
+      {
+        "visual": "Isometric floor with the channel comb in the centre. Two separate pairs of devices appear: a phone with earbuds in warm orange, and a laptop with a mouse in cool blue. Each pair draws its own path across the comb as a line of landing dots in its own colour, hopping through different slabs in different orders. The orange and blue paths cross only rarely: twice in the scene a slab flashes white where both land at once, and a tiny spark appears, then the paths separate again. A thin label line points to each pair showing its own address as a short strip of code tiles. The camera drifts slowly above the comb with parallax and a small glow follows each moving dot.",
+        "text": "Andere Adresse, andere Folge",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Adresse"
+      },
+      {
+        "visual": "Isometric comb of channel slabs with a wide translucent green block laid over a group of about twenty slabs on the left side, labelled by a thin line as WLAN, with a small router icon next to it. Those slabs turn red and sink slightly into the floor, each with a small cross. A glowing dot hops across the remaining slabs and skips the sunken ones in a smooth arc over the red zone. A small counter icon shows that at least twenty channels stay lit, and a line points to a year plate reading 2003. The camera pans from the router across the red zone to the lit slabs, with pulsing light on the free channels and floating particles for continuous motion.",
+        "text": "Belegte Kanäle werden übersprungen",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "klüger"
+      },
+      {
+        "visual": "Isometric view returns to the cutaway apartment of the first scene from above, now calm. The tangle of rings has turned into neat, colourful dotted paths that hop in rhythm between the devices without crossing. Over the apartment a small isometric royal crown with a glowing blue rune-shaped symbol floats up on a pedestal, with a thin label line. The faceless silhouette next to the sofa raises a hand, fully drawn with five fingers, palm and wrist, attached to the arm, and a small earbud glows blue. The camera pulls slowly up and back, and the rings from the first scene reappear softly in the same starting layout, so the video loops back to the opening picture.",
+        "text": "Welches Gerät hängt gerade dran?",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "Tanz"
+      }
+    ],
+    "voiceover": "[serious] In deiner Wohnung funken Dutzende Geräte auf derselben Frequenz – und es klappt trotzdem. [pauses] Der Trick: Dein Handy bleibt nie stehen. Bluetooth nutzt das Band um zweieinhalb Gigahertz – genauer: von zweitausendvierhundert bis etwa zweitausendvierhundertdreiundachtzig Megahertz. Dort drängeln sich auch WLAN-Router, Mikrowellen und Babyfone. Klassisches Bluetooth teilt dieses Band in neunundsiebzig Kanäle, jeder ein Megahertz breit. [excited] Und dein Handy bleibt auf keinem davon. Es springt eintausendsechshundertmal pro Sekunde – alle sechshundertfünfundzwanzig Mikrosekunden landet es auf einem neuen Kanal. Trifft eine Störung genau diesen Kanal, geht nur ein einziges Paket verloren. Es wird auf dem nächsten Kanal noch einmal gesendet. [slowly] Aber der Kopfhörer muss ja wissen, wohin dein Handy als Nächstes springt. Und genau hier kippt es. [pauses] Die Sprünge sind nicht zufällig. Das Handy, der sogenannte Master, berechnet sie aus seiner Geräteadresse und seiner Uhr. Der Kopfhörer kennt beides – und rechnet einfach mit. [excited] Jede Gruppe hat eine andere Adresse, also eine andere Folge. Zwei Gruppen treffen sich nur selten auf demselben Kanal. Und seit zweitausenddrei geht es noch klüger: Belegte Kanäle, zum Beispiel vom WLAN, werden erkannt und übersprungen. Mindestens zwanzig bleiben immer im Spiel. [softly] Kein Chaos also, sondern ein Tanz im gleichen Takt. Der Name? Er kommt von einem dänischen König, Harald Blauzahn, der zerstrittene Stämme einte. Welches Gerät hängt gerade an deinem Handy?",
     "created": "2026-12-25T20:51:42+00:00",
-    "updated": "2026-12-25T20:51:42+00:00"
+    "updated": "2026-12-26T02:20:03+00:00",
+    "outro": "Als Nächstes: Warum dein Smartwatch-Display immer an bleibt und kaum Strom braucht.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
   },
   {
     "id": "q_83eb829592",
@@ -5791,5 +5866,17 @@
     "voiceover": "",
     "created": "2026-12-25T23:03:17+00:00",
     "updated": "2026-12-25T23:03:17+00:00"
+  },
+  {
+    "id": "q_8b145de18f",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Warum das Always-on-Display deiner Smartwatch kaum Strom braucht",
+    "status": "idea",
+    "teaser": true,
+    "hook": "",
+    "scenes": [],
+    "voiceover": "",
+    "created": "2026-12-26T02:20:03+00:00",
+    "updated": "2026-12-26T02:20:03+00:00"
   }
 ]

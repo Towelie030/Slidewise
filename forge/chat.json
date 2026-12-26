@@ -493,5 +493,12 @@
       "text": "Ich habe die Fakten korrigiert (Datenrate gilt für beide Kanäle zusammen, Bluetooth moduliert per Frequenzumtastung statt Amplitude, SBC nicht als Maskierungs-Codec überzeichnet), den Ablauf präzisiert und die Spannungsbögen geschärft.",
       "at": "2026-12-26T01:49:40+00:00"
     }
+  ],
+  "q_24b20d8b51": [
+    {
+      "role": "ai",
+      "text": "Ich habe die Fakten geprüft (Band, 79 Kanäle, 1600 Sprünge pro Sekunde, 625 Mikrosekunden, Adaptive Frequency Hopping seit 2003 mit mindestens 20 Kanälen), den Ablauf der Erklärung geschärft, einen Cliffhanger eingebaut und die Länge auf etwa 210 Wörter gebracht.",
+      "at": "2026-12-26T02:20:03+00:00"
+    }
   ]
 }
