@@ -5883,13 +5883,114 @@
   {
     "id": "q_8b145de18f",
     "project": "p_mxcd0b6g55nt",
-    "title": "Warum das Always-on-Display deiner Smartwatch kaum Strom braucht",
+    "title": "Warum dein Always-on-Display kaum Strom braucht",
+    "status": "approved",
+    "teaser": true,
+    "hook": "Dein Display leuchtet rund um die Uhr – und kostet fast nichts.",
+    "scenes": [
+      {
+        "visual": "Smooth dark-blue to teal gradient background. Center: an isometric smartwatch at 30 degrees, rounded square case, silicone strap running off the top and bottom of the frame, a crown and a side button. The screen shows a simple analog watch face in thin white lines. A thin battery icon floats above the watch, nearly full. A small clock-hour marker sweeps slowly around the watch as a loop, showing time passing; sun and moon discs cross the background in the corners. Soft shadow under the watch. Slow push-in on the screen, the dial gently glows and pulses once. A thin leader line with a small dot points at the screen. Light particles drift upward.",
+        "text": "Display an. Den ganzen Tag.",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "Akku"
+      },
+      {
+        "visual": "Isometric exploded view of the watch display: the cover glass lifts up, below it the OLED layer separates as a thin glowing plate, below that the backplane with the pixel transistors. Gradient background deep indigo. The OLED plate is shown as a grid of tiny rounded squares, red, green and blue, each lighting up by itself with a soft glow, one after the other in a wave. Thin leader lines label the layers with simple dots. Small yellow arrows from each pixel point outward to show it emits its own light. Camera slowly orbits and pushes toward the pixel grid. Glow particles pulse in sync with the pixels.",
+        "text": "Jeder Pixel leuchtet selbst",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "OLED-Anzeige"
+      },
+      {
+        "visual": "Close isometric view of a pixel grid, 12 by 12 tiles on a navy gradient. Most pixels are black and dark, only thin outlines of a watch face remain lit in white and cyan. Next to the grid, a small isometric power meter with a needle: when a pixel goes black the needle falls to near zero. A pixel switches off with a soft fade, then another, a wave of darkness sweeps across the grid from the left. A zoom-in on one black tile shows a tiny lamp symbol dark with a crossed-out lightning bolt. Caption dots with thin lines. Slow camera tilt, floating dust particles, gentle pulse on the remaining outlines.",
+        "text": "Schwarz = aus = kein Strom",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "schwarzer"
+      },
+      {
+        "visual": "Isometric cross-section of a single OLED pixel on a soft violet-to-blue gradient: stacked flat layers, a cathode on top, an organic emissive layer in the middle glowing, an anode below. Yellow dots (electric current) travel from the bottom through the layers as moving points along thin lines. A big dial-slider icon at the right slowly moves from bright to dim: the number of moving dots drops, the glow shrinks from bright white to soft amber. A bar chart of two isometric columns, tall and short, shows consumption falling. Camera slowly pushes in on the glowing layer, subtle light pulses follow the current.",
+        "text": "Dunkler = weniger Strom",
+        "weight": 3,
+        "sfx": "click",
+        "sfx_at": "dimmt"
+      },
+      {
+        "visual": "Split isometric scene on a dark teal gradient. Left: a smartwatch tile with a stack of sixty thin frame cards flipping rapidly in a fan, one per second, labeled with a thin leader line, a fast pulsing bar chart of tall columns. Right: the same watch with only one single card, one pulse per second, a short column. A big isometric number counter morphs from sixty to one with a ticking animation. A thick arrow points from left to right, the columns shrink in height. The camera dollies from left to right while the fast cards blur and slow down to a single calm beat. Small light dots mark each refresh.",
+        "text": "60 Hertz → 1 Hertz",
+        "weight": 5,
+        "sfx": "tick",
+        "sfx_at": "sechzig"
+      },
+      {
+        "visual": "Isometric title object on a deep blue gradient: a chunky three-dimensional block labeled by thin lines into two stacked layers. Lower layer in blue marked as silicon transistors, upper layer in green marked as oxide transistors. The block lifts apart in an exploded view, the layers slide out and back together. Small bolts of current travel along thin lines through the blue layer quickly and through the green layer slowly and calmly. A small year tag reading 2019 floats beside the block, next to a simple isometric smartwatch icon. A magnifier circle sweeps over the block. Gentle camera orbit, soft shadows, drifting particles.",
+        "text": "LTPO: Silizium + Oxid",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "LTPO"
+      },
+      {
+        "visual": "Isometric diagram of a single pixel circuit on a slate-blue gradient. At the left a thin data line with travelling yellow dots, in the middle a small cube-shaped switch transistor with a gate line above it, to the right a cylindrical storage capacitor drawn as two parallel plates with a glowing blue fill, and next to it the pixel as a glowing square. When the gate line lights, the switch opens, the dots flow into the capacitor and the fill rises, then the switch closes with a click. Thin leader lines label the parts. Camera pushes in on the capacitor plates. The pixel glows steadily from the stored charge.",
+        "text": "Schalter + Kondensator",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Kondensator"
+      },
+      {
+        "visual": "Isometric close-up of the capacitor with the switch transistor beside it, on a dark green gradient. The switch is made of a green oxide block. Beneath it a cross-section magnified shows leaking charge as tiny blue dots escaping through a hypothetical leaky switch on the left, a steady stream dripping out, while on the right the oxide switch holds them back, a nearly perfect seal with just a rare drop. Both capacitors have a fill level: the left sinks quickly, the right stays high. Thin leader lines mark leak and seal. Slow push-in, tiny ripples on the fill.",
+        "text": "Oxid lässt kaum Ladung entweichen",
+        "weight": 4,
+        "sfx": "tension",
+        "sfx_at": "Oxid"
+      },
+      {
+        "visual": "Dramatic isometric scene on a gradient from dark purple to black-blue. The pixel grid sits frozen as a whole picture, a calm watch face of thin outlines, while above it a mechanical robot-arm icon holding a redraw brush tries to paint and is crossed out by a pause symbol. All capacitors beneath the grid are drawn as full blue glass cylinders, glowing steadily, each connected to its pixel by a thin line. A single freeze-frame pulse ripples across the grid and stops. Camera zooms dramatically in on one full capacitor, glow pulses once. Light dust hangs motionless in the air.",
+        "text": "Das Bild steht von allein",
+        "weight": 4,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Isometric watch face on a warm dark gradient. The face shows an hour hand, a minute hand and a thin red second hand sweeping smoothly. Next to it a chunky one-second grid of ticks. The second hand starts to jump in coarse steps, then with a soft fade dissolves into a small dot and disappears completely, leaving only two hands in thin outline. A thin leader line points at the empty spot and a tiny timeline shows one frame per second. Camera slowly orbits the watch, subtle pulses on the hour marker, floating particles drift slowly.",
+        "text": "Darum: kein Sekundenzeiger",
+        "weight": 3,
+        "sfx": "glitch",
+        "sfx_at": "Sekundenzeiger"
+      },
+      {
+        "visual": "Isometric scene on a bright teal-to-navy gradient. A faceless dark silhouette of a person, seen from behind, stands in the lower left, arm bent at the elbow with a complete, well drawn hand and five fingers, wrist and forearm, lifting the watch toward the viewer. Inside the watch a small cutaway shows an accelerometer chip as a cube with a tiny moving mass; a thin yellow pulse travels along a line to the display driver. The dim watch face blooms into a bright, colorful face, a counter jumps from one to sixty Hertz. Camera tilts upward with the arm. Light rings expand around the watch.",
+        "text": "Handgelenk hoch: wieder 60 Hertz",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Beschleunigungssensor"
+      },
+      {
+        "visual": "Final isometric composition on the same dark blue gradient as the first scene. The smartwatch sits in the center again, now dim with only thin outlines glowing, a nearly full battery icon above it, slowly sinking by one small notch. Around it floating small isometric symbols of the saved tricks: a black pixel, a dimmer slider, a one-hertz pulse, a full capacitor, all orbiting slowly along a ring, and an isometric question mark rising above the watch. Camera slowly pulls back and the watch face loops into the first scene look. Soft pulses on the outline, particles drifting up.",
+        "text": "Welches Gerät könnte das auch?",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      }
+    ],
+    "voiceover": "[serious] Dein Display leuchtet rund um die Uhr – und der Akku merkt es kaum. [pauses] Das klingt unmöglich. Ist es aber nicht. Der erste Grund steckt in der OLED-Anzeige: Jeder Pixel leuchtet selbst. Ein schwarzer Pixel ist einfach aus – und verbraucht praktisch nichts. Darum zeigt die Uhr im Ruhemodus fast nur dunklen Hintergrund und dünne Umrisse. [softly] Zweiter Trick: Sie dimmt. Weniger Strom durch die leuchtende Schicht, weniger Verbrauch. [pauses] Aber das ist nicht der große Hebel. [excited] Der große Hebel ist die Bildrate. Normalerweise baut sich das Bild sechzig Mal pro Sekunde neu auf. Im Ruhemodus nur noch ein Mal. Möglich macht das LTPO – eine Technik, die Silizium- mit Oxidtransistoren kombiniert, in einer Smartwatch erstmals 2019 bei der Apple Watch Series 5. Jeder Pixel hat einen Schalter und einen winzigen Kondensator, der eine Spannung speichert. Und dieser Schalter ist aus Oxid – er lässt kaum Ladung entweichen. [pauses] Und genau hier kippt es. Weil der Kondensator die Spannung hält, steht das Bild von allein – niemand muss es ständig neu zeichnen. Darum verschwindet auch der Sekundenzeiger: Ein flüssiger Zeiger bräuchte viele Bilder pro Sekunde. [firm] Du hebst das Handgelenk – der Beschleunigungssensor merkt die Bewegung, und die Uhr springt wieder auf sechzig Hertz. [slowly] Der Trick ist also nicht, dunkel zu sein. Sondern, möglichst selten etwas zu tun. Welches Gerät in deiner Tasche sollte das auch können?",
+    "created": "2026-12-26T02:20:03+00:00",
+    "updated": "2026-12-26T02:39:42+00:00",
+    "outro": "Als Nächstes: Warum dein Akku nach Jahren immer schwächer wird.",
+    "auto": true,
+    "autoflow": true,
+    "teaser_done": true
+  },
+  {
+    "id": "q_ffe602ab0b",
+    "project": "p_mxcd0b6g55nt",
+    "title": "Warum ein Smartphone-Akku mit den Jahren immer weniger Strom speichert",
     "status": "idea",
     "teaser": true,
     "hook": "",
     "scenes": [],
     "voiceover": "",
-    "created": "2026-12-26T02:20:03+00:00",
-    "updated": "2026-12-26T02:20:03+00:00"
+    "created": "2026-12-26T02:39:42+00:00",
+    "updated": "2026-12-26T02:39:42+00:00"
   }
 ]
