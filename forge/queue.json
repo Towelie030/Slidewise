@@ -4493,7 +4493,7 @@
     ],
     "voiceover": "[serious] Der Mann unter der Laterne war mein Vater. Zwanzig Jahre kein Wort, und jetzt das. Ich ging runter. Meine Knie zitterten. Ich drückte die Haustür auf, der Regen schlug mir ins Gesicht. [fearful] Er nahm langsam die Kapuze ab. [pauses] Papa. Er war gegangen, als ich sieben war. Auf genau der Zugfahrt, auf der mein Teddy verschwand. Den hatte er eingesteckt. Ich brachte kein Wort raus. Er hielt mir das achte Paket hin und sagte leise: [softly] Ich war immer in deiner Nähe. Nie zu nah. Nur nah genug. Die Kette fand er im Schwimmbad, kurz nachdem ich sie verlor. Das Tagebuch holte er mit dem alten Schlüssel aus dem Elternhaus. Und die Kamera? [serious] Er ist Elektriker. Er nahm sie jedes Mal kurz vom Strom. Aber das war nicht das Schlimmste. [pauses] Mein Handy summte. Mara. [nervous] Ich weiß es, schrieb sie. Ich habe ihm vor Monaten deine Adresse gegeben. Meine beste Freundin. Deshalb wollte sie, dass ich alles wegwerfe. Sie hatte Angst, dass es mir wehtut. [sighs] Ich war so wütend. Auf beide. Papa sagte nur: Mach das Paket auf. Darin lag ein Foto. Wir beide im Zug, ich neben ihm, den Teddy im Arm. Und hinten drauf, in seiner schönen Handschrift: Verzeih mir. [slowly] Ich stand im Regen und wusste nicht, ob ich ihn umarmen oder wegschicken soll. Hättest du ihm verziehen?",
     "created": "2026-12-25T02:44:59+00:00",
-    "updated": "2026-12-26T01:46:44+00:00",
+    "updated": "2026-12-26T01:52:03+00:00",
     "series": true,
     "prev": {
       "title": "Die Pakete im Flur – Teil 1",
@@ -4555,9 +4555,9 @@
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "video",
-      "pct": 65,
-      "at": "2026-12-26T01:46:44+00:00"
+      "stage": "upload",
+      "pct": 94,
+      "at": "2026-12-26T01:52:03+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/die-pakete-im-flur-teil-2_q_6c65ddbd1b.mp4",
     "handoff": "S1",
