@@ -5545,7 +5545,7 @@
     ],
     "voiceover": "[whispers] Hinter der Wand wohnte ein Kind. Seit vier Monaten. [nervous] Ich trat über die Schwelle. Ein kleines Bett, ein Sternenmobile, ein Mädchen mit Stoffhasen im Arm. Vielleicht sieben. Sie sah mich an und flüsterte: „Du bist die, die abends summt.“ [softly] Frau Brandt setzte sich zu ihr. „Das ist Mia, meine Enkelin. Sie hört dich jeden Abend durch die Wand. Seit Wochen fragt sie, wann du endlich kommst.“ Warum versteckt man ein Kind? [pauses] Frau Brandt senkte den Blick. „Ihre Mutter liegt seit vier Monaten im Krankenhaus. Es gibt sonst niemanden. Ich dachte, wenn das Amt davon erfährt, nimmt man sie mir weg.“ Aber das war nicht alles. Und genau hier kippt es. [firm] „Morgen kommt jemand vom Jugendamt. Jemand hat Kinderlachen gehört und es gemeldet. Ich hab Angst, Lena. Ich schaffe das nicht allein.“ [pauses] Ich hatte Angst vor ihr gehabt. Dabei war sie diejenige, die Hilfe brauchte. Am nächsten Morgen standen wir zu dritt an der Tür, und ich sagte einfach die Wahrheit. [whispers] Die Frau vom Amt hörte lange zu. Dann sagte sie, bei der Großmutter dürfe ein Kind oft bleiben, wenn man es offen meldet. Das Verstecken war das Problem, nicht das Kind. [softly] Heute hängt eine Zeichnung an meiner Tür: ein Haus, zwei Sterne und ein Mädchen. Die Tür dahinter steht jetzt offen. Hättest du geschwiegen, oder hättest du geholfen?",
     "created": "2026-12-25T20:53:09+00:00",
-    "updated": "2026-12-26T03:40:43+00:00",
+    "updated": "2026-12-26T03:41:09+00:00",
     "series": true,
     "prev": {
       "title": "Die geheime Tür der Nachbarin – Teil 1",
@@ -5603,9 +5603,9 @@
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-26T03:40:43+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-26T03:41:09+00:00"
     }
   },
   {
