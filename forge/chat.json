@@ -486,5 +486,12 @@
       "text": "Faktencheck erledigt: Melanopsin und der Hypothalamus sind präzisiert, die Lux-Angaben vorsichtiger formuliert und der Hook ehrlicher gemacht. Die Fensterscheibe ist ohne falsche Zahl beschrieben, die Tipps sind abgesichert, und der Text hat etwa 212 Wörter.",
       "at": "2026-12-26T01:20:55+00:00"
     }
+  ],
+  "q_d384bb308a": [
+    {
+      "role": "ai",
+      "text": "Ich habe die Fakten korrigiert (Datenrate gilt für beide Kanäle zusammen, Bluetooth moduliert per Frequenzumtastung statt Amplitude, SBC nicht als Maskierungs-Codec überzeichnet), den Ablauf präzisiert und die Spannungsbögen geschärft.",
+      "at": "2026-12-26T01:49:40+00:00"
+    }
   ]
 }

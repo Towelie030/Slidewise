@@ -5248,13 +5248,94 @@
     "id": "q_d384bb308a",
     "project": "p_mxcd0b6g55nt",
     "title": "Wie Bluetooth-Kopfhörer Musik ohne Kabel übertragen",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Deine Musik fliegt gar nicht als Musik durch die Luft.",
+    "scenes": [
+      {
+        "visual": "Isometrische Ansicht im 30-Grad-Winkel, weicher Verlaufshintergrund von Tiefblau zu Violett. In der Mitte steht eine runde Plattform, darauf eine gesichtslose Silhouette, von hinten gesehen, mit vollständig gezeichnetem Over-Ear-Kopfhörer. Aus den Hörmuscheln steigen bunte Notensymbole auf. Langsamer Push-in. Nach etwa zwei Sekunden verwandeln sich die Noten in helle Zahlenreihen, die in kleine Ziffern zerfallen. Eine dünne Beschriftungslinie mit Pfeil deutet in die leere Luft und fragt nach dem Weg. Kleine Partikel schweben im Hintergrund, die Plattform pulsiert sanft im Takt. Am Ende friert das Bild kurz ein, die Ziffern formen eine Wolke aus Fragezeichen über der Silhouette.",
+        "text": "Musik in der Luft?",
+        "weight": 2,
+        "sfx": "impact",
+        "sfx_at": "Musik"
+      },
+      {
+        "visual": "Der Kopfhörer rückt zurück. Links erscheint ein komplettes isometrisches Smartphone mit Display, Rahmen, Lautstärketasten und Kamera, rechts der Kopfhörer, dazwischen eine gestrichelte Linie mit großem Fragezeichen. Die Kamera schwenkt langsam von Handy zu Kopfhörer. Über der Linie wandert ein leuchtender Punkt hin und her und tastet suchend. Ein dünner Beschriftungsstrich weist auf einen verschlossenen Umschlag mit Schloss-Symbol in der Mitte, der später geöffnet wird. Der Umschlag trägt ein kleines Etikett mit einem Warndreieck für das unbequeme Ende. Hintergrundpartikel driften. Am Ende pulsiert der Umschlag zweimal als Versprechen, dass die Antwort kommt.",
+        "text": "Die Antwort kommt gleich",
+        "weight": 2,
+        "sfx": "tension",
+        "sfx_at": "unbequem"
+      },
+      {
+        "visual": "Explosionsansicht des Handys: Das Gehäuse fährt isometrisch auseinander, Display, Platine mit Prozessor und Speicherchip schweben übereinander. Aus dem Speicherchip zieht sich eine lange Zahlenkette als Band heraus und läuft diagonal durch das Bild. Dünne Beschriftungslinien benennen: 44.100 Messwerte pro Sekunde, 16 Bit, 2 Kanäle. Ein orangener Zähler am Band läuft hoch und stoppt bei 1.411 Kilobit pro Sekunde. Kleine türkise Lichtpunkte laufen als Signale entlang der Leiterbahnen. Die Kamera zoomt langsam auf das Band. Am Ende bläht sich das Band breit auf, stößt an die Wände eines schmalen Kanals und blinkt rot.",
+        "text": "1.411 kbit/s",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "vierzehnhundert"
+      },
+      {
+        "visual": "Das dicke Datenband läuft in einen isometrischen Block mit der Beschriftung Encoder, der wie eine Presse auf der Platine sitzt. Das Band kommt links breit hinein und rechts deutlich schmaler heraus, etwa ein Viertel so dick. Eine dünne Linie nennt den Codec SBC. Ein Ursache-Wirkung-Pfeil zeigt: zu viele Daten, deshalb Kompression. Aussortierte Datenwürfel fallen unten in eine Schale und werfen weiche Schatten. Die Kamera fährt seitlich am Block entlang. Bei jedem Pressen stieben kleine Partikel. Am Ende rollt das schmale Band zu kleinen Paketwürfeln mit Adressmarke zusammen, die zum Rand rutschen.",
+        "text": "Encoder: SBC",
+        "weight": 3,
+        "sfx": "click",
+        "sfx_at": "Encoder"
+      },
+      {
+        "visual": "Aus dem Handy wächst eine isometrische Antenne. Die Paketwürfel gleiten hinauf und werden dort zu einer Wellenform, die sich als konzentrische, leuchtende Ringe ausbreitet. Eine dünne Beschriftung zeigt die Trägerwelle. Am Rand steht eine große Skala mit Markierung bei 2,4 Gigahertz. Die Ringe ändern ihren Abstand im Rhythmus der Daten, dichter für eine Null, weiter für eine Eins; das ist die Frequenzumtastung. Die Kamera hebt sich langsam in die Vogelperspektive. Hintergrund: Verlauf von Violett zu Pink, Wellen in Cyan. Kleine Partikel strömen mit den Ringen nach außen.",
+        "text": "2,4 Gigahertz",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "Gigahertz"
+      },
+      {
+        "visual": "Isometrische Frequenzleiter aus neunundsiebzig schmalen Streifen als Kanäle, jeder einen Megahertz breit. Darüber stehen kleine Symbole eines WLAN-Routers, einer Mikrowelle und weiterer Geräte, die viele Streifen mit roten Störwolken füllen. Ein heller Punkt als Bluetooth-Signal springt rasch von Streifen zu Streifen und hinterlässt eine Lichtspur. Er meidet die roten Streifen. Ein Zähler am Rand läuft auf 1.600 Sprünge pro Sekunde. Die Kamera folgt dem Punkt im Zickzack. Am Ende überfliegt der Punkt die ganze Leiter und landet am Rand bei einer Kopfhörer-Antenne.",
+        "text": "1.600 Sprünge pro Sekunde",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "eintausendsechshundertmal"
+      },
+      {
+        "visual": "Das Bild dunkelt sich leicht ab, die Wellenringe verlangsamen sich und frieren ein. Ein Kopfhörer-Querschnitt blendet isometrisch ein, noch geschlossen, mit einem dünnen Fragezeichen am Gehäuse. Ein einzelner heller Punkt schwebt auf die Antenne zu. Die Kamera schiebt langsam heran, die Lichtkante des Gehäuses pulsiert sanft. Eine feine Beschriftung deutet an: Hier geht es weiter. Kleine Partikel sammeln sich um die Antenne. Am Ende teilt sich das Gehäuse zur Explosionsansicht, kurz vor dem Reveal.",
+        "text": "Jetzt wird es seltsam",
+        "weight": 1,
+        "sfx": "riser",
+        "sfx_at": "seltsame"
+      },
+      {
+        "visual": "Explosionsansicht des Kopfhörers entlang einer diagonalen Achse: Antenne, Decoder-Chip, Digital-Analog-Wandler, Verstärker, Treiber mit Schwingspule, Magnet und Membran. Wandernde Punkte laufen als Datenpakete durch die Bauteile. Nach dem Decoder werden sie wieder zu Zahlen, nach dem Wandler zu einer glatten, schwankenden Kurve als Spannung. Dünne Linien beschriften jedes Teil. Die Kamera fährt entlang der Kette. Am Ende zuckt die Membran sichtbar vor und zurück, kleine Schallringe lösen sich, ein Pfeil zeigt: Spule im Magnetfeld bewegt Membran.",
+        "text": "Zahlen → Spannung → Schall",
+        "weight": 5,
+        "sfx": "pop",
+        "sfx_at": "Digital-Analog-Wandler"
+      },
+      {
+        "visual": "Eine isometrische Waage: links das große Datenband in Originalgröße als dicke Säule, rechts die kleine gesendete Säule, etwa ein Viertel so hoch. Dazwischen ein Sieb, das schwer hörbare Datenwürfel herausfiltert. Ein Diagramm zeigt einen lauten Ton als hohen Balken, daneben einen leisen, der vom lauten verdeckt wird und grau verblasst. Pfeile erklären: laut überdeckt leise. Die aussortierten Würfel fallen in einen Korb, der sich füllt. Die Kamera zoomt dramatisch auf den vollen Korb. Der Hintergrund wechselt kurz zu hellem Gold.",
+        "text": "Etwa drei Viertel: weg",
+        "weight": 5,
+        "sfx": "impact",
+        "sfx_at": "Twist"
+      },
+      {
+        "visual": "Eine gesichtslose Silhouette, von hinten, mit Kopfhörer sitzt auf einer isometrischen Plattform. Über ihr läuft eine Zeitleiste als Band, auf der ein Punkt die Strecke Handy, Funk, Chip, Ohr wandert. Am Ende steht eine Uhr, beschriftet mit Latenz, die mehr als 100 Millisekunden zeigt. Der Punkt läuft langsam, kleine Verzögerungsmarken blinken. Die Kamera schwenkt über die Zeitleiste. Die Silhouette nickt im Takt, aber leicht verzögert hinter einem Metronom im Hintergrund. Am Ende hält der Punkt am Ohr an, die Uhr pulsiert.",
+        "text": "Über 100 Millisekunden",
+        "weight": 3,
+        "sfx": "thud",
+        "sfx_at": "hundert"
+      },
+      {
+        "visual": "Rückkehr zum Anfang: Die Silhouette mit Kopfhörer auf der runden Plattform, gleicher Verlauf von Tiefblau zu Violett wie in Szene eins. Die Notensymbole steigen auf, doch jetzt ist jede Note teilweise transparent, mit Lücken, aus denen die weggeworfenen Zahlen als feiner Staub herausfallen. Langsamer Zoom-out. Eine dünne Linie zeigt auf eine Note mit einem Fragezeichen. Partikel driften nach oben. Am Ende schließt sich das Bild exakt wie der Anfang, sodass es nahtlos von vorn beginnt.",
+        "text": "Was hast du wirklich gehört?",
+        "weight": 3,
+        "sfx": "reveal",
+        "sfx_at": "Lieblingsmusik"
+      }
+    ],
+    "voiceover": "[serious] Deine Musik fliegt gar nicht als Musik durch die Luft. [pauses] Was dann? Das klären wir gleich – und das Ende ist unbequem. Es beginnt im Handy. Dein Song ist dort nur eine Zahlenfolge: vierundvierzigtausendeinhundert Messwerte pro Sekunde, je sechzehn Bit, auf zwei Kanälen. Zusammen über vierzehnhundert Kilobit pro Sekunde. [nervous] Zu viel für die Funkstrecke. Also schrumpft ein Encoder die Daten, bei Standard-Bluetooth meist mit dem Codec SBC, auf grob dreihundert Kilobit. [curious] Dann kommen die Zahlen in kleine Pakete und werden auf eine Funkwelle bei zweikommavier Gigahertz moduliert. Nur teilen sich WLAN, Mikrowellen und viele andere Geräte genau dieses Band. Darum wechselt Bluetooth den Kanal – bis zu eintausendsechshundertmal pro Sekunde, quer über neunundsiebzig Kanäle. [whispers] Aber das ist nicht der seltsame Teil. Im Kopfhörer fängt die Antenne die Pakete auf. Ein Decoder macht wieder Zahlen daraus, ein Digital-Analog-Wandler eine schwankende Spannung, ein Verstärker schickt sie durch die Spule des Treibers. Die sitzt im Feld eines Magneten und bewegt die Membran. [excited] Und jetzt der Twist: Der Encoder hat grob drei Viertel der Daten weggeworfen – vor allem, was du kaum wahrnimmst, etwa leise Töne neben lauten. [pauses] Und das alles dauert: oft über hundert Millisekunden. [firm] Wie viel deiner Lieblingsmusik hast du dann wirklich je gehört?",
     "created": "2026-12-25T20:49:27+00:00",
-    "updated": "2026-12-25T20:49:27+00:00"
+    "updated": "2026-12-26T01:49:40+00:00",
+    "outro": "Folge mir – als Nächstes: Wie ein Lautsprecher aus Strom Schall macht.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_24b20d8b51",
