@@ -5997,14 +5997,102 @@
   {
     "id": "q_ffe602ab0b",
     "project": "p_mxcd0b6g55nt",
-    "title": "Warum ein Smartphone-Akku mit den Jahren immer weniger Strom speichert",
-    "status": "idea",
+    "title": "Warum dein Akku mit den Jahren schwächer wird",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Dein Akku verliert jeden Tag Lithium. Und es kommt nie zurück.",
+    "scenes": [
+      {
+        "visual": "Isometrische Ansicht (30 Grad) eines vollständigen Smartphones mit Display, Rahmen und Tasten, das auf einer weichen blauvioletten Gradientenfläche liegt. Auf dem Display steht eine große, einfache Akkuanzeige mit grünem Füllbalken bei hundert Prozent. Im Hintergrund blättert ein isometrischer Kalender langsam Jahre ab, und der Balken schrumpft dabei ruhig und stetig. Kleine orange leuchtende Partikel steigen vom Handy auf und lösen sich im Nichts auf. Ein dünner Linienpfeil mit Beschriftung zeigt auf den Balken. Die Kamera fährt langsam heran. Am Ende bleibt der Balken bei etwa der Hälfte stehen, das Handy pulsiert leicht in warnendem Orange, und der Schatten darunter wird etwas dunkler.",
+        "text": "Lithium weg. Für immer.",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "Lithium"
+      },
+      {
+        "visual": "Isometrischer Tisch mit drei vollständigen Handys, beschriftet mit Jahr eins, Jahr zwei, Jahr drei. Über jedem Handy hängt ein gläserner Wasserbehälter als Metapher für die Kapazität, der sich mit jedem Jahr weniger füllt. Der Wasserstand sinkt sichtbar in sanften Wellen, und am Boden bleibt eine kleine, leere Tropfenspur. Über dem letzten Handy schwebt ein Fragezeichen aus dünnen Linien und dreht sich langsam. Die Kamera schwenkt von links nach rechts und folgt dem sinkenden Wasserstand. Weiche Schatten, Verlauf von Türkis zu Dunkelblau, kleine Lichtpunkte schweben im Hintergrund und driften träge nach oben.",
+        "text": "Wohin verschwindet es?",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Explosionsansicht einer Lithium-Ionen-Zelle im isometrischen Querschnitt. Die Schichten fahren auseinander: links die Kathode als blaue Platte, beschriftet mit dünner Linie Lithium-Kobaltoxid, rechts die Anode als graue Schichtplatte, beschriftet Graphit, in der Mitte der Elektrolyt als halbtransparente Fläche. Orange Kugeln, die Lithium-Ionen, sitzen zunächst in der Kathode. Eine Lupe zoomt auf die Kugeln, und die Beschriftung Lithium-Ionen erscheint mit dünner Linie. Eine kleine Pfeilmarkierung zeigt, wo später die Wanderung beginnt. Ruhiger violetter Hintergrundverlauf, leichte Kamerafahrt von oben nach schräg seitlich, schwebende Lichtpartikel.",
+        "text": "Lithium-Ionen in der Zelle",
+        "weight": 3,
+        "sfx": "pop",
+        "sfx_at": "Lithium-Ionen"
+      },
+      {
+        "visual": "Derselbe isometrische Querschnitt, jetzt animiert: Orange Ionen wandern als Punktkette durch den Elektrolyten von der blauen Kathode zur grauen Graphit-Anode und schlüpfen zwischen die Graphitschichten. Ein dicker Pfeil zeigt die Richtung Laden. Dann kehrt die Bewegung um, die Punkte wandern zurück, und ein zweiter Pfeil zeigt Entladen. Am Rand läuft ein kleiner Zähler hoch, der Zyklen zählt. Die Kamera pendelt sanft mit. Dünne Linien beschriften Anode, Kathode und Elektrolyt. Entlang einer äußeren Leitung wandern kleine Lichtpunkte als Stromsignal, beim Laden in die eine, beim Entladen in die andere Richtung.",
+        "text": "Laden: hin. Entladen: zurück.",
+        "weight": 4,
+        "sfx": "tick",
+        "sfx_at": "zurück"
+      },
+      {
+        "visual": "Extremer Zoom auf die Oberfläche des Graphits in isometrischer Ansicht: graue, geschichtete Blöcke. Orange Ionen strömen heran, einige stoßen auf den transparenten Elektrolyten und reagieren mit ihm. Dabei wächst eine dünne, gelb schimmernde Schicht wie ein Film über den Graphit. Eine Beschriftung mit dünner Linie: SEI, Schutzschicht. Die Ionen, die in die Schicht eingebaut werden, färben sich grau und erstarren, ein Schloss-Symbol erscheint daneben. Die Kamera fährt langsam an die Schicht heran. Sanfte Schatten, warmer Farbverlauf von Orange zu Dunkelblau, kleine Partikel flackern kurz bei jeder Reaktion auf.",
+        "text": "Die SEI-Schicht entsteht",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Schutzschicht"
+      },
+      {
+        "visual": "Seitlicher isometrischer Querschnitt der Anode. Die gelbe SEI-Schicht liegt als Schutzhaut auf dem Graphit, ein Schutzschild-Symbol leuchtet kurz auf. Orange Ionen fließen an der Schicht vorbei und tauchen unbeschädigt in das Graphit ein. Daneben steht eine kleine Waage: Auf der einen Seite liegen graue, gebundene Kugeln, die nicht mehr zurückkommen, auf der anderen ein grünes Schild. Dünne Linien erklären Schutz gut, Lithium gebunden. Der Hintergrund pulsiert leicht. Die Kamera fährt langsam zurück und zeigt die ganze Zelle, während ein Tropfen-Symbol aus Lithium in einen Abfluss fällt.",
+        "text": "Schutz – aber Lithium gebunden",
+        "weight": 3,
+        "sfx": "thud",
+        "sfx_at": "immer"
+      },
+      {
+        "visual": "Isometrischer Querschnitt der Graphitanode im Zeitraffer. Beim Laden füllen sich die Graphitschichten mit orangen Ionen, und der Block wächst sichtbar um etwa zehn Prozent, markiert durch eine dünne Maßlinie mit Pfeilen. Die gelbe SEI-Schicht darüber spannt sich und reißt mit einem feinen Riss auf. Frisches graues Graphit liegt frei, kleine Funken blitzen kurz. Beim Entladen schrumpft der Block wieder. Die Kamera zoomt dramatisch auf den Riss, ein Warnrot pulsiert am Rand. Weiche Schatten, kräftiger Farbverlauf von Dunkelviolett zu Rot.",
+        "text": "Graphit dehnt sich um zehn Prozent",
+        "weight": 4,
+        "sfx": "riser",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Derselbe Riss in Aktion: Aus dem Elektrolyten strömen orange Ionen zum freiliegenden Graphit und bilden dort sofort neue gelbe Schicht, die Kugeln werden grau und verschwinden im Schloss-Symbol. Ein Zyklenzähler läuft hoch, und die SEI-Schicht wächst Zyklus für Zyklus dicker, bis sie als dicker Stapel über dem Graphit liegt. Ein Korridor für die Ionen wird mit gestrichelten Pfeilen angezeigt, die sich verjüngen. Die Kamera fährt langsam seitlich an. Dünne Linien beschriften: dickere Schicht, engerer Weg. Im Hintergrund pulsiert ein gedämpftes Rot im Takt des Zählers.",
+        "text": "Jeder Zyklus: dickere Schicht",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "Zyklus"
+      },
+      {
+        "visual": "Isometrische Szene auf einem Tisch: Ein vollständiges Handy liegt neben einem Thermometer, dessen Quecksilber auf Rot steigt, und einem Voltmeter mit Zeiger, der bei vier Komma zwei Volt am Anschlag zittert. Daneben ein Ladekabel, auf dem schnell laufende gelbe Punkte Schnellladen zeigen. Rote Wärmewellen steigen vom Handy auf. In einem Detailfenster darüber wächst die SEI-Schicht sichtbar schneller. Die Kamera schwenkt über die drei Warnsymbole, dünne Linien beschriften Hitze, hohe Spannung, Schnellladen. Der Hintergrund glüht in dunklem Orange, Hitzeflimmern liegt über dem Tisch.",
+        "text": "Hitze, Spannung, Schnellladen",
+        "weight": 4,
+        "sfx": "tension",
+        "sfx_at": "Hitze"
+      },
+      {
+        "visual": "Isometrische Schublade, die langsam aufgleitet. Darin liegt ein vollständiges Handy mit vollem Akku-Symbol, ohne Kabel, völlig ruhig. Daneben zwei Thermometer: links Sommerhitze in Rot, rechts kühl in Blau. Zwei Kapazitätsbalken über den Handys: Über dem heißen, voll geladenen Handy fällt der Balken sichtbar schneller als über dem kühlen mit halber Ladung. Ein Zeitraffer-Kalender blättert Wochen ab. Die Kamera macht einen dramatischen Zoom auf den fallenden Balken, ein Ausrufezeichen leuchtet auf. Sanfte Schatten, Farbverlauf von Dunkelblau zu Violett, kleine Staubpartikel schweben im Licht.",
+        "text": "Er altert auch ungenutzt",
+        "weight": 5,
+        "sfx": "impact",
+        "sfx_at": "benutzt"
+      },
+      {
+        "visual": "Isometrisches Diagramm mit klarer Achse: waagerecht die Zyklen bis etwa fünfhundert, senkrecht die Restkapazität. Eine glatte grüne Kurve sinkt von hundert auf rund achtzig Prozent, markiert mit gestrichelter Linie und der Beschriftung Herstellerangabe, typisch. Ein kleines Handy-Symbol sitzt auf der Kurve und rutscht langsam abwärts. Dann blendet auf der Ladeskala ein grünes Band zwischen zwanzig und achtzig Prozent auf, und eine zweite, flachere Kurve erscheint daneben. Dünne Linien beschriften die Marken. Die Kamera fährt langsam seitlich an der Kurve entlang. Weicher Verlauf von Türkis zu Dunkelblau, kleine Lichtpunkte folgen den Kurven.",
+        "text": "Zwanzig bis achtzig Prozent",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "achtzig"
+      },
+      {
+        "visual": "Schlussbild als Schleife zum Anfang: Ein vollständiges isometrisches Handy liegt über Nacht am Ladekabel auf einem Nachttisch, daneben eine kleine Lampe und ein Wecker, dessen Zeiger durch die Nachtstunden dreht. Auf dem Display steht ein großer Akku bei hundert Prozent, der still pulsiert. Winzige orange Partikel steigen auf wie im ersten Bild. Die Kamera fährt langsam zurück, ein Mond steht im Fenster dahinter. Ein Fragezeichen aus dünnen Linien schwebt über dem Handy. Der Hintergrund dunkelt zu einem weichen Blauviolett ab, die Schatten bleiben weich.",
+        "text": "Hundert Prozent über Nacht?",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": ""
+      }
+    ],
+    "voiceover": "[serious] Dein Akku verliert jeden Tag Lithium. Und es kommt nie zurück. [pauses] Aber wohin verschwindet es? Beim Laden wandern Lithium-Ionen von der Kathode aus Lithium-Kobaltoxid durch den Elektrolyten in die Anode aus Graphit. Beim Entladen wandern sie zurück. Hin und her, tausende Male. [slowly] Aber schon beim ersten Laden reagiert ein Teil der Ionen mit dem Elektrolyten. Dabei entsteht auf dem Graphit eine hauchdünne Schutzschicht, die SEI. Jedes Lithium darin ist für immer gebunden. [pauses] Und genau hier kippt es. [excited] Graphit dehnt sich beim Laden um etwa zehn Prozent aus. Die Schicht kann reißen, frisches Graphit liegt frei, und eine neue Schicht verschluckt noch mehr Lithium. Mit jedem Zyklus wird sie dicker, der Weg für die Ionen enger. [fearful] Hitze, hohe Spannung und Schnellladen beschleunigen das. Ein voller Akku bei vier Komma zwei Volt in der heißen Hosentasche altert am schnellsten. [pauses] Aber das ist nicht der seltsame Teil. [excited] Dein Akku altert auch, wenn du ihn gar nicht benutzt. Liegt er voll geladen und warm in der Schublade, verliert er schneller Kapazität als halb geladen und kühl. Denn die Reaktionen laufen auch ohne Zyklen weiter. [serious] Viele Hersteller geben rund achtzig Prozent Restkapazität nach etwa fünfhundert Zyklen an. [softly] Darum schont es, meist zwischen zwanzig und achtzig Prozent zu bleiben. Lässt du dein Handy nachts auf hundert Prozent?",
     "created": "2026-12-26T02:39:42+00:00",
-    "updated": "2026-12-26T02:39:42+00:00"
+    "updated": "2026-12-26T03:11:57+00:00",
+    "outro": "Als Nächstes: Wie dein Handy Wackeln in der Kamera einfach ausgleicht.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_e39f5a8974",
