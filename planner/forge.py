@@ -373,6 +373,17 @@ def norm_title(t):
     return re.sub(r"[^a-z0-9äöüß]+", " ", (t or "").lower()).strip()
 
 
+def similar_open(nt, project, queue, skip_id=None):
+    """Gibt es im (frischen) Stand schon eine offene/in Arbeit befindliche Idee, die dasselbe Thema meint? (>= 2 gemeinsame Wörter ab 4 Zeichen)"""
+    words = {w for w in norm_title(nt).split() if len(w) >= 4}
+    for q in queue:
+        if q.get("project") != project or q.get("id") == skip_id or q.get("rejected") or q.get("hold"): continue
+        if not (q.get("status") == "idea" or (q.get("status") == "approved" and not q.get("video_url"))): continue
+        if norm_title(q.get("title")) == norm_title(nt) or len(words & {w for w in norm_title(q.get("title")).split() if len(w) >= 4}) >= 2:
+            return True
+    return False
+
+
 def part2_title(title):
     return PART1.sub(r"\g<1>\g<2>2", title.strip())
 
@@ -540,6 +551,12 @@ def main():
             if open_ideas(item["project"], queue, skip=item): nt = ""
         if nt and any(norm_title(q.get("title")) == norm_title(nt) for q in mine): nt = ""   # keine doppelten Ideen
         if nt and not part1 and open_ideas(item["project"], queue, skip=item): nt = ""   # höchstens EINE offene Idee pro Projekt (Teil 2 einer Story ist Pflicht)
+        if nt and not part1:
+            # parallele Läufe: erst im frischen Stand prüfen, ob inzwischen schon eine offene oder ähnliche Idee existiert
+            fresh = fresh_queue(queue)
+            if open_ideas(item["project"], fresh, skip=item) or similar_open(nt, item["project"], fresh, item.get("id")):
+                print(f"{item['title']}: Folgethema verworfen (offene/ähnliche Idee vorhanden): {nt}")
+                nt = ""
         if nt and not item.get("teaser_done") and (part1 or part2 or pr.get("auto_next", True)):
             item["teaser_done"] = True
             tq = {"id": "q_" + os.urandom(5).hex(), "project": item["project"], "title": nt[:200], "status": "idea",
