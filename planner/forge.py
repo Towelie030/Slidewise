@@ -185,14 +185,17 @@ def _ask_abo(system, prompt):
     if not tok or not shutil.which("claude"): return None
     full = (system + "\n\n=== TASK ===\n" + prompt + "\n\n=== OUTPUT FORMAT ===\nAnswer with ONE JSON object only (no markdown, no text around it) that follows this JSON schema exactly:\n" + json.dumps(SCHEMA))
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}; env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
-    try:
-        p = subprocess.run(["claude", "-p", "--model", MODEL, "--max-turns", "1", "--output-format", "text"], input=full, env=env, capture_output=True, text=True, timeout=900)
-        out = p.stdout.strip()
-        if p.returncode != 0 or not out: print("[Abo] fehlgeschlagen:", (p.stderr or out)[-200:], flush=True); return None
-        a, b = out.find("{"), out.rfind("}")
-        return json.loads(out[a:b + 1])
-    except Exception as e:
-        print("[Abo] Fehler:", str(e)[:200], flush=True); return None
+    for attempt, pause in enumerate((0, 20, 60), 1):   # bis zu 3 Versuche übers Abo, erst danach der API-Key
+        if pause: time.sleep(pause)
+        try:
+            p = subprocess.run(["claude", "-p", "--model", MODEL, "--max-turns", "1", "--output-format", "text"], input=full, env=env, capture_output=True, text=True, timeout=900)
+            out = p.stdout.strip()
+            if p.returncode != 0 or not out: print(f"[Abo] Versuch {attempt}/3 fehlgeschlagen:", (p.stderr or out)[-200:], flush=True); continue
+            a, b = out.find("{"), out.rfind("}")
+            return json.loads(out[a:b + 1])
+        except Exception as e:
+            print(f"[Abo] Versuch {attempt}/3 Fehler:", str(e)[:200], flush=True)
+    return None
 
 
 def ask_claude(project, item, chat, titles=(), retry=True):
@@ -201,13 +204,17 @@ def ask_claude(project, item, chat, titles=(), retry=True):
     if data is not None: print("[Abo] Script über Abo geschrieben", flush=True); return data, 0.0
     import anthropic
     client = anthropic.Anthropic()
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        system=RULES.replace("{SFX_HELP}", SFX_HELP).replace("{LANG}", "GERMAN" if str(project.get("lang", "")).lower().startswith(("de", "ger")) else "ENGLISH"),
-        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": build_prompt(project, item, chat, titles)}],
-    )
+    try:
+        resp = client.messages.create(
+            model=MODEL,
+            max_tokens=16000,
+            system=system,
+            output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
+            messages=[{"role": "user", "content": build_prompt(project, item, chat, titles)}],
+        )
+    except Exception as e:
+        if "credit balance" in str(e).lower(): raise RuntimeError("Abo nicht erreichbar (3 Versuche) und das API-Guthaben ist leer. Die Idee bleibt offen und wird später erneut versucht.")
+        raise
     cost = resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT
     if resp.stop_reason == "refusal":
         raise RuntimeError("Claude hat abgelehnt")
@@ -402,7 +409,7 @@ def main():
                     runs["reqs"].append(mark); runs_changed_pre = True   # "Jetzt erstellen" bei vollem Vorrat: verbraucht, nicht aufstauen
                 continue   # Vorrat voll: Zeit-Slot erzeugt nichts
             item = pick_item(p["id"], queue, chats, taken)
-            if item is None and any(q.get("project") == p["id"] and q.get("status") == "idea" and not q.get("hold") and not q.get("rejected")
+            if item is None and any(q.get("project") == p["id"] and q.get("status") == "idea" and not q.get("rejected")
                                     and not (q.get("hook") or q.get("scenes")) for q in queue):
                 if "|" not in mark:
                     runs["reqs"].append(mark); runs_changed_pre = True
