@@ -5529,10 +5529,15 @@
     ],
     "voiceover": "[serious] Nicht dein Wecker stellt deine innere Uhr. Etwas ganz anderes tut das – und es sitzt in deinem Auge. [gently] Dort gibt es spezielle Zellen, die kaum zum Sehen da sind. Sie messen, wie hell es ist. Ihr Lichtsensor heißt Melanopsin, entdeckt wurde er Anfang der Zweitausender. Die Zellen melden die Helligkeit an deine innere Uhr, ein winziges Areal im Hypothalamus. [pauses] Und genau da liegt der Haken. Drinnen sind es meist nur ein paar hundert Lux. Draußen sind es selbst bei Wolken oft mehrere tausend, bei Sonne deutlich über zehntausend. [softly] Studien deuten darauf hin: Helles Licht am Morgen verschiebt deine innere Uhr nach vorn – abends wirst du tendenziell früher müde. [serious] Aber jetzt kommt der Teil, der viele überrascht. Eine Fensterscheibe schluckt einen Teil des Lichts, und drinnen bleibt von der Helligkeit draußen oft nur ein Bruchteil. Dein Kaffee am Fenster zählt also weniger, als du denkst. [gently] Drei kleine Tipps. Eins: Geh in der ersten Stunde nach dem Aufstehen kurz raus. Zwei: Fünf bis zehn Minuten reichen, bei Wolken gern etwas länger. Drei: Schau nie direkt in die Sonne – der helle Himmel genügt. [warmly] Und jetzt eine Mini-Übung: Atme vier Sekunden ein, sechs Sekunden aus. Drei Runden. Spür das Licht auf deiner Haut. Wann gehst du morgen als Erstes raus?",
     "created": "2026-12-25T22:58:21+00:00",
-    "updated": "2026-12-26T01:20:55+00:00",
+    "updated": "2026-12-26T01:23:02+00:00",
     "outro": "Folg mir – morgen zeige ich dir, warum langes Ausatmen beruhigen kann.",
     "auto": true,
-    "autoflow": true
+    "autoflow": true,
+    "render": {
+      "stage": "video",
+      "pct": 65,
+      "at": "2026-12-26T01:23:02+00:00"
+    }
   },
   {
     "id": "q_7629806c58",
