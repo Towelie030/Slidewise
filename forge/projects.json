@@ -68,15 +68,15 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-25T20:47:30.006Z",
+    "updated": "2026-12-26T01:14:07.710Z",
     "times": [
       "03:00",
       "03:00"
     ],
     "bot_on": false,
     "gen_req": {
-      "id": "g_my3gp1au1cb2",
-      "at": "2026-12-25T20:47:30.006Z"
+      "id": "g_my3q7x7imvjw",
+      "at": "2026-12-26T01:14:07.710Z"
     },
     "style_req": null,
     "style_wish": "",
@@ -109,12 +109,12 @@
     "product": "",
     "auto": true,
     "watermark": null,
-    "updated": "2026-12-25T22:54:53.568Z",
+    "updated": "2026-12-26T01:14:02.145Z",
     "times": [
       "04:30",
       "04:30"
     ],
-    "bot_on": true,
+    "bot_on": false,
     "gen_req": {
       "id": "g_my3l8v405ew8",
       "at": "2026-12-25T22:54:53.568Z"
