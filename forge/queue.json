@@ -4409,13 +4409,91 @@
     "id": "q_6c65ddbd1b",
     "project": "p_plottwist01",
     "title": "Die Pakete im Flur – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Der Mann unter der Laterne war mein Vater.",
+    "scenes": [
+      {
+        "visual": "Vertical view down a dark apartment stairwell in a rainy-night mood. A silhouette of a young woman, seen from behind, descends the steps, one hand with five fingers, thumb and wrist sliding along the rail, shoulders tense. Magenta neon from a small window at each landing washes over the steps, cyan light reflects on the glossy wet floor. Fog drifts at foot level. The camera follows from behind and slowly pushes down the stairs. Her stride shows a small tremble in the knees. Neon dust and water drops float in the air, and the light pulses softly like a heartbeat. At the end a magenta pulse brightens the door at the bottom.",
+        "text": "Mein Vater.",
+        "weight": 2,
+        "sfx": "heartbeat",
+        "sfx_at": "zitterten"
+      },
+      {
+        "visual": "A heavy front door seen from inside the hall. The silhouette woman pushes it open with both hands, wrists and five fingers drawn fully. Rain and cold cyan light burst in, rain streaks hit the lens, fog swirls inward. Outside, the wet street glows with magenta and cyan neon reflections, city silhouettes in soft bloom. The camera pushes through the doorway into the rain. Droplets spray and a quick magenta flash pulses as the door swings wide. Small rain particles shimmer in the neon light, and a faint lamp glow waits far down the street.",
+        "text": "Der Regen schlug mir ins Gesicht.",
+        "weight": 2,
+        "sfx": "creak",
+        "sfx_at": "Haustür"
+      },
+      {
+        "visual": "Wide shot of the street at night: wet asphalt mirrors magenta and cyan neon, rain falls in streaks, a fog layer lies at ground level. Under a single streetlamp stands a tall silhouette in a hooded coat, holding a box in both hands. In the foreground, small and seen from behind, the young woman silhouette stands still. Slowly the figure lowers the hood, the head stays a dark shape with no face. Lamp light blooms around the head. Slow push-in, rain particles drift, neon tubes flicker at the shop fronts.",
+        "text": "Er nahm die Kapuze ab.",
+        "weight": 3,
+        "sfx": "tension",
+        "sfx_at": "Kapuze"
+      },
+      {
+        "visual": "Quick zoom-in on the figure under the lamp, now an unlit male shape with a soft magenta rim light around hair and shoulders. A magenta glitch flash hits and the image tears horizontally once. Behind the figure a ghost outline of a train window in cyan slides by with rain streaks, like a memory fading in and out. Then a small child silhouette with a teddy outline appears in the window, and a taller adult silhouette steps away from it and fades. Fog pulses, bloom flares, rain slows for a moment. The camera ends tight on the shape.",
+        "text": "Papa.",
+        "weight": 3,
+        "sfx": "impact",
+        "sfx_at": "Papa"
+      },
+      {
+        "visual": "Close view of the two silhouettes facing each other under the lamp. The father holds out the box with both hands, fully drawn, five fingers each. Between them a rain curtain glows in cyan and magenta. Small neon outlines drift out of the box like memories: a teddy bear, a necklace pendant with swimming pool ripples, a diary with a heart-shaped lock. Each glows briefly and fades. A soft, whisper-like pulse of light moves between the figures. The camera slowly circles. Fog rolls across the wet street, puddles reflect the neon.",
+        "text": "„Ich war immer in deiner Nähe.“",
+        "weight": 4,
+        "sfx": "whoosh",
+        "sfx_at": "leise"
+      },
+      {
+        "visual": "Diagram-like sequence on a dark night-blue backdrop with neon outlines. Station one: a swimming pool outline with a necklace sinking and a fully drawn hand reaching into the water. Station two: a house outline with a lit window, a diary lifted out. Station three: a brass key sliding into a door lock that turns with a cyan pulse. Each step pops in every two seconds, connected by thin magenta lines. A small teddy outline rests in a corner of the frame. Fog drifts, rain ticks in the background, and the camera pans slowly along the three stations with parallax.",
+        "text": "Jede Spur hatte einen Grund.",
+        "weight": 4,
+        "sfx": "click",
+        "sfx_at": "Schlüssel"
+      },
+      {
+        "visual": "The hallway security camera screen in a rounded frame with neon edge glow, a red REC dot blinking, the corridor in cyan-green tint. In the corner of the frame a silhouette in a hooded coat, seen from behind, opens a grey fuse box on the wall and pushes a switch down with a fully drawn hand, five fingers, attached to an arm. The camera picture instantly tears with magenta scanlines and static, and the REC dot goes dark. A box silhouette appears on the floor. Then the switch is pushed back up and the image returns. Slow zoom on the screen, rain streaks on the frame.",
+        "text": "Die Kamera? Kurz ohne Strom.",
+        "weight": 3,
+        "sfx": "glitch",
+        "sfx_at": "Strom"
+      },
+      {
+        "visual": "Large smartphone in the centre of the vertical frame, with bezel, rounded screen and side buttons, held by a silhouette hand with five fingers attached to an arm. Dark night-blue chat screen. A cyan bubble from Mara on the left pops in, three typing dots pulse, then a second cyan bubble follows. A small neon house icon appears beside the bubbles, and a small neon key outline. The phone vibrates slightly, magenta glow flares at the screen edge. Neon bokeh and rain behind, slow push-in. The silhouette's shoulders drop.",
+        "text": "Mara: Ich weiß es.",
+        "weight": 4,
+        "sfx": "message",
+        "sfx_at": "summte"
+      },
+      {
+        "visual": "Composition in the rainy street: the young woman silhouette in the middle, a magenta flame-like glow rising at her chest. On the left, a faint cyan ghost silhouette of Mara holding a phone; on the right, the father silhouette under the lamp. Both are linked to her by thin neon lines that vibrate and flicker. Her fists clench, drawn with five fingers each. Rain falls harder in streaks, fog swirls, bloom pulses with each line vibration. The camera circles slowly, neon reflects in puddles.",
+        "text": "Wütend. Auf beide.",
+        "weight": 3,
+        "sfx": "thud",
+        "sfx_at": "wütend"
+      },
+      {
+        "visual": "The box opens in the lamp light, flaps folding one by one, warm magenta light spilling into the fog. A photo rises out, framed as a soft glowing rectangle: simple silhouette shapes of a man and a small child side by side on a train bench, the teddy outline in the child's arm, a window with rain streaks behind. The photo turns slowly and shows on its back looped cursive lines glowing in cyan (no readable words). Slow push-in, sparkles and neon dust drift, rain ticks softly.",
+        "text": "Hinten drauf: „Verzeih mir.“",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Foto"
+      },
+      {
+        "visual": "Final shot mirroring the very first image of Part 1: the dark hallway floor, glossy with neon reflections, now with one open box in the centre holding the old teddy. Pull back to the window: down on the street the two silhouettes stand under the lamp with a small gap between them, the father's hand half raised. The picture freezes, rain stops mid-air, magenta and cyan scanlines flicker, bloom pulses twice and the edges darken like a dying monitor. A faint neon question mark glows in the fog.",
+        "text": "Hättest du ihm verziehen?",
+        "weight": 3,
+        "sfx": "riser",
+        "sfx_at": "verziehen"
+      }
+    ],
+    "voiceover": "[serious] Der Mann unter der Laterne war mein Vater. Zwanzig Jahre kein Wort, und jetzt das. Ich ging runter. Meine Knie zitterten. Ich drückte die Haustür auf, der Regen schlug mir ins Gesicht. [fearful] Er nahm langsam die Kapuze ab. [pauses] Papa. Er war gegangen, als ich sieben war. Auf genau der Zugfahrt, auf der mein Teddy verschwand. Den hatte er eingesteckt. Ich brachte kein Wort raus. Er hielt mir das achte Paket hin und sagte leise: [softly] Ich war immer in deiner Nähe. Nie zu nah. Nur nah genug. Die Kette fand er im Schwimmbad, kurz nachdem ich sie verlor. Das Tagebuch holte er mit dem alten Schlüssel aus dem Elternhaus. Und die Kamera? [serious] Er ist Elektriker. Er nahm sie jedes Mal kurz vom Strom. Aber das war nicht das Schlimmste. [pauses] Mein Handy summte. Mara. [nervous] Ich weiß es, schrieb sie. Ich habe ihm vor Monaten deine Adresse gegeben. Meine beste Freundin. Deshalb wollte sie, dass ich alles wegwerfe. Sie hatte Angst, dass es mir wehtut. [sighs] Ich war so wütend. Auf beide. Papa sagte nur: Mach das Paket auf. Darin lag ein Foto. Wir beide im Zug, ich neben ihm, den Teddy im Arm. Und hinten drauf, in seiner schönen Handschrift: Verzeih mir. [slowly] Ich stand im Regen und wusste nicht, ob ich ihn umarmen oder wegschicken soll. Hättest du ihm verziehen?",
     "created": "2026-12-25T02:44:59+00:00",
-    "updated": "2026-12-25T02:44:59+00:00",
+    "updated": "2026-12-26T01:18:24+00:00",
     "series": true,
     "prev": {
       "title": "Die Pakete im Flur – Teil 1",
@@ -4472,7 +4550,10 @@
           "text": "Würdest du runtergehen?"
         }
       ]
-    }
+    },
+    "outro": "Wer nachts mit meinem Namen telefoniert, erfährst du in der nächsten Story.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_f1ce1b1777",
@@ -5363,107 +5444,95 @@
   {
     "id": "q_4a993e8875",
     "project": "p_kopfhoch01",
-    "title": "Morgenlicht: Zehn Minuten für einen sanfteren Start",
+    "title": "Morgenlicht: Der Sensor in deinem Auge",
     "status": "approved",
     "teaser": true,
-    "hook": "Dein Kopf weiß morgens nicht, wie spät es ist.",
+    "hook": "Nicht dein Wecker stellt deine innere Uhr.",
     "scenes": [
       {
-        "visual": "Vertical full-frame watercolor on textured cream paper (#FFF6EC). A large soft peach (#FFB38A) sun sits low at the bottom center, blooming outward as wet paint with a loose ink outline. In the middle stands a faceless sage-green (#9DBFA5) silhouette seen from behind, rounded head and shoulders, at a simple window frame. Over three seconds the camera pushes in slowly while peach wash bleeds upward into the cream. Tiny pigment particles drift upward, the sun pulses gently like breathing, ink outlines wobble slightly, and sage leaves sway in the foreground corners. A small hand-inked question mark of paint splashes fades in above the head.",
-        "text": "Dein Kopf wartet auf ein Signal",
-        "weight": 3,
-        "sfx": "riser",
-        "sfx_at": "Signal"
-      },
-      {
-        "visual": "The watercolor sun dissolves in a slow crossfade into a glowing peach orb in the center of the frame. Soft rays, painted as long translucent peach strokes, extend outward and rotate slowly. The paint-splash question mark from before melts into a simple light bulb outline that fills with warm peach glow. Cream paper texture stays visible, sage-green blooms spread at the lower corners. Slow push-in, particles of light float upward, the orb pulses in a calm rhythm for the whole scene.",
-        "text": "Das Signal heißt Licht",
+        "visual": "Soft watercolor wash on textured paper, cream (#FFF6EC) with a peach (#FFB38A) bloom rising from the bottom. In the centre a loose ink-outlined alarm clock sits on a sage-green (#9DBFA5) watercolor hill, painted in pastel washes. Its two little bells tremble, then the ringing lines fade out and the clock goes still. In the lower foreground a faceless round sleeping silhouette in a blanket shape lies seen from behind. Slow push-in toward the clock. Paint blooms spread gently at the edges, small pollen particles float upward. At the end the clock softly dissolves into the outline of an eye that fades in behind it, a cross-fade into the next scene.",
+        "text": "Nicht dein Wecker stellt die Uhr",
         "weight": 2,
-        "sfx": "reveal",
-        "sfx_at": "Licht"
+        "sfx": "whoosh",
+        "sfx_at": ""
       },
       {
-        "visual": "Cross-section of a stylized eye painted in watercolor, a side-view round shape with ink outline, no face around it. Thin peach lines enter from the left through the front of the eye. At the back, on the retina, a handful of small peach dots start to glow. From these dots a sage-green thread winds like a vine across the frame toward a small round clock shape in the upper right with two simple hands. When the thread arrives, the clock blooms with a soft peach wash. Slow parallax, a gentle pulse of light travels along the thread.",
-        "text": "Lichtsensor im Auge: Melanopsin",
-        "weight": 4,
+        "visual": "Large watercolor close-up of a stylised eye in loose ink, drawn as a complete almond shape with a round sage-green iris, no face around it, floating on cream textured paper. A cutaway shows the back wall of the eye (the retina) as a curved band. A few tiny peach glowing dots, the light-sensing cells, light up one by one along it, each with a small paint bloom. Soft peach rays enter from the left through the pupil and are caught by the dots. A tiny label shape in the form of a droplet pulses at the first dot. The camera slowly pushes in on the glowing dots. Gentle pulsing glow, floating particles. A small sun disc paints itself in the upper corner.",
+        "text": "Spezielle Lichtsensor-Zellen",
+        "weight": 3,
         "sfx": "pop",
         "sfx_at": "Melanopsin"
       },
       {
-        "visual": "The painted clock grows to fill the middle of the frame, a soft round dial with a sage-green rim and two ink hands. The hands turn slowly while the face shifts from pale peach to warm cream as a watercolor bloom spreads across it. Below it a loose ink timeline arc curves across the paper. A sage-green crescent moon sits on the left of the arc, and a small peach drop shape, standing for Melatonin, slides along the arc and settles a little later than before. Gentle drifting particles, calm breathing zoom.",
-        "text": "Morgenlicht stellt die innere Uhr",
-        "weight": 4,
-        "sfx": "whoosh",
+        "visual": "Watercolor side view of a round head silhouette, faceless, painted in a sage-green wash with a loose ink outline. From the eye area a peach line draws itself like a flowing brush stroke along the inside of the head, running back and then up to a very small glowing peach lantern shape in the middle of the head, deep in the brain. The lantern pulses slowly like breathing. Around it faint watercolor clock hands appear and turn slowly, like a ghost clock. The camera slowly pushes in on the glowing centre. Small paint blooms expand and fade, particles drift upward. Cream paper texture is visible throughout.",
+        "text": "Deine innere Uhr",
+        "weight": 3,
+        "sfx": "click",
+        "sfx_at": "Hypothalamus"
+      },
+      {
+        "visual": "Two watercolor scenes in a split composition on the vertical frame, divided by a soft bleeding wash instead of a hard line. Top half: a cosy indoor room sketched in loose ink with a small lamp, painted pale cream and dim sage, with a short, low peach bar beside it. Bottom half: an open outdoor sky with a big peach sun and sage leaves, with a very tall peach bar rising next to it, taller than the frame edge. A second, medium-tall bar beside it stands for a cloudy sky, with a sun half hidden behind a cloud. The bars grow slowly one after the other. The outdoor bars grow far taller than the indoor one. Light particles drift, the sun pulses gently. Slow camera tilt down from indoors to outdoors.",
+        "text": "Drinnen dunkler, draußen viel heller",
+        "weight": 3,
+        "sfx": "tick",
+        "sfx_at": "tausend"
+      },
+      {
+        "visual": "Watercolor night-to-morning landscape: a large round cream moon disc on the left slowly slides down while a peach sun rises on the right behind sage-green hills, colours bleeding into each other. In the foreground a faceless round silhouette sits on a hill, seen from behind. Above its head a small clock face is drawn in loose ink, and its hands turn gently forward. A little crescent moon icon moves slightly toward the evening side of the sky, symbolising earlier tiredness. Slow parallax: the hills move slower than the sky. Soft paint blooms and floating pollen. Everything slow and breathing.",
+        "text": "Morgenlicht verschiebt die Uhr nach vorn",
+        "weight": 3,
+        "sfx": "reveal",
         "sfx_at": "Studien"
       },
       {
-        "visual": "A cozy room as a vertical side cutaway, painted in muted, dull sage and grey-cream washes, deliberately dimmer than the scenes before. A window on the right with a faint thin pane; behind it, outside, a bright peach-gold wash glows strongly. Inside, a small sage-green lamp glows weakly. A tall brush-painted bar gauge on the left shows a low fill for the room and fills slowly with peach paint toward the outside value. The camera pans slowly from the dim interior toward the bright window. Dust motes float in the light beam, with a gentle pulse.",
-        "text": "Drinnen ist es viel dunkler",
-        "weight": 4,
-        "sfx": "tension",
-        "sfx_at": "seltsam"
-      },
-      {
-        "visual": "Three painted bars side by side on cream paper, rising from the bottom like growing plants. The first is short and sage green, with a tiny living-room window shape on top. The second is medium height and soft peach, topped by a small painted cloud over a hill. The third is very tall and bright peach-gold, topped by a blooming sun. Each bar grows with a wet-paint reveal in sequence over about six seconds, the last one very fast. The camera tilts upward following the tallest bar, ink outlines wobble, light particles rise.",
-        "text": "Wohnzimmer: wenig. Draußen: viel",
-        "weight": 4,
-        "sfx": "thud",
-        "sfx_at": "hunderttausend"
-      },
-      {
-        "visual": "A big soft peach number one blooms in the center, loosely outlined in ink, with a sage-green leaf sprouting from its top. Below it a faceless sage silhouette seen from behind steps through a painted open door toward a pale glowing garden, holding a round cup with rising steam curls, hands complete and relaxed. Wet washes spread from the doorway as light. The camera follows slowly from behind, with parallax between foreground leaves and distant hills. Steam curls rise and fade, the sun pulses softly. The scene fades gently into the next.",
-        "text": "Schritt eins: kurz nach draußen",
+        "visual": "Watercolor window scene: a large, tall window frame drawn in loose ink in the centre of the vertical frame, painted pale sage green. Behind the glass are a bright peach sun and sky. The light rays reach the glass as strong peach lines, but on the indoor side only thinner, paler lines continue and fade into cream. A faceless silhouette seen from behind stands inside by the window, holding a steaming cup with a handle. Its hands are drawn complete with five fingers each. The camera pushes slowly in on the glass where the rays visibly weaken. Steam curls upward, dust motes glimmer. At the end the rays fade to a dim wash.",
+        "text": "Fensterglas schluckt Licht",
         "weight": 3,
-        "sfx": "click",
-        "sfx_at": "Eins"
+        "sfx": "impact",
+        "sfx_at": "Fensterscheibe"
       },
       {
-        "visual": "A big sage-green number two blooms in the center, then a circular clock face appears beneath it. A painted peach wedge fills slowly clockwise, representing about ten minutes, while ten small dots around the rim light up one by one. To the right a tiny round vignette of a clear sunny sky, to the left a tiny round vignette of a cloudy sky; the cloudy one shows a longer, wider peach wedge. Soft washes bleed between them. Slow push-in, leaves sway at the corners, the dots pulse as they light up.",
-        "text": "Schritt zwei: etwa zehn Minuten",
+        "visual": "Watercolor front door in sage green, drawn in loose ink, opening slowly outward toward a peach sunrise garden. A faceless round silhouette seen from behind steps onto a path of stepping-stone shapes. A big peach number one appears in the sky, with a small watercolor clock face beside it whose hand moves a little past the first hour mark. Sage-green leaves sprout along the path and unfurl one by one. Slow dolly forward following the silhouette. Paint splashes bloom at each step, pollen floats, the sun pulses gently. Cream textured paper background.",
+        "text": "1. Kurz raus, früh am Tag",
+        "weight": 3,
+        "sfx": "creak",
+        "sfx_at": "raus"
+      },
+      {
+        "visual": "Watercolor sky with a big peach sun and soft puffy sage-tinted clouds. In the centre a round timer ring painted in peach, drawn as a loose circle that fills clockwise from zero toward ten minutes, with small number marks appearing along it. A second ring beside it fills a little further for a cloudy day, the sun half behind a cloud. Below, a faceless silhouette seen from behind stands relaxed with its head tilted up toward the bright sky, arms loose, hands complete. Slow camera pull-back to reveal the whole sky. Pollen and paint blooms drift, and the rings pulse softly as they fill.",
+        "text": "2. Fünf bis zehn Minuten",
         "weight": 3,
         "sfx": "tick",
-        "sfx_at": "zehn"
+        "sfx_at": "Zwei"
       },
       {
-        "visual": "A big peach number three blooms in the center. Below it a gentle sky scene: a wide, soft peach-cream sky wash with a sage-green hill line and the sun painted as a round peach glow near the horizon. A thin ink-drawn crossed-out circle hovers over the sun disk and fades softly, while a broad sweep of open sky glows gently instead. A faceless sage silhouette seen from behind looks toward the open sky, head slightly tilted toward the horizon. Slow pan across the sky, drifting pigment clouds.",
-        "text": "Schritt drei: Himmel, nicht Sonne",
+        "visual": "Watercolor sun disc in peach glowing at the top of the frame with soft sage-green rays. Over it a loose-ink crossed-out circle appears around a staring-eye symbol, then fades. Below it a wide soft sky wash in cream and pale peach is highlighted with a warm halo and a small sage-green checkmark painted like a brush stroke. A faceless silhouette seen from behind looks toward the bright open horizon, not up at the sun itself. Slow push-in, the halo pulses, paint blooms and floating particles keep the picture alive.",
+        "text": "3. Nie direkt in die Sonne",
         "weight": 3,
         "sfx": "pop",
-        "sfx_at": "Drei"
+        "sfx_at": "Sonne"
       },
       {
-        "visual": "Mini-exercise. Center of the frame: a large soft peach circle painted in watercolor with ink outline on cream paper, with a sage-green bloom around it. It grows slowly over four counted beats while a numeral counter in loose ink handwriting ticks 1, 2, 3, 4 beneath it, then shrinks over six beats with the counter running 1 to 6. A row of three sage dots at the top lights up one by one, one for each round. Pigment particles flow inward on the inhale and outward on the exhale. Calm, steady rhythm, no cuts.",
-        "text": "Ein: 4 · Aus: 6 · dreimal",
-        "weight": 5,
-        "sfx": "tick",
+        "visual": "Calm watercolor scene: a large soft peach circle in the centre of the vertical frame with loose edges, on cream paper with sage-green leaves in the corners. The circle slowly grows while a counter in the upper area counts one, two, three, four for the inhale. Then the circle shrinks slowly while the counter counts up to six for the exhale. A row of three small dots below fills one by one for the three rounds. A faceless silhouette sits seen from behind at the bottom, head lifted toward warm light, hands resting in the lap, complete. Gentle glow, pollen drifting, slow breathing rhythm.",
+        "text": "Einatmen 4 – Ausatmen 6",
+        "weight": 4,
+        "sfx": "click",
         "sfx_at": "Atme"
       },
       {
-        "visual": "A gentle wide scene: a faceless sage-green silhouette seen from behind stands on a soft hill, arms relaxed with complete five-finger hands visible at the sides, facing a fully risen peach sun painted as a large bloom over the horizon. Sage plants grow slowly in the foreground, leaves unfurling across the scene. A small heart shape made of paint splashes floats up and fades. The camera pulls back slowly so the sun becomes small and round and sinks to the low peach sun at the bottom center, as in the opening shot.",
-        "text": "Ein sanfter Tipp, kein Wundermittel",
-        "weight": 4,
-        "sfx": "reveal",
-        "sfx_at": "Tipp"
-      },
-      {
-        "visual": "A calm closing scene on cream paper: a large soft peach sun glows at the bottom center with a ripple of sage-green leaves around it, as in the opening picture. Above it, a painted open doorway frame shows a bright morning sky. A faceless sage silhouette seen from behind sits on the doorstep with a cup, small steam curls rising. Light particles drift upward, the sun pulses slowly. The camera drifts gently in. Loose peach brush strokes frame the lower edge and fade in a soft crossfade toward the outro.",
-        "text": "Dein Moment draußen morgen früh?",
+        "visual": "Watercolor sunrise finale that mirrors the first scene: the sage-green hill from the opening now holds the alarm clock, its bells still and the dial covered by a rising peach sun. The faceless silhouette from the first scene has sat up, seen from behind, arms stretching up, hands complete, facing the light. Sage leaves sprout around it, and a watercolor bloom in peach and cream opens across the whole frame. Slow pull-back, light pulsing gently, pollen floating. At the end the clock dissolves into the eye outline again, closing the loop.",
+        "text": "Wann gehst du morgen raus?",
         "weight": 3,
-        "sfx": "",
-        "sfx_at": ""
+        "sfx": "reveal",
+        "sfx_at": "Licht"
       }
     ],
-    "voiceover": "[softly] Dein Kopf weiß morgens nicht, wie spät es ist – er wartet auf ein Signal. Und das gibst du ihm vielleicht nie. [gently] Dieses Signal ist Licht. Und warum zehn Minuten reichen können, erkläre ich dir gleich. In deinen Augen sitzen besondere Zellen mit dem Lichtfarbstoff Melanopsin. Sie melden Helligkeit an deine innere Uhr im Gehirn, den suprachiasmatischen Kern. Studien deuten darauf hin: Morgenlicht hilft dieser Uhr, sich einzustellen – und verschiebt mit, wann abends dein Schlafhormon Melatonin kommt. [pauses] Aber hier wird es seltsam. Selbst ein heller Raum ist dunkler, als du denkst. Ein Wohnzimmer hat vielleicht hundert bis fünfhundert Lux. Draußen sind es selbst unter dicken Wolken oft mehrere Tausend – und in der Sonne bis zu hunderttausend. [gently] Drei kleine Schritte. Eins: Geh nach dem Aufstehen kurz nach draußen – gern mit deinem Kaffee. Zwei: Bei klarem Himmel sind etwa zehn Minuten ein guter Richtwert, bei Wolken darfst du länger bleiben. Drei: Schau nicht direkt in die Sonne – der Himmel genügt. [softly] Und jetzt eine Mini-Übung. Atme vier Sekunden ein – und sechs Sekunden aus. Dreimal. [pauses] Das ist kein Wundermittel, nur ein sanfter Tipp. Aber dein Tag darf ruhig mit Licht beginnen. Welchen Moment draußen gönnst du dir morgen früh?",
+    "voiceover": "[serious] Nicht dein Wecker stellt deine innere Uhr. Etwas ganz anderes tut das – und es sitzt in deinem Auge. [gently] Dort gibt es spezielle Zellen, die kaum zum Sehen da sind. Sie messen, wie hell es ist. Ihr Lichtsensor heißt Melanopsin, entdeckt wurde er Anfang der Zweitausender. Die Zellen melden die Helligkeit an deine innere Uhr, ein winziges Areal im Hypothalamus. [pauses] Und genau da liegt der Haken. Drinnen sind es meist nur ein paar hundert Lux. Draußen sind es selbst bei Wolken oft mehrere tausend, bei Sonne deutlich über zehntausend. [softly] Studien deuten darauf hin: Helles Licht am Morgen verschiebt deine innere Uhr nach vorn – abends wirst du tendenziell früher müde. [serious] Aber jetzt kommt der Teil, der viele überrascht. Eine Fensterscheibe schluckt einen Teil des Lichts, und drinnen bleibt von der Helligkeit draußen oft nur ein Bruchteil. Dein Kaffee am Fenster zählt also weniger, als du denkst. [gently] Drei kleine Tipps. Eins: Geh in der ersten Stunde nach dem Aufstehen kurz raus. Zwei: Fünf bis zehn Minuten reichen, bei Wolken gern etwas länger. Drei: Schau nie direkt in die Sonne – der helle Himmel genügt. [warmly] Und jetzt eine Mini-Übung: Atme vier Sekunden ein, sechs Sekunden aus. Drei Runden. Spür das Licht auf deiner Haut. Wann gehst du morgen als Erstes raus?",
     "created": "2026-12-25T22:58:21+00:00",
-    "updated": "2026-12-26T01:17:17+00:00",
-    "outro": "Folg mir – morgen zeige ich dir, wie Atmen deinen Kopf beruhigt.",
+    "updated": "2026-12-26T01:20:55+00:00",
+    "outro": "Folg mir – morgen zeige ich dir, warum langes Ausatmen beruhigen kann.",
     "auto": true,
-    "autoflow": true,
-    "render": {
-      "stage": "animation",
-      "pct": 35,
-      "at": "2026-12-26T01:17:17+00:00"
-    }
+    "autoflow": true
   },
   {
     "id": "q_7629806c58",

@@ -473,11 +473,18 @@
       "at": "2026-12-25T23:03:17+00:00"
     }
   ],
+  "q_6c65ddbd1b": [
+    {
+      "role": "ai",
+      "text": "Ich habe den Widerspruch zu Teil 1 behoben (dort stand \"er\", jetzt ist es der Vater statt der Mutter) und die Spuren schlüssig aufgelöst: Teddy, Kette, Tagebuch, Schlüssel und Kamera. Dazu kommen ein stärkerer Hook und die Länge von etwa 216 Wörtern.",
+      "at": "2026-12-26T01:18:24+00:00"
+    }
+  ],
   "q_4a993e8875": [
     {
       "role": "ai",
-      "text": "Ich habe die Fakten geprüft (Melanopsin, innere Uhr, Lux-Werte, Richtwerte), die Zeitangabe vorsichtiger gefasst, einen stärkeren Hook gesetzt und die Farben auf die Palette beschränkt.",
-      "at": "2026-12-26T01:15:56+00:00"
+      "text": "Faktencheck erledigt: Melanopsin und der Hypothalamus sind präzisiert, die Lux-Angaben vorsichtiger formuliert und der Hook ehrlicher gemacht. Die Fensterscheibe ist ohne falsche Zahl beschrieben, die Tipps sind abgesichert, und der Text hat etwa 212 Wörter.",
+      "at": "2026-12-26T01:20:55+00:00"
     }
   ]
 }
