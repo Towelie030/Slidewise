@@ -295,11 +295,17 @@ for a in targets:
         for i in range(n):
             if n > 1:
                 print(f"[{a}] Rapid Fire {i + 1}/{n}")
-            if not post_one(a, accounts[a], accounts) or DRY:
+            ok = post_one(a, accounts[a], accounts)
+            if ok and not DRY:
+                (state_dir(a) / "inbox_full.json").unlink(missing_ok=True)   # Inbox nimmt wieder an
+            if not ok or DRY:
                 break
     except Exception as e:                   # ein Account-Fehler stoppt die anderen nicht
         if "pending_share" in str(e):         # kein Fehler: Inbox voll, später erneut
             print(f"[{a}] TikTok-Inbox voll: schon {DAILY_LIMIT} unveröffentlichte Entwürfe. Veröffentliche ein paar, dann geht es weiter.")
+            (state_dir(a) / "inbox_full.json").write_text(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds")}))
+            if FORCE_ACCOUNT:                 # manueller Klick: Lauf rot, damit es nicht nach Erfolg aussieht
+                errors.append(a + " (TikTok-Inbox voll)")
             continue
         print(f"[{a}] FEHLER: {e}")
         errors.append(a)

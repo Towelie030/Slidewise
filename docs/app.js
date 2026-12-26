@@ -89,7 +89,7 @@ const dispatch = (wf, inputs) => {
 };
 
 /* ---------- Zustand ---------- */
-const ST = {groups: {}, cAcc: null, view: "dash", anaAcc: "all", stats: {}, branch: "main", cfg: null, tree: [], paths: new Set(), shas: {}, posted: {}, runs: [], open: null, tab: "posts", loading: true};
+const ST = {groups: {}, cAcc: null, view: "dash", anaAcc: "all", stats: {}, full: {}, branch: "main", cfg: null, tree: [], paths: new Set(), shas: {}, posted: {}, runs: [], open: null, tab: "posts", loading: true};
 const tz = () => (ST.cfg?._einstellungen?.zeitzone) || "Europe/Berlin";
 
 function tzNow(d = new Date()) {
@@ -280,6 +280,7 @@ async function load(quiet) {
     await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${D(a)}/stats.json`)).map(async a => {
       try { ST.stats[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${D(a)}/stats.json?ref=${ST.branch}`)).content)); } catch { delete ST.stats[a]; }
     }));
+    ST.full = {}; ACCOUNTS.forEach(a => { if (ST.paths.has(`state/${D(a)}/inbox_full.json`)) ST.full[a] = true; });
     await Promise.all(ACCOUNTS.filter(a => ST.paths.has(`state/${D(a)}/posted.json`)).map(async a => {
       try { ST.posted[a] = JSON.parse(b64ToText((await gh(`${R()}/contents/state/${D(a)}/posted.json?ref=${ST.branch}`)).content)); } catch { ST.posted[a] = []; }
     }));
@@ -490,6 +491,7 @@ function accCard(a, s) {
   const tv = todayViews(a), vpct = tv.today ? Math.max(3, Math.round(100 * tv.today / Math.max(tv.best, tv.today, 1))) : 0;
   const vhint = !s.connected ? "nach dem Verbinden" : tv.today == null ? "Tageswert ab morgen" : tv.best ? `Bester Tag: ${fmt(tv.best)}` : "noch keine Aufrufe";
   const status = !s.connected ? `<span class="pill warn"><i></i>Nicht verbunden</span>`
+    : ST.full[a] ? `<span class="pill warn" title="TikTok lehnt neue Entwürfe ab: zu viele unveröffentlichte. Ein paar veröffentlichen, dann erneut senden."><i></i>Inbox voll</span>`
     : !s.ready.length ? `<span class="pill mute"><i></i>Keine Posts</span>` : `<span class="pill ok"><i></i>Aktiv</span>`;
   const last = s.last ? `${s.last.status === "FAILED" ? "Fehler · " : ""}${relTime(s.last.at)}` : "noch keiner";
   return `<div class="acc tinted" style="--ac:${accColor(a)}">
