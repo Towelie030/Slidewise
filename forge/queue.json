@@ -5431,15 +5431,15 @@
     ],
     "voiceover": "[serious] In deiner Wohnung funken Dutzende Geräte auf derselben Frequenz – und es klappt trotzdem. [pauses] Der Trick: Dein Handy bleibt nie stehen. Bluetooth nutzt das Band um zweieinhalb Gigahertz – genauer: von zweitausendvierhundert bis etwa zweitausendvierhundertdreiundachtzig Megahertz. Dort drängeln sich auch WLAN-Router, Mikrowellen und Babyfone. Klassisches Bluetooth teilt dieses Band in neunundsiebzig Kanäle, jeder ein Megahertz breit. [excited] Und dein Handy bleibt auf keinem davon. Es springt eintausendsechshundertmal pro Sekunde – alle sechshundertfünfundzwanzig Mikrosekunden landet es auf einem neuen Kanal. Trifft eine Störung genau diesen Kanal, geht nur ein einziges Paket verloren. Es wird auf dem nächsten Kanal noch einmal gesendet. [slowly] Aber der Kopfhörer muss ja wissen, wohin dein Handy als Nächstes springt. Und genau hier kippt es. [pauses] Die Sprünge sind nicht zufällig. Das Handy, der sogenannte Master, berechnet sie aus seiner Geräteadresse und seiner Uhr. Der Kopfhörer kennt beides – und rechnet einfach mit. [excited] Jede Gruppe hat eine andere Adresse, also eine andere Folge. Zwei Gruppen treffen sich nur selten auf demselben Kanal. Und seit zweitausenddrei geht es noch klüger: Belegte Kanäle, zum Beispiel vom WLAN, werden erkannt und übersprungen. Mindestens zwanzig bleiben immer im Spiel. [softly] Kein Chaos also, sondern ein Tanz im gleichen Takt. Der Name? Er kommt von einem dänischen König, Harald Blauzahn, der zerstrittene Stämme einte. Welches Gerät hängt gerade an deinem Handy?",
     "created": "2026-12-25T20:51:42+00:00",
-    "updated": "2026-12-26T02:30:16+00:00",
+    "updated": "2026-12-26T02:33:44+00:00",
     "outro": "Als Nächstes: Warum dein Smartwatch-Display immer an bleibt und kaum Strom braucht.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "video",
-      "pct": 65,
-      "at": "2026-12-26T02:30:16+00:00"
+      "stage": "upload",
+      "pct": 94,
+      "at": "2026-12-26T02:33:44+00:00"
     }
   },
   {
