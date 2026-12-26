@@ -5454,13 +5454,98 @@
     "id": "q_83eb829592",
     "project": "p_plottwist01",
     "title": "Die geheime Tür der Nachbarin – Teil 2",
-    "status": "idea",
+    "status": "approved",
     "teaser": true,
-    "hook": "",
-    "scenes": [],
-    "voiceover": "",
+    "hook": "Hinter der Wand wohnte ein Kind. Seit vier Monaten.",
+    "scenes": [
+      {
+        "visual": "Hochformat, Nachtstadt im Regen, derselbe Altbau wie zu Beginn von Teil 1. Nasse Straße mit magenta- und cyanfarbenen Neonspiegelungen, dahinter dunkle Fassaden in Nachtblau mit Nebelschichten. Im vierten Stock glimmt das warme Fenster. Die Kamera schiebt sich langsam hinauf, dann schneidet sie durch die Wand in den Flur: der leuchtende magentafarbene Türumriss steht jetzt einen Spalt offen, warmes Licht fällt heraus. Regentropfen laufen diagonal, Neonröhren pulsieren mit weichem Bloom, Funken und Nebelfetzen treiben durchs Bild. Kurzer Glitch am Türumriss, als würde die Wand atmen. Zum Schluss ein sanfter Zoom auf den goldenen Lichtspalt.",
+        "text": "Hinter der Wand",
+        "weight": 2,
+        "sfx": "creak",
+        "sfx_at": "Wand"
+      },
+      {
+        "visual": "Flur bei Nacht, Blick von hinten über die Schulter von Lena, einer Silhouette mit vollständiger Hand (fünf Finger, Handgelenk, Arm), die sich am grauen Türrahmen der Geheimtür abstützt. Der goldene Lichtkeil fällt über den nassen Boden und spiegelt wie Wasser. Ihr Schatten zittert leicht, Nebel kriecht um ihre Beine. Die ganze Silhouette macht einen vorsichtigen Schritt über die Schwelle, ein Magentapuls läuft dabei als Ring über den Boden. Die Kamera folgt in einer langsamen Fahrt nach vorn, Staubpartikel tanzen im Licht, im Hintergrund pulsiert ein cyanfarbenes Neonschild vom Fenster.",
+        "text": "Über die Schwelle",
+        "weight": 1,
+        "sfx": "whoosh",
+        "sfx_at": "Schwelle"
+      },
+      {
+        "visual": "Innenraum des versteckten Zimmers als Silhouetten-Szene im Neonlook. Mitte: ein kleines Bett mit Decke, darüber ein Mobile aus Sternen aus cyanfarbenen Neonlinien, das sich langsam dreht. Im Bett sitzt die kleine Silhouette eines Mädchens, ungefähr sieben, von der Seite, mit einem Stoffhasen im Arm (Ohren, Körper, Stummelarme klar erkennbar). Im Vordergrund Lenas Silhouette von hinten im Türrahmen. Warmes Licht einer kleinen Nachttischlampe, Magentaschimmer an den Wänden, Regen am winzigen Fenster. Langsamer Push-in auf das Mädchen, Sternenfunken als Partikel.",
+        "text": "Ein Mädchen. Vielleicht sieben.",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Chat-Blasen-Darstellung auf Nachtblau mit Neonreflexen. Im Hintergrund unscharf die Silhouette des Mädchens mit Hase. Links poppt nach drei pulsierenden Tippen-Punkten eine kleine cyanfarbene Blase auf: „Du bist die, die abends summt.“ Rechts blinkt eine leere magentafarbene Blase mit Tippen-Punkten, die Lena nicht füllt, sie bebt nur. Die Untertitel sind groß und gut lesbar. Leichter Zoom-in auf die erste Blase, Notenfunken schweben aus der Wand im Hintergrund, Regen läuft als Schlieren über das Bild.",
+        "text": "„Du bist die, die abends summt.“",
+        "weight": 3,
+        "sfx": "message",
+        "sfx_at": "flüsterte"
+      },
+      {
+        "visual": "Zimmer im warmen Licht. Frau Brandt als Silhouette mit Haarknoten und Nachthemd sitzt am Bettrand, ihre vollständige Hand mit fünf Fingern liegt auf der Schulter des Mädchens. Die Kleine lehnt sich an sie, der Hase hängt über ihrem Arm. Von der Wand hinter dem Bett laufen feine cyanfarbene Schallwellen-Linien zur Wohnung nebenan, in der eine kleine Silhouette von Lena beim Kochen steht und summt, mit Notenfunken. Parallax-Schwenk von links nach rechts, Herzchen-Glimmer, Regen am Fenster.",
+        "text": "Mia. Ihre Enkelin.",
+        "weight": 4,
+        "sfx": "pop",
+        "sfx_at": "Mia"
+      },
+      {
+        "visual": "Lenas Silhouette von hinten, mitten im warmen Zimmer, die Schultern leicht gehoben. Über ihr schweben große neonmagentafarbene Fragezeichen aus Linien, die einzeln aufglimmen und kreisen. Im Hintergrund Bett und Mobile im Nebel, alles wirkt leicht verzerrt. Die Kamera macht einen dramatischen Zoom-in auf ihre Silhouette, der Hintergrund vignettiert dunkel. Ein langsamer Herzschlag lässt das Magentalicht an den Wänden pulsieren, kleine Glitch-Streifen laufen durchs Bild, Regentropfen auf der Fensterscheibe zittern.",
+        "text": "Warum versteckt man ein Kind?",
+        "weight": 2,
+        "sfx": "heartbeat",
+        "sfx_at": "versteckt"
+      },
+      {
+        "visual": "Diagramm-Szene: Links eine neonmagentafarbene Krankenhausfassade mit hell leuchtendem Kreuz in der Nacht, ein einzelnes Fenster glimmt. Eine dünne leuchtende Linie führt über die Nachtstadt zum Altbau rechts, dort zum vierten Stock. Ein Kalender aus Neonlinien blättert vier Seiten um, ein Zähler rastet bei 4 ein. Davor die Silhouette von Frau Brandt, den Kopf gesenkt, die Hände (vollständig, fünf Finger) vor dem Körper gefaltet. Ein Schatten in Form eines Amtsbriefs mit Stempel schwebt bedrohlich über dem Bettchen. Regen, Nebel, langsamer Schwenk.",
+        "text": "Vier Monate allein",
+        "weight": 4,
+        "sfx": "thud",
+        "sfx_at": "Krankenhaus"
+      },
+      {
+        "visual": "Der Twist: Frau Brandt als Silhouette im Gegenlicht, die Schultern zittern. Plötzlich Stillstand, Regen friert ein. Dann poppt eine große Magenta-Sprechblase mit dem Satz „Ich schaffe das nicht allein.“ auf, die Kamera zoomt schnell auf Frau Brandt, ein kurzer Magenta-Flash und Glitch. Im Hintergrund erscheint eine Uhr aus Neonlinien, die auf morgen springt, daneben das Umriss-Symbol einer Tür mit Klingel, die rot pulsiert. Lenas Silhouette dreht sich langsam zu ihr, ihre Hand (fünf Finger, Arm) streckt sich halb aus. Nebel wabert um die Füße.",
+        "text": "„Ich schaffe das nicht allein.“",
+        "weight": 5,
+        "sfx": "impact",
+        "sfx_at": "kippt"
+      },
+      {
+        "visual": "Umkehrbild: Auf der linken Seite ein Bild aus Teil 1, Frau Brandt als bedrohlicher langer Schatten an der Wand, in Magenta. Das Bild wird von einem warmen Goldton überblendet und schrumpft: aus dem Schatten wird die kleine, müde Silhouette einer älteren Frau mit Suppenschüssel in zitternden, aber vollständigen Händen. Lena geht auf sie zu und legt die Hand (fünf Finger, Handgelenk, Arm) auf ihren Arm. Der Hintergrund hellt sich von Nachtblau zu weichem Violett auf, Neonröhren dimmen freundlich. Langsame Kamerafahrt, Funken wie schwebende Glühwürmchen.",
+        "text": "Sie brauchte Hilfe.",
+        "weight": 3,
+        "sfx": "",
+        "sfx_at": ""
+      },
+      {
+        "visual": "Altbau-Flur am Morgen, graues Dämmerlicht, noch Regen am Fenster, Neonreste in Magenta und Cyan. Drei Silhouetten stehen vor der Wohnungstür: Frau Brandt, Lena, und zwischen ihnen die kleine Mia, die Hand der Oma haltend (vollständige Hände, kleine Finger sichtbar). Im Treppenhaus wartet die Silhouette einer Frau mit Mappe, von hinten; ihr Arm mit vollständiger Hand klopft dreimal an die Tür, bei jedem Schlag pulsiert ein Magentaring. Die Kamera zieht langsam heran, Nebel kriecht über den Boden, ein Herzschlag-Puls liegt im Bild.",
+        "text": "Zu dritt an der Tür",
+        "weight": 3,
+        "sfx": "knock",
+        "sfx_at": "Tür"
+      },
+      {
+        "visual": "Wohnzimmer-Szene mit warmem Licht. Am Tisch sitzt die Silhouette der Frau vom Amt, einen Notizblock in vollständiger Hand, ihr gegenüber Lena und Frau Brandt. Mia sitzt auf dem Schoß der Oma. Zwischen ihnen schwebt ein großes, leuchtendes Haus-Symbol aus cyanfarbenen Linien, das sich warm goldgelb füllt, ein Häkchen aus Magenta zeichnet sich ein. Darüber steht das Wort Verstecken in Neonlinien, das flackert, zerbricht und sich in kleine Sterne auflöst. Kamera schwenkt langsam über den Tisch, Regenschlieren werden weniger, der Hintergrund wird heller.",
+        "text": "Das Verstecken war das Problem.",
+        "weight": 4,
+        "sfx": "reveal",
+        "sfx_at": "Problem"
+      },
+      {
+        "visual": "Flur, Abend, ruhiger Neonlook. An Lenas Wohnungstür hängt eine Kinderzeichnung aus Neonlinien: ein Haus, zwei Sterne und ein kleines Mädchen. Die Geheimtür am Flurende steht weit offen, warmes goldenes Licht fließt in den Flur, im Spalt sieht man Mias Bett mit dem Sternenmobile. Dann zieht die Kamera aus dem Fenster im vierten Stock nach draußen in die Nachtstadt im Regen: nun glimmen zwei Fenster warm nebeneinander, der magentafarbene Türumriss im Nebel steht offen und leuchtet golden. Große Neonschrift mit der Frage, Regen und Nebel treiben sanft vorbei.",
+        "text": "Hättest du geschwiegen?",
+        "weight": 3,
+        "sfx": "whoosh",
+        "sfx_at": "Zeichnung"
+      }
+    ],
+    "voiceover": "[whispers] Hinter der Wand wohnte ein Kind. Seit vier Monaten. [nervous] Ich trat über die Schwelle. Ein kleines Bett, ein Sternenmobile, ein Mädchen mit Stoffhasen im Arm. Vielleicht sieben. Sie sah mich an und flüsterte: „Du bist die, die abends summt.“ [softly] Frau Brandt setzte sich zu ihr. „Das ist Mia, meine Enkelin. Sie hört dich jeden Abend durch die Wand. Seit Wochen fragt sie, wann du endlich kommst.“ Warum versteckt man ein Kind? [pauses] Frau Brandt senkte den Blick. „Ihre Mutter liegt seit vier Monaten im Krankenhaus. Es gibt sonst niemanden. Ich dachte, wenn das Amt davon erfährt, nimmt man sie mir weg.“ Aber das war nicht alles. Und genau hier kippt es. [firm] „Morgen kommt jemand vom Jugendamt. Jemand hat Kinderlachen gehört und es gemeldet. Ich hab Angst, Lena. Ich schaffe das nicht allein.“ [pauses] Ich hatte Angst vor ihr gehabt. Dabei war sie diejenige, die Hilfe brauchte. Am nächsten Morgen standen wir zu dritt an der Tür, und ich sagte einfach die Wahrheit. [whispers] Die Frau vom Amt hörte lange zu. Dann sagte sie, bei der Großmutter dürfe ein Kind oft bleiben, wenn man es offen meldet. Das Verstecken war das Problem, nicht das Kind. [softly] Heute hängt eine Zeichnung an meiner Tür: ein Haus, zwei Sterne und ein Mädchen. Die Tür dahinter steht jetzt offen. Hättest du geschwiegen, oder hättest du geholfen?",
     "created": "2026-12-25T20:53:09+00:00",
-    "updated": "2026-12-25T20:53:09+00:00",
+    "updated": "2026-12-26T03:30:36+00:00",
     "series": true,
     "prev": {
       "title": "Die geheime Tür der Nachbarin – Teil 1",
@@ -5513,7 +5598,10 @@
           "text": "Hättest du reingeschaut?"
         }
       ]
-    }
+    },
+    "outro": "Wem gehört der Schlüssel unter meiner Fußmatte? Die Story kommt bald.",
+    "auto": true,
+    "autoflow": true
   },
   {
     "id": "q_9312a6d335",
