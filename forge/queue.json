@@ -5332,14 +5332,14 @@
     ],
     "voiceover": "[serious] Deine Musik fliegt gar nicht als Musik durch die Luft. [pauses] Was dann? Das klären wir gleich – und das Ende ist unbequem. Es beginnt im Handy. Dein Song ist dort nur eine Zahlenfolge: vierundvierzigtausendeinhundert Messwerte pro Sekunde, je sechzehn Bit, auf zwei Kanälen. Zusammen über vierzehnhundert Kilobit pro Sekunde. [nervous] Zu viel für die Funkstrecke. Also schrumpft ein Encoder die Daten, bei Standard-Bluetooth meist mit dem Codec SBC, auf grob dreihundert Kilobit. [curious] Dann kommen die Zahlen in kleine Pakete und werden auf eine Funkwelle bei zweikommavier Gigahertz moduliert. Nur teilen sich WLAN, Mikrowellen und viele andere Geräte genau dieses Band. Darum wechselt Bluetooth den Kanal – bis zu eintausendsechshundertmal pro Sekunde, quer über neunundsiebzig Kanäle. [whispers] Aber das ist nicht der seltsame Teil. Im Kopfhörer fängt die Antenne die Pakete auf. Ein Decoder macht wieder Zahlen daraus, ein Digital-Analog-Wandler eine schwankende Spannung, ein Verstärker schickt sie durch die Spule des Treibers. Die sitzt im Feld eines Magneten und bewegt die Membran. [excited] Und jetzt der Twist: Der Encoder hat grob drei Viertel der Daten weggeworfen – vor allem, was du kaum wahrnimmst, etwa leise Töne neben lauten. [pauses] Und das alles dauert: oft über hundert Millisekunden. [firm] Wie viel deiner Lieblingsmusik hast du dann wirklich je gehört?",
     "created": "2026-12-25T20:49:27+00:00",
-    "updated": "2026-12-26T02:12:17+00:00",
+    "updated": "2026-12-26T02:12:43+00:00",
     "outro": "Folge mir – als Nächstes: Wie ein Lautsprecher aus Strom Schall macht.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-26T02:12:17+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-26T02:12:43+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/wie-bluetooth-kopfhorer-musik-ohne-kabel_q_d384bb308a.mp4",
     "handoff": "S4",
