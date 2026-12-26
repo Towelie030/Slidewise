@@ -5455,14 +5455,14 @@
     ],
     "voiceover": "[softly] Dein Kopf weiß morgens nicht, wie spät es ist – er wartet auf ein Signal. Und das gibst du ihm vielleicht nie. [gently] Dieses Signal ist Licht. Und warum zehn Minuten reichen können, erkläre ich dir gleich. In deinen Augen sitzen besondere Zellen mit dem Lichtfarbstoff Melanopsin. Sie melden Helligkeit an deine innere Uhr im Gehirn, den suprachiasmatischen Kern. Studien deuten darauf hin: Morgenlicht hilft dieser Uhr, sich einzustellen – und verschiebt mit, wann abends dein Schlafhormon Melatonin kommt. [pauses] Aber hier wird es seltsam. Selbst ein heller Raum ist dunkler, als du denkst. Ein Wohnzimmer hat vielleicht hundert bis fünfhundert Lux. Draußen sind es selbst unter dicken Wolken oft mehrere Tausend – und in der Sonne bis zu hunderttausend. [gently] Drei kleine Schritte. Eins: Geh nach dem Aufstehen kurz nach draußen – gern mit deinem Kaffee. Zwei: Bei klarem Himmel sind etwa zehn Minuten ein guter Richtwert, bei Wolken darfst du länger bleiben. Drei: Schau nicht direkt in die Sonne – der Himmel genügt. [softly] Und jetzt eine Mini-Übung. Atme vier Sekunden ein – und sechs Sekunden aus. Dreimal. [pauses] Das ist kein Wundermittel, nur ein sanfter Tipp. Aber dein Tag darf ruhig mit Licht beginnen. Welchen Moment draußen gönnst du dir morgen früh?",
     "created": "2026-12-25T22:58:21+00:00",
-    "updated": "2026-12-26T01:16:55+00:00",
+    "updated": "2026-12-26T01:17:17+00:00",
     "outro": "Folg mir – morgen zeige ich dir, wie Atmen deinen Kopf beruhigt.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "voice",
-      "pct": 10,
-      "at": "2026-12-26T01:16:55+00:00"
+      "stage": "animation",
+      "pct": 35,
+      "at": "2026-12-26T01:17:17+00:00"
     }
   },
   {
