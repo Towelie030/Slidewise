@@ -38,9 +38,7 @@
   "S2": {
     "name": "",
     "enabled": true,
-    "post_times": [
-      7
-    ],
+    "post_times": [],
     "rotation": false,
     "is_aigc": false,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
@@ -58,7 +56,10 @@
   "S3": {
     "name": "",
     "enabled": true,
-    "post_times": [],
+    "post_times": [
+      7,
+      12
+    ],
     "rotation": false,
     "is_aigc": false,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
@@ -76,9 +77,7 @@
   "S4": {
     "name": "",
     "enabled": true,
-    "post_times": [
-      7
-    ],
+    "post_times": [],
     "rotation": false,
     "is_aigc": false,
     "stil": "locker, neugierig machend, regt zum Kommentieren an",
