@@ -5975,22 +5975,22 @@
     ],
     "voiceover": "[serious] Dein Display leuchtet den ganzen Tag – und frisst trotzdem kaum Strom. [pauses] Wie kann das sein? Es sind drei Tricks, und der dritte ist der unscheinbarste. Trick eins: [softly] Ein OLED-Pixel leuchtet selbst. Jedes Pixel ist eine winzige organische Leuchtdiode. Ein schwarzes Pixel bekommt keinen Strom – es ist einfach aus. Darum zeigt der Ruhemodus dünne Linien auf Schwarz. Trick zwei: Die Helligkeit sinkt. Weniger Strom durch die Diode, weniger Licht, weniger Verbrauch. [pauses] Aber das reicht nicht. Denn selbst ein fast schwarzes Bild wird normalerweise sechzig Mal pro Sekunde neu geschrieben, Zeile für Zeile. Und jedes Mal arbeiten die Treiberschaltungen. Trick drei: [excited] Die Uhr schaltet die Bildrate auf ein Mal pro Sekunde herunter – bei der Apple Watch Series 5 war das 2019 der Durchbruch. Möglich macht das LTPO: Die Transistoren hinter den Pixeln bestehen teils aus Silizium, teils aus Oxid. Ein Oxid-Transistor lässt kaum Ladung entweichen. Jedes Pixel speichert seinen Zustand in einem winzigen Kondensator – wie ein Eimer mit kleinem Loch. [pauses] Und genau hier kippt es: Das Bild muss nicht ständig neu berechnet werden. Es steht – gehalten von gespeicherter Ladung. [serious] Darum zeigen viele Uhren im Ruhemodus keinen Sekundenzeiger. Er würde jede Sekunde Pixel ändern. [firm] Am wenigsten Strom braucht, was gar nicht passiert. Würdest du auf den Sekundenzeiger verzichten, damit der Akku länger hält?",
     "created": "2026-12-26T02:20:03+00:00",
-    "updated": "2026-12-26T03:11:30+00:00",
+    "updated": "2026-12-26T03:11:36+00:00",
     "outro": "Als Nächstes: Wie dein Handy-Akku wirklich geladen wird.",
     "auto": true,
     "autoflow": true,
     "teaser_done": true,
     "render": {
-      "stage": "upload",
-      "pct": 94,
-      "at": "2026-12-26T03:11:30+00:00"
+      "stage": "done",
+      "pct": 100,
+      "at": "2026-12-26T03:11:36+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/warum-das-always-on-display-deiner-smart_q_8b145de18f.mp4",
     "handoff": "S4",
     "posted": {
       "acc": "S4",
       "label": "S4",
-      "at": "2026-12-26T02:59:40+00:00",
+      "at": "2026-12-26T03:11:36+00:00",
       "auto": true
     }
   },
