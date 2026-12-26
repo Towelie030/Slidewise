@@ -6177,14 +6177,14 @@
     ],
     "voiceover": "[serious] Dein Akku verliert jeden Tag Lithium. Und es kommt nie zurück. [pauses] Aber wohin verschwindet es? Beim Laden wandern Lithium-Ionen von der Kathode aus Lithium-Kobaltoxid durch den Elektrolyten in die Anode aus Graphit. Beim Entladen wandern sie zurück. Hin und her, tausende Male. [slowly] Aber schon beim ersten Laden reagiert ein Teil der Ionen mit dem Elektrolyten. Dabei entsteht auf dem Graphit eine hauchdünne Schutzschicht, die SEI. Jedes Lithium darin ist für immer gebunden. [pauses] Und genau hier kippt es. [excited] Graphit dehnt sich beim Laden um etwa zehn Prozent aus. Die Schicht kann reißen, frisches Graphit liegt frei, und eine neue Schicht verschluckt noch mehr Lithium. Mit jedem Zyklus wird sie dicker, der Weg für die Ionen enger. [fearful] Hitze, hohe Spannung und Schnellladen beschleunigen das. Ein voller Akku bei vier Komma zwei Volt in der heißen Hosentasche altert am schnellsten. [pauses] Aber das ist nicht der seltsame Teil. [excited] Dein Akku altert auch, wenn du ihn gar nicht benutzt. Liegt er voll geladen und warm in der Schublade, verliert er schneller Kapazität als halb geladen und kühl. Denn die Reaktionen laufen auch ohne Zyklen weiter. [serious] Viele Hersteller geben rund achtzig Prozent Restkapazität nach etwa fünfhundert Zyklen an. [softly] Darum schont es, meist zwischen zwanzig und achtzig Prozent zu bleiben. Lässt du dein Handy nachts auf hundert Prozent?",
     "created": "2026-12-26T02:39:42+00:00",
-    "updated": "2026-12-26T03:36:12+00:00",
+    "updated": "2026-12-26T03:40:23+00:00",
     "outro": "Als Nächstes: Wie dein Handy Wackeln in der Kamera einfach ausgleicht.",
     "auto": true,
     "autoflow": true,
     "render": {
-      "stage": "video",
-      "pct": 65,
-      "at": "2026-12-26T03:36:12+00:00"
+      "stage": "upload",
+      "pct": 94,
+      "at": "2026-12-26T03:40:23+00:00"
     },
     "video_url": "https://github.com/Towelie030/Slidewise/releases/download/videos/warum-dein-akku-mit-den-jahren-schwacher_q_ffe602ab0b.mp4",
     "handoff": "S4",
